@@ -1,0 +1,119 @@
+\subsection{The complexity of allowing one pair}\label{sub:rate}
+The preceding elimination guarantees termination. If we rebuild the
+position types at each elimination, the dimension controlling the number
+of rounds in Section~\ref{sec:disjoint} can grow with the stopping time
+of the preceding phase. A uniform time bound needs a finer argument.
+
+\begin{theorem}[Complexity with one pair~\cite{onecost}]\label{th:onecost}
+With an explicit synchronous background and filter, nonemptiness and
+emptiness with at most one or exactly one overlapping pair are both
+$\mathbf F_\omega$-complete under primitive recursive many-one reductions.
+For exactly one pair we may prescribe strict crossing, strict nesting
+or a common left endpoint. Hard instances can have overlap length one.
+For independent pairs and a binary budget $b$ supplied as input, the same completeness holds for at most or exactly $b$ pairs. Use the slice $b=1$ for hardness.
+\end{theorem}
+
+We give the key estimates. The detailed compilation bounds and the total
+operation realizing the promises are taken from the two supplements to
+\cite{onecost}. The classification uses a stronger elimination than
+Theorem~\ref{th:independent} requires.
+\topic{Keeping the same position variables}
+Use a single integer base $\beta$ above all output digits. Write $a$
+for the maximum degree in the continuation list and put $D_0=d+s$,
+$A=a+2D_0+3$. Cutting at two left ends, two right ends and two new
+marks gives at most six pieces. There are at most $2(D_0+1)+1$ new
+comparisons, giving degree at most $A$ in each piece separately.
+In~\eqref{eq:pairfiber} put $x=y+tz$ along an integer kernel direction
+with at most three nonzero entries of magnitude at most two.
+As a Laurent polynomial in $\beta^{Pt}$, $H$ has degree span at most
+$6A$ and is nonzero at the original solution. If the return path is
+long enough, one of its first $6A+1$ values is nonzero. Otherwise
+use the original solution. Each elimination can therefore fix one
+$x_j\le12A+1$, independently of the number of exponential terms.
+\topic{A small coordinate when the determinant is two}
+Let $Q$ bound the total fixed length including all minimum lengths.
+If the last two columns have determinant of magnitude two, all four
+entries are signs and one row changes sign. A negative entry in
+\eqref{eq:pairrows} requires a mark in the new piece, so the right side
+of that row is exactly $p$. After permuting rows and columns the two
+undetermined lengths $X,Y$ satisfy
+\[
+  -X+Y=p-c_1,\qquad \sigma(X+Y)=h_2-c_2,\qquad
+  |c_i|\le Q,\quad 0\le h_2\le p.
+\]
+If $\sigma=1$, then $2X=h_2-p+c_1-c_2\le2Q$.
+If $\sigma=-1$, then $X+Y\le Q$. Enumerate one value at most $Q$.
+The remaining independent columns can be solved with integral
+coefficients. Substitution needs no square root. Each old position
+has exponent coefficient in $[-2A,2A]$. Multiplication by
+$\beta^{2A(h_1+h_2)}$ clears negative powers and gives degree at most
+$9A$. Residues, truncated values and position differences are stored
+in an external finite-state machine. The $r=1+2|\mathcal T|$ variables
+of Section~\ref{sec:disjoint} are fixed throughout.
+\topic{From a local estimate to a global bound}
+After eliminating a pair, the two undetermined lengths are each at most
+$2p+4Q$ and the fixed part is at most $2Q$. Thus $p'\le5p+10Q$
+suffices. Set $\mathcal E_0(x)=x$ and
+$\mathcal E_{j+1}(x)=2^{\mathcal E_j(x)}$. Using the control-size
+estimates in the supplement, take
+\[
+       X_0=\mathcal E_{64}(256+N+d+b),\qquad T=F_{2r+7}(X_0).
+\]
+Apply the same-colour exponent-vector argument of Section~\ref{sec:disjoint}
+in each phase with unchanged dimension. Section 7 of the supplement
+bounds a phase and its transition by $F_{2r+6}$. At most $b+1$ phases
+fit within $T$. There are at most $(T+1)^2$ components, each $Q\le T$,
+and at most $T$ final letters. Iterating the length estimate from
+$p=0$ yields a genuine word shorter than $2^{8T^2}$ whenever a solution
+exists. Enumeration with the original automata fits in $\mathbf F_\omega$.
+No unit-cost arithmetic on arbitrarily large integers is needed.
+\topic{A false path of length 114}
+In Section~\ref{sec:ack} decrementing zero with $B=6$ required a test
+reaching position $36$ or later. Give blocks $G,A,B_-,C,D_-$ just
+$1,2,2,5,5$ cells respectively. The old construction gives
+\[
+ [1,24),\ [23,30),\ [30,42),\ [42,54),\ [54,84),\ [84,114).
+\]
+The name borrowed at position $30$ has length $23$ with a one in
+position seven. Position $23$ is still in the initial segment and uses
+$0^{23}$. With distinct names and just one overlapping pair the invalid
+path would pass.
+\topic{Using the pair in advance}
+Replace the initial segment in reverse reading order by
+$0000\,t\,0^{4B-7}1$. Two bits $t$ select a row below.
+Position $5$ adds a long point only. Instruction parsing still starts
+at $4B$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$t$ & $K(z_5)$ & $K(z_{4B})$ & $I_5$ & $I_{4B}$\\
+\midrule
+$10$ & $010$ & $0100$ & $[3,5)$ & $[4,4B)$\\
+$00$ & $0100$ & $010$ & $[4,5)$ & $[3,4B)$\\
+$01$ & $0100$ & $0010$ & $[4,5)$ & $[4,4B)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The name at position $5$ depends only on the first tag bit. Each start
+uses exactly one pair of overlap length one, with distinct names.
+Every later long point must start at or beyond the previous right end
+or create an additional pair. This restores the two-way simulation of
+Section~\ref{sec:ack}. In the example, $[23,30)$ would meet the second
+interval and is excluded. The three tags give crossing, nesting and
+a common left endpoint, respectively. At a fixed counter dimension
+they share an operation and name graph, with the filter selecting the
+tag. Setting $d=0$ suffices for the uniform lower bound. A bound on
+intersection length thus permits decidability while still allowing
+very high complexity.
+
+\topic{Quantifiers for fixed tables}
+For each fixed name graph, effective chain domain and threshold, $r$
+is constant, giving a primitive recursive upper bound. Conversely, for
+each $a\ge3$ and each prescribed $d$, some fixed table depending on
+$a,d$ gives $\mathbf F_a$-hardness. The supplement replaces $w$ by
+$w0^d$, translating both ends of every original interval by $d$.
+Added short points use distinct names ending in one. The old chain
+names end in zero. See Section 6 of the lower-bound supplement
+to~\cite{onecost} for separation on common tails and the total
+definition. The least level for this particular table need not
+follow from the lower bound.

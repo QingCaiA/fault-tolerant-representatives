@@ -1,0 +1,46 @@
+\phantomsection\addcontentsline{toc}{section}{复算与文献}
+\section*{复算与文献}
+\topic{哪些步骤用到了有限计算}
+在配套核验包内运行 \texttt{python -B replay.py}。使用 Python 3.11 或更新版本，保留断言。程序先对照十一份归档的校验值，然后在临时目录中运行各组检查。第~\ref{sec:indexing}~节两段有限范围的计算属于证明的一部分。其余例子帮助核对公式和实现，不能代替全称论证。
+\begin{center}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lp{.69\linewidth}@{}}
+\toprule
+程序目录 & 可复算项目\\
+\midrule
+\texttt{book} & 原词的八条边、链外反查、长度至多 14 的全部 16\,383 个末零词、长度 256 的全部 503 个成功词。\\
+\texttt{wcost} & 三种零环过滤器，全部一至三态的指定初态二进制完全自动机及量词公式算例。\\
+\texttt{ack} & 计数机的路径编码、位置、界函数的有限检验。\\
+\texttt{budget}, \texttt{pair} & 相交对、覆盖深度、原运算和错误路径的有限实例。\\
+\texttt{onepair} & 114 位误判例、修正后的三种形状和双区间长度方程。\\
+\texttt{audit} & 独立实现的指令与几何检验、错误路径与反例测试。\\
+\texttt{index} & \texttt{finite.py} 的两读 $1\le n\le63$、三读 $32\le n<16384$ 及首项常数的有理数核算。\\
+\texttt{compact} & 周期偏移的短词、混合查询与巨大参数下的短输出。\\
+\bottomrule
+\end{tabular}
+\end{center}
+研究稿中部分引理有 Lean 文件。此版复算只运行了有限程序。同步机的构造、复杂度归约和一般渐近论证仍需按纸笔证明阅读。核验包中的原件保留各自写作时的未决问题，后续进展以正文指明的适用域为准。
+\clearpage
+\pdfbookmark[1]{参考文献}{bibpage}
+\topic{文献的使用}
+前十一项为本卷采用的本地研究稿。短号与核验包 \texttt{sources} 中的压缩包相对应。第 4 节用于归约的小素数环引自第 4 项的周期估计，其正比例素数引理见~\cite{periodref}。外部文献给出背景定理，未承担本卷具体匹配构造的证明。
+\begingroup\small\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\bibitem{extract} U11 / EXTRACT. 无限菜单的有限提取与三层正则半群的预排延拓，附《共享需求与禁单的同一次提取》，2026.
+\bibitem{reserve} U24 / RESERVE. 从原始三元关系判否，恢复同一个无限匹配，2027.
+\bibitem{disjoint} U24 / DISJOINT. 单主人删首链上，不交的长缩短允许统一判空，2027.
+\bibitem{wcost} U24 / WCOST. 第一份成功预排要等多久，附周期上下界与量词公式归约，2027.
+\bibitem{ack} U24 / ACK. 不交长缩短的统一判空是 Ackermann 完全的，附定长路径与重置机证明，2027.
+\bibitem{budget} U24 / BUDGET. 单主人删首链只准一对相交时可判，两对已不可判，附两条长度方程的消去与固定表，2027.
+\bibitem{pair} U24 / PAIR. 二重覆盖的不可判定分界、纯嵌套与纯交叉，2027.
+\bibitem{ivindex} U24--U25 / INDEX. 不枚举前面的点，直接读同一个无限满匹配，附最少索引状态，2027.
+\bibitem{ivcompact} U24--U25 / COMPACT. 从三整数简写直接读取同一份无限满匹配，2027.
+\bibitem{onecost} U24 / ONEPAIR. 一对相交仍是 Ackermann 完全，附双区间消去与迭代界、下界与原运算，2027.
+\bibitem{audit} 第四卷两项主定理独立复证. ACK 与 BUDGET 的本地复证稿，2027.
+\bibitem{tqbf} Yale University, CS 468. \href{https://zoo.cs.yale.edu/classes/cs468/previous-years/spr15/lectures/TQBF-complete.pdf}{TQBF is PSPACE-complete}. Lecture notes, 2015.
+\bibitem{periodref} P.~Kurlberg and C.~Pomerance. \href{https://math.dartmouth.edu/~carlp/PDF/par11.pdf}{On the Period of the Linear Congruential and Power Generators}. Author version, Lemma~19.
+\bibitem{schmitzFG} S.~Schmitz. \href{https://arxiv.org/abs/1312.5686}{Complexity Hierarchies Beyond Elementary}. ACM Trans. Comput. Theory 8(1), 2016.
+\bibitem{jancarRCM} P.~Jan\v{c}ar. \href{https://arxiv.org/abs/1312.3910}{Bisimulation Equivalence of First-Order Grammars Is Ackermann-Hard}. Theorem~2, 2013.
+\bibitem{schmitzLCM} S.~Schmitz. \href{https://doi.org/10.4230/LIPIcs.ICALP.2019.129}{The Parametric Complexity of Lossy Counter Machines}. ICALP 2019, article~129, Theorem~1.
+\end{thebibliography}\endgroup

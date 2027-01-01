@@ -1,0 +1,265 @@
+\section{Reading the same edge from any column}\label{sec:access}
+Given the successful word \(10001010\), which edge contains the right
+word \(0000\)? Look at positions \(4\) and \(8\), counting from the
+right. They are consecutive marks. The latter borrows the name left
+by the former, so the answer is
+\[
+                   (00001010,\ 0000,\ 10001010).
+\]
+Keep adding marks at \(16,32,\ldots,2^r\), with no leading zeros.
+The answer stays the same for every \(r\ge3\). Ask instead for the
+empty right word. Now the left word in the answer has length
+\(2^r+1\). Both queries refer to one perfect matching.
+
+We start with a witness already chosen. Write \(L(x),Y(y),Z(z)\)
+for points in the left, right and product columns. Each query starts
+afresh and returns the entire original edge containing the point.
+Looking up any of its coordinates must recover that edge. We first
+secure this consistency, then bound the cost of access
+\cite{ivindex,ivcompact}.
+
+\subsection{Finding partners outside a safe table}
+Start with the fixed doubling operation. Let \(F\) be any finite safe
+table. Call the points it covers old. Every point can propose an
+edge. We shall decide which proposals to accept.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Proposer & Left & Right & Product\\
+\midrule
+\(L(x)\)& \(x\)& \(\alpha x\)& \(\alpha x1\)\\
+\(Y(y)\)& \(\beta y\)& \(y\)& \(\beta y1\)\\
+\(Z(z)\)& \(0z\)& \(1z10^j\)& \(z\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The prefixes \(\alpha,\beta\) begin with \(01,11\), respectively.
+In the first row the right word is longer than the left and starts
+with \(0\). In the second the left word excludes every special rule.
+Both products append \(1\) to the longer word. The third row uses
+the owner's reserved input.
+
+For \(s=|F|\), put \(b_0=\lceil\log_2(2s+1)\rceil\).
+Append \(b_0\) bits to \(01\) so that \(\alpha\) prefixes no old
+right word or product. At most \(2s\) choices are excluded.
+Similarly choose \(\beta\) to avoid old left words and products.
+Choose \(j\) in \(0,\ldots,s\) so that no old right word has form
+\(1z10^j\). For a new product \(Z(z)\), the point \(L(0z)\) must
+be new, since safety would otherwise require \(z\) to be covered.
+Every proposal from a new point thus consists entirely of new points.
+
+If another point proposes an edge containing \(v\), call that
+proposer the parent of \(v\). The two possibilities per column are
+listed below. Unlisted points are roots.
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+Point & Parent & Point & Parent\\
+\midrule
+\(L(0z)\)&\(Z(z)\)&\(L(\beta y)\)&\(Y(y)\)\\
+\(Y(\alpha x)\)&\(L(x)\)&\(Y(1z10^j)\)&\(Z(z)\)\\
+\(Z(\alpha x1)\)&\(L(x)\)&\(Z(\beta y1)\)&\(Y(y)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Within a column the first bits distinguish the alternatives and each
+parse is unique. Each step to a parent strictly decreases word length.
+
+\begin{lemma}\label{access:alternation}
+Reject proposals from old points. Accept those from new roots.
+For every other new point take the opposite decision to its parent.
+Adding the accepted proposals to \(F\) gives a perfect matching.
+\end{lemma}
+\begin{proof}
+Induction on length determines every decision. Only the original
+table covers old points. A new point can be covered only by its own
+proposal or its parent's. A root takes its own, and a nonroot gets
+exactly one of the two, even when the parent is old. The choice at
+one point therefore determines the answers at both other coordinates.
+\end{proof}
+
+\begin{proposition}\label{access:explicit}
+Put \(S=1+\sum_{(x,y,z)\in F}(1+|x|+|y|+|z|)\).
+On a RAM with words wide enough for addresses, construction takes
+\(O(S)\) word operations and \(O(S)\) words. A query of length \(q\)
+with full output length \(o\) takes \(O(1+q+o)\) word operations.
+At a new point the longest coordinate has length at most
+\(q+\max(b_0+3,j+2)\).
+\end{proposition}
+\begin{proof}
+Three binary tries store old points with pointers to their rows.
+Arrays mark forbidden prefixes and trailing zero counts. Each old
+word requires only a constant number of scans. Old products and old
+right points are roots. An old left point with a parent must have
+form \(L(0z)\) with old product root \(Z(z)\). Thus old membership
+need only be checked at the root and its first child towards the
+query. From the last old point or the new root, use parity of distance.
+
+Trace parents with two indices trimming the ends of the word. Remember
+the first step, parity of depth and the child just below the root.
+Choose the pattern by its first bit and test length before scanning.
+A successful step examines only the discarded part and a constant
+number of symbols. A failed step occurs only at the root. The walk
+and two trie lookups take \(O(1+q)\) operations. Write just one edge.
+The proposal table gives the length bound.
+\end{proof}
+
+Even a new point may require output growing linearly in \(s\).
+Store \((00,\epsilon,0)\) and, for \(0\le i<m\), the edges
+\((11y_i,y_i,11y_i1)\) with \(y_i=1001\,0^i\). This table is safe.
+The left word \(00\) needed to borrow for the new product \(00\) is
+occupied. Only \(000\) paired with \(1\,00\,1\,0^j\) remains possible.
+The first \(m\) such right words are taken. Every extension must
+therefore print at least \(m+4\) right symbols.
+
+\subsection{Keeping three integers}
+For a nonempty word \(w\) ending in zero let \(n=|w|\) and let
+\(z_i\) be its suffix of length \(i\). Keeping \(p=(0w,\epsilon,0)\)
+forces the table
+\[
+  \mathcal F=\{p\}\cup\{e_i=(0z_{i-1},K(z_i),z_i):2\le i\le n\}.
+\]
+Allow a nonnegative integer \(d\) and a nonempty period
+\(A=(A_1,\ldots,A_\tau)\) of nonnegative integers, indexed cyclically
+from \(1\). Only the borrowed right names change. Put \(F_i=01\,0^{i-2}\).
+For \(z_i\) beginning with \(0\), use \(F_i\) when \(i\le d+1\)
+and \(0^{i-d}\) otherwise. For a leading \(1\) with no further \(1\)
+use the single letter \(0\). If another \(j\) ones follow and the next
+one is at distance \(g\), use \(0^{\max(1,g-d-A_j)}\).
+Setting \(d=0,A=(0)\) recovers the doubling operation.
+
+\begin{proposition}\label{access:shape}
+Number positions from the right starting at \(1\). List the marks
+in increasing order \(m_1,\ldots,m_r\). The successful words have
+exactly the following descriptions \((a,r,b)\).
+\begin{enumerate}
+\item The all-zero word has description \((0,0,n)\), with \(n\ge1\).
+\item If \(2\le a\le d+1\), there is just one mark \(m_1=a\).
+\item If \(a\ge d+2\), take any \(r\ge1\), with \(m_1=a\)
+and \(m_{j+1}=2m_j+A_j\).
+\end{enumerate}
+When marks occur, \(b\ge0\) counts leading zeros and \(n=m_r+b\).
+The nonempty shortening intervals are pairwise disjoint in all cases.
+\end{proposition}
+\begin{proof}
+It suffices to keep the borrowed right names distinct. The first mark
+takes the all-zero name of length \(1\). After processing mark
+\(p'=m_j\), every all-zero length \(k\ge2\) with \(d+k<p'\) is taken.
+Ordinary positions establish this initially. If the next mark \(m\)
+takes length \(k\), distinctness excludes \(1\), and \(d+k<m\).
+A position before \(p'\) is accounted for. Between \(p'\) and \(m\)
+an ordinary position would take that length. Thus \(d+k=p'\ge d+2\),
+which gives the recurrence and fills the previous gap.
+
+Conversely, for a high start put \(u_j=m_j-d\), \(H=u_r\) and
+\(N=(n-d)_+\). Large ordinary positions take all of \(2,\ldots,N\)
+except the \(u_j\). Marks take \(1,u_1,\ldots,u_{r-1}\), leaving
+exactly \(H\) unused. Small flags \(F_i\) contain a \(1\) and carry
+their own length. The nonempty intervals are
+\([1+d,a),[a,m_2),\ldots,[m_{r-1},m_r)\). In the other cases
+there are no nonempty intervals and the ordinary names remain distinct.
+\end{proof}
+
+Without a high start keep \(N=(n-d)_+\), put \(H=0\), and use
+an empty \(u\)-list. Here are all old points. A left or product
+lookup must compare the entire suffix.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Point & Condition & Edge\\
+\midrule
+\(L(0z_i)\)& \(1\le i\le n\)& \(p\) if \(i=n\), else \(e_{i+1}\)\\
+\(Z(z_i)\)& \(1\le i\le n\)& \(p\) if \(i=1\), else \(e_i\)\\
+\(Y(\epsilon)\)& always & \(p\)\\
+\(Y(F_i)\)& \(2\le i\le\min(n,d+1),\ i\ne a\)& \(e_i\)\\
+\(Y(0)\)& \(a>0\)& \(e_a\)\\
+\(Y(0^k)\)& \(2\le k\le N,\ k\ne H\)& \(e_{m_{j+1}}\) if \(k=u_j\), else \(e_{d+k}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}
+Take \(d=2,\ A=(0,1),\ (a,r,b)=(4,4,1)\). The marks \(4,8,17,34\)
+shift to \(2,6,15,32\). Thus \(Y(0^6)\) points to \(e_{17}\),
+\(Y(0^{32})\) lies outside the chain, and \(Y(0^{33})\) points
+to \(e_{35}\). The gap left by the final mark need not occur at
+the upper limit of the range.
+\end{example}
+
+For \(\mathcal F\) fix \(\beta=11,\ j=0\). Take \(\alpha=001\)
+if an old right point carries a small flag, and \(01\) otherwise.
+Checking \(F_2,F_3\) suffices since at most one small flag is missing
+from the initial range. Old products end in \(0\) and old left words
+begin with \(0\). New proposals still avoid old points, and a borrowed
+name is at most as long as the left word. Hence
+Lemma~\ref{access:alternation} still applies. Always using \(01\)
+would cause a collision at \(d=1,w=000\), where \(L(\epsilon)\)
+would propose to the old point \(Y(01)\).
+Back at \(10001010\) under doubling, \(L(\epsilon)\) is a new root.
+Thus \(L(\epsilon),Y(01),Z(011)\) all return \((\epsilon,01,011)\).
+
+\subsection{When does a short query need big integers?}
+\begin{theorem}\label{access:bits}
+Given a successful description above, let \(B\) count all input bits,
+including parameters and delimiters. Compilation takes \(O(B)\) bit
+operations and bits of space. Each query takes \(O(1+q+o)\) bit
+operations with \(O(\log^2(2+q+o))\) bits of workspace, reducible to
+\(O(\log(2+q+o))\) for a fixed operation. Off the chain the longest
+coordinate has length at most \(q+4\).
+\end{theorem}
+\begin{proof}
+Use constantly many sequential work tapes, a query tape accessible
+from both ends, read-only index tapes and one-way output. Store the
+type, \(a,r,b,d\) and one auxiliary number on separate tracks.
+Store \(a-d\) for a high start and \(N\) otherwise. Subtract before
+clipping, since very large operands may differ by only a few units.
+For each scalar write a self-delimiting code for its bit width plus
+one, then the digits. A positive integer can be coded by prefixing
+its binary representation with one fewer zero than its width.
+On a separate period track write a final-entry flag, a width code
+and the digits for each entry. Absolute widths suffice for the time
+bound here. Scanning, counting and copying take linear time without
+evaluating \(m_r\).
+
+Let \(C\) be the smallest power of two strictly above \(q+2\),
+and \(\pi(x)=\min(x,C)\). Stop reading a field once its header
+certifies overflow. Nonnegative addition and doubling allow clipping
+after every step. For a high start use
+\[
+ u_1=a-d,\qquad u_{j+1}=2u_j+d+A_j,\qquad
+ N=H+b,\qquad n=d+H+b .
+\]
+Stop at the last term or first overflow. Since \(u_j\ge2^j\),
+at most \(\log_2 C\) terms are needed, so clipping \(r\) at \(C\)
+is harmless. Retain shifted and actual positions below \(C\) in
+separate lists. In the other cases use \(n=a+b\). This determines
+old membership for lengths at most \(q\). Old right and product
+points are roots. The left child of each old product root is also
+old. Test membership once at the root, skipping the first alternation
+when passing through this old child. Even if the root refers to an
+enormous edge, its contents can wait.
+
+Read further only for the edge to be returned. The seed requires
+the whole of \(0w\). The query \(Y(0)\) needs only \(a\).
+For \(k\ge2\) with \(k=u_j\ne H\), the target length is
+\(2(d+k)+A_j\), so read offsets only through \(j\).
+For ordinary positions use \(d+k\) and preceding marks. All remaining
+nonseed hits have target length at most \(q\).
+
+Put \(v=\lceil\log_2(2+q+o)\rceil\). The computation uses \(O(v)\)
+numbers of \(O(v)\) bits each. Even scanning the temporary table
+and using elementary arithmetic costs at most \(O(v^4)=O(1+q+o)\)
+in preparation. Trimming the ends and printing runs of zeros by
+countdown take linear bit time, since successive decrements incur
+linearly many bit flips and return movements in total. For a fixed
+table recompute the marks for each run with constantly many counters,
+still within the time bound. The proposal table bounds lengths off
+the chain.
+\end{proof}
+
+These costs exclude the search for a witness. The chosen completion
+need not reproduce a specified enumeration. Take $a=3$ and
+$r=b=2^{200000}$ in the doubling table. The first marks $3,6$ give
+$(000100,000,100100)$ for right word $000$. The empty right word
+requires $0w$, of length $3\cdot 2^{r-1}+b+1$. Any bound in terms of
+query length alone must specify whether it delivers the entire edge.

@@ -1,0 +1,73 @@
+% !TEX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,left=22mm,right=22mm,top=24mm,bottom=24mm,headheight=17pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{fancyhdr,fontspec,xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=Microsoft YaHei Bold,ItalicFont=KaiTi]{SimSun}\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}\setCJKmonofont{FangSong}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102E43}\definecolor{pine}{HTML}{315B85}\definecolor{rust}{HTML}{A54023}\definecolor{mist}{HTML}{EAF1F7}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksdepth=2,bookmarksnumbered=true,pdfauthor={QingCaiA},pdftitle={资源分配与匹配 第四卷 无限系统、有效恢复与计算复杂度}}
+\urlstyle{same}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\band}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{pine}#1}}
+\newcommand{\chap}[2]{\clearpage\markboth{#1}{#1}\input{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\sffamily\color{pine}QingCaiA\quad/\quad IV}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\bfseries\thepage}
+\fancyfoot[LO,RE]{\scriptsize\sffamily\color{pine}资源分配与匹配\quad 第四卷}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\baselinestretch}{1.16}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{1}
+\newcommand{\vblock}[1]{\par\smallskip\noindent{\color{rust}\sffamily\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\volpart}[2]{\clearpage\markboth{#1}{#1}\noindent{\color{pine}\bfseries\sffamily\large #2}\par\vspace{3mm}}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+
+
+\newif\ifzh
+\allowdisplaybreaks[1]
+\setlength{\hfuzz}{0.1pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\pairtitle}[1]{\par\noindent{\sffamily\color{pine}\bfseries #1}\par\smallskip}
+\zhtrue
+\begin{document}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\input{front}
+\clearpage
+\pagenumbering{arabic}
+\volpart{一条指定边}{第一部分　从一条预排到一份满匹配}
+\input{opening}
+\chap{代表表与安全表}{tables}
+\chap{删首链}{chain}
+\volpart{首个成功词}{第二部分　怎样判定没有一份可行}
+\input{filter}
+\chap{不交与搜索界}{disjoint}
+\chap{计数器与下界}{ack}
+\volpart{一对相交}{第三部分　相交怎样改变可判定性}
+\input{onepair}
+\chap{两对相交}{twopairs}
+\volpart{三列同解}{第四部分　见证给定以后}
+\input{access}
+\chap{回读与索引}{indexing}
+\chap{结论的适用范围}{closing}
+\chap{复算与文献}{sources}
+\end{document}

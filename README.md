@@ -1,3 +1,13 @@
+# [Resource Allocation and Matching IV](Volume-IV/README.md)
+
+**无限系统、有效恢复与计算复杂度 · 工作稿 v0.1**
+
+[中文全稿](Volume-IV/volume-iv-zh.pdf) · [English manuscript](Volume-IV/volume-iv.pdf) · [互动导读与离线包](Volume-IV/Resource-Allocation-and-Matching-IV-v0.1.zip?raw=true) · [Sources and checks](Volume-IV/README.md)
+
+Infinite systems, effective recovery and computational complexity. When can one prescribed edge be kept in an infinite perfect matching? This volume studies how to decide whether any eligible booking works and how to retrieve the same matching from any of its three columns.
+
+---
+
 # [Resource Allocation and Matching III](Volume-III/README.md)
 
 **统计代表、在线策略与动态系统 · 工作稿 v0.1**

@@ -1,0 +1,61 @@
+\subsection{只需等新增的块重复}
+记 $A=(Q,Z,O,q,F)$，其中 $Z,O$ 分别是读 $0,1$ 的状态变换，$q$ 为初态，$F$ 为终态集。令 $s=|Q|\ge1$。按阅读顺序作乘法，$xUV=(xU)V$。记 $f_j$ 为读 $w_j$ 的变换。关键在于新块加在左端。
+\[
+\begin{aligned}
+ f_1&=OZ, & g_j&=Z^{2^j-1}, & B_j&=Og_j,\\
+ f_{j+1}&=B_jf_j, & g_{j+1}&=g_j Z g_j. &&
+\end{aligned}
+\]
+从每个状态沿 $Z$ 走，经过一段尾巴就进入一个环。设环长为 $c_1,\ldots,c_l$。写 $c=2^e u$，$u$ 奇，令 $o(c)$ 为使 $2^i\equiv1\pmod u$ 的最小正整数 $i$，$u=1$ 时取 $1$。定义
+\[
+      b=\lfloor\log_2s\rfloor+2,\qquad P=\operatorname{lcm}_{i}o(c_i).
+\]
+若 $j\ge b$，读 $2^j-1$ 个零已到环上，且 $2^{j+P}$ 与 $2^j$ 模每个环长同余。二幂部分都为零，奇数部分由 $P$ 保证。因此 $B_{j+P}=B_j$。这并未证明 $f_{j+P}=f_j$。
+
+\begin{theorem}[最早成功的截止值~\cite{wcost}]\label{th:period}
+有解时最小指数 $r_*$ 满足 $1\le r_*<b+sP$。最小指数、判空及给定二进制指数的成员检验都可在多项式空间内完成。
+\end{theorem}
+\begin{proof}
+直接检查 $1\le j<b$。若全失败，置
+\[
+ D_0=1_Q,\quad D_{t+1}=B_{b+t}D_t,\quad
+ H=D_P,\quad G=\{x\in Q:xf_b\in F\}.
+\]
+把新块从右向左每 $P$ 块分成一组，最左端剩 $t$ 块。对 $0\le t<P$ 和 $k\ge0$ 有
+\begin{equation}\label{eq:phase}
+                    f_{b+t+kP}=D_t H^k f_b .
+\end{equation}
+在有向图 $x\to xH$ 上，从 $G$ 反向广搜，记最短距离为 $\delta(x)$，不可达取无穷。有限距离小于 $s$，因为最短路没有重复顶点。若有有限项，所求为
+\[
+                    b+\min_{0\le t<P}\{t+P\delta(qD_t)\}.
+\]
+每个 $o(c_i)\le c_i$，所以 $P$ 的位数至多 $1+\sum_i c_i$。逐环求周期，利用 $g_j$ 的递推逐步合成 $D_t$。第一遍得到 $H$，第二遍扫过相位取最小值，不存所有 $D_t$。给定 $r\ge b$ 时，将 $r-b$ 除以 $P$，按式~\eqref{eq:phase} 用平方求幂。变换表、距离和计数器都只占多项式空间。
+\end{proof}
+\topic{一份可以重算的否答}
+早期各词都被拒绝之后，交出一个 $s$ 位的集合 $C\subseteq Q$。核验者重建一整个周期，检查
+\[
+              \{qD_t:0\le t<P\}\subseteq C,\qquad
+                CH\subseteq C,\qquad C\cap G=\varnothing .
+\]
+由式~\eqref{eq:phase}，这些条件足够。若确实无解，取从所有相位起点沿 $H$ 可达的点就满足条件，因此也必要。证书很短，核验仍可能要扫过很长的周期。
+
+\subsection{第一次成功可以有多迟}
+把所有零环长度的选择写成整数分拆问题，令
+\[
+    M(s)=\max_{\sum c_i\le s}\operatorname{lcm}_i o(c_i),\qquad
+    R(s)=\max_{A:\,|Q|\le s,\ \exists r\ A(w_r)=1}r_*(A).
+\]
+\begin{proposition}
+充分大的 $s$ 满足
+\[
+        M(s)/s\le M(s-3)\le R(s)< b+sM(s).
+\]
+\end{proposition}
+\begin{proof}
+把分拆中的每一项换成奇部并去掉 $1$ 不影响周期。删去其中一个至少为 $3$ 的部件，公倍数至多损失因子 $s$。这就给出第一段。对实现 $M(s-3)$ 的分拆建零环，每个环只许在该零段长度与目标余数相符时读 $1$ 离开。具体地，第 $i$ 个环的通过状态为
+\[
+                  \big(2^{(-i)\bmod o(c_i)}\bmod c_i\big)-1 .
+\]
+于是必须有 $r\equiv0\pmod{o(c_i)}$，且 $r$ 大于环数。有任意大的共同倍数，首个成功不会早于 $M(s-3)$。另用三个状态即足够。最后一段由定理~\ref{th:period} 得到。
+\end{proof}
+因此 $\log R(s)=\log M(s)+O(\log s)$。最长等待实例的最短原词长为 $2^{R(s)}$。打印整张安全表时，光是积列的全部后缀就有二次总长，其余两列的总长同阶，故共需 $\Theta(4^{R(s)})$ 个字母。这是输出费用。下一段讨论即使一个字母也不用打印，单问有无是否仍然困难。

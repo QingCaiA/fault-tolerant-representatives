@@ -1,0 +1,5 @@
+Two probes: 63 cases passed (n = 1 to 63).
+Three probes: 16352 cases passed (n = 32 to 16383).
+Minimum spare chains: 2
+D_3(256) = 65
+Leading coefficient for three probes: 5499/21760

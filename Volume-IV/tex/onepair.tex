@@ -1,0 +1,109 @@
+\section{Deciding emptiness with one overlapping pair}\label{sec:onepair}
+
+Read $w=110000$ from the right and take $d=0$. The suffixes of lengths $2,3,4$ receive the right names $01,010,0100$. Two names are still missing. Each row below supplies them and asks whether the prescribed edge extends.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Shape & $K(z_5)$ & $K(z_6)$ & $I_5,\ I_6$ & Extends\\
+\midrule
+Strict crossing & $000$ & $0000$ & $[3,5),[4,6)$ & Yes\\
+Strict nesting & $0000$ & $001$ & $[4,5),[3,6)$ & Yes\\
+Same start & $000$ & $001$ & $[3,5),[3,6)$ & Yes\\
+Same start & $000$ & $000$ & $[3,5),[3,6)$ & No\\
+Touching only & $000$ & $00000$ & $[3,5),[5,6)$ & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are five functions. For critical targets of length $m$ starting with $0$ use $01\,0^{m-2}$, for those starting with $1$ use $0^m$, then change the two entries indicated in each row. Finite changes preserve synchronicity. Targets with the same tail and distinct first letters still receive different names. Section~\ref{sec:twopairs} gives an operation that accommodates all five choices. Rows three and four agree in every length. Only a comparison of the full words can distinguish them.
+
+\subsection{Processing both intervals together}
+Make the nonempty intervals $I_m=[q_m,m)$ into vertices, with $q_m=k_m+d$ and $k_m=|K(z_m)|$. Join intervals that share a point. In this section and the next, $C$ counts edges, $D$ is the maximum number covering a point, and $b$ is a pair budget. Take both counts to be zero for the empty graph. For $i<j$ the edge test is $\max(q_i,q_j)<i$. The size of the intersection affects where we cut the word below, but the pair contributes just one edge.
+
+\begin{theorem}[Finitely many independent pairs~\cite{budget}]\label{th:independent}
+Under the single-owner head-deletion promises, joint emptiness is uniformly decidable given any finite $b\ge0$ if the intersection graph of the selected chain may have only isolated vertices and at most $b$ vertex-disjoint edges. One can require exactly $b$ edges and prescribe crossing, nesting or equal starts in order. In particular, $C\le1$ needs no bound on intersection lengths.
+\end{theorem}
+
+Vertex-disjointness means that no interval meets two others. If all intersections have equal starts and $D\le2$, this is automatic, since otherwise three intervals would contain the same left endpoint. The background graphs, filter, $d$ and $b$ may all be inputs. The test applies only to the chain selected.
+
+Write $u_m$ for the prefix of length $m$ of $u=w^{\mathrm{rev}}$. Read the components from left to right. The union of the intervals of a component is an interval. At the last right endpoint of the preceding component the history is a word $U$ of length $p$, initially zero. For a two-vertex component we have
+\[
+       p\le\min(q_1,q_2)\le\max(q_1,q_2)<m_1<m_2 ,
+\]
+where temporarily $q_i$ means $q_{m_i}$. The new long positions up to $m_2$ must be precisely $m_1,m_2$.
+For an $s$-state name graph the bound $k_j\le j+s$ still holds. Compare short positions only within distance $d+s$. For each long position $m$ compare it with short positions $j=q_m-h$ for $0\le h\le d+s$ and $j\ge2$. Such a $j$ can precede $p$. Two long positions sharing a name must have equal starts, leaving just one comparison inside the component.
+
+Choose an integer $a_0$ larger than the right alphabet and encode names injectively with nonzero digits in base $\beta=a_0^{2^b}$, giving the first digit weight $1$. Let $J_h(X)$ encode the name of the target obtained by dropping the first $h$ letters of $X^{\mathrm{rev}}$, whenever valid. In the coordinates of Section~\ref{sec:disjoint}, each $J_h$ is linear under finite control. A continuation test gives finitely many polynomials in each regular case and accepts when at least one is nonzero. Multiply one such polynomial by all applicable long--short factors
+\[
+       J_0(u_m)-J_h(u_{q_m})
+\]
+and by $J_0(u_{m_1})-J_0(u_{m_2})$, calling the product $G$. Every path replacement below must keep this entire product nonzero. Separate paths for individual factors could assign two different letters to the same position.
+
+\subsection{Why there are exactly two length equations}
+For each long position an automaton can mark position $\ell_i=m_i-q_i$ in $u_{m_i}$. In the forward input mark the column $d$ places past the first blank on the right track, project and reverse the marked word. Positions start at $1$. The mark sits on a letter, whereas the left endpoint $q_i$ is the boundary after letter $q_i$. They can be far apart.
+
+Enumerate the weak orders of $p,q_1,q_2,m_1,m_2$ and the new marks. A mark at $p$ belongs to the old word. Merge coincident cuts and write $n_j>0$ for successive new segment lengths. Fixing the start and end states and the finite transitions of each segment identifies each old mark by a position type in $U$. A type records the letter and the transitions on either side. If an eligible type occurred twice, appending the same continuation would give two legal marks, contradicting functionality. A regular test can find the required singleton type. Both equations may use the same old position.
+
+In row $i$, sum the lengths of the segments lying in $(q_i,m_i]$. This must equal $\ell_i$. For an old mark put $h_i=\ell_i$. For a new mark move the sum of the new segments through the mark to the left and put $h_i=p$. Hence
+\begin{equation}\label{eq:pairrows}
+       Vn=h,\qquad V\in\{-1,0,1\}^{2\times r},\qquad 0\le h_i\le p .
+\end{equation}
+For example, a crossing can give $x+y=h_1,\ y+z=h_2$. The shared segment $y$ has one length and one content. Moving along $(1,-1,1)$ preserves both equations. All name comparisons must survive the move too.
+
+First fix all lengths and apply Lemma~\ref{lem:fixedwalk} one segment at a time. Treat the others as parameters. Lifting to the degree of $G$ in that segment gives a finite family of actual path templates with a choice preserving nonvanishing of the whole product. Short templates have fixed length. Long ones impose a lower bound and a congruence. Summing a geometric progression on the repeated walk gives coordinates polynomial in exponentials of the length.
+Take a common period $P$, split into residue classes and write $n_j=c_j+P x_j$, where $c_j$ is the least permitted length. Substitute fixed lengths and all $c_j$, writing $v_j$ for the relevant columns. Let $a$ be an integer of which all current bases are positive integral powers. What remains is
+\begin{equation}\label{eq:pairfiber}
+ \begin{aligned}
+ P\sum_j v_j x_j&=h-c_*,\qquad x_j\in\mathbb N_0,\\
+ H(x)&=\sum_{\nu=1}^M A_\nu(U)\,a^{P\langle e_\nu,x\rangle}\ne0 .
+ \end{aligned}
+\end{equation}
+Here $e_\nu$ are nonnegative integer vectors, $A_\nu$ are polynomials in the history coordinates and $c_*$ may have negative entries. Discard identically zero branches.
+
+\subsection{Leaving at most two columns free}
+\begin{lemma}\label{lem:pairwindow}
+If~\eqref{eq:pairfiber} has a solution, it has one in which all $x_j$ are less than $2M$ except for a linearly independent set of columns.
+\end{lemma}
+\begin{proof}
+Use each valid column index only once. When the unfixed columns are dependent, choose a nonzero integral kernel vector $z$ on them with $|z_j|\le2$. A zero column gives a unit vector. Proportional nonzero columns are equal or opposite. Otherwise take three columns $u,v,w$ with coefficients
+$(\det(v,w),\det(w,u),\det(u,v))$. Choose the sign to make some entry positive.
+
+From a solution with $H\ne0$, take integer steps along $-z$ until another step would make a coordinate negative. At this point $y$ some $0\le y_j<z_j$. On the way back, $H(y+tz)$ is an exponential sum with at most $M$ nonzero rational bases. If the original solution is among the first $M$ points, take it. Otherwise the first $M$ values cannot all vanish. After like bases are combined, the Vandermonde matrix on the distinct bases is invertible, so vanishing would extend to the original solution. Thus some $t<M$ preserves nonvanishing and $y_j+tz_j<2M$. Fix this coordinate and repeat on the remaining columns. Each step removes at least one column.
+\end{proof}
+
+Enumerate the small coordinates and the at most two independent columns. With none, test whether the remaining right side vanishes. With one, solve using a nonzero entry and check the other row. With two, Cramer's rule gives
+\[
+       P x_j=\frac{\epsilon_1 h_1+\epsilon_2 h_2+c'}{\Delta},
+       \qquad \epsilon_i\in\{-1,0,1\},\quad \Delta\in\{1,2\}.
+\]
+The numerator must be nonnegative and divisible by $\Delta P$. Comparing a difference of old positions with a constant needs only order and a truncated distance. For a sum we can truncate each position at a sufficiently large constant. Divisibility uses residues. The consistency check for one column uses the same operations. All integer tests are therefore regular predicates of the old word.
+
+Upon substitution in $H$ the factor $P$ in each exponent cancels. Put $a'=\sqrt a$. Then
+\[
+       a^{Px_j}=(a')^{(2/\Delta)(\epsilon_1h_1+\epsilon_2h_2+c')}.
+\]
+For $h_i=p$ the power needed is the length coordinate $(a')^p$. For a unique mark the sum $\sum_{j:\,\tau_j=\tau}(a')^j$ for its type has just one term. Clear negative powers by multiplying by a nonzero monomial. At most one square root per pair is needed, so the initial choice of $\beta$ keeps all bases integral. This recovers a polynomial nonvanishing test on finitely many regular cases. Conversely, a passing branch supplies all lengths. Instantiating its templates recovers one set of actual segments of the word.
+
+\subsection{Arbitrarily many single intervals between pairs}
+Write $P_2$ for this two-vertex predecessor and $S$ for the union of all finite iterates of the single-interval predecessor, including zero iterations. Let $F_{\rm end}$ accept when a tail without long positions suffices to pass all regular tests. Compute backwards
+\[
+       H_0=S(F_{\rm end}),\qquad H_{i+1}=S(P_2(H_i)).
+\]
+Here $S$ must accept an entire list of nonvanishing tests. Before each call incorporate the new regular predicates into the finite control, summing the refined types to recover the old ones. Lift the coordinates for all bases together. Proposition~\ref{prop:singleclosure} applies with the same invertible updates for each base. Keeping control and variables fixed during this call, the accumulating lists in each cell generate an ascending chain of ideals. The stabilization test of Section~\ref{sec:disjoint} gives termination. Refine the control and change bases only between calls.
+
+Induction on components shows that $H_i$ allows exactly $i$ two-vertex components. Each new left endpoint is at least the preceding last right endpoint, so reassembly creates no extra edge. Testing the empty history against the union of $H_0,\ldots,H_b$, or just $H_b$, proves Theorem~\ref{th:independent}. To verify a negative answer one may recompute the branches, check the ideal membership identities for each closure and evaluate on the empty history. On a positive answer enumeration by length yields a shortest successful word.
+
+\subsection{Bounding intersection lengths removes the count bound}
+\begin{proposition}\label{prop:shrink}
+Given $L\ge0$, joint emptiness with $D\le2$ and all intersection lengths at most $L$ is uniformly decidable with no bound on the number of pairs. An upper bound or an exact value for the original count can also be tested.
+\end{proposition}
+\begin{proof}
+Temporarily replace $d$ by $d+L$. This moves each left endpoint right by $L$ and drops empty intervals. The new intersection length of two intervals is the old one minus $L$, truncated at zero. Thus we may use the disjoint algorithm at the new threshold, still comparing all original names.
+
+We must recover the original depth and count. Represent $[q,m)$ on letters $q+1$ through $m$. Mark the first and last letters of every surviving interval, verifying them at the cuts and forbidding extra marks. Move each start mark left by $L$ to restore it. Vanished nonempty intervals had lengths $1$ through $L$. A prefix automaton recognizes each fixed length, so bounded delay restores both marks. Count coincident starts with multiplicity.
+
+On each letter, if $a$ intervals are still present and $c$ begin, add $ac+\binom c2$ pairs. Reject $a+c>2$ before removing intervals ending here. Given a count budget, saturate the counter one above it. This is a finite-state test. Finally project away the marks.
+\end{proof}
+The same argument permits at most $b$ pairs whose intersections exceed $L$, provided these pairs share no interval. Apply Theorem~\ref{th:independent} after shrinking, using two colours for the start and end checks inside a two-vertex component. Section~\ref{sec:twopairs} shows what happens when both lengths and counts are unrestricted, even if each interval has only one neighbour.
+
+\input{rate}

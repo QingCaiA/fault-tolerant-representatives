@@ -1,0 +1,60 @@
+\phantomsection\addcontentsline{toc}{section}{Checks and references}
+\section*{Checks and references}
+\topic{Where the finite checks enter}
+Run \texttt{python -B replay.py} in the companion verification kit
+using Python 3.11 or later with assertions enabled. The program checks
+eleven archive digests and runs the tests in a temporary directory.
+Two finite ranges in Section~\ref{sec:indexing} are part of the proof.
+Other examples test formulas and implementations without replacing
+the general arguments.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lp{.69\linewidth}@{}}
+\toprule
+Test directory & Reproducible checks\\
+\midrule
+\texttt{book} & Eight edges, off-chain inversion, all 16,383 zero-ending words through length 14 and all 503 successful words of length 256.\\
+\texttt{wcost} & Three cycle filters, all complete binary automata of one to three states with fixed start, and quantified formulas.\\
+\texttt{ack} & Counter runs, positions and finite evaluations of bound functions.\\
+\texttt{budget}, \texttt{pair} & Overlaps, depth, original operations and invalid paths on finite instances.\\
+\texttt{onepair} & The 114-bit false positive, three repaired shapes and two length equations.\\
+\texttt{audit} & Separate implementations testing instructions, geometry and false paths.\\
+\texttt{index} & \texttt{finite.py} for two probes at $1\le n\le63$, three probes at $32\le n<16384$, and exact rational leading constants.\\
+\texttt{compact} & Short offset words, mixed queries and short outputs with very large parameters.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Selected lemmas in the research notes have Lean files. The present
+replay runs the finite programs only. Automata constructions, complexity
+reductions and general asymptotic arguments still require reading the
+mathematical proofs. The archived notes retain the questions open when
+each was written. Later results apply in the domains specified here.
+\clearpage
+\pdfbookmark[1]{Bibliography}{bibpage}
+\topic{Using the references}
+The first eleven items are local research notes. The short identifiers
+match the archives in \texttt{sources}. The small prime cycles used
+for the reduction in Section 4 come from the period estimates in
+item 4, which use the positive-proportion lemma in~\cite{periodref}.
+The external references provide background results. The matching
+constructions are developed separately here.
+\begingroup\small\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\bibitem{extract} U11 / EXTRACT. Finite extraction from infinite menus and extension of bookings in three-layer semigroups, 2026.
+\bibitem{reserve} U24 / RESERVE. Negative answers from a ternary relation and recovery of a common infinite matching, 2027.
+\bibitem{disjoint} U24 / DISJOINT. Uniform emptiness with disjoint long shortenings on a single-owner chain, 2027.
+\bibitem{wcost} U24 / WCOST. Waiting for the first successful booking. Includes period estimates and a reduction from quantified formulas, 2027.
+\bibitem{ack} U24 / ACK. Ackermann completeness for disjoint intervals. Includes fixed-length paths and reset machines, 2027.
+\bibitem{budget} U24 / BUDGET. One overlapping pair versus two. Includes elimination of two length equations and a fixed operation, 2027.
+\bibitem{pair} U24 / PAIR. Undecidability at depth two, pure nestings and pure crossings, 2027.
+\bibitem{ivindex} U24--U25 / INDEX. Direct access to one infinite perfect matching and the minimum number of index states, 2027.
+\bibitem{ivcompact} U24--U25 / COMPACT. Reading one infinite perfect matching from a three-integer description, 2027.
+\bibitem{onecost} U24 / ONEPAIR. Ackermann completeness with one overlapping pair. Includes elimination bounds and a reduction, 2027.
+\bibitem{audit} Independent reconstruction of the ACK and BUDGET arguments. Local review notes for Volume IV, 2027.
+\bibitem{tqbf} Yale University, CS 468. \href{https://zoo.cs.yale.edu/classes/cs468/previous-years/spr15/lectures/TQBF-complete.pdf}{TQBF is PSPACE-complete}. Lecture notes, 2015.
+\bibitem{periodref} P.~Kurlberg and C.~Pomerance. \href{https://math.dartmouth.edu/~carlp/PDF/par11.pdf}{On the Period of the Linear Congruential and Power Generators}. Author version, Lemma~19.
+\bibitem{schmitzFG} S.~Schmitz. \href{https://arxiv.org/abs/1312.5686}{Complexity Hierarchies Beyond Elementary}. ACM Trans. Comput. Theory 8(1), 2016.
+\bibitem{jancarRCM} P.~Jan\v{c}ar. \href{https://arxiv.org/abs/1312.3910}{Bisimulation Equivalence of First-Order Grammars Is Ackermann-Hard}. Theorem~2, 2013.
+\bibitem{schmitzLCM} S.~Schmitz. \href{https://doi.org/10.4230/LIPIcs.ICALP.2019.129}{The Parametric Complexity of Lossy Counter Machines}. ICALP 2019, article~129, Theorem~1.
+\end{thebibliography}\endgroup

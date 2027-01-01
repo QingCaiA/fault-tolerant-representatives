@@ -1,0 +1,134 @@
+\section{Counters in a disjoint chain}\label{sec:ack}
+
+A filter can check whether a subtraction leads to the right control state. How could it know whether the counter is positive? We shall give the instruction two resources of the same length, each with a single 1. At zero the two 1s line up. The subtraction then asks for the same resource twice.
+
+\begin{theorem}[\cite{ack}]\label{thm:ackcomplete}
+Under the promises of Section~\ref{sec:disjoint}, nonemptiness and emptiness with disjoint intervals are both $\mathbf F_\omega$-complete under primitive recursive many-one reductions. Hardness holds for $d=0$, three binary word domains, deterministic synchronous graphs and a deterministic filter. Each borrowed name has at most one 1 and is no longer than its target.
+\end{theorem}
+
+Here $\mathbf F_\omega$ allows deterministic time $F_\omega(p(N))$ for some primitive recursive $p$ \cite{schmitzFG}. Theorem~\ref{thm:ackupper} gives membership. We reduce control-state reachability in reset counter machines, starting with all counters zero \cite[Theorem~2]{jancarRCM}. Each instruction increments one counter, decrements a positive counter, or resets a counter to zero unconditionally. The final counter values are unrestricted. Deterministic time is closed under complement, so completeness for nonemptiness also gives completeness for emptiness.
+
+\subsection{Two old positions store one number}
+
+Suppose there are $a\ge1$ counters. Read $u=w^{\rm rev}$ and count positions in bits from 1. Let
+\[
+             B=2+\lceil\log_2(9a+2)\rceil,\qquad h=B-1 .
+\]
+Each counter has nine commands $Z_J,Z_I,A,B_+,B_-,C,D_+,D_-,G$. There is one shared command $X$. Number them from 1. A cell consists of the command number in $B-2$ binary digits, a zero, and an end bit. A block repeats the same command for a positive number of cells. Only its last end bit is 1. The position of this bit is the block endpoint.
+
+A header $0^{4B-1}1$ supplies the initial endpoint $4B$. The filter then asks for a path from the initial to the final control state with the following expansions, always using the counter of the instruction.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Instruction & Blocks in reading order of $u$\\
+\midrule
+Reset & $Z_J,\ Z_I$\\
+Increment & $A,\ B_+,\ C,\ D_+$\\
+Decrement & $G,\ A,\ B_-,\ C,\ D_-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a deterministic filter on $w$, number the control edges from 1 and follow edge $j$ in $u$ by $j$ blocks of $X$. Reading backwards, count these blocks first, verify the destination and the reversed instruction, then move to its source. An end bit of 1 begins a reversed block. The reversed header has an unused command number zero. This takes polynomially many states. The number of cells inside each block is still free.
+
+For counter $i$, let $J$ be the latest earlier endpoint of its $Z_J,B_+,B_-$ commands and $I$ that of its $Z_I,D_+,D_-$ commands. Defaults are $2B,4B$. At an instruction boundary the intended representation is
+\begin{equation}\label{eq:register}
+                         Bc_i=2J-I .
+\end{equation}
+The definitions use positions strictly before the current endpoint. Write $p$ for the previous endpoint of any kind and $p_3$ for the third most recent earlier endpoint. At an instruction boundary $2B\le J<I\le p$, even before lengths are checked, because updates write $J$ and then $I$.
+
+\subsection{Two tests on actual words}
+
+Specify $K(z_m)$ by inspecting $z_m^{\rm rev}$. At the end of the header return the one-letter name $0$. At the following copy endpoints choose a shortening $\ell$ from the table and return $0^{m-\ell}$.
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Command & $Z_J,Z_I,X$ & $A$ & $B_+$ & $B_-$ & $C$ & $D_+$ & $D_-$\\
+\midrule
+$\ell$ & $p$ & $J$ & $J+B$ & $J$ & $p_3$ & $I$ & $I+B$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At an endpoint of $G$ put $\ell=J-h$ and $q=m-\ell$. Return a length-$q$ name with its only 1 in position $m-I+1$ from the left. At a prefix ending just before the end bit of \emph{any} $G$ cell, say at position $r$, return a length-$r$ name with its only 1 in position $J+h$ from the right. All ordinary positions of length $m\ge2$ return $0^m$ if the target starts with 0 and $01\,0^{m-2}$ if it starts with 1.
+
+On a filtered word, the long points are exactly the endpoints, including the header. For example $B_+$ follows $A$, allowing $J+B\le p$ when the copy is made. At $D_-$ three blocks have already elapsed since the old $I$ was available. The third preceding endpoint at $C$ is the one just before $A$. Every partial $G$ cell above has $r\ge p+h\ge J+B+h$. Thus the displayed special positions exist and lie in range.
+
+\begin{lemma}\label{lem:copyguard}
+Given a legal prefix through $p$, a copy block preserves disjointness and distinctness precisely when $m=p+\ell$. A guard block $G$ does so precisely when
+\[
+              m=p+J+bB\quad(b\in\mathbb N),\qquad I\ne2J .
+\]
+\end{lemma}
+\begin{proof}
+With $d=0$ the new length $q=m-\ell$ must satisfy $q\ge p$. Earlier endpoints all have names shorter than $p$. Other points have names of their own lengths. For a copy, $q$ is a cell boundary. If $q>p$, this is an unfinished block's internal end bit 0, so $0^q$ has been used. If $q=p$, that endpoint has a shorter name, leaving $0^q$ free. This forces equality.
+
+For $G$, $q=m-J+h\equiv h\bmod B$. Disjointness gives $q\ge p+h$, or $m\ge p+J$. Position $q$ is just before the end bit of a $G$ cell with the same old $J,I$. The only 1s in the two length-$q$ names occur, from the left, at
+\[
+                   m-I+1,\qquad q-J-h+1=m-2J+1 .
+\]
+They coincide exactly at $I=2J$. Extra cells shift both positions by the same amount.
+\end{proof}
+
+\begin{example}\label{ex:counter528}
+One counter gives $B=6$ and initially $(J,I)=(12,24)$. Try decrementing immediately. The shortest disjoint guard ends at 36 and uses a name of length 29. Both 1s are in position 13. The intervals $[1,24)$ and $[29,36)$ are disjoint, yet the chain fails.
+
+Try an increment followed by a decrement, with no edge-number blocks. Divide every endpoint by six to count cells. The increment ends its four blocks at $6,9,13,17$. The value is $2\cdot9-17=1$. The shortest guard ends at cell 26, with the two 1s now at bits 55 and 49. The last four blocks end at cells $35,44,70,88$. The value returns to zero. The word has $88\cdot6=528$ bits.
+\end{example}
+
+\subsection{An exact simulation}
+
+A reset starting at $t$ gives $J'=2t,\ I'=4t$. For an increment or decrement let $t$ be the endpoint immediately before $A$, including the guard if present. Write $(e,f)=(B,0)$ for increment and $(0,B)$ for decrement. Lemma~\ref{lem:copyguard} forces the next four endpoints to be
+\[
+     t+J,\quad J'=t+2J+e,\quad J'+t,\quad I'=J'+t+I+f .
+\]
+Hence $2J'-I'=2J-I+e-f$. Other counters keep their old markers. An $X$ doubles the endpoint without changing a counter. Starting at all zeros, the guard enforces positivity before a decrement by \eqref{eq:register}. Every legal computation supplies a successful word by choosing the shortest guard each time. Conversely the same equations recover a legal computation from every successful filtered word, however its blocks were padded.
+
+\subsection{Realizing the graph and the three columns}
+
+Two promises still require proof. The rules must work on a synchronous graph, and the matching instance must contain precisely the forced choices used in the simulation.
+
+For a general critical target, allow the header followed by any complete legal cells, optionally ending with a cell missing just its end bit. Do not impose the machine path or equality of commands within a block here. Use special rules only for the exact header, a valid endpoint, or the partial $G$ case. Require the referenced old endpoints, $0<\ell<m$ for copies, $2B\le J<I\le p$ for guards and additionally $r\ge J+h+2$ for partial guards. Otherwise use the ordinary rule. The branch is chosen solely from the target. A wrong proposed output cannot switch branches. For a common tail $v$, $K(0v)$ has full length and starts with $00$, while $K(1v)$ is shorter or starts with $01$.
+
+Read a forward, left-aligned convolution. The first output blank has input position $\ell$ counted from the right. In a full guard the 1 aligns with right position $I$ of the input, and in a partial guard with $J+h$. Thus the automaton tests offsets $0,\pm h,B$ from marked events. It reads from the most recent cell towards the header, looking up only the counter named in the current cell. It keeps the first relevant marker of each kind, their order and up to three previous endpoints by flags and bounded counts. Try both cell alignments in parallel and check the reversed header at the end. The header supplies the defaults. Constantly many buffers of $O(B)$ bits suffice for offsets and cell decoding. The number of states is polynomial in $a$, since $2^{O(B)}=(a+1)^{O(1)}$. The graph has no register for an unbounded timestamp.
+
+On the three binary domains set $R(z,j)=1z10^j$ for $j\ge0$. The last 1 determines the separator. For any inputs $x,y$ define the product in this order.
+\begin{enumerate}
+\item If $x$ starts with 0 and $y=\epsilon$, return the one-letter target $0$.
+\item For $y=R(z,j)$, return $z$ if $x=0z$ or if $z$ is noncritical and $x$ starts with $10$.
+\item For critical $z=cv$, return $z$ if $x=0v$ and $y=K(z)$.
+\item Otherwise append 1 to the longer input, choosing the left in a tie.
+\end{enumerate}
+
+The three special types of right input are disjoint. In the third rule the two possible first letters give distinct names. Test each candidate by replacing the first left letter. The other rules use only fixed shifts, suffix tests and length comparisons. Complement the deterministic input tests for the last rule. This realizes a total single-valued synchronous operation of polynomial description size.
+
+Each $0z$ can serve $z$ with arbitrarily long $R(z,j)$. Given a left input, take an arbitrarily long all-zero right word to use the last rule. Given a right input, take an arbitrarily long free left word beginning with $11$. Either choice produces a new target and a new partner outside any prescribed finite lists. Every target has its reserve, and noncritical targets also admit fresh pairs via the second rule. A critical target has only its reserve or the indicated borrowed edge. The first rule supplies the prescribed edge. The simulation therefore holds for the original extension problem, completing the proof of Theorem~\ref{thm:ackcomplete}.
+
+\subsection{Fixing the graph and measuring the output}
+
+\begin{corollary}\label{cor:fixedhardness}
+For every $a\ge3$ there is a fixed binary operation and name graph, at $d=0$, for which varying only a deterministic filter is $\mathbf F_a$-hard under the lower-level reductions of \cite{schmitzFG}.
+\end{corollary}
+\begin{proof}
+Reachability with $a$ lossy counters is $\mathbf F_a$-complete \cite[Theorem~1]{schmitzLCM}. Generate initial values by increments and replace zero tests by resets. Along any lossy run the reliable values dominate the lossy ones. Conversely every reset can be implemented by losing that coordinate immediately before a zero test. Require the final control and test target coverage by appending the specified decrements. After a nonempty run excess can be lost at the final step. Handle the empty run separately by equality of configurations and use a control bit to require a real step otherwise. This costs at most elementary expansion and no extra counter. The operation above depends only on $a$. The filter contains the whole control graph.
+\end{proof}
+
+Each fixed graph still has a primitive recursive bound by Theorem~\ref{thm:ackupper}. The corollary varies the fixed graph with $a$. It does not determine the least level for a particular graph.
+
+\begin{proposition}\label{prop:longword}
+There are positive instances of bit size polynomial in $n$ whose every successful word has length at least $4B\,2^{F_\omega(n)}$.
+\end{proposition}
+\begin{proof}
+Each instruction at least doubles the endpoint. It suffices to force $F_{n+1}(n)$ instructions. Construct two routines acting on a main counter, with fresh temporary counters at each level, zero at entry and return. On input $x$, $P_k$ returns at most $F_k(x)$ and can attain it. If $Q_k$ returns $x$ on input $y$, then $F_k(x)\le y$, and $Q_k$ can return $x$ on input $F_k(x)$. At level zero use increment and decrement.
+
+Loops may exit nondeterministically. In $P_{k+1}$ consume the main value one unit at a time, adding each unit to both a temporary and a loop counter. Reset any remainder. Move the temporary back to the main counter and clear its remainder. Add one to the loop count. For each unit consumed from that count call $P_k$ once, then reset the unused count on exit. There are at most $x+1$ calls starting at most at $x$. Full transfers and exact subcalls attain the bound.
+
+In $Q_{k+1}$ call $Q_k$ repeatedly and count successful returns. After $r$ calls the remaining main value $z$ satisfies $F_k^r(z)\le y$. Force one decrement of the call count. Transfer matched pairs of the remaining count and main value into a temporary. Clear both remainders, move the temporary back and clear it. The result $x\le\min(z,r-1)$ satisfies $F_k^{x+1}(x)\le y$. Exact inversion uses $x+1$ calls.
+
+Generate $n$, run $P_{n+1}$ then $Q_{n+1}$, and force $n$ decrements. The intermediate value must equal $F_{n+1}(n)$. Each step adds at most one. Each routine contains just one copy of the next lower routine in its loop body. The machine has linear size in instructions and counters, and the reduction has polynomial bit cost.
+\end{proof}
+
+Even the number of bits needed to write the length lacks a uniform primitive recursive bound. The same holds for the minimum safe table, which has one row per letter. This is a cost of producing a witness. It leaves open how quickly one can answer a single query once a suitable description of a witness is already available.
+
+\topic{Zero steps and unused slots}
+With one control, no edges, initial value $1$ and target $0$, the empty run covers the target without reaching it exactly. This is why the lossy reduction treats length zero separately. At fixed $a$ retain unused counter slots. Count $X$ blocks by end bits, ignoring continuation cells. The input determines the branch of the name graph. A wrong output on a special branch must be rejected~\cite{audit}.
