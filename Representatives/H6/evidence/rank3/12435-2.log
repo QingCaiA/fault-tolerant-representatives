@@ -1,0 +1,13 @@
+n=5 profiles=70 group=8 shard=2/4
+step 10000 lab 79820 nodes 16446 max 275 fails 0
+step 20000 lab 159332 nodes 32486 max 577 fails 0
+step 30000 lab 238276 nodes 46102 max 577 fails 0
+step 40000 lab 317820 nodes 57570 max 577 fails 0
+step 50000 lab 397548 nodes 67636 max 577 fails 0
+singles=0 reps=16957 labelled=134414 restored_or_pending=0
+singles=1 reps=24073 labelled=192048 restored_or_pending=0
+singles=2 reps=13797 labelled=109748 restored_or_pending=0
+singles=3 reps=3947 labelled=31348 restored_or_pending=0
+singles=4 reps=567 labelled=4462 restored_or_pending=0
+singles=5 reps=34 labelled=256 restored_or_pending=0
+END reps=237501 checked=59375 labelled=472276 nodes=77061 max=577 refine=0 extra=0 fails=0

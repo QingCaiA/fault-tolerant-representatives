@@ -1,0 +1,13 @@
+{"degrees": "11111", "orbit_size": 1, "labelled": 880, "layouts": 121, "split_layouts": 0, "nodes": 121, "max_nodes": 1}
+{"degrees": "11112", "orbit_size": 4, "labelled": 2124, "layouts": 1062, "split_layouts": 0, "nodes": 1062, "max_nodes": 1}
+{"degrees": "11122", "orbit_size": 2, "labelled": 5272, "layouts": 1318, "split_layouts": 0, "nodes": 1318, "max_nodes": 1}
+{"degrees": "11212", "orbit_size": 4, "labelled": 5298, "layouts": 2711, "split_layouts": 2, "nodes": 2737, "max_nodes": 21}
+{"degrees": "11222", "orbit_size": 4, "labelled": 13550, "layouts": 6775, "split_layouts": 15, "nodes": 7005, "max_nodes": 39}
+{"degrees": "12222", "orbit_size": 1, "labelled": 35628, "layouts": 4545, "split_layouts": 65, "nodes": 6037, "max_nodes": 55}
+{"degrees": "21111", "orbit_size": 1, "labelled": 2982, "layouts": 411, "split_layouts": 0, "nodes": 411, "max_nodes": 1}
+{"degrees": "21112", "orbit_size": 4, "labelled": 7591, "layouts": 3814, "split_layouts": 0, "nodes": 3814, "max_nodes": 1}
+{"degrees": "21122", "orbit_size": 2, "labelled": 19754, "layouts": 5015, "split_layouts": 7, "nodes": 5129, "max_nodes": 25}
+{"degrees": "21212", "orbit_size": 4, "labelled": 19936, "layouts": 10126, "split_layouts": 0, "nodes": 10126, "max_nodes": 1}
+{"degrees": "21222", "orbit_size": 4, "labelled": 53396, "layouts": 26752, "split_layouts": 199, "nodes": 31076, "max_nodes": 63}
+{"degrees": "22222", "orbit_size": 1, "labelled": 146918, "layouts": 18741, "split_layouts": 1767, "nodes": 77821, "max_nodes": 161}
+{"ok": true, "profiles": 70, "types": 34, "disjoint_relaxed_boxes": 28, "layouts": 81391, "labelled_all_degrees": 644040, "split_layouts": 2055, "nodes": 146657, "max_nodes": 161}

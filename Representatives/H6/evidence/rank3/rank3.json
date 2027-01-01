@@ -1,0 +1,217 @@
+{
+  "1243": {
+    "checked": 17658,
+    "labelled": 104976,
+    "nodes": 17802,
+    "refine": 0,
+    "extra": 0,
+    "fails": 0,
+    "max": 35,
+    "by_number_of_single_demands": [
+      {
+        "reps": 6496,
+        "labelled": 38416,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 7350,
+        "labelled": 43904,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 3160,
+        "labelled": 18816,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 608,
+        "labelled": 3584,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 44,
+        "labelled": 256,
+        "restored_or_pending": 0
+      }
+    ],
+    "generated_table_sha256": "78727d6860a4f17f87c1a5520f6224522b86185b72e10708afcdca7a94001de8"
+  },
+  "1247": {
+    "checked": 4725,
+    "labelled": 104976,
+    "nodes": 4725,
+    "refine": 0,
+    "extra": 0,
+    "fails": 0,
+    "max": 1,
+    "by_number_of_single_demands": [
+      {
+        "reps": 1764,
+        "labelled": 38416,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 1918,
+        "labelled": 43904,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 848,
+        "labelled": 18816,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 176,
+        "labelled": 3584,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 19,
+        "labelled": 256,
+        "restored_or_pending": 0
+      }
+    ],
+    "generated_table_sha256": "51046c2bd0e2a72ff30897584611bf9a6abeda2f94474eb84d44eb6f9c5cc851"
+  },
+  "12435": {
+    "checked": 237501,
+    "labelled": 1889568,
+    "nodes": 309831,
+    "refine": 0,
+    "extra": 0,
+    "fails": 0,
+    "max": 689,
+    "by_number_of_single_demands": [
+      {
+        "reps": 67823,
+        "labelled": 537824,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 96306,
+        "labelled": 768320,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 55176,
+        "labelled": 439040,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 15784,
+        "labelled": 125440,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 2276,
+        "labelled": 17920,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 136,
+        "labelled": 1024,
+        "restored_or_pending": 0
+      }
+    ],
+    "generated_table_sha256": "f9331f70fa1e57f79bff0ad620d0db16b4f1b3e9eba110219fdeae82dd649706"
+  },
+  "124356": {
+    "checked": 1421208,
+    "labelled": 34012224,
+    "nodes": 13977570,
+    "refine": 2,
+    "extra": 200,
+    "fails": 0,
+    "max": 5821,
+    "by_number_of_single_demands": [
+      {
+        "reps": 315287,
+        "labelled": 7529536,
+        "restored_or_pending": 2
+      },
+      {
+        "reps": 538608,
+        "labelled": 12907776,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 385105,
+        "labelled": 9219840,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 146832,
+        "labelled": 3512320,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 31542,
+        "labelled": 752640,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 3648,
+        "labelled": 86016,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 186,
+        "labelled": 4096,
+        "restored_or_pending": 0
+      }
+    ],
+    "generated_table_sha256": "9ef5a2f5d7a806c847ce70a73d61260fa36c1d9802f868b79e81bbe80cfc61f3"
+  },
+  "1243567": {
+    "checked": 3649680,
+    "labelled": 612220032,
+    "nodes": 311692993,
+    "refine": 28,
+    "extra": 2800,
+    "fails": 0,
+    "max": 23225,
+    "by_number_of_single_demands": [
+      {
+        "reps": 629360,
+        "labelled": 105413504,
+        "restored_or_pending": 20
+      },
+      {
+        "reps": 1256164,
+        "labelled": 210827008,
+        "restored_or_pending": 8
+      },
+      {
+        "reps": 1076852,
+        "labelled": 180708864,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 512960,
+        "labelled": 86051840,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 146640,
+        "labelled": 24586240,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 25184,
+        "labelled": 4214784,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 2416,
+        "labelled": 401408,
+        "restored_or_pending": 0
+      },
+      {
+        "reps": 104,
+        "labelled": 16384,
+        "restored_or_pending": 0
+      }
+    ],
+    "generated_table_sha256": "0a26d6fbe803bd6184a0cb10237b26827413ef3f5769e3a3229156b949a1c0b6"
+  }
+}

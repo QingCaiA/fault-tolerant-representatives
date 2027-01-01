@@ -1,0 +1,10 @@
+{
+  "graphs": 248,
+  "input_vertices": 3695,
+  "output_vertices": 1927,
+  "passed": true,
+  "queries": 2826,
+  "sharp_graphs": 6,
+  "shrinks": 248,
+  "surviving_cross": 472
+}

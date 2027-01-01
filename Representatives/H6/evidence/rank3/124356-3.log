@@ -1,0 +1,45 @@
+n=6 profiles=98 group=24 shard=3/4
+step 10000 lab 239224 nodes 663794 max 4583 fails 0
+step 20000 lab 478876 nodes 966066 max 4583 fails 0
+step 30000 lab 718816 nodes 1297528 max 4583 fails 0
+step 40000 lab 958612 nodes 1511866 max 4583 fails 0
+step 50000 lab 1198436 nodes 1923260 max 4583 fails 0
+step 60000 lab 1438016 nodes 2150672 max 4583 fails 0
+step 70000 lab 1677584 nodes 2499608 max 4583 fails 0
+step 80000 lab 1917176 nodes 2578110 max 4583 fails 0
+step 90000 lab 2156948 nodes 2642616 max 4583 fails 0
+step 100000 lab 2396468 nodes 2738416 max 4583 fails 0
+step 110000 lab 2635988 nodes 2852804 max 4589 fails 0
+step 120000 lab 2875880 nodes 2912060 max 4589 fails 0
+step 130000 lab 3115472 nodes 2998056 max 4589 fails 0
+step 140000 lab 3355244 nodes 3067680 max 4589 fails 0
+RESTORED 0 10 12 1 8 2
+step 150000 lab 3595000 nodes 3106237 max 4589 fails 0
+step 160000 lab 3834688 nodes 3125225 max 4589 fails 0
+step 170000 lab 4074244 nodes 3139281 max 4589 fails 0
+step 180000 lab 4313652 nodes 3149637 max 4589 fails 0
+step 190000 lab 4552732 nodes 3192989 max 4589 fails 0
+step 200000 lab 4792524 nodes 3229881 max 4589 fails 0
+step 210000 lab 5031720 nodes 3285103 max 4589 fails 0
+step 220000 lab 5271104 nodes 3314953 max 4589 fails 0
+step 230000 lab 5510504 nodes 3331985 max 4589 fails 0
+step 240000 lab 5749912 nodes 3345765 max 4589 fails 0
+step 250000 lab 5989614 nodes 3372345 max 4589 fails 0
+step 260000 lab 6229202 nodes 3389873 max 4589 fails 0
+step 270000 lab 6468894 nodes 3417621 max 4589 fails 0
+step 280000 lab 6708374 nodes 3433045 max 4589 fails 0
+step 290000 lab 6947750 nodes 3446737 max 4589 fails 0
+step 300000 lab 7187318 nodes 3459959 max 4589 fails 0
+step 310000 lab 7426792 nodes 3470239 max 4589 fails 0
+step 320000 lab 7665812 nodes 3481261 max 4589 fails 0
+step 330000 lab 7904046 nodes 3502995 max 4589 fails 0
+step 340000 lab 8140760 nodes 3513709 max 4589 fails 0
+step 350000 lab 8378002 nodes 3523755 max 4589 fails 0
+singles=0 reps=78829 labelled=1882762 restored_or_pending=1
+singles=1 reps=134649 labelled=3226656 restored_or_pending=0
+singles=2 reps=96284 labelled=2305302 restored_or_pending=0
+singles=3 reps=36694 labelled=877588 restored_or_pending=0
+singles=4 reps=7877 labelled=187992 restored_or_pending=0
+singles=5 reps=922 labelled=21696 restored_or_pending=0
+singles=6 reps=47 labelled=1040 restored_or_pending=0
+END reps=1421208 checked=355302 labelled=8503036 nodes=3529057 max=4589 refine=1 extra=100 fails=0

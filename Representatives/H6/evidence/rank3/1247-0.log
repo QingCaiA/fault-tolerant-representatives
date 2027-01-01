@@ -1,0 +1,7 @@
+n=4 profiles=57 group=24 shard=0/1
+singles=0 reps=1764 labelled=38416 restored_or_pending=0
+singles=1 reps=1918 labelled=43904 restored_or_pending=0
+singles=2 reps=848 labelled=18816 restored_or_pending=0
+singles=3 reps=176 labelled=3584 restored_or_pending=0
+singles=4 reps=19 labelled=256 restored_or_pending=0
+END reps=4725 checked=4725 labelled=104976 nodes=4725 max=1 refine=0 extra=0 fails=0

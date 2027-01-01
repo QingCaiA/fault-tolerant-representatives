@@ -1,0 +1,107 @@
+n=7 profiles=121 group=168 shard=3/4
+step 10000 lab 1673476 nodes 4798942 max 20715 fails 0
+step 20000 lab 3352300 nodes 8549622 max 20715 fails 0
+step 30000 lab 5031460 nodes 10491882 max 20715 fails 0
+step 40000 lab 6705664 nodes 14820020 max 20715 fails 0
+step 50000 lab 8384404 nodes 17025774 max 20715 fails 0
+step 60000 lab 10063004 nodes 18402534 max 20715 fails 0
+step 70000 lab 11736956 nodes 21876414 max 20715 fails 0
+step 80000 lab 13415864 nodes 25419492 max 20715 fails 0
+step 90000 lab 15094604 nodes 27976280 max 20715 fails 0
+step 100000 lab 16769760 nodes 30125508 max 20715 fails 0
+step 110000 lab 18443292 nodes 31045704 max 20715 fails 0
+step 120000 lab 20123292 nodes 31709444 max 20715 fails 0
+step 130000 lab 21803292 nodes 32364086 max 20715 fails 0
+step 140000 lab 23477748 nodes 33183018 max 20715 fails 0
+step 150000 lab 25152456 nodes 33281028 max 20715 fails 0
+step 160000 lab 26832456 nodes 33337956 max 20715 fails 0
+step 170000 lab 28512456 nodes 33450332 max 20715 fails 0
+step 180000 lab 30189768 nodes 33609158 max 20715 fails 0
+step 190000 lab 31864014 nodes 34592258 max 20715 fails 0
+step 200000 lab 33538974 nodes 36632236 max 20715 fails 0
+step 210000 lab 35217798 nodes 39916670 max 20715 fails 0
+step 220000 lab 36896006 nodes 41841560 max 20715 fails 0
+step 230000 lab 38575586 nodes 45696318 max 20715 fails 0
+step 240000 lab 40253486 nodes 47003570 max 20715 fails 0
+step 250000 lab 41933486 nodes 47940924 max 20715 fails 0
+step 260000 lab 43613486 nodes 51038696 max 20715 fails 0
+step 270000 lab 45293150 nodes 52561996 max 20715 fails 0
+step 280000 lab 46972058 nodes 54702870 max 20715 fails 0
+step 290000 lab 48648698 nodes 56153870 max 20715 fails 0
+step 300000 lab 50328026 nodes 57361532 max 20715 fails 0
+RESTORED 0 1 9 11 1 11 1
+step 310000 lab 52005506 nodes 57999117 max 20715 fails 0
+step 320000 lab 53685506 nodes 58927293 max 20715 fails 0
+step 330000 lab 55363462 nodes 59268101 max 20715 fails 0
+step 340000 lab 57043462 nodes 59754525 max 20715 fails 0
+step 350000 lab 58723350 nodes 60311577 max 20715 fails 0
+step 360000 lab 60403350 nodes 60740215 max 20715 fails 0
+step 370000 lab 62083350 nodes 61521589 max 20715 fails 0
+step 380000 lab 63761334 nodes 61619355 max 20715 fails 0
+step 390000 lab 65441334 nodes 61650303 max 20715 fails 0
+step 400000 lab 67120158 nodes 61698783 max 20715 fails 0
+step 410000 lab 68800158 nodes 61728579 max 20715 fails 0
+step 420000 lab 70480158 nodes 61830305 max 20715 fails 0
+step 430000 lab 72160158 nodes 61903959 max 20715 fails 0
+step 440000 lab 73840158 nodes 62032145 max 20715 fails 0
+step 450000 lab 75514838 nodes 63426203 max 20715 fails 0
+step 460000 lab 77191058 nodes 64705737 max 20715 fails 0
+step 470000 lab 78867838 nodes 65557379 max 20715 fails 0
+step 480000 lab 80544142 nodes 66317701 max 20715 fails 0
+step 490000 lab 82222742 nodes 66666243 max 20715 fails 0
+RESTORED 0 2 10 0 8 10 1
+RESTORED 0 2 10 1 8 10 5
+RESTORED 0 2 10 6 8 10 5
+RESTORED 0 2 10 8 8 10 1
+RESTORED 0 2 10 17 8 10 1
+step 500000 lab 83899886 nodes 67181775 max 20715 fails 0
+step 510000 lab 85576442 nodes 67487019 max 20715 fails 0
+step 520000 lab 87251906 nodes 67549355 max 20715 fails 0
+step 530000 lab 88922834 nodes 67837651 max 20715 fails 0
+step 540000 lab 90599978 nodes 69082247 max 20715 fails 0
+step 550000 lab 92277262 nodes 69903157 max 20715 fails 0
+step 560000 lab 93956254 nodes 70695027 max 20715 fails 0
+step 570000 lab 95635162 nodes 71335217 max 20715 fails 0
+step 580000 lab 97314238 nodes 71883111 max 20715 fails 0
+step 590000 lab 98993146 nodes 72241021 max 20715 fails 0
+step 600000 lab 100671970 nodes 72447157 max 20715 fails 0
+step 610000 lab 102350682 nodes 72515123 max 20715 fails 0
+step 620000 lab 104029478 nodes 72570867 max 20715 fails 0
+step 630000 lab 105708302 nodes 72617997 max 20715 fails 0
+step 640000 lab 107387470 nodes 72758519 max 20715 fails 0
+step 650000 lab 109066686 nodes 72911859 max 20715 fails 0
+step 660000 lab 110746574 nodes 72930739 max 20715 fails 0
+step 670000 lab 112422178 nodes 73344825 max 20715 fails 0
+step 680000 lab 114098146 nodes 73615661 max 20715 fails 0
+step 690000 lab 115770250 nodes 73652895 max 20715 fails 0
+step 700000 lab 117450138 nodes 73768245 max 20715 fails 0
+step 710000 lab 119129914 nodes 73839217 max 20715 fails 0
+step 720000 lab 120809914 nodes 73852077 max 20715 fails 0
+step 730000 lab 122489914 nodes 73888081 max 20715 fails 0
+step 740000 lab 124169354 nodes 73924239 max 20715 fails 0
+step 750000 lab 125849354 nodes 73934309 max 20715 fails 0
+step 760000 lab 127524132 nodes 74317483 max 20715 fails 0
+step 770000 lab 129197342 nodes 75232499 max 20715 fails 0
+step 780000 lab 130871742 nodes 76013493 max 20715 fails 0
+step 790000 lab 132550146 nodes 76361105 max 20715 fails 0
+step 800000 lab 134222754 nodes 76444501 max 20715 fails 0
+step 810000 lab 135900262 nodes 76658447 max 20715 fails 0
+step 820000 lab 137577406 nodes 77060629 max 20715 fails 0
+step 830000 lab 139256566 nodes 77370451 max 20715 fails 0
+step 840000 lab 140934634 nodes 77644451 max 20715 fails 0
+step 850000 lab 142613542 nodes 77661635 max 20715 fails 0
+step 860000 lab 144287830 nodes 77818403 max 20715 fails 0
+step 870000 lab 145963210 nodes 77858491 max 20715 fails 0
+step 880000 lab 147633186 nodes 77948299 max 20715 fails 0
+step 890000 lab 149306018 nodes 78011905 max 20715 fails 0
+step 900000 lab 150979214 nodes 78037471 max 20715 fails 0
+step 910000 lab 152644780 nodes 78049745 max 20715 fails 0
+singles=0 reps=157339 labelled=26350696 restored_or_pending=5
+singles=1 reps=314026 labelled=52704036 restored_or_pending=1
+singles=2 reps=269232 labelled=45180492 restored_or_pending=0
+singles=3 reps=128224 labelled=21508284 restored_or_pending=0
+singles=4 reps=36681 labelled=6149528 restored_or_pending=0
+singles=5 reps=6290 labelled=1052940 restored_or_pending=0
+singles=6 reps=602 labelled=99988 restored_or_pending=0
+singles=7 reps=26 labelled=3840 restored_or_pending=0
+END reps=3649680 checked=912420 labelled=153049804 nodes=78052165 max=20715 refine=6 extra=600 fails=0

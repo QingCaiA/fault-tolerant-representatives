@@ -1,0 +1,8 @@
+n=4 profiles=42 group=6 shard=0/1
+step 10000 lab 59418 nodes 10144 max 35 fails 0
+singles=0 reps=6496 labelled=38416 restored_or_pending=0
+singles=1 reps=7350 labelled=43904 restored_or_pending=0
+singles=2 reps=3160 labelled=18816 restored_or_pending=0
+singles=3 reps=608 labelled=3584 restored_or_pending=0
+singles=4 reps=44 labelled=256 restored_or_pending=0
+END reps=17658 checked=17658 labelled=104976 nodes=17802 max=35 refine=0 extra=0 fails=0

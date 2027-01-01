@@ -1,0 +1,112 @@
+n=7 profiles=121 group=168 shard=2/4
+step 10000 lab 1671404 nodes 4703042 max 22281 fails 0
+step 20000 lab 3350564 nodes 8501364 max 22281 fails 0
+step 30000 lab 5029472 nodes 10486116 max 22281 fails 0
+step 40000 lab 6704054 nodes 14815868 max 22281 fails 0
+step 50000 lab 8383466 nodes 17069686 max 22281 fails 0
+step 60000 lab 10061726 nodes 18376158 max 22281 fails 0
+step 70000 lab 11736182 nodes 21899618 max 22281 fails 0
+step 80000 lab 13415426 nodes 25512374 max 22281 fails 0
+step 90000 lab 15094082 nodes 28039284 max 22281 fails 0
+step 100000 lab 16768510 nodes 30155394 max 22281 fails 0
+step 110000 lab 18443302 nodes 31064054 max 22281 fails 0
+step 120000 lab 20123302 nodes 31777154 max 22281 fails 0
+step 130000 lab 21803302 nodes 32378104 max 22281 fails 0
+step 140000 lab 23477338 nodes 33171874 max 22281 fails 0
+step 150000 lab 25150534 nodes 33277976 max 22281 fails 0
+step 160000 lab 26830422 nodes 33332316 max 22281 fails 0
+step 170000 lab 28510422 nodes 33446716 max 22281 fails 0
+step 180000 lab 30187314 nodes 33626300 max 22281 fails 0
+step 190000 lab 31861350 nodes 34560112 max 22281 fails 0
+step 200000 lab 33536646 nodes 36683894 max 22281 fails 0
+step 210000 lab 35215890 nodes 39969096 max 22281 fails 0
+step 220000 lab 36894938 nodes 41861520 max 22281 fails 0
+step 230000 lab 38574602 nodes 45695922 max 22281 fails 0
+step 240000 lab 40252026 nodes 46898022 max 22281 fails 0
+step 250000 lab 41931914 nodes 47834602 max 22281 fails 0
+step 260000 lab 43611914 nodes 50891956 max 22281 fails 0
+step 270000 lab 45291578 nodes 52436754 max 22281 fails 0
+step 280000 lab 46970318 nodes 54578268 max 22281 fails 0
+step 290000 lab 48646006 nodes 56032184 max 22281 fails 0
+step 300000 lab 50324886 nodes 57213154 max 22281 fails 0
+RESTORED 0 1 9 10 1 10 3
+step 310000 lab 52003010 nodes 57855142 max 22281 fails 0
+step 320000 lab 53683010 nodes 58801088 max 22281 fails 0
+step 330000 lab 55360910 nodes 59151786 max 22281 fails 0
+step 340000 lab 57040910 nodes 59647278 max 22281 fails 0
+step 350000 lab 58720910 nodes 60202482 max 22281 fails 0
+step 360000 lab 60400910 nodes 60609832 max 22281 fails 0
+step 370000 lab 62080910 nodes 61365334 max 22281 fails 0
+step 380000 lab 63758474 nodes 61458506 max 22281 fails 0
+step 390000 lab 65438474 nodes 61487990 max 22281 fails 0
+step 400000 lab 67116346 nodes 61531574 max 22281 fails 0
+step 410000 lab 68796346 nodes 61564326 max 22281 fails 0
+step 420000 lab 70476234 nodes 61663160 max 22281 fails 0
+step 430000 lab 72156234 nodes 61736704 max 22281 fails 0
+step 440000 lab 73836234 nodes 61867028 max 22281 fails 0
+step 450000 lab 75510410 nodes 63164638 max 22281 fails 0
+step 460000 lab 77187806 nodes 64435608 max 22281 fails 0
+step 470000 lab 78864614 nodes 65268654 max 22281 fails 0
+step 480000 lab 80541954 nodes 66011148 max 22281 fails 0
+step 490000 lab 82220778 nodes 66449826 max 22281 fails 0
+RESTORED 0 2 10 0 8 10 5
+RESTORED 0 2 10 2 8 10 1
+RESTORED 0 2 10 5 8 10 1
+RESTORED 0 2 10 7 8 10 1
+RESTORED 0 2 10 8 8 10 5
+RESTORED 0 2 10 9 8 10 1
+RESTORED 0 2 10 14 8 10 1
+RESTORED 0 2 10 15 8 10 1
+RESTORED 0 2 10 16 8 10 1
+RESTORED 0 2 10 17 8 10 5
+step 500000 lab 83897838 nodes 66965936 max 22281 fails 0
+step 510000 lab 85574394 nodes 67282848 max 22281 fails 0
+step 520000 lab 87250446 nodes 67344464 max 22281 fails 0
+step 530000 lab 88919778 nodes 67634774 max 22281 fails 0
+step 540000 lab 90597538 nodes 68818384 max 22281 fails 0
+step 550000 lab 92274682 nodes 69587496 max 22281 fails 0
+step 560000 lab 93953534 nodes 70444684 max 22281 fails 0
+step 570000 lab 95632526 nodes 71101304 max 22281 fails 0
+step 580000 lab 97311602 nodes 71592992 max 22281 fails 0
+step 590000 lab 98990930 nodes 71978478 max 22281 fails 0
+step 600000 lab 100669922 nodes 72137930 max 22281 fails 0
+step 610000 lab 102348830 nodes 72214468 max 22281 fails 0
+step 620000 lab 104027906 nodes 72267282 max 22281 fails 0
+step 630000 lab 105706814 nodes 72311800 max 22281 fails 0
+step 640000 lab 107386142 nodes 72463678 max 22281 fails 0
+step 650000 lab 109065470 nodes 72613604 max 22281 fails 0
+step 660000 lab 110745022 nodes 72632054 max 22281 fails 0
+step 670000 lab 112421074 nodes 73070790 max 22281 fails 0
+step 680000 lab 114096958 nodes 73336964 max 22281 fails 0
+step 690000 lab 115769062 nodes 73373536 max 22281 fails 0
+step 700000 lab 117448838 nodes 73461732 max 22281 fails 0
+step 710000 lab 119128726 nodes 73547452 max 22281 fails 0
+step 720000 lab 120808726 nodes 73561342 max 22281 fails 0
+step 730000 lab 122488726 nodes 73588574 max 22281 fails 0
+step 740000 lab 124168166 nodes 73629424 max 22281 fails 0
+step 750000 lab 125848166 nodes 73639568 max 22281 fails 0
+step 760000 lab 127524778 nodes 74064062 max 22281 fails 0
+step 770000 lab 129198310 nodes 74988816 max 22281 fails 0
+step 780000 lab 130873606 nodes 75723698 max 22281 fails 0
+step 790000 lab 132551870 nodes 76081096 max 22281 fails 0
+step 800000 lab 134225570 nodes 76164076 max 22281 fails 0
+step 810000 lab 135903302 nodes 76377192 max 22281 fails 0
+step 820000 lab 137580474 nodes 76768778 max 22281 fails 0
+step 830000 lab 139259382 nodes 77068446 max 22281 fails 0
+step 840000 lab 140937534 nodes 77373618 max 22281 fails 0
+step 850000 lab 142616778 nodes 77390004 max 22281 fails 0
+step 860000 lab 144291920 nodes 77523432 max 22281 fails 0
+step 870000 lab 145966992 nodes 77564486 max 22281 fails 0
+step 880000 lab 147640580 nodes 77659214 max 22281 fails 0
+step 890000 lab 149316002 nodes 77742438 max 22281 fails 0
+step 900000 lab 150988022 nodes 77766654 max 22281 fails 0
+step 910000 lab 152655226 nodes 77777626 max 22281 fails 0
+singles=0 reps=157354 labelled=26356186 restored_or_pending=7
+singles=1 reps=314032 labelled=52706248 restored_or_pending=4
+singles=2 reps=269205 labelled=45178980 restored_or_pending=0
+singles=3 reps=128244 labelled=21513464 restored_or_pending=0
+singles=4 reps=36653 labelled=6146028 restored_or_pending=0
+singles=5 reps=6304 labelled=1055124 restored_or_pending=0
+singles=6 reps=602 labelled=100268 restored_or_pending=0
+singles=7 reps=26 labelled=4032 restored_or_pending=0
+END reps=3649680 checked=912420 labelled=153060330 nodes=77780240 max=22281 refine=11 extra=1100 fails=0
