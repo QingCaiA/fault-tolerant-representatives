@@ -1,0 +1,4 @@
+Three cycles: 3 original rows survive. No pair survives. Reassembled pair 000,111 works.
+Side order 2 {'promised pairs': 2, 'yes': 2}
+Side order 3 {'promised pairs': 594, 'yes': 522, 'shared endpoint': 234}
+Side order 4 {'promised pairs': 362808, 'yes': 336312, 'shared endpoint': 124272}

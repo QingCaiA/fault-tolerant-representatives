@@ -1,0 +1,74 @@
+% !TEX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,inner=23mm,outer=21mm,top=24mm,bottom=24mm,headheight=17pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{fancyhdr,fontspec,xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=Microsoft YaHei Bold,ItalicFont=KaiTi]{SimSun}\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}\setCJKmonofont{FangSong}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142E43}\definecolor{pine}{HTML}{00675E}\definecolor{rust}{HTML}{AC4930}\definecolor{mist}{HTML}{EBF4F2}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksdepth=2,bookmarksnumbered=true,pdfsubject={Four-volume revision 0.4.2},pdfauthor={QingCaiA},pdftitle={资源分配与匹配 第一卷 代表族、联合可行性与最优压缩}}
+\newif\ifVolZH\VolZHtrue
+\input{art}
+\setlength{\textfloatsep}{12pt plus 2pt minus 1pt}
+\setlength{\intextsep}{11pt plus 2pt minus 1pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.65}
+\renewcommand{\textfraction}{.10}
+\urlstyle{same}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\band}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{pine}#1}}
+\newcommand{\chap}[2]{\clearpage\markboth{#1}{#1}\input{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\sffamily\bfseries\color{pine}第一卷}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\bfseries\thepage}
+\fancyfoot[LO,RE]{\scriptsize\sffamily\color{pine}资源分配与匹配}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\baselinestretch}{1.16}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+
+\hypersetup{bookmarksdepth=2,linktoc=all,pdfdisplaydoctitle=true}
+\newcommand{\BookContents}{%
+\clearpage\phantomsection\pdfbookmark[0]{\contentsname}{voltoc}%
+\markboth{\contentsname}{\contentsname}%
+\begingroup\renewcommand{\baselinestretch}{1.02}\small
+\setlength{\parskip}{0pt}\tableofcontents\clearpage\endgroup}
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.15em}{3em}}
+\makeatother
+\newcommand{\BeginText}{\clearpage\ifodd\value{page}\else
+\thispagestyle{empty}\null\clearpage\fi\pagenumbering{arabic}}
+
+\input{scope}
+\begin{document}
+\input{front}
+\BeginText
+\chap{一张表要记住什么}{opening}
+\chap{费用与组合}{compression}
+\chap{局部预算与全局最短表}{budgets}
+\chap{一次共同故障}{network}
+\chap{每份方案都要计入总量时}{weights}
+\chap{静态答案的边界}{horizons}
+\chap{文献与出处}{sources}
+\input{subject}
+\input{finder}
+\end{document}

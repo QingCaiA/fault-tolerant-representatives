@@ -1,0 +1,36 @@
+\ramoff\phantomsection
+\addcontentsline{toc}{section}{Conclusions and open questions}
+\section*{Conclusions and open questions}
+Return to the scheduler holding a stack of printed cards. Would the accounts still balance after a different original shift yesterday? If she calls the cheapest workers today, can she open for business tomorrow? If she cannot reread today's record, who can tell her which card to use in the morning?
+
+\topic{Three forms of evidence}
+The nine-row conclusion of Section~\ref{cube:intro} can be checked on a line segment. Its endpoints tell us what every shortest statistical table omits. Section~\ref{sus:third} needs six request words sharing a prefix. A single word, however unfavorable, cannot exhibit the dilemma facing a common strategy. Section~\ref{large:section} does not even require finding an absolutely shortest table. It turns any winning statistical table into a strictly shorter statistical table.
+
+\topic{How long can a finite table win?}
+For equal costs, independent empty or singleton bans and a one-day cooldown, fix the support $T$ and put $C_0=T$. Successively remove moves that cannot guarantee another step,
+\[
+ C_{j+1}=\{i\in C_j:\ \forall q\in\mathcal Q\ \exists k\in C_j,\
+              R_k\cap(R_i\cup q)=\varnothing\}.
+\]
+Induction identifies $C_j$ as the moves after which another $j$ days are guaranteed. With sufficient daily budget, winning for $d$ days is equivalent to $C_{d-1}$ covering every opening ban. After at most $|T|$ strict decreases the set stabilizes. Fix a surviving successor for each last move and request to play indefinitely. From horizon $|M|+1$ on, even reselecting the table for each horizon gives the same winning test as indefinite play. Original context tests have already stabilized by day two.
+
+This recurrence assumes full knowledge of yesterday's footprint. In the modified five-order example of Volume IV, E.1, all three retained orders stay in $C_j$ under full information. Limited reading guarantees just two days. A vertex in E.3 collects the possible types across histories on a day or in a phase. Predecessors sharing a key and still indistinguishable after probes need a common answer. Conversely, after static acceptance, $K\ge|M|$ private states suffice to record the original identifier. If the stable set avoids every opening ban, its types give a loop in E.3. The epilogue requires actual service.
+
+The fifty-board menu of Section 17 cannot win four days. With equal costs the preservation convention gives $J_4=Z_4<\infty$, whereas $J_4^{\rm win}=+\infty$.
+
+\input{comparison}
+\clearpage
+\topic{Bounds still to be sharpened}
+\begin{enumerate}
+\item \textbf{Smallest lists.} How many boards are necessary for a two-day gap with all legal injections and unit weights? This volume bounds the minimum between 4 and 47. For one board the opening marginals determine the weights. For two, let $b_a,b_b$ be the opening masses using each name, $\omega$ the total and $\omega_{ab}$ the unbanned total after the original pair $\{a,b\}$. Its weight is $b_a+b_b-\omega+\omega_{ab}$. For three boards use Section~\ref{three:small}. When the footprint weights are determined, keep one identifier per footprint.
+\item \textbf{Fixed number of boards.} With unit weights and a fixed number of boards, can the gap be unbounded as names proliferate? Special weights on fifteen lists allow an unbounded gap. Unit weights on those same lists give none. The quadratic growth in Section~\ref{large:section} also increases the number of boards.
+\item \textbf{Day three with indefinite service.} The fifty-board instance in Section~\ref{vfour:three} fails on day four even before compression. Try this variant on 27 boards and 87 names. Eighteen disjoint triples each have a dedicated board. The first six boards may also use a common name $q$. Five further boards can use any triple or a separate five-name pool $E$. The last four can use $E$ or another pool of 27 names. Keep unit weights, all injections and the same ban and cooldown rules.
+
+The original menu works indefinitely. On odd days double five of the first six triples, take one from every other triple and fill the last four boards from the large pool. On even days normally take one per triple and all of $E$. If the sole remaining name in a doubled triple is banned, its board borrows $q$ and skips that triple. If a name of $E$ is banned, borrow $q$ at a first-six board, using a spanning board to fill that triple and the other four for $E$. In all cases take four fresh names from the large pool. At most one name per triple is used on an even day, so the odd-day choice can be repeated. Does the unrestricted exact minimum satisfy $J_3>Z$, or can a shortest statistical table win three days? Comparing two particular tables cannot settle this.
+\end{enumerate}
+
+Our recurrence for indefinite play still examines a finite menu. Volume~IV, Section~2 allows finite descriptions of infinitely many candidates. Even when one witness suffices, enumeration may never halt on a negative instance. A prescribed edge must survive every extension step and all later queries must refer to the same completed matching.
+
+\topic{Back to the three leave slips}
+In Section 1 workers $1,2,3$ were absent in that order. With all three slips in hand, the five-cycle offers $23,45,12$. If only the first slip is known when we play $23$, the next ban might be $5$ instead. Both cycle replies $45,51$ fail. The full menu still has $14$. A card absent from the original schedule may be exactly what the scheduler needs in the morning.
+\input{proofguide}

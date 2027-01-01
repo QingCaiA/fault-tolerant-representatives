@@ -1,0 +1,243 @@
+\subsection{A quadratic lower bound for daily rules}\label{cap:square}\ramhere{E.5}
+
+Rows with the same occupied set can share a ledger entry. Execution may
+still need every one of them. In the construction below a single mark
+moves along each of two cyclic lists. One mark determines which role
+needs a spare record today. The other determines the only spare record
+available to it. The two positions visit every combination.
+
+\begin{theorem}[Minimum table length and least public period]\label{cap:quadratic}
+For coprime odd integers $m,n\ge 3$, put
+\[
+ {d_M}=72(9m+8n-8),\qquad N={d_M}+36mn .
+\]
+There is an instance with $N+1$ original identifiers and ${d_M}$ distinct
+occupied sets after single-row screening. All original weights and
+prices are one, and positive weights may be reassigned once. Only the
+root limit can bind. We have $L_2=K=1$, $f=0$, $s={d_M}-1$, and the left
+station can transmit its observation verbatim. With daily legality as
+the execution requirement and a free choice of rules each day, the
+shortest stored table has exactly $N$ rows. For a prescribed public
+period $p$, a perpetual winning deployment exists if and only if
+$4mn\mid p$.
+\end{theorem}
+
+\begin{proof}
+Number days from zero. We first construct $N$ original rows and then
+exclude one additional row by joint extendibility.
+
+\topic{Classes of occupied sets}
+A class is a tuple $(t,r,a,b,z)$, with $t\in\mathbb Z/4\mathbb Z$,
+role $r$, incoming and outgoing marks $a,b\in\{0,1,2\}$, and a label
+$z$ for that role. The ordinary roles are as follows.
+\begin{itemize}
+\item The $X_i$ form a list of length $m$ and the $Y_j$ a list of
+length $n$, both indexed from zero. At each position the label is
+a triple of bits $(x,c,v)$ with $c+x\le 1$. At the first position
+require $c=0$ and at the last require $c+x=1$. Use integer addition.
+\item Each position in the first list has a corresponding role $B_i$
+and each in the second a role $C_j$, all with one-bit labels. In
+addition, each position in the first list has a role $H_i$ with the
+empty label.
+\end{itemize}
+There is also a checking role $*$, whose label can be any pair $(r,z)$
+of an ordinary role and an allowed label for it. A list of length $k$
+has $4+6(k-2)+4=6k-4$ combinations of position and label. The ordinary
+roles give $9m+8n-8$ pairs of role and label in all. The checking role
+doubles this count. Multiplication by $4\cdot 3^2$ gives ${d_M}$.
+
+\topic{Forcing a particular response by a ban}
+Call $(r,b)$ a slot. Define a directed relation between classes, using
+primes for the destination. The forward relation requires $t'=t+1$
+modulo four and $a'=b$, with the following additional conditions.
+\begin{enumerate}
+\item From an ordinary role to the checking role require $z'=(r,z)$.
+There are no extra conditions when the source is the checking role.
+\item From $X_i$ to $X_i$ require $v'=c$. To $X_{(i+1)\bmod m}$
+require $x'=x$ and, if $i<m-1$, also $v'=c+x$. To $B_i$ require $z'=x$.
+\item Apply the same rules to $Y_j$ with $Y,n,C$ in place of $X,m,B$.
+All remaining cases have no extra conditions.
+\end{enumerate}
+
+Split the classes into two sides by the parity of $t$. Give each class
+a private name, occupied only by that class. For each side $\epsilon$
+and slot $u$, give a name $h_{\epsilon,u}$ to all classes on that
+side whose slot differs from $u$, and to no others. Finally, for each
+opposite-side pair with neither direction forward, give the pair a name
+shared only by its two classes. This specifies the occupied sets, which
+are distinct by the private names.
+
+Two classes on the same side always clash, as we can use the name
+for a slot different from both their slots. Two on opposite sides are
+compatible exactly when at least one direction is forward. A family of
+responses all on one side can meet the empty ban and every single ban
+exactly when it covers every slot. Indeed, banning $h_{\epsilon,u}$
+forces slot $u$ on that side. Conversely, each such ban misses an
+entire slot, and every other name hits at most one class on that side.
+
+\topic{Original rows in a class}
+The left station observes $(b,\lambda)$. All symbols are distinct
+except for the explicit sharing below.
+\begin{itemize}
+\item Each $X_i$, each $Y_j$ and $*$ has its own $\lambda$, independent
+of $t,a,z$.
+\item For $B_i$ use $P_i$ at label $1$ and $F_i$ at label $0$.
+For $C_j$ use $Q_j$ at label $0$ and $G_j$ at label $1$.
+\item For $H_i$ allow any one of $P_i,Q_0,\ldots,Q_{n-1}$.
+\end{itemize}
+Each allowed pair of a class and a left record is an original row.
+There are $36m$ classes with role of the form $H_i$, each contributing
+$n$ extra rows beyond the first, giving $N$ rows. Now add a row
+$\alpha$ to class $(0,H_0,0,0,\varnothing)$ with left record $(0,\diamond)$,
+where $\diamond$ is fresh. Write $\beta$ for the unique row in class
+$(0,X_0,0,0,(1,0,0))$.
+
+The left leaf chooses the left record and the right leaf the class.
+The root accepts just the listed pairs and outputs the occupied set
+of the class. The leaf weights are one and the prices are zero and
+one, respectively. The left station can transmit any of its records.
+The right station sends a constant. Take the root limit to be $N$ and
+all other limits to be $N+1$.
+
+\topic{The ledger, bookings and archive}
+At the opening, subtracting the total weight under a ban on the private
+name of a class from the unrestricted total gives the number of original
+rows in that class. Each class must therefore survive with stored
+weights summing to that number. This also suffices. Every original
+yesterday and current ban admit whole classes, and any admitted stored
+row witnesses the original minimum whenever the context is nonempty.
+
+We use only the three-bit address criterion proved independently in
+Section~\ref{cap:address}. A batch of bookings extends jointly exactly
+when the allowed address sets have a common element. For $\alpha$
+allow all addresses starting with $1$, for $\beta$ all those starting
+with $0$, and for the other rows all addresses. The rule uses only the
+pair at the root. If the address test needs extra positions, add
+single-option leaves of weight one and price zero. Each row extends
+alone. The ledger forces $\beta$, so $\alpha$ cannot be stored. All
+remaining rows admit address $000$, fixing a perfect matching readable
+from each of its three columns.
+
+When all the old rows are retained, transfer the unit weight of
+$\alpha$ to any old row of its class. The archive must still identify
+$\alpha$. If the left record is sent verbatim, at most one identifier
+of each class occurs under a given key. Test the private names of the
+candidate classes in turn, inferring the last one by elimination.
+This takes at most ${d_M}-1$ probes. For the requirements so far one old
+row per class carrying the entire class weight would suffice.
+
+\topic{Any perpetual strategy synchronizes the classes by day}
+Allow an arbitrary choice of codes each day. Consider all rows that
+can actually be delivered on a given day under a strategy that wins
+forever. Rows that write the same key that night must share a response
+to any given ban next morning, since $f=0$. Every prefix admits every
+next ban. Thus for a reachable key the responses lie opposite any of
+its possible source rows and cover all slots on that opposite side.
+In particular all sources of the key are on the same side.
+
+First take two rows writing the same key on the same night. Choose
+$g\in\{0,1,2\}$ different from both incoming marks and force a response
+in $(*,g)$ the next day. The reverse relation would require $g$ to
+equal the incoming mark of the source. Both transitions must therefore
+be forward. Since the response is shared, the sources have the same $t$.
+
+Next take any two reachable rows on the same day. Again choose such
+a $g$ and force $(*,g)$ on the side opposite each source, possibly
+using different bans. Both responses have the same true left record
+$(g,\lambda_*)$ and hence write the same key the following night.
+By the preceding paragraph their values of $t'$ coincide. Again both
+transitions must be forward, so the sources have the same $t$. Here
+we used only that the same left record gives the same message on that
+night and that $L_2=K=1$.
+
+Consequently each day has a single $t$. The reachable rows of each day,
+including day zero, can avoid every ban and hence cover all slots.
+From any source, force a checking response whose outgoing mark differs
+from the incoming mark of the source. This gives $t+1$ as the common
+value on the next day. Since $t+1\ne t-1$ modulo four, every actual
+transition is forward.
+
+\topic{One step along each list}
+If two ordinary rows write the same key on the same night, force a
+checking slot the next day. The response must copy $(r,z)$ from both.
+Thus the two roles and labels coincide. In particular different
+ordinary roles cannot use the same left record that day. Each slot
+$(X_i,b)$ has a fixed left record, hence a unique label that day.
+The same holds for the $Y$ list.
+
+From each of the three outgoing slots of $X_i$ force the same slot
+$(X_i,0)$ the next day. Uniqueness of the destination label and
+$v'=c$ give the same $c$ at all three sources. Next force the same
+slot $(X_{(i+1)\bmod m},0)$. The condition $x'=x$ gives the same $x$
+at the three sources. Denote these values by $c_i,x_i$. Comparing
+the requirements from $X_i$ and $X_{i+1}$ on the bit $v'$ at the same
+destination slot $(X_{i+1},0)$ gives
+\[
+\begin{aligned}
+ c_0&=0,& c_{i+1}&=c_i+x_i\quad(0\le i<m-1),\\
+ c_{m-1}+x_{m-1}&=1,& x'_{(i+1)\bmod m}&=x_i\quad(0\le i<m).
+\end{aligned}
+\]
+It follows that $\sum_i x_i=1$. The unique $1$ advances one position
+each day. The second list obeys the same rule modulo $n$.
+
+\topic{Every spare row is needed}
+Suppose the two marks were at $i,j$ yesterday. For each $g$, yesterday's
+$X_i$ can force label $1$ in today's slot $(B_i,g)$, and every
+$Y_\ell$ with $\ell\ne j$ can force label $0$ in $(C_\ell,g)$. Thus
+$(g,P_i)$ and all $(g,Q_\ell)$ with $\ell\ne j$ already occur at
+other ordinary roles. Today's slot $(H_i,g)$ must occur, and only
+$(g,Q_j)$ remains for it. Each other $(H_k,g)$ must then use
+$(g,P_k)$. Joint extendibility has already excluded $\alpha$.
+
+For any incoming mark $a$, use a source with outgoing mark $a$ yesterday
+to force slot $(H_k,g)$ today. The resulting row has incoming mark
+$a$. From day one onwards, today's $t$ and yesterday's $i,j$ increase
+by one each day modulo $4,m,n$, respectively. The moduli are pairwise
+coprime, so every triple occurs. With $t,k,a,g$ fixed, taking $i=k$
+uses every $Q_j$ in turn, and taking $i\ne k$ uses $P_k$. Thus every
+old row of every $H$ class must be stored before play starts. The
+ledger already forced the unique row of every other class, giving
+$|T|\ge N$.
+
+For a prescribed period $p$, take the union of actually delivered rows
+over all dates in each phase after the opening day (dates start at zero). Station codes and morning rules are fixed
+within a phase, every source admits every next ban, and the response
+belongs to the union for the next phase. The shared responses,
+synchronization and two recurrences above therefore hold for the phase
+unions as well. On returning to the original phase all three positions
+must return, so $4mn\mid p$.
+
+\topic{Rules attaining the bound}
+On day $\tau$ put $t=\tau\bmod 4$, with the two marks at
+$\tau\bmod m$ and $\tau\bmod n$. In each list let $c$ indicate whether
+its mark lies strictly before the current position, and take $v$ to
+be the previous day's $c$ at that position. Interpret the predecessor
+of day zero cyclically. Use the previous day's $x$ at the corresponding
+position for the labels of $B,C$. If the previous marks were at $i,j$,
+use $Q_j$ for $H_i$ and $P_k$ for all other $H_k$. Allow every incoming
+and outgoing mark for each role and every label for the checking role.
+
+The left station sends the record verbatim as for the archive. Within
+the indicated daily range, the record and phase determine the role and
+outgoing mark, and also the label for an ordinary role. Indeed, $B_i$
+uses $P_i$ and $C_j$ leaves $Q_j$ free, so the choices for the $H$
+roles are separate from the others. On day zero choose any indicated
+row avoiding the ban. Thereafter prepare one next-day row per target
+slot with $a'=b$. For a checking destination and an ordinary source,
+copy $(r,z)$ from the source. If both roles are checking, choose any
+checking label. Take all remaining labels and left records from the
+next day's prescription. The recurrences for the two lists ensure
+that each response is forward from every actual source of the key.
+The responses cover all slots, so deliver the first in a fixed order
+that avoids the ban. The rules repeat every $4mn$ days and also work
+for every positive multiple of that period.
+\end{proof}
+
+For odd $m$ take $n=m+2$. The two are coprime, ${d_M}$ grows linearly in
+$m$, and $N-{d_M}$ grows quadratically. This proves a quadratic lower
+bound for infinitely many ${d_M}$. The number of names, the left alphabet
+and the slow probe budget may grow. If the total number $L_1L_2K$ of
+keys is fixed, the archive must assign distinct keys to identifiers
+with the same occupied set, so even the original menu has at most
+$d_M L_1L_2K$ rows.

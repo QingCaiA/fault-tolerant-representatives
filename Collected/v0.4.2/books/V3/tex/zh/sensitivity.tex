@@ -1,0 +1,63 @@
+\clearpage
+\subsection{统计误差趋于零时}\label{sus:perturb}
+
+在例~\ref{sus:ten} 中，制胜策略只需要方阵的一格，精确统计却会使一百格一起出现。这里有两个不同的问题。若两条原始记录的权稍有改变，仍逐项精确核账，差额还在吗？若原始记录原封不动，只给每项读数留一点误差，排班还得用 142 行吗？
+
+回到第~\ref{sus:menu}~节的七名菜单。固定 $r\ge3$、$3\le d\le\infty$，保持每日原价一、昨日冷却、每天独立空禁或单禁的规则。对无限期仍要求每个前缀都付得起。记原权为 $w=(L+R)/2$，编号 $i$ 对应的坐标单位向量为 $\mathbf e_i$。令
+\[
+       a=5r+12,\qquad b=r^2+3r+12,\qquad m=r^2+7r+14 .
+\]
+在原题中，$Z_d=a<b=J_d$，最短统计支撑只有 $\operatorname{supp}L$。
+
+给定 $0\le\eta<1$，定义 $J_d(\eta)$ 时仍用原权 $w$，只把联合要求中的统计等式换成
+\[
+  \sum_i x_i=\sum_i w_i,\qquad
+  |(Ax)_s-(Aw)_s|\le\eta(Aw)_s\quad\text{对每个原情境 }s.
+\]
+原来读数为零的情境仍须报零。所有保价和制胜要求不变。
+
+\begin{proposition}[原权与容差]\label{sus:sensitive}
+\leavevmode
+\begin{enumerate}
+\item 给定 $0<\varepsilon<1/2$，把原权换成
+\[
+       w'=w+\varepsilon(\mathbf e_{F_{12}}-\mathbf e_{F_{11}}).
+\]
+按新原权精确核账时，$Z'_d=J'_d=b$。
+\item 保持原权 $w$。任意 $0<\eta<1$ 都有 $J_d(\eta)\le a+1$，并且
+\[
+       J_d(0)=b,\qquad \lim_{\eta\downarrow0}J_d(\eta)=a+1 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+先改原权。命题~\ref{sus:line} 给出 $\ker A=\mathbb R(R-L)$，而 $w'$ 的各项仍为正。因而 $Ax=Aw'$ 的全部实解是
+\[
+       x=(1-\theta)L+\theta R
+                   +\varepsilon(\mathbf e_{F_{12}}-\mathbf e_{F_{11}}).
+\]
+$F_{11}$ 的权为 $\theta-\varepsilon$，$Z_g$ 的权为 $r(r-1)(1-\theta)$。这两项非负正好要求 $\varepsilon\le\theta\le1$，其余各项在此区间均非负。左端只缺一格，故有 $m-1$ 行。内部用尽 $m$ 行，右端仍取 $\operatorname{supp}R$。由于 $m-1-b=4r+1>0$，右端最短。它仍能一直赢，得到第一项。
+
+再保持原权，允许统计误差。取
+\[
+          x=L+\eta(\mathbf e_{F_{11}}-\mathbf e_{Z_g}).
+\]
+此时 $Z_g$ 还剩 $r(r-1)-\eta>0$，原有各行都在，总权不变。$A$ 的每个元素都是零或一，故每项读数的绝对变化至多为 $\eta$。原来的非零读数都是正整数，因为 $Aw=AL$ 且 $L$ 的各坐标是整数。原来的零读数对应全零测试行，因为 $w$ 逐项正。这样便得到所需的相对误差界。保留 $L$ 已足以保价，添入 $F_{11}$ 后由定理~\ref{sus:threshold} 得到持续制胜的策略。支撑恰有 $a+1$ 行。
+
+若有一列正容差趋于零而每次只需至多 $a$ 行，菜单有限，故可取一个支撑恒为 $T$ 的子列。总权固定且各项非负，再取子列可使重赋权向量收敛。极限是精确统计解，支撑包含于 $T$。由 $|T|\le a$ 及最短统计支撑的唯一性，只能有 $T=\operatorname{supp}L$。该支撑不含一格，连三天都赢不了。只要支撑不变，调整正系数便不能改变这一事实。因此，对充分小的正容差，$a+1$ 也是下界。
+\end{proof}
+
+\topic{回看 184 行的例子}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+原权与验收方式 & 只保精确统计 & 联合表长\\
+\midrule
+原权 $w$，精确 & 62 & 142\\
+改为 $w'$，精确 & 142 & 142\\
+原权 $w$，容差 $\eta>0$ & 62（参照值） & 至多 63\\
+\bottomrule
+\end{tabular}
+\end{center}
+两行原权之间移一点质量，可能使短端点消失。给统计读数一点余地，则可以用极小的正权换回一条可执行的行。上述极限没有给出显式容差阈值。取 $\eta=1/1000$ 可以检验 63 行的构造，是否还能更短须另证。若规定每条留存行的最低正权，这个构造也须重新检查。

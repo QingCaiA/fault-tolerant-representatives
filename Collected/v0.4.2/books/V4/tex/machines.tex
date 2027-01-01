@@ -1,0 +1,172 @@
+\section{A bit-level audit of the three encodings}\label{app:machines}\ramhere{C}
+Each critical suffix is a separate input to the name rule. Can a
+format error in a longer input revoke a loan on a shorter prefix?
+No. The input for the suffix of length $m$ consists of that suffix
+alone. We use this restriction to check padding, boundaries and swaps.
+The three encodings use width $B$ in Section~\ref{sec:ack} and
+widths sixteen and eight in Section~\ref{sec:twopairs}.
+
+\subsection{Which bit faces the first blank?}
+Let $u=w^{\rm rev}$ and let $m$ be the current prefix length.
+On the forward target $z_m$ the graph reads two left-aligned tracks.
+A name of length $k<m$ first shows a blank in forward column $k+1$.
+Mark the input letter in that column, project away the output and
+reverse the marked single track. The marked position is
+\[
+                   m+1-(k+1)=m-k .
+\]
+If $k=m$ there is no such mark within the input. A single output
+one in forward position $j$ faces reverse input position $m+1-j$.
+Reversing both tracks separately and aligning them on the left
+would move this test.
+
+The input determines whether a special case applies before we
+compare the proposed name. Let $P$ be the input language of special
+cases and let $S,O$ be the special and ordinary graphs. Use
+\[
+   (P(z)\land S(z,y))\ \lor\ (\neg P(z)\land O(z,y)).
+\]
+Trying $O(z,y)$ whenever $S(z,y)$ fails can assign two names to one
+input. Empty and one-letter words are outside the critical domain.
+At length two the ordinary names $00,01$ are already distinguishable.
+The total operation still has to handle the short words in its other
+branches.
+
+\subsection{Decrement and the empty run in variable-width cells}
+Before a legal test, read register endpoints $J,I$ strictly before the
+current cell. They and the preceding block end $p$ are multiples of
+$B$, with $2B\le J<I\le p$. Put $h=B-1$. The guard end $m$ is also
+a cell boundary. With $m-p=lB$ and $J=jB$ we obtain
+\[
+      q-p=(l-j)B+h,\qquad q\ge p\ \Longleftrightarrow\ l\ge j .
+\]
+At $l=j-1$ we have exactly $q=p-1$ and disjointness fails.
+At $l\ge j$ we have $p+h\le q<m$, so position $q$ is the
+penultimate bit of a cell in this very block. That cell's end bit
+has yet to be read at $q$. Both tests see the same old $J,I$.
+The complete and partial tests each yield a name of length $q$
+with a single one at the respective forward positions
+\[
+             a=m-I+1,\qquad b=q-(J+h)+1=m-2J+1 .
+\]
+The inequalities $I-J\ge B$ and $m\ge p+J$ give $3\le a,b\le q$.
+Equality of the positions is therefore equivalent to equality of the
+complete words. The difference $a-b=2J-I$ is independent of padding.
+This argument applies along a syntactically legal path. On arbitrary
+inputs a partial cell must separately have length at least $J+h+2$,
+so that its one misses the first two positions. The path spacing
+cannot be assumed on malformed fillings.
+
+Reading a control edge number backwards, count an $X$ block only at
+a cell with end bit one. Continuation cells with end bit zero contribute
+nothing. The reversed header starts with code zero, outside the command
+range. Repeating a cell within an $X$ block cannot increase the edge
+number. For control reachability an empty path suffices if the controls
+coincide. For a reduction from exact lossy reachability accept the
+empty path directly only when both configurations coincide.
+Coverage would give a false positive with one control, no edges,
+initial value $1$ and target $0$.
+
+\subsection{Different windows for sixteen and eight bits}
+In width sixteen recover $H$ from the initial run of zero cells, then
+require a code-$1$ cell and two zero cells. Test $H\ge4$ in the graph
+itself. Testing it only in the filter would leave the length bound
+unjustified on other critical inputs. Use the actual old boundary $V$
+and actual segment start and end $s,e$. Even if lengths are wrong,
+syntactic validity implies $4\le V\le s<e$. Let $\rho=1$ for an early
+trigger. The table gives
+\[
+\begin{aligned}
+ m&=16e-\rho,& k&=16(e-V-\delta)+r,\\
+ m-k&=16V+\xi,& \xi&=16\delta-r-\rho .
+\end{aligned}
+\]
+Since $2\le r\le5$ and $\delta,\rho\in\{0,1\}$, we have
+$-6\le\xi\le14$ and $2\le k<m$. The last addition with bit one
+actually needs $+14$. In nested mode $K_*$ comes first, and
+$\rho=1,r=5$ actually needs $-6$. For the first bit of a double
+trigger, at position $15$ in its cell, append a single virtual one
+solely to test the format. It cannot supply a marked input letter.
+A real zero at position $16$ leaves the earlier loan in force.
+If the penultimate bit of a single-trigger cell must be zero, the
+provisional ending $11$ cannot pass that format test.
+
+In width eight a single zero precedes the cells. The bit immediately
+before cell $j$ is thus $8j+1$. The first nonpadding cell starts
+with one, so the actual prefix determines the padding length.
+While the first three blocks are being initialized, the virtual old
+positions are $S=V=h$ and $\delta=0$. Subsequently $S\le V<s$.
+As $t\ge s+2$ we have $t-V-2-\delta\ge0$, even at
+$V=s-1,\delta=1$. Relative to the bit just before the respective
+cells, the two test offsets are
+\[
+\begin{aligned}
+ (m_A-k_A)-(8V+1)&=13+8\delta+\eta\in[5,22],\\
+ (m_W-k_W)-(8S+1)&=12-\eta\in[11,12].
+\end{aligned}
+\]
+The indicated bit and the next $22$ mark flags suffice.
+Both formats need only a fixed number of old positions. At a chosen
+boundary copy the already scanned portion of its finite window and
+fill later bits as they arrive. If a trigger arrives early, unscanned
+positions contain no mark. The first of two triggers uses the same
+format-only completion as above. Check the appropriate flag only
+after selecting its source boundary. The machine never stores
+unbounded position numbers.
+
+\subsection{Induction by residue, followed by the swaps}
+Index the triggers and designated holes separately for each residue.
+Use $2,3,4,5$ at width sixteen and $2,4$ at width eight. Fix one
+residue. Before each trigger, precisely its own hole and all earlier
+holes in that residue have appeared. The comparison segment may open
+two holes together, but their residues differ. Reversing the order
+of two triggers does not change the count within a residue.
+Every other position $j$ in that residue already owns $0^j$.
+As $k<m$, distinctness implies that request $i$ can use only a hole
+numbered at most $i$. Earlier holes have already been used, so it
+must take hole $i$. This explains the need to keep residues separate.
+
+For a successful word of length $n$, use the notation of
+Section~\ref{sec:twopairs} and take the $n$ disjoint transpositions
+of left points
+\[
+          \tau=\prod_{i=1}^n (0z_i\ \ \beta^{-1}(\sigma_i)).
+\]
+Write $g,h_0$ for the base bijections to the right and product columns.
+Let $\pi$ cycle $z_1,\ldots,z_n$ in that order in the product column.
+The new maps and inverses are
+\[
+\begin{aligned}
+ g'&=g\circ\tau,& (g')^{-1}&=\tau\circ g^{-1},\\
+ h'&=\pi\circ h_0,& (h')^{-1}&=h_0^{-1}\circ\pi^{-1}.
+\end{aligned}
+\]
+The new rows must still be genuine edges. At $0z_i$ the loan or
+prescribed rule yields $h'$. Its swap partner $x=\beta^{-1}(\sigma_i)$
+belongs to $X_L$ and now receives $1z_i1$. This reserved name has
+$j=0$, excluding the two-free-input branch. Nor can $x$ be
+$0z_i\in X_C$. Rule four still produces $f(x)$. In particular when
+$n=1$ the product cycle is the identity but the right swap is still
+necessary. Queries from all three columns locate the same left row.
+
+\subsection{Scope of the executable checks}
+\texttt{checks/machines.py} tests an empty run, bad commands and
+headers, short and long copies, and nine decrement fillings on a
+one-counter table. At width sixteen it tests all eight bit and
+mode combinations for one bit appended to each of the two streams,
+both final modes on the empty action word, and additional pairs.
+At width eight it runs seven blocks for each of three padding
+lengths in both modes. It also flips internal positions individually
+in eight samples, $5758$ flips in total, checking name length and
+separation on common tails. A flip can yield another legal input.
+Across twelve finite swap tables the program checks preservation
+of the column sets and makes $23176$ original-product checks.
+
+\texttt{lean/Machines.lean} checks padding, equality of words with
+one marked bit, the guard, ordered hole use, width-sixteen and
+width-eight coordinates, the three final equations, pair separation
+and the inverse swap. The theorems take explicit old-position,
+spacing and branch hypotheses. The conversion from actual syntax to
+these hypotheses is argued here and in the main text. Neither the
+finite runs nor the local theorems certify a complete synchronous
+graph automaton.

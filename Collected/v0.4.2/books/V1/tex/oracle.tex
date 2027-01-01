@@ -1,0 +1,80 @@
+\subsection{Extracting a finite table from an unknown menu}
+Fix nonnegative integers $h,b,r,d$. Consider a possibly infinite
+menu. The missing services of a row form
+a set $H$ of at most $h$ names and its occupied resources form a set
+$A$ of at most $b$ names. Treat the universes as disjoint. A request
+$(P,F)$ has $|P|\le r$, $|F|\le d$. It passes when
+$H\cap P=A\cap F=\varnothing$.
+An oracle returns an actual passing row with both finite lists, or
+a reliable negative answer. It may choose any witness. Names can be
+compared for equality. We need no enumeration of either universe.
+
+
+
+The numerical product below is the two-part case of Alon's skew
+set-pair bound \cite{alon}. The algorithmic issue is how to fit all
+oracle calls, even the unsuccessful ones, into a single such family.
+We give the rank argument as well, so the proof is self-contained.
+
+\begin{theorem}[Charging unsuccessful calls]\label{thm:oracle}
+Before receiving any request, one can extract a representative table
+with at most
+\[
+                  K=\binom{h+r}{h}\binom{b+d}{b}
+\]
+oracle calls, including calls with negative answers. Both the table
+size bound $K$ and this call bound are sharp in the worst case
+when identities can be obtained only from successful calls.
+\end{theorem}
+\begin{proof}
+Write a row as a pair of lists $u$ and a request as $q$. Say that
+they collide if either corresponding intersection is nonempty.
+Keep the rows from successful calls and the requests of unsuccessful
+calls. Search for a request $q$ and a hypothetical pair of lists $g$
+respecting their size bounds such that
+\begin{enumerate}
+\item $g$ and $q$ do not collide,
+\item $q$ collides with every stored row,
+\item $g$ collides with every failed request.
+\end{enumerate}
+Search only among names previously seen in stored rows for $q$, and
+in failed requests for $g$. This is a finite search. If a feasible
+request has been missed, take it and one true witness. Intersect
+the request and the witness with the respective sets of seen names,
+separately in each universe. This preserves all required collisions
+and creates none. So failure to find a pair certifies completion.
+
+Given a pair, ask $q$. On success record $(u,q)$ with the returned
+row. On failure record $(g,q)$ and keep the negative answer. For
+analysis only, order the negative pairs chronologically, followed by
+the positive pairs in reverse chronological order. Each diagonal
+pair avoids collision. A later row in this order collides with every
+earlier request. For two negatives this uses the construction of $g$.
+For two positives the more recent question had to hit the older
+answer. Across the two groups it uses the truth of every negative
+answer.
+
+For any finite prefix, encode the distinct names in each universe by
+nonnegative integers. For $P$ use the coefficient vector of
+$f_P(t)=\prod_{a\in P}(t-a)$, padded to $r+1$ coefficients. On
+a list $H$ padded with $-1$ to length $h$, evaluate
+$\prod_{a\in H_{\rm pad}} f_P(a)$. This is homogeneous of degree $h$
+in the coefficients with at most $\binom{h+r}{h}$ monomials. It vanishes
+exactly on collision on that side. Do the same for $A,F$ and multiply.
+The resulting row-by-request matrix has rank at most $K$ by expansion
+in products of monomials. It is triangular with nonzero diagonal.
+Thus there cannot be $K+1$ calls.
+
+For equality use universes of sizes $h+r$ and $b+d$. Give every
+pair of full-size row sets one identity. Complementary full-size
+requests each admit just one row. All $K$ identities are needed, and
+a call returns at most one.
+\end{proof}
+
+Here an existence theorem about an infinite collection became an
+algorithm because the oracle could certify failure. Listing positive
+examples until they stop changing gives no such certificate.
+Even with the oracle the search between calls can be expensive.
+
+\topic{When only one call is allowed}
+Set $h=b=r=d=0$. Then $K=1$ and the only question is whether the menu is nonempty. If a candidate must extend a prescribed edge to an infinite perfect matching, this one step can carry the entire difficulty. Theorem 2.1 of Volume IV restates this protocol with $p$ in place of $b$. Sections 3--8 of that volume examine single calls. To use an emptiness procedure for a nonempty request, we must also compile the test into the filter and recover the required lists from a successful word.

@@ -1,0 +1,63 @@
+\clearpage
+\markboth{四卷终章}{四卷终章}
+\renewcommand{\thesection}{E}
+\renewcommand{\theHsection}{epilogue}
+\renewcommand{\theHsubsection}{epilogue.\arabic{subsection}}
+\providecommand{\theHtheorem}{}
+\renewcommand{\theHtheorem}{epilogue.\arabic{theorem}}
+\section[四卷终章　同一张表能用多久，要存多少行？]{同一张表能用多久，要存多少行？}\label{cap:main}
+卷一开头，两家诊所把票数和价格写在同一张表上。要看第二天怎样送货时，我们把这两项要求暂时放下。现在把它们都带回来。再加一项承诺，今天答应保留的每张单子，都要在同一份完整安排中有着落。
+
+\subsection{一张删掉的单子为什么会影响第三天？}\label{cap:five}\ramhere{E.1}
+每天派一人。昨天出过勤的今天休息，今晨还可能有一人请假。三人轮班似乎足够。可是早班调度员从哪里知道昨天派了谁？
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+原单&派谁&原价&左站记录&右站记录&可用地址\\
+\midrule
+$A$&$a$&1&$u$&0&$0,1$\\
+$B$&$b$&1&$v$&0&$0,2$\\
+$C$&$c$&1&$w$&1&$0,3$\\
+$A'$&$a$&4&$x$&0&$4,5$\\
+$B'$&$b$&4&$w$&0&$6,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{柜里只有三个位置}
+每张原单计一票。删单时可以一次性重分票数，每张留下的单子票数必须为正。无论昨天给出哪张原单，今天谁请假，能用的总票数、最低原价都要保留，还得交得出这个价的原单。开局也要查。五种昨日加一个开局，配上四种假条（含无人请假），共二十四问。
+
+开局五票，$a$ 请假余三票。因此派 $a$ 的合计两票。同理三类总数依次为 $2,2,1$，每类只能占一格。若昨天派 $b$，今天 $c$ 请假，原来花一元即可派 $a$，故必须留下 $A$。对 $B$ 同理。这样强制留下的 $A,B,C$ 各记 $2,2,1$ 票。每问都按整类排除，故二十四问全过。
+
+\topic{同一封夜报有两位读者}
+左右两站各看自己的记录，各发一位。早班只能看这两位和今天的假条。档案员可把任一原单送来试写，包括两张已删单。他拿到同样的两位，还能问一次“昨天派的是某某吗”，必须据此认出原单。两种用途共用站点写法，不留额外记忆。
+
+左站遇 $u,w$ 写 0，遇 $v,x$ 写 1，右站照抄。于是
+\[
+00:\{A,B'\},\qquad 01:\{C\},\qquad 10:\{B,A'\}.
+\]
+遇到两张，档案员问是否派了 $a$。早班知道实际只会派 $A,B,C$，每种信号便唯一确定昨日派工。以后每天排除轮休者和请假者即可。
+
+\topic{只改柜子外的一格}
+把 $B'$ 的左站记录由 $w$ 改成 $x$。允许每夜重新设计写法。$A,A'$ 派的人相同，右站记录也相同，档案员再查派工也分不开，故左站必须区别 $u,x$。同理必须区别 $v,x$。一位信号迫使 $u,v$ 同码。于是 $A,B$ 永远同码。
+
+第一天可以只派 $A,C$。左站把 $u,v$ 写 0，把 $w,x$ 写 1，右站照抄。档案仍可辨号，早班能区别两种实际派工，故第二天有保证。可是任何策略首日都要能交出至少两种人选。对每一种，让另外两人中的一人请假，就能迫使另一人次日出勤。合并这些历史，第二天三人都可能出勤。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={font=\small}]
+\node at (12,22){次日派工};\node at (52,22){第三天所见};\node at (96,22){唯一可派};
+\foreach \y/\a/\b in {15/A/B,2/B/A}{
+\node[draw=pine,minimum width=15mm,minimum height=7mm] at (12,\y) {$\a$};
+\node[draw=rust,minimum width=15mm,minimum height=7mm] at (96,\y) {$\b$};
+\draw[->,pine] (20,\y)--(39,8.5);
+\draw[->,rust] (65,8.5)--(88,\y);}
+\node[fill=mist,minimum width=25mm,minimum height=10mm] at (52,8.5) {$00,\ \{c\}$};
+\end{tikzpicture}
+\end{center}
+图中用上面给出的编码。换任何合法写法，中间仍只有同一个观察。第三天若禁 $c$，两个必答动作相反，因而最多保证两天。多记一位专门标记 $B$，或允许早班查一次昨天是否派了 $a$，都能恢复长期执行。
+
+\topic{再多记忆也补不上的缺口}
+恢复 $B'$ 的原记录。开工前须为所有留下的单子选同一个地址，即使以后用不到某张单。原来选 0 即可。若仅将 $C$ 的地址改为 $\{1,2\}$，三对 $AB,AC,BC$ 的共同地址依次变成 $0,1,2$。两两交数仍都是一，三交却空了。第~\ref{cap:address}~节将把这一条件实现为无限匹配的共同延拓。
+\input{cap-model}
+\input{cap-bounds}
+\input{cap-square}
+\input{cap-address}
+\input{cap-close}

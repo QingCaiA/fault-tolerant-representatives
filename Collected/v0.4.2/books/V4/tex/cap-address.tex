@@ -1,0 +1,210 @@
+\subsection{One common address and one infinite matching}\label{cap:address}\ramhere{E.6}
+In the five-row example, three rows admit the address $000$. Why does
+this suffice to fill every remaining position in all three columns?
+We give a fixed operation in which the addresses admitted by a row
+determine a set of actual edges. Once the table is chosen, a query
+at any point in any column recovers its entire edge. A nine-row
+example will show how the address restrictions can even force the
+stations to change their encoding rules on alternate nights.
+
+\topic{From addresses to prescribed edges}
+Each column consists of all finite words over
+$\mathrm{01\#ABCDEFHJOQSWZ}$, including the empty word $\epsilon$.
+Upright letters denote characters. In the table, $u$ is a nonempty
+binary word, $k=|u|$ and $j\ge0$. The special targets are
+$\mathrm Zu$ and $\mathrm C1^k$. Apply the first matching rule,
+using the last separator when parsing $\mathrm Hz\#0^j$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Left word & Right word or condition & Product\\
+\midrule
+$\mathrm F0^j$ & Shorter than the left word & $\mathrm F0^j$\\
+$\mathrm Ou$ & $\mathrm S0^j$ & $\mathrm Zu$\\
+$\mathrm J1^k$ & $\mathrm S0^j$ & $\mathrm C1^k$\\
+$\mathrm Au$ & $\mathrm Bu$ & $\mathrm Zu$\\
+$\mathrm Du$ & $\mathrm Eu$ & $\mathrm Zu$\\
+$\mathrm Au$ & $\mathrm Q1^k$ & $\mathrm C1^k$\\
+Any & $\mathrm Hz\#0^j$ with $z$ nonspecial & $z$\\
+Otherwise & Any & $\epsilon$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fix $\ell\ge1$. Row $i$ admits addresses $\mathcal A_i\subseteq\{0,1\}^\ell$.
+Use the edge $e(x)=(x,\mathrm{HW}x\#,\mathrm Wx)$ to occupy the
+left word $x$. Row $i$ prescribes
+\[
+ e(\mathrm J1^\ell),\qquad e(\mathrm Ou)\quad(|u|=\ell),\qquad
+ e(\mathrm Du)\quad(u\in\{0,1\}^\ell\setminus \mathcal A_i).
+\]
+None of these left words begins with $\mathrm F$, so the penultimate
+rule gives each edge. Take the union of the prescribed edges,
+counting repeats once. Distinct left words give distinct right
+words and distinct products.
+
+\begin{proposition}[Completion of a star]\label{cap:star}
+The edges prescribed by a nonempty stored table $T$ belong to a
+single perfect matching if and only if
+$\mathcal A=\bigcap_{i\in T}\mathcal A_i\ne\varnothing$.
+Given $\ell,\mathcal A$, one can recover the same solution from any of its
+three columns.
+\end{proposition}
+
+\begin{proof}
+The left word $\mathrm J1^\ell$ has already been spent. The only way
+to supply $\mathrm C1^\ell$ is to pair some $\mathrm Au$ with
+$\mathrm Q1^\ell$. Now $\mathrm Zu$ has lost both $\mathrm Ou$ and
+$\mathrm Au$, leaving only $\mathrm Du$ paired with $\mathrm Eu$.
+This requires $u\in \mathcal A$.
+
+Conversely, take $a_\ell=\min \mathcal A$ in the given alphabet order, and
+$a_k=0^k$ at every other length $k\ge1$. Keep all
+$1+2^{\ell+1}-|\mathcal A|$ prescribed edges. For each $k\ge1$, put $a=a_k$
+and add
+\[
+ \begin{gathered}
+ (\mathrm Aa,\mathrm Q1^k,\mathrm C1^k),\qquad
+ (\mathrm Da,\mathrm Ea,\mathrm Za),\\
+ (\mathrm Au,\mathrm Bu,\mathrm Zu)
+ \qquad (u\in\{0,1\}^k,\ u\ne a).
+ \end{gathered}
+\]
+These edges are disjoint in each column and cover every special
+target. Level $\ell$ alone adds $2^\ell+1$ edges. The prescribed edges
+leave $\mathrm Da_\ell$ free at that level.
+
+Infinitely many positions remain. Put $F_*=\{\mathrm F0^j:j\ge0\}$.
+Remove the words already used and $F_*$ from the left and target
+columns to obtain lists $X_0,V$, respectively. Order every list by
+length and then lexicographically, starting at rank zero. Pair
+$x,z$ of equal rank in $X_0,V$ by $(x,\mathrm Hz\#,z)$.
+Here $x\notin F_*$ and $z$ is nonspecial. A collision with the right
+word of a prescribed edge would mean that the edge had already used
+$z$, contradicting $z\in V$.
+
+List the remaining right words as $y_0,y_1,\ldots$ and take
+$(\mathrm F0^j,y_j,\mathrm F0^j)$. All three residual lists contain
+every $0^m$, including the empty word. At least $|y_j|$ shorter
+all-zero words precede $y_j$, so $|y_j|\le j$ and the first rule
+applies. Every word now occurs exactly once in each column.
+
+To read an edge, use its tags, the prescribed left words and $a_k$
+to recognize the bookings and the edges covering special targets.
+Right words $\mathrm Hz\#$ with $z$ nonspecial and $z\notin F_*$
+are precisely those in the bookings and the equal-rank pairs.
+Strip the outer characters and query target $z$. For the remaining
+lookups, find the rank in one list and select that rank in the other.
+Only in the left and target columns does $\mathrm F0^j$ directly give rank $j$. For a residual right word $y$, even one of the form $\mathrm F0^k$, find its zero-based rank $j$ in the residual right list and return $(\mathrm F0^j,y,\mathrm F0^j)$. For example, the right list begins with $\epsilon,0,1,\#,A,B,C,D,E,F$. Querying $F$ on the right gives $(\mathrm F0^9,F,\mathrm F0^9)$, while the left and target queries for $F$ give $(F,\epsilon,F)$.
+Membership in each residual list is decidable, so counting up to
+the required position terminates. All three queries use the same
+pairings, independently of the order of access.
+\end{proof}
+
+In both examples only the first three address bits are restricted,
+so ranks can be computed by skipping whole blocks. For a given
+length and prefix, count all words and subtract the classes already
+used. In the right column, for instance, subtract every $\mathrm Hz\#$,
+add back the cases with $z$ special or in $F_*$, and subtract the
+used right words tagged $\mathrm Q,\mathrm B,\mathrm E$.
+A compatible pattern with $b$ unrestricted and $c$ binary positions
+left contributes $16^b2^c$ words. At each character, add the sizes
+of the preceding branches to compute a rank, or subtract branch
+sizes to select by rank. One can store the rank $j$ in binary.
+Explicitly writing $\mathrm F0^j$ still costs $j+1$ characters.
+
+In the five-row example take $\ell=3$, writing integers as three-bit
+addresses. The three rows of the positive instance give $a_3=000$.
+For example, either the right word $\mathrm E000$ or the target
+$\mathrm Z000$ returns $(\mathrm D000,\mathrm E000,\mathrm Z000)$.
+Changing the third row from $\{0,3\}$ to $\{1,2\}$ leaves a common
+address for each pair, yet no perfect matching covers all three rows.
+
+\topic{Two kinds of alternation in nine rows}
+\begin{example}[When a common address forces a change of code]\label{cap:nine}
+Split eight occupancy types into sides I and II, numbered $0,1,2,3$
+and $4,5,6,7$, respectively. Two types are compatible exactly when
+they lie on opposite sides and differ modulo four.
+Give each type a private name and each incompatible pair of distinct
+types a name shared by that pair alone. This uses
+$8+2\binom42+4=24$ names. Compatibility is exactly disjointness.
+Originals $0$ through $7$ have their own numbered types, and
+$R_8=R_0$. All original weights and prices are one. The root limit
+is eight. Each station sees only its own value in the table below.
+The left and right projection limits are three and two, all others
+eight. Neither station sees the original number. Set
+$(L_1,L_2,K,f,s)=(2,2,1,0,2)$.
+
+\begin{center}\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Original & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+Left & $x$ & $x$ & $y$ & $z$ & $x$ & $y$ & $y$ & $z$ & $y$\\
+Right & 0 & 1 & 1 & 0 & 0 & 1 & 0 & 1 & 0\\
+Prefixes & $P_3$ & $P_1$ & $P_2$ & All & All & All & All & All & $F_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take $\ell\ge3$. A prefix specifies the first three bits, leaving the
+rest free. Put
+\[
+ F_i=\{4,5,6\}\setminus\{3+i\},\qquad P_i=F_i\cup E_i
+ \quad(1\le i\le3),
+\]
+where $E_1=\{0,1\}$ and $E_2=\{0,2\}$. Take $E_3=\{0,3\}$ in the
+positive instance and $E_3=\{1,2\}$ in the negative one.
+All individual address counts and all pairwise intersection sizes
+agree between instances.
+
+\emph{Choosing the table.}
+At the opening, subtracting the weight passing a ban on a private
+name from the weight passing no ban gives the mass of that type.
+Thus exactly one row of each type survives, with weight two for
+type zero and one elsewhere. Rows of the same type pass the same
+tests for every yesterday and every ban, at the same price. Either
+$0$ or $8$ therefore preserves the accounts and supplies actual
+minimum-price witnesses. Choosing $8$ requires a prefix in
+$F_3\cap P_1\cap P_2=\varnothing$. Choosing $0$ leaves precisely
+$E_1\cap E_2\cap E_3$. By Proposition~\ref{cap:star}, the positive
+instance admits only originals $0$ through $7$ as its support,
+with $2^{\ell-3}$ common addresses. The negative instance has no
+solution. Original $8$ must still be identifiable in the archive
+of the positive instance, although its prescribed edge
+$e(\mathrm Da_\ell)$ is absent from the chosen matching.
+
+\emph{Why the phase must alternate.}
+Call the three types compatible with a given type its neighbors.
+Given yesterday's type, banning the name shared by two neighbors
+forces the third. Two distinct types have at most two common
+neighbors. If there are two, they are on the same side and a single
+ban blocks both. If there is one, ban its private name.
+Thus all possible previous types at the same phase need distinct
+keys. Otherwise the controller has no common reply without fast
+probes.
+
+Fix an opening delivery. Two steps later all four types on its side
+are reachable. From then on the two sides alternate, with every
+type on the current side possible. There are only four keys. An odd
+period would require the same phase to distinguish eight types
+across different visits. Hence the public period $p$ must be even.
+
+\emph{Why the left station must also change its rule.}
+On side I, $x$ occurs with both right values, so the left station
+must separate $x$ from $y,z$. On side II it must separate $y$.
+Conversely, open on side I avoiding the ban. Single out $x$ on odd
+nights and $y$ on even nights, sending the right bit unchanged.
+The four keys on each side are distinct. The next morning the
+controller can identify the previous type and choose an unbanned
+neighbor. Under either rule each key covers at most three originals,
+and $0,8$ always have different keys. At most two private-name
+probes therefore suffice for archiving. The shortest public period
+is exactly two.
+
+Finally, in the positive instance, enlarge just the prefix set of $8$ to $P_3$. Now $8$ can
+replace $0$, and singling out $y$ works on both sides while still
+allowing archival recovery. The controller still needs to know
+which side is due, but the stations can use the same rule every night.
+\end{example}

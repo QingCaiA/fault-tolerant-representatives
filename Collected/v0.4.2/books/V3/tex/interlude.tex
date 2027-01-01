@@ -1,0 +1,22 @@
+\markboth{From an original row to the next day}{From an original row to the next day}\phantomsection\pdfbookmark[1]{From an original row to the next day}{interlude}
+\section*{How a row changes tomorrow}
+Send two of the four suppliers $a,b,c,d$ from Volume I each day, all at the same cost. Yesterday's two must rest. At most one more supplier can be banned. Consider just three possible histories.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Yesterday & No ban & Ban $a$ & Ban $c$\\
+\midrule
+$ab$ & $cd$ & $cd$ & Infeasible\\
+$ac$ & $bd$ & $bd$ & $bd$\\
+$cd$ & $ab$ & Infeasible & $ab$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Consulting an original record}
+Suppose $ac$ has been deleted. A supervisor holding yesterday's original slip $ac$ can still ask for today's availability. The middle row must therefore remain correct, which forces us to retain $bd$. An audit confined to histories produced by the new table could omit this question.
+\topic{Making a choice}
+All three pairs are available today if the opening ban is empty. Looking at just the two single bans in the table might suggest that $ac$ protects tomorrow. But $b$ can also be banned. Any pair sent today leaves just its complement, and banning either member of that pair blocks the next delivery.
+\topic{Why start with five people?}
+With a fifth supplier, three people remain after two have worked. Even one more absence leaves a pair. Section 1 starts here and asks how long this freedom survives when we remove schedules.
+
+\band{An audit may refer to all original histories, including ones that the new table can no longer produce. Correct readings on those histories and the availability of a winning continuation require separate tests.}

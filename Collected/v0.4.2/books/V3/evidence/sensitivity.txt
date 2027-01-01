@@ -1,0 +1,12 @@
+III r 2 rows 32 tests 1815 rank mod 1009 31
+exact endpoints 22 22 win for 2 days / forever
+input shift 0.001, exact endpoint sizes 31 22
+unchanged input, relative tolerance 0.001: winning upper bound 23
+III r 3 rows 44 tests 2655 rank mod 1009 43
+exact endpoints 27 30 win for 2 days / forever
+input shift 0.001, exact endpoint sizes 43 30
+unchanged input, relative tolerance 0.001: winning upper bound 28
+III r 10 rows 184 tests 16095 rank mod 1009 183
+exact endpoints 62 142 win for 2 days / forever
+input shift 0.001, exact endpoint sizes 183 142
+unchanged input, relative tolerance 0.001: winning upper bound 63

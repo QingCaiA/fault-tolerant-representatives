@@ -1,0 +1,104 @@
+% !TEX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,inner=24mm,outer=22mm,top=24mm,bottom=24mm,headheight=17pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{bookmarksdepth=2}
+\definecolor{ink}{HTML}{102E43}
+\definecolor{pine}{HTML}{315B85}
+\definecolor{rust}{HTML}{A54023}
+\definecolor{mist}{HTML}{EAF1F7}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksnumbered=true,pdfsubject={Four-volume revision 0.4.2},pdfauthor={QingCaiA},pdftitle={Resource Allocation and Matching IV. Infinite Systems, Effective Recovery and Computational Complexity}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\band}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{pine}#1}}
+\newcommand{\chap}[2]{\clearpage\markboth{#1}{#1}\input{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\sffamily\bfseries\color{pine}Vol. IV}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\bfseries\thepage}
+\fancyfoot[LO,RE]{\scriptsize\sffamily\color{pine}RESOURCE ALLOCATION AND MATCHING}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{2}
+\newcommand{\vblock}[1]{\par\smallskip\noindent{\color{rust}\sffamily\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\volpart}[2]{\clearpage\markboth{#1}{#1}\noindent{\color{pine}\bfseries\sffamily\large #2}\par\vspace{3mm}}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+
+
+\newif\ifzh
+\allowdisplaybreaks[1]
+\setlength{\hfuzz}{0.1pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\pairtitle}[1]{\par\noindent{\sffamily\color{pine}\bfseries #1}\par\smallskip}
+\zhfalse
+\usepackage{tikz}
+
+\hypersetup{bookmarksdepth=2,linktoc=all,pdfdisplaydoctitle=true}
+\newcommand{\BookContents}{%
+\clearpage\phantomsection\pdfbookmark[0]{\contentsname}{voltoc}%
+\markboth{\contentsname}{\contentsname}%
+\begingroup\renewcommand{\baselinestretch}{1.02}\small
+\setlength{\parskip}{0pt}\tableofcontents\clearpage\endgroup}
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.15em}{3em}}
+\makeatother
+\newcommand{\BeginText}{\clearpage\ifodd\value{page}\else
+\thispagestyle{empty}\null\clearpage\fi\pagenumbering{arabic}}
+
+\input{scope}
+\begin{document}
+\input{front}
+\BeginText
+\volpart{A prescribed edge}{I  /  From one booking to a perfect matching}
+\input{opening}
+\chap{Two kinds of tables}{tables}
+\chap{Prefix deletion}{chain}
+\volpart{The first successful word}{II  /  Deciding that no booking works}
+\input{filter}
+\chap{A finite search bound}{disjoint}
+\chap{Counters and hardness}{ack}
+\volpart{One overlapping pair}{III  /  What changes when intervals overlap}
+\input{onepair}
+\chap{Two overlapping pairs}{twopairs}
+\volpart{Reading one matching}{IV  /  Once a witness is given}
+\input{access}
+\chap{Probes and advice}{indexing}
+\chap{Scope of the results}{closing}
+\clearpage
+\input{capstone}
+\clearpage
+\renewcommand{\theHsection}{appendix.\Alph{section}}
+\renewcommand{\theHsubsection}{appendix.\Alph{section}.\arabic{subsection}}
+\appendix
+\renewcommand{\theHequation}{app.\thesection.\arabic{equation}}
+\providecommand{\theHtheorem}{}
+\renewcommand{\theHtheorem}{app.\thesection.\arabic{theorem}}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\chap{Upper bound for one pair}{upper}
+\setcounter{equation}{0}
+\chap{Lower bound for one pair}{lower}
+\setcounter{equation}{0}
+\chap{Bit positions and failure cases}{machines}
+
+\chap{Checks and references}{sources}
+\input{subject}
+\input{finder}
+\end{document}

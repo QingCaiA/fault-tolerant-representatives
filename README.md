@@ -1,21 +1,23 @@
 # 资源分配与匹配 · Resource Allocation and Matching
 
-**QingCaiA　·　Volumes I–IV　·　四卷修订本 0.3　·　January 2027**
+**QingCaiA　·　Volumes I–IV　·　Version 0.4.2　·　January 2027**
 
-[中文合订本 · 369 页](Collected/v0.3/books/RAM-zh.pdf)　·　[English edition · 395 pages](Collected/v0.3/books/RAM-en.pdf)　·　[下载完整双语包 / Download all files](Collected/v0.3/Resource-Allocation-and-Matching-I-IV-v0.3.zip?raw=true)
+[中文合订本 · 438 页](Collected/v0.4.2/books/RAM-zh.pdf)　·　[English edition · 470 pages](Collected/v0.4.2/books/RAM-en.pdf)　·　[完整双语包 / Download ZIP](Collected/v0.4.2/Resource-Allocation-and-Matching-I-IV-v0.4.2.zip?raw=true)
 
-哪些安排必须事先存下，才能在故障发生后仍有解、在逐项核账时仍保留正确的价格与总量，并在明天的请求尚未揭晓时作出可持续的选择？四卷从四名供货商的六张单据出发，讨论代表族、匹配、在线策略及无限延拓。合订本第 3 页提供十组跨卷对读入口。
+哪些方案需要事先存下，才能在故障发生后仍保住最低费用、核对全部原始记录，并在明天的请求尚未揭晓时作出可持续的选择？本版从共同的代表表出发，在跨卷终章把核账、受限观察、长期执行与同一份无限匹配联系起来。
 
-Which assignments must be kept before requests arrive? The four volumes examine feasibility, cost, exact totals and causal play, then ask when a prescribed booking can be extended to an infinite matching and read back consistently. Page 3 of the collected edition links ten pairs of related results.
+Which plans must be stored before a failure or a request is known? The epilogue connects exact accounting, limited observation, long-run service and a common infinite matching. This edition adds the whole-plan supply example in II §13 and a price-preserving trimming theorem in IV §E.8.
+
+[四卷终章](Collected/v0.4.2/books/V4/epilogue-zh.pdf)　·　[Epilogue](Collected/v0.4.2/books/V4/epilogue.pdf)　·　[修订说明 / Revision notes](Collected/v0.4.2/books/NOTES.md)　·　[Lean 证明范围 / Proof coverage](Collected/v0.4.2/books/Checks/Formal/README.md)
 
 | 卷 | 中文 | English |
 |---|---|---|
-| I | [代表族、联合可行性与最优压缩](Collected/v0.3/books/V1/volume-zh.pdf) | [Representative families, joint feasibility and optimal compression](Collected/v0.3/books/V1/volume.pdf) |
-| II | [联合可行性、容量结构与最优组合](Collected/v0.3/books/V2/volume-ii-zh.pdf) | [Joint feasibility, capacity structure and optimal composition](Collected/v0.3/books/V2/volume-ii.pdf) |
-| III | [统计代表、在线策略与动态系统](Collected/v0.3/books/V3/volume-iii-zh.pdf) | [Statistical representatives, online strategies and dynamical systems](Collected/v0.3/books/V3/volume-iii.pdf) |
-| IV | [无限系统、有效恢复与计算复杂度](Collected/v0.3/books/V4/volume-iv-zh.pdf) | [Infinite systems, effective recovery and computational complexity](Collected/v0.3/books/V4/volume-iv.pdf) |
+| I | [代表族、联合可行性与最优压缩](Collected/v0.4.2/books/V1/volume-zh.pdf) | [Representative families, joint feasibility and optimal compression](Collected/v0.4.2/books/V1/volume.pdf) |
+| II | [联合可行性、容量结构与最优组合](Collected/v0.4.2/books/V2/volume-ii-zh.pdf) | [Joint feasibility, capacity structure and optimal composition](Collected/v0.4.2/books/V2/volume-ii.pdf) |
+| III | [统计代表、在线策略与动态系统](Collected/v0.4.2/books/V3/volume-iii-zh.pdf) | [Statistical representatives, online strategies and dynamical systems](Collected/v0.4.2/books/V3/volume-iii.pdf) |
+| IV | [无限系统、有效恢复与计算复杂度](Collected/v0.4.2/books/V4/volume-iv-zh.pdf) | [Infinite systems, effective recovery and computational complexity](Collected/v0.4.2/books/V4/volume-iv.pdf) |
 
-[配套材料与复算 / Sources and verification](Collected/v0.3/README.md)　·　[SHA-256](Collected/v0.3/SHA256SUMS)
+[配套材料与复算 / Sources and verification](Collected/v0.4.2/README.md)　·　[SHA-256](Collected/v0.4.2/SHA256SUMS)　·　[上版 / Version 0.3](Collected/v0.3/README.md)
 
 ---
 
@@ -68,4 +70,3 @@ Twenty-four notes on representative families, matching, fault tolerance and info
 Research software and technical report. AI systems assisted with research, drafting and review. No claim of priority or human peer review is made.
 
 [Report, source and verification](Representatives/README.md)
-

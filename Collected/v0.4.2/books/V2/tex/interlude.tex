@@ -1,0 +1,21 @@
+\markboth{From schedules to projections}{From schedules to projections}\phantomsection\pdfbookmark[1]{From schedules to projections}{interlude}
+\section*{What do two local lists preserve?}
+Recall the clinics from the general introduction in Volume I. The earlier letter supplies the first clinic. Split the three cheapest witnesses $ab,ac,bc$ into the records visible to each clinic.
+\begin{center}\begin{tabular}{@{}lccc@{}}
+\toprule
+Schedule & First clinic & Second clinic & Both\\
+\midrule
+$ab$ & $a$ & $b$ & $(a,b)$\\
+$ac$ & $a$ & $c$ & $(a,c)$\\
+$bc$ & $b$ & $c$ & $(b,c)$\\
+\midrule
+Distinct entries & 2 & 2 & 3\\
+\bottomrule
+\end{tabular}\end{center}
+\topic{Can we reduce three schedules to two?}
+Deleting $ac$ leaves the two local lists unchanged. Yet when $b$ fails neither $ab$ nor $bc$ can be used. Even feasibility has changed. Taking the product of the lists would also introduce the impossible schedule $bb$.
+
+\topic{What does the budget count?}
+A schedule is an ordered pair. Each clinic uses two names, and together they use three pairs. These are three projection counts of the same table. Section 4 moves to three positions and sets a separate limit on each position and each pair of positions. That gives six local budgets. Removing duplicates within a projection, deleting an entire row and changing an assignment are three distinct operations.
+
+\band{Section 4 studies a fixed three-worker graph. Section 10 allows general balanced bipartite graphs and permits the stored edges to be recombined before a failure. The rules for reducing a table differ between the two sections.}

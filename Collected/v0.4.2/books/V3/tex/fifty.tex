@@ -1,0 +1,256 @@
+\section{Day three on fifty boards}\label{vfour:three}\ramhere{17}
+
+On the lists in Section~\ref{large:section}, every shortest statistical table fails the two-day test. Give the first dedicated board access to the common substitute $q$ and change the last group as below. The opening moves we need will now be protected. The difficulty moves to day two, when we must choose a reply that will still allow us to answer tomorrow.
+
+Admit all legal injections, distinguishing the boards and giving each injection unit weight and unit cost. Each day begins with an empty or singleton ban. All names used yesterday cool down for one day. The controller remembers the history, has no preview and has budget $d$ for $d$ days. Combine identical footprints as in Section~\ref{large:section}. The zero-one matrix $A$ tests eligibility of original footprints in all contexts, pairing the opening and every original yesterday with each ban. Write $w$ for the original aggregate weights and $x$ for the weights chosen once before play. At relative tolerance $\eta\ge0$ require
+\[
+ x\ge0,\quad \sum_X x_X=\sum_X w_X,\;
+ |A(x-w)|\le\eta Aw,\quad (Aw)_s>0\ \Longrightarrow\ (Ax)_s>0 .
+\]
+Minimize the positive support to obtain $Z(\eta)$. We use $J_d(\eta)$ only for $d=2,3$ here. The same positive support must admit a causal win within budget. The original menu wins at both horizons, as shown below, so $J_d(0)=J_d$ for these two values of $d$. A zero-weight row cannot be played. Every positive original reading retains an equal-cost witness and every original zero remains zero.
+
+\begin{theorem}\label{fifty:day}
+The following instance on 50 boards and 120 names guarantees three days and fails to guarantee four. Every exact statistical table wins two days. We have
+\[
+ J_2(0)=Z(0),\qquad J_3(0)-Z(0)\ge987 .
+\]
+There is an $\eta_0>0$ such that for every $0<\eta<\eta_0$,
+\[
+ Z(\eta)=Z(0),\qquad 3\le J_3(\eta)-Z(0)\le45 .
+\]
+\end{theorem}
+\band{At every sufficiently small positive tolerance the statistical minimum is unchanged, yet the three-day minimum drops by at least $987-45=942$ rows. The exact gap there is unknown. Through Section~17.3 the argument gives a lower bound of 890 at zero and the range 3 to 45 on the right. The last two subsections use a computer-assisted proof to raise 890 to 987.}
+
+\subsection{Which moves are forced?}
+
+Groups 1 to 3 form the main block. Group $i$ has $r_i$ pools $A_{ij}$ of size three, a pool $C_i$ of size $m_i$ and one name $e_i$. The pairs $(r_i,m_i)$ are $(2,4),(7,3),(7,3)$. The last block has pools $H,F$ of 29 names each. All pools, the singletons and the extra name $q$ are disjoint.
+\begin{center}\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Position & Boards & Lists\\
+\midrule
+Dedicated, group $i$ & $r_i$ & $A_{i1}\cup\{q\},A_{i2},\ldots,A_{ir_i}$\\
+Other two, group $i$ & 2 & $C_i\cup\{e_i\},\quad(\bigcup_j A_{ij})\cup\{e_i\}$\\
+Last block & $14+14$ & First 14 use $H$, last 14 use $H\cup F$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Without $q$ there are three ordinary types. Type $G$ takes one from each triple, $e$ and one name in $C$. Types $D_j,P_j$ double the $j$th triple, take one from each other triple and add $e$ or a name in $C$, respectively. Multiplicities are $1,2,2$. Write $P_1^3,G^3$ for using the indicated type in all three groups. Layer $j$ in the last block takes $14+j$ names in $H$. Layer zero allows every next ban. Layer one fails if an available $H$ name is banned, and higher layers have no disjoint neighbor.
+
+\topic{Only $P_1^3$ can open a three-day strategy}
+Call a move safe if it can meet any next ban. An opening must be safe and must have a safe reply to each second ban. Doubling a later triple fails when its remaining name is banned. A move using $q$ cannot safely double any first triple either, since $q$ will be cooling down.
+
+If the opening uses $q$, the other two groups must play $G$. Ban a remaining name in the first triple of one of those groups. Its $e$ and $q$ are unavailable, and no safe doubling is possible there. After $G^3$ the same ban forces borrowing in the affected group, while the others must double because their $e$ names are cooling down. This is unsafe. In a mixture of $G$ and doubled triples, ban the remaining name of a doubled triple. Borrowing is forced, leaving the former $G$ group without a safe reply. Finally, after three doublings a ban on $q$ forces $G^3$ as the only safe type. Each $e$ must therefore have been left free, giving $P_1^3$. Both days require layer zero.
+
+The first ban can single out any member of any first triple. Thus actual openings must omit all three possible names in each first triple. After a ban on $q$, the forced $G^3$ takes precisely the omitted names. These second moves project onto all three values in each first triple. For four days the preceding attack after $G^3$ would prevent a guaranteed safe third move.
+
+\topic{Three opening moves and at most forty-five second moves}
+Index the openings by $s=0,1,2$. Omit $s$ in each first triple. Rotate through three distinct names in each other triple and each $C$ pool. Use the same fourteen indices in both terminal pools, with disjoint sets for the first two openings and any set for the third. The three openings have empty intersection.
+
+For each opening, omit each of the fifteen remaining terminal indices in turn, giving fifteen slots for second moves. Start with $G^3$. Give each group two slots borrowing $q$, while the other groups use $G$. One skips the first triple and takes $e$ and a name in $C$. The other takes the remaining name of the first triple and a name in $C$, omitting $e$. Take one in each later triple. The eight spare slots can repeat the first borrowing pattern of group one. Rotate at least two available names through each later triple and each $C$ pool. All fifteen moves avoid yesterday and have empty intersection. For day three each triple has at least two names left. In each group double a triple untouched by the ban, take one in the others and add an available name in $C$. Take fourteen in each terminal pool. Choosing the first eligible reply at each step gives a causal policy.
+
+\subsection{How three triples force 1,008 more rows}
+
+Let $K_*$ minimize the number of nonisolated rows subject only to the next-day tests. Separate the slices by today's terminal footprint $v$. The inversion in Section~\ref{mass:section} needs one change. Put $K=K(29,14)$, and let $B,R$ be the disjointness and containment matrices, respectively, from fourteen-sets to thirteen-sets. The two nonisolated layers have disjointness matrix
+\[
+ \begin{pmatrix}K\otimes K&I\otimes B\\ I\otimes B^\top&0\end{pmatrix},
+ \qquad KR=2B,\qquad B^\top R=3K(29,13).
+\]
+The two identities count two or three ways to add one name. Hence $B^\top K^{-1}B=\tfrac32K(29,13)$ is invertible and so is the full matrix by elimination. Any main footprint admits an ordinary neighbor by doubling a previously undoubled triple in each group and adding a name in $C$. Varying yesterday's terminal block therefore recovers the main equations slice by slice. Conversely, bans in the terminal block only sum compatible no-ban equations.
+
+\topic{Exact statistics protect all required openings}
+Within a slice divide out the terminal multiplicity $(14+j)!\,14!/j!$. The ordinary disjointness matrix $N$ still has the kernel in Lemma~\ref{mass:kernel}. Drop the $E$ coordinate and replace $T$ by the identity since neither $P_i$ nor $P_j$ uses $e$. Index singletons by the selected name and pairs by the omitted name. Let $S_l$ act by the all-ones matrix minus the identity on axis $l$, and put $S=\prod_l S_l$. The unnormalized differences in the local kernel are
+\[
+ G(z)=h,\qquad D_l=-\alpha S_lh,\qquad P_l(z)=0,\qquad
+ \alpha=(m-1)/(r-1).
+\]
+Yesterday borrowing $q$, taking one per triple and one name in $C$, reads $-\alpha Sh$ on this kernel. After $P_i(z)$, testing today's use of $z'\ne z$ reads $SS_i^{-1}h$. Each test family completes $N$ to full column rank. An ordinary yesterday with $q$ banned today reads only ordinary columns. So does borrowing yesterday and imposing no ban or testing a name in another group today. The row-space expansion of Section~\ref{mass:section} places the ordinary difference in the tensor product of the three ordinary kernels. Conversely, at most one group borrowed yesterday and at most one is hit today, leaving an $N$ factor. Ordinary differences cancel separately, so the borrowing part can be optimized separately. Within each nonisolated terminal slice ($j=0,1$), every ordinary main-block footprint containing a $P_l$ retains its original aggregate weight. All required openings lie in layer zero and thus have positive weight. Each second ban has an original reply and exact statistics retain at least one, proving the two-day assertion.
+
+\topic{Why the restriction to nonisolated slices matters}
+Fix an ordinary main block of type $P_1^3$ and sixteen $H$ names and ten $F$ names in the terminal block. Add a pair from four further $F$ names $a,b,c,d$. Increase the masses at $ab,cd$ by $\epsilon$ each and decrease those at $ac,bd$ by the same small $\epsilon>0$. The opening total and each name's marginal are unchanged. Every predecessor uses at least fourteen $H$ names. Since $16+14>29$, none of these four orders can follow it. The exact audit permits this perturbation.
+
+\topic{The cost of a second move}
+Divide each ordinary weight by its original multiplicity. Let $f$ be the normalized $G^3$ weight minus one on the sixteen ternary axes. A $D_l$ replacement averages over the two names taken and multiplies the difference by $-\alpha$. Write $z$ for the average over all doubled axes. The three factors $\alpha$ are $3,1/3,1/3$, giving
+\[
+\begin{array}{c|ccccc}
+ & GGG & DGG & GDG,GGD,DDD & GDD & DDG,DGD\\ \hline
+ &1+f&1-3z&1-z/3&1+z/9&1+z
+\end{array}
+\]
+Adjacent values along a first-group axis sum to at most $2/3$, so $-1\le f\le5/3$. Relative to $f\equiv-1$, each point above $-1$ adds $4\cdot3^2=36$ rows of type $GGG$. It can remove at most nine $DGG$ rows on each of four first-group edges. Types $GDG,GGD,DDD$ and $GDD$ stay positive. The point also forces $4\cdot14\cdot3=168$ positive $DDG$ rows by choosing incident edges in groups one and two and a name in the third $C$ pool. One corner above $-1$ suffices in a rectangle. The same count holds for $DGD$. A slice containing any $G^3$ thus costs at least 336 extra rows.
+
+For $DDG$, choose three actual second moves with distinct first-triple names in group three. Even in one slice these rectangles retain that coordinate, so the three batches are disjoint. For $DGD$ use the first triple in group two. The two counts together force at least $K_*+1\,008$ nonisolated rows for an exact three-day win. The three points need not lie in distinct terminal slices.
+
+\subsection{Why a small tolerance brings the cost down to at most forty-five}
+
+First establish the coarse opening estimate $K_*+1\le Z(0)\le K_*+119$. Normalize total original mass to one. Write $p$ for the original probability of a nonisolated row and $\ell$ for the candidate mass on these rows. The last fourteen boards choose from 44 names with at most one additional $H$ for such a row. Thus
+\[
+ p=\frac{\binom{29}{14}+15\binom{29}{13}}{\binom{44}{14}}.
+\]
+In each slice take a random yesterday with one independent $P_l$ per group, choosing the doubled triple and names uniformly. For today let $u$ indicate borrowing, $j$ the triple used by the board spanning the triples (zero for $e$), and $z$ the indicator that the other board uses $C$. The multiplicity $b$ after removing $3^r$, the size $a_l$ taken from triple $l$ and the probability $h$ of avoiding yesterday are
+\[
+\begin{aligned}
+ b&=3^{-u}m^z
+ \begin{cases}1&j=0,\\3&j=1,\ u=1,\\2&\text{otherwise},\end{cases}
+ & a_l&=1-u\mathbf1_{l=1}+\mathbf1_{l=j},\\
+ h&=\frac{m-z}{mr}\sum_{k=1}^r\prod_{l=1}^r
+ \frac{\binom{3-a_l}{1+\mathbf1_{l=k}}}{\binom3{1+\mathbf1_{l=k}}}.
+\end{aligned}
+\]
+Exclude $j=z=0$ and keep $\sum u_i\le1$. Put $h_*=\prod_i h_i$. Each slice preserves the mean mass avoiding these yesterdays, giving
+\[
+ \ell\le p\,\frac{\sum h_*\prod_i b_i}{(\min h_*)\sum\prod_i b_i}
+ =p\,\frac{1916880}{529997}<0.035 .
+\]
+Averaging with the same multiplicities gives $71096/1589991>0.044$ as the smallest allowed edge probability or omission probability in the main block. The first board's individual local edge has probability $(1-u)/3$, other dedicated edges $1/3$, and the two remaining boards have probabilities $z/m,1-z$ and $\mathbf1_{j=l}/3,\mathbf1_{j=0}$. Omission probabilities for a triple and $C$ are $1-a_l/3,1-z/m$, and for $e$ the value is $z\mathbf1_{j\ne0}$. Include $u_i$ and $1-\sum u_i$.
+
+Hence the edge subtraction in Section~\ref{fill:section} decomposes the residual main block into real injections. The original single-name probabilities in $H,F$ are $(14+210/44)/29,14/44$. The mean extra $H$ count is $210/44>2$, so the two-pool decomposition there uses only isolated rows. Take the product and eliminate dependencies using the fixed count ratio $22:28$. At most 119 rows suffice and at least one is needed since $\ell<1$. The exact gap is already at least $1\,008+1-119=890$.
+
+\topic{Letting small weights vanish}
+A shortest exact table contains the openings above and keeps final replies after every original yesterday. Extend its support by at most 45 second moves. Mix in a sufficiently small positive fraction of any strictly positive vector of the same total mass on this enlarged support. This works at every positive tolerance since there are finitely many positive readings and original zeros vanish on every support.
+
+Conversely, take shortest tables at tolerances tending to zero. Finitely many supports allow passage to a constant support, and fixed total mass gives a convergent subsequence. Removing limit zeros gives an exact statistical table. Hence the shortest statistical length is locally constant to the right of zero. Were three-day tables of length at most $Z(0)+2$ possible at arbitrarily small positive tolerances, their limit support could contain no $G^3$, since $K_*+336>Z(0)+2$. Yet the fixed winning support contains three distinct $G^3$ moves. Losing at least three entries would leave fewer than $Z(0)$ rows, a contradiction.
+
+\subsection{Separating the cost of the opening}\label{fifty:opening}
+
+\begin{lemma}\label{fifty:bill}
+Some nonisolated solution of length $K_*$ can be completed with at most 34 isolated rows. Every exact table whose ordinary part deviates from $f\equiv-1$ in at most three nonisolated terminal slices has at least 13 isolated rows.
+\end{lemma}
+Four changed slices already cost $4\cdot336$ extra rows. With at most three, a three-day win needs at least $K_*+1\,008+13$. Subtracting $K_*+34$ gives 987. We prove the lemma below. The upper bound needs one construction. The lower bound allows arbitrary asymmetric real weights.
+
+\topic{Bounding nonisolated mass below $0.013$}
+Fix a particular borrowed footprint in group $i$. We need the difference in the other groups to vanish under $N_j\otimes N_k$. Fix ordinary yesterdays in these two groups and contract with their disjointness rows. In the remaining group stack no-ban and local singleton tests on ordinary and borrowing columns together. Subtract each singleton reading from the no-ban reading and sum over local names. Each ordinary column is counted $r+2$ times and each borrowing column $r+1$ times. Hence both no-ban differences vanish separately. The following calculation proves full column rank of the stacked tests. Only ordinary yesterdays are used, allowing one of the other groups to borrow today.
+
+After borrowing, taking one in the first triple means taking one in every triple and adding $e$ or $z\in C$. Denote the differences by $V,U(z)$. Skipping the first triple and taking one in each other triple plus $e,z$ gives $2a(z)$. Skipping the first triple and doubling triple $l>1$ with $e$ or $z$ gives $2S_l b_l^D,2S_l b_l(z)$. Replicate a missing first coordinate across all three values for calculation only. Set $b_1^D=b_1=0$, $\lambda_i=1+\mathbf1_{i=1}$, $\bar u=\sum_z u(z)$ and $[u]_z=\bar u-u(z)$.
+Use $D_i,G(z),P_i(z)$ yesterday and cancel $SS_i^{-1},S,SS_i^{-1}$ respectively. For a missing first triple the inverse on that axis divides by two against a singleton and leaves the factor two against a pair. The borrowing kernel satisfies
+\[
+\begin{aligned}
+ 0&=\bar U+\lambda_i\sum_{l\ne i}\bar b_l,\\
+ 0&=[U+\textstyle\sum_l b_l]_z,\\
+ 0&=V+[U]_z+\lambda_i\bigl([a]_z+\textstyle\sum_{l\ne i}(b_l^D+[b_l]_z)\bigr).
+\end{aligned}
+\]
+The second equation gives $U+\sum b_l=0$. The first for $i>1$ gives $\bar b_i=0$. Center the third in $z$, writing $a^\circ=a-\bar a/m$. It yields $b_i=a^\circ$ for $i>1$ and $U=2a^\circ$ for $i=1$. Thus $a^\circ=0$ and $U=b_l=0$. The third equation now gives constant $a$, $b_l^D=-(m-1)a/r$ for $l>1$, and $V=2b_l^D$. Testing use of $z'\ne z$ after $P_i(z)$ gives $h+\lambda_i a=0$ for the combined blocks. Taking $i=1,2$ forces $h=a=0$. This proves full rank and hence the asserted two-group cancellation for each borrowed footprint.
+
+In each ordinary group give $D,P$ coefficient one and $G$ coefficient $\tau=2r\alpha/m$. This functional annihilates the ordinary kernel since each $S_l$ has column sum two. Give a borrowing group coefficient one. The product reading is fixed in each block and all coefficients are at least one. Summing the multiplicities $b$ gives the ordinary, borrowing and weighted ordinary totals
+\[
+ A'=(24,59,59),\quad B'=(29/3,21,21),\quad D'=(32,182/3,182/3).
+\]
+\[
+ M(v)=\prod_i v_i+\sum_i B'_i\prod_{j\ne i}v_j,\quad
+ \ell\le L=p\,M(D')/M(A')=\frac{45961612655}{3627425199596}.
+\]
+
+\topic{Sharing the symmetrization among thirty-six slices}
+Copy a single shortest main solution to every terminal footprint in both layers, restoring the appropriate multiplicities. The layer sizes $\binom{29}{14}^2$ and $\binom{29}{14}\binom{29}{13}$ are divisible by 36. Index each batch by $\mathbb Z_2\times\mathbb Z_6\times\mathbb Z_3$. Respectively interchange the two large groups, rotate their six later triples in step, and rotate every triple and the two large $C$ pools in step. Rotate the small four-name $C$ separately by the serial number modulo four. Each slice is only permuted, preserving length $K_*$. The large groups now have identical marginals, uniform within each pool and across their six later triples. Equal mass within each layer gives uniformity within $H,F$.
+
+\topic{Twenty-three main rows}
+Subtract the nonisolated solution and divide by $1-\ell$. Let $t_1,t$ be the borrowing rates of the small group and each large group. The board spanning triples in the small group chooses the first triple, the other triple or $e$ with probabilities $a,b,g$. In a large group let $h,s$ be its probabilities of the first triple and $e$. Write $c,r'$ for individual $C$ marginals in a large and the small group. These probabilities follow from name marginals. Local headcount deficit detects borrowing. The first triple count minus one plus borrowing detects an extra draw from that triple. In other triples just subtract one. An original event probability $x$ becomes a number in $[(x-L)/(1-L),x/(1-L)]$. The multiplicity formula above gives the following bounds.
+\[
+\begin{array}{c|rrrrrrrrr}
+ \times10^4&t_1&t&a&b&g&h&s&c&r'\\ \hline
+ \min&1800&1570&4280&3950&1500&1330&380&2446&1970\\
+ \max&1930&1710&4420&4090&1640&1467&510&2575&2110
+\end{array}
+\]
+
+Synchronize the six later triples in the two large groups, labeling their members $014,015,016,017,024,034$. Equal labels designate distinct people selected together. Put
+\[
+\begin{aligned}
+ w'&=(1-h-s)/6,&\nu&=(1+w')/3,&\rho&=(1+h-t)/3-c,\\
+ \beta&=h-\rho,&d&=(\beta+s)/2,&Y_2=Y_3&=(d+3w'-\nu)/2,\\
+ X_5&=\nu-c,&X_6&=2w'-Y_2-\nu+r'.
+\end{aligned}
+\]
+\[
+ X_7=\rho+4w'-\nu-X_5-X_6 .
+\]
+Choose the label sets below, with $j=5,6,7$ and $i=2,3$. The second line gives masses.
+\[
+\begin{array}{cccccccc}
+ 0&123&4567&14&0j&123j&0i&i4567\\ \hline
+ d&\rho&d&w'&X_j&w'-X_j&Y_i&w'-Y_i
+\end{array}
+\]
+The first three choices take one per triple. Each other choice doubles exactly one triple. Summing columns gives marginal $\nu$ for every label. Write $\sigma$ for the difference of the indicators of 0 and 5. Their joint mass is $X_5$, so each sign has mass $c$. Call a nonzero sign active. Masses can be subdivided as needed.
+
+\begin{enumerate}
+\item In the large groups the spanning board uses the doubled triple whenever present. Among the first three choices send inactive mass $\rho$ to the first triple and active masses $\beta,s$ to the first triple and $e$. On mass $\beta$ and on $2t-\beta$ of the inactive doubled mass, exactly one large group borrows, split equally. Neither borrows elsewhere.
+\item Designate two regular names and one special name in each large first triple. When active take one regular name according to the sign, filling any vacancy with the special name. On inactive mass $\rho$ take both regular names. Elsewhere when inactive take just the special name if needed. Each regular name has marginal $c+\rho$, as does the special name by total count. Use a common $\beta,s$ partition for both large groups. When active, choose one of the first two names of each $C$ by the same sign. Within the inactive mass $1-2c$ choose a common subset of mass $c$, possible since $3c\le1$. Both groups take their own third $C$ name there and their respective $e$ on the remaining inactive part. A spanning board taking $e$ is always active. Borrowing may differ, so keep separate indicators for the special names of the two first triples.
+\item On active mass $t_1$ with neither large group borrowing, the small group borrows and its spanning board takes the first triple. Its target double draws are $v_1=a-t_1,v_2=b$. Assign disjoint masses $z_i=(1+v_i)/3-c$ when inactive and disjoint $v_i-z_i$ when active without small-group borrowing. Use the spanning board for the double draw and send all still unassigned spanning boards to $e$. When active take one regular name by sign and add the special one for a pair. When inactive take the special name for a singleton and both regular names for a pair. Each marginal is $(1+v_i)/3$.
+\item In the small $C$ pool choose the first or second name according to the positive or negative difference between indicators 2 and 6. Their joint mass is $2w'-X_6-Y_2=\nu-r'$, giving each name mass $r'$. Allocate another $2r'$ at zero difference, first covering every case where the spanning board takes $e$. Divide it equally between the last two names. The remainder can safely use $e$.
+\end{enumerate}
+The capacity conditions are
+\[
+\begin{gathered}
+ 0\le\rho\le h,\quad 0\le X_j,Y_i\le w',\quad
+ 0\le2t-\beta\le1-2c-\rho,\quad 2c-\beta\ge t_1,\\
+ 3c\le1,\quad g\le2r',\quad4r'\le1,\quad 0\le z_i\le v_i,\\
+ z_1+z_2\le1-2c,\qquad \sum_i(v_i-z_i)\le2c-t_1 .
+\end{gathered}
+\]
+These affine inequalities are checked at all $2^9$ corners by \texttt{rank23.py}. A main row uses 28 indicators, namely 11 small-group names, $q$, four shared large-group $C,e$ indicators, four for the first triples and eight labels. The regular-name differences in the two small triples and the large first triple, the first two large $C$ indicators and the difference of labels 0 and 5 all give $\sigma$. This gives four independent homogeneous relations. The small $C$ difference adds one. Column rank is at most 23, so elimination leaves at most 23 rows.
+
+\topic{Twelve terminal rows}
+Let the residual mean count in $F$ be $6+u$. The original mean $14-210/44$ and $\ell\le L$ give $0<u<4$. Multiply row weights by 29. Use three copies of $u$, three of $4-u$, then $1,1,2,2,5,6$. Each row takes $k$ names in $F$ and omits $k+1$ in $H$. Partition $F$ into parts of sizes $10,10,9$, one for each of the first three rows. Designate three special $H$ names. Each of those rows omits a different pair of them and one of three disjoint parts of the ordinary $H$ names of sizes $9,9,8$. The next three rows take no $F$ and omit distinct special $H$ names.
+
+Label the last six rows $a,b,c,d,e,g$. Parentheses alternate between the indicated rows, continuing the same alternation across entries within each pool.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Names & Counts and rows\\
+\midrule
+Take in $F$ & $12:(a,b)e,\quad 12:g,\quad 5:abcd$\\
+Omit ordinary $H$ & $13:(a,b)g,\quad 9:(c,d)e,\quad 4:abe$\\
+Omit special $H$ & $3:(a,b)(c,d)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The six $F$ counts are $11,11,5,5,12,12$, each with one more omission in $H$. Every $F$ name is taken with scaled mass $6+u$ and every $H$ name omitted with mass $7+u$. All rows are isolated. Lay out the two distributions on the unit interval. Merging breakpoints gives at most $23+12-1=34$ subintervals. Pair the injections on each and restore the factor $1-\ell$.
+
+\subsection{Why twelve isolated rows cannot suffice}\label{fifty:tree}
+Draw each isolated row as an edge of a bipartite graph with weight measured as a fraction of the original total. On the left are five vertices, four $A$ for the small $C$ names and $B$ for absence. On the right are eight destinations of the spanning board of group two, a first triple $C$, six later triples $D$ and $E$ for its $e$. Give edges three sets of marks, disjoint within each set.
+\begin{itemize}
+\item $q_1,q_2,q_2$ indicate which group borrows. The two large groups have the same bounds but may differ in mass.
+\item $N,C_2,C_2,C_2$ indicate absence or one of the three $C$ names in group two. Mark $N$ cannot touch $E$.
+\item $e_1,d_1,d_2$ specify the small spanning board's choice of $e$, the first or the other triple. Mark $e_1$ cannot touch $B$.
+\end{itemize}
+
+\topic{Bounding each marginal by the kernel equations}
+The opening fixes all these event totals. Subtract the nonisolated contribution from the original probability without dividing by $1-\ell$. Intervals below are in units of $10^{-10}$ and apply separately to each vertex or mark of the indicated class.
+\[
+\begin{array}{c|rr@{\qquad}c|rr}
+ &\min&\max&&\min&\max\\\hline
+ A&2059908168&2063169693&B&1644783792&1667462610\\
+ C&1432122426&1436569421&D&1326650185&1330529459\\
+ E&491577305&500149232&q_1&1885517202&1889503403\\
+ q_2&1661187797&1670129415&e_1&1594450958&1602331295\\
+ d_1&4307527340&4321793266&d_2&3982438167&3996016817\\
+ C_2&2512665363&2519829974&N&2345604755&2360405478
+\end{array}
+\]
+Here is a way to reproduce the intervals. Use the product of the local $b$ values divided by $M(A')$. Start the ordinary part at $f=-1$. For a fixed borrowed footprint only the other two groups vary. Each $P$ coordinate annihilates the ordinary kernel, so it can be fixed individually. A pair of $P$ coordinates retains its original weight.
+
+If only one group is in $G,D$, its difference is in the ordinary kernel. Let $t'$ be the average of $h$ over triple indices after dividing out the fixed multiplicity. The total for each $G(z)$ is scaled by $1+t'$ and that for each $D_l$ by $1-\alpha t'$, so $-1\le t'\le1/\alpha$. Each event concerns either the fixed part or one group. For an event on the fixed part the slope is proportional to the same total-mass slope in each contributing block. For an event on the variable group the same local event is read throughout. Thus slopes for one variable group have a common sign and their sum can be bounded at the endpoints.
+
+If both groups are in $G,D$, use coefficients $\tau,1$ there and zero on $P$. Their product reading has a fixed value $R$. When the event reads neither group, the block mass lies between $R/(\tau_j\tau_k)$ and $R$. When it reads group $j$, first contract with the weighted reading on $k$. The resulting difference is in the kernel for $j$. By the previous paragraph each $G(z)$ or $D_l$ has at most $1+1/\alpha_j$ or $1+\alpha_j$ times its original contracted mass. These also bound the unweighted amounts since the contracting coefficients are at least one. Use zero for the lower bound.
+
+Multiply these bounds by $p$. A single nonisolated slice has mass at most
+\[
+ \frac{M(D')}{M(A')}\frac{15}{\binom{29}{14}\binom{44}{14}}
+ <\frac{30}{\binom{29}{14}^2}.
+\]
+Hence changing three slices from the baseline alters any marginal by less than $10^{-10}$. Round outward and relax by one more unit on each end to obtain the table.
+
+\topic{Excluding all the trees}
+In each connected component the two vertex sums are equal. Take between zero and $4,1,1,6,1$ members of $A,B,C,D,E$, respectively. Discard the empty and full sets. The two intervals are disjoint in all 278 remaining cases. The graph is connected. Each left vertex outweighs every right vertex, so its degree is at least two. Twelve rows would give a tree on thirteen vertices. The following are the exclusion rules in \texttt{trees.py}.
+\begin{enumerate}
+\item Give each right vertex a nonempty five-bit neighborhood mask, with total degree twelve. The six $D$ degrees have total excess over one at most four. Sort by degree and mask. Under permutations of the four $A$ vertices minimize successively the $C$ mask, the $E$ mask and the numerically sorted list of $D$ masks. Keep graphs satisfying the left degree test and reducible to no edges by leaf removal. This retains a representative of every candidate class.
+\item Sign left weights positively and right weights negatively. Cutting an edge, the signed sum on the side containing its left endpoint gives its weight. Every edge subset has an integer coefficient vector on signed vertices. Subtracting zero, the minimum, median or maximum from every coefficient preserves the sum. Intersect the four interval bounds. Discard the tree if any edge has nonpositive upper bound.
+\item Enumerate candidate edge subsets for each mark, requiring intersection with its target interval and respecting forbidden incidences. For each pair use the sum and difference of coefficient vectors to bound the sum and difference of masses. Both must intersect the corresponding interval operations on the two targets. Choose disjoint subsets within a group, sorting interchangeable marks by mask, and check every pair across groups. These are necessary conditions. Dropping coverage requirements cannot discard a feasible tree.
+\end{enumerate}
+There are $6\,919$ trees. Single-edge bounds remove $6\,532$. Missing candidates for $N,e_1,q_1$ remove $87,14,10$, respectively. The borrowing triple and the second group's four marks remove another $240,18$ in the within-group tests. All remaining 18 fail the cross-group tests. This proves the lower bound of 13 isolated rows, completing Lemma~\ref{fifty:bill} and Theorem~\ref{fifty:day}.\hfill$\square$
+
+\topic{What can be replayed}
+From the source root run \texttt{python -B -X utf8 Checks/III/replay.py} with Python 3.10 or later, standard library only. Besides the intervals, trees and box corners above, \texttt{opening.py} checks the mass bound $L$ and twelve terminal rows. The program \texttt{strategy.py} checks three openings, 45 second moves, $121^2$ two-day requests and $45\cdot121$ final injections. The reduction from real solutions to these finite tests uses the proof above. The programs do not enumerate all supports on fifty boards.

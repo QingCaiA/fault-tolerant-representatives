@@ -1,0 +1,1262 @@
+{
+ "fixtures": {
+  "fiveX": {
+   "result": "YES h=3 p=1",
+   "graphs": [
+    [
+     [
+      0,
+      1,
+      3
+     ],
+     4,
+     4,
+     1,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      8,
+      4,
+      2
+     ],
+     [
+      5,
+      1,
+      1
+     ],
+     [
+      5,
+      4,
+      2
+     ]
+    ],
+    "attempts": 5,
+    "retained": 5,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 5,
+    "menu": 5
+   },
+   "runtime": {
+    "injections": 5,
+    "steps": 12,
+    "base_histories": 24
+   }
+  },
+  "fiveY": {
+   "result": "NO verified",
+   "graphs": [
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     4,
+     2,
+     null,
+     2
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      8,
+      4,
+      2
+     ],
+     [
+      5,
+      1,
+      1
+     ],
+     [
+      5,
+      4,
+      2
+     ]
+    ],
+    "attempts": 5,
+    "retained": 5,
+    "static_vectors": 4,
+    "common_vectors": 1,
+    "base_menu": 5,
+    "menu": 5
+   }
+  },
+  "fiveMinus": {
+   "result": "NO verified",
+   "graphs": [],
+   "stats": {
+    "widths": [
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      8,
+      4,
+      2
+     ],
+     [
+      5,
+      1,
+      1
+     ],
+     [
+      5,
+      4,
+      2
+     ]
+    ],
+    "attempts": 0,
+    "retained": 0,
+    "static_vectors": 4,
+    "common_vectors": 0,
+    "base_menu": 5,
+    "menu": 5
+   }
+  },
+  "fiveYK2": {
+   "result": "YES h=3 p=1",
+   "graphs": [
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     4,
+     4,
+     1,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      8,
+      4,
+      2
+     ],
+     [
+      5,
+      1,
+      1
+     ],
+     [
+      5,
+      4,
+      2
+     ]
+    ],
+    "attempts": 5,
+    "retained": 5,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 5,
+    "menu": 5
+   },
+   "runtime": {
+    "injections": 5,
+    "steps": 12,
+    "base_histories": 24
+   }
+  },
+  "fiveYread1": {
+   "result": "YES h=3 p=1",
+   "graphs": [
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     4,
+     4,
+     1,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      8,
+      4,
+      2
+     ],
+     [
+      5,
+      1,
+      1
+     ],
+     [
+      5,
+      4,
+      2
+     ]
+    ],
+    "attempts": 5,
+    "retained": 5,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 5,
+    "menu": 5
+   },
+   "runtime": {
+    "injections": 5,
+    "steps": 12,
+    "base_histories": 24
+   }
+  },
+  "fiveYMinus": {
+   "result": "NO verified",
+   "graphs": [],
+   "stats": {
+    "widths": [
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      8,
+      4,
+      2
+     ],
+     [
+      5,
+      1,
+      1
+     ],
+     [
+      5,
+      4,
+      2
+     ]
+    ],
+    "attempts": 0,
+    "retained": 0,
+    "static_vectors": 4,
+    "common_vectors": 0,
+    "base_menu": 5,
+    "menu": 5
+   }
+  },
+  "pinGood": {
+   "result": "YES h=3 p=1",
+   "graphs": [
+    [
+     [
+      1,
+      2,
+      3
+     ],
+     4,
+     4,
+     1,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      3,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ]
+    ],
+    "attempts": 7,
+    "retained": 7,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 4,
+    "menu": 4
+   },
+   "runtime": {
+    "injections": 4,
+    "steps": 12,
+    "base_histories": 20
+   }
+  },
+  "pinBad": {
+   "result": "NO verified",
+   "graphs": [],
+   "stats": {
+    "widths": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      3,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ]
+    ],
+    "attempts": 6,
+    "retained": 5,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 4,
+    "menu": 4
+   }
+  },
+  "nine": {
+   "result": "YES h=8 p=2",
+   "graphs": [
+    [
+     [
+      0,
+      2,
+      5,
+      7,
+      1,
+      6,
+      3,
+      8
+     ],
+     231,
+     296,
+     2,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      6,
+      3,
+      2
+     ],
+     [
+      9,
+      1,
+      1
+     ],
+     [
+      9,
+      3,
+      2
+     ]
+    ],
+    "attempts": 5,
+    "retained": 5,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 9,
+    "menu": 9
+   },
+   "runtime": {
+    "injections": 18,
+    "steps": 200,
+    "base_histories": 250
+   }
+  },
+  "nineBoth": {
+   "result": "YES h=8 p=2",
+   "graphs": [
+    [
+     [
+      0,
+      2,
+      5,
+      7,
+      1,
+      6,
+      3,
+      8
+     ],
+     231,
+     296,
+     2,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      6,
+      3,
+      2
+     ],
+     [
+      9,
+      1,
+      1
+     ],
+     [
+      9,
+      3,
+      2
+     ]
+    ],
+    "attempts": 5,
+    "retained": 5,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 9,
+    "menu": 9
+   },
+   "runtime": {
+    "injections": 18,
+    "steps": 200,
+    "base_histories": 250
+   }
+  },
+  "large": {
+   "result": "YES h=8 p=1208925819614629174706178",
+   "graphs": [
+    [
+     [
+      0,
+      2,
+      5,
+      7,
+      1,
+      6,
+      3,
+      8
+     ],
+     231,
+     296,
+     2,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      6,
+      3,
+      2
+     ],
+     [
+      9,
+      1,
+      1
+     ],
+     [
+      9,
+      3,
+      2
+     ]
+    ],
+    "attempts": 5,
+    "retained": 5,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 9,
+    "menu": 166020696663385964544
+   },
+   "runtime": {
+    "injections": 108,
+    "steps": 400,
+    "base_histories": 250
+   }
+  },
+  "largeOdd": {
+   "result": "NO verified",
+   "graphs": [
+    [
+     [
+      0,
+      2,
+      5,
+      7,
+      1,
+      6,
+      3,
+      8
+     ],
+     231,
+     296,
+     2,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      6,
+      3,
+      2
+     ],
+     [
+      9,
+      1,
+      1
+     ],
+     [
+      9,
+      3,
+      2
+     ]
+    ],
+    "attempts": 5,
+    "retained": 5,
+    "static_vectors": 2,
+    "common_vectors": 1,
+    "base_menu": 9,
+    "menu": 166020696663385964544
+   }
+  },
+  "largeMinus": {
+   "result": "NO verified",
+   "graphs": [],
+   "stats": {
+    "widths": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      6,
+      3,
+      2
+     ],
+     [
+      9,
+      1,
+      1
+     ],
+     [
+      9,
+      3,
+      2
+     ]
+    ],
+    "attempts": 0,
+    "retained": 0,
+    "static_vectors": 2,
+    "common_vectors": 0,
+    "base_menu": 9,
+    "menu": 166020696663385964544
+   }
+  },
+  "filter": {
+   "result": "YES h=3 p=1",
+   "graphs": [
+    [
+     [
+      0,
+      1,
+      3
+     ],
+     4,
+     4,
+     1,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      4,
+      4,
+      1
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      8,
+      4,
+      2
+     ],
+     [
+      6,
+      1,
+      1
+     ],
+     [
+      6,
+      4,
+      2
+     ]
+    ],
+    "attempts": 5,
+    "retained": 5,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 5,
+    "menu": 5
+   },
+   "runtime": {
+    "injections": 5,
+    "steps": 12,
+    "base_histories": 24
+   }
+  },
+  "ties": {
+   "result": "YES h=1 p=1",
+   "graphs": [
+    [
+     [
+      1
+     ],
+     1,
+     1,
+     1,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "attempts": 3,
+    "retained": 2,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 3,
+    "menu": 3
+   },
+   "runtime": {
+    "injections": 3,
+    "steps": 1,
+    "base_histories": 4
+   }
+  },
+  "split3": {
+   "result": "NO verified",
+   "graphs": [
+    [
+     [
+      0,
+      1,
+      3
+     ],
+     4,
+     2,
+     null,
+     2
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      4,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ]
+    ],
+    "attempts": 9,
+    "retained": 9,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 4,
+    "menu": 4
+   }
+  },
+  "split4": {
+   "result": "YES h=4 p=1",
+   "graphs": [
+    [
+     [
+      0,
+      1,
+      3
+     ],
+     4,
+     2,
+     null,
+     2
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     4,
+     4,
+     1,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ],
+     [
+      4,
+      1,
+      1
+     ],
+     [
+      3,
+      3,
+      1
+     ]
+    ],
+    "attempts": 26,
+    "retained": 26,
+    "static_vectors": 2,
+    "common_vectors": 2,
+    "base_menu": 4,
+    "menu": 4
+   },
+   "runtime": {
+    "injections": 4,
+    "steps": 12,
+    "base_histories": 20
+   }
+  },
+  "price1": {
+   "result": "NO verified",
+   "graphs": [],
+   "stats": {
+    "widths": [
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      6,
+      1,
+      1
+     ],
+     [
+      3,
+      1,
+      1
+     ]
+    ],
+    "attempts": 21,
+    "retained": 15,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 6,
+    "menu": 6
+   }
+  },
+  "price2": {
+   "result": "YES h=3 p=1",
+   "graphs": [
+    [
+     [
+      0,
+      4,
+      2
+     ],
+     4,
+     4,
+     1,
+     null
+    ]
+   ],
+   "stats": {
+    "widths": [
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      6,
+      1,
+      1
+     ],
+     [
+      3,
+      1,
+      1
+     ]
+    ],
+    "attempts": 33,
+    "retained": 33,
+    "static_vectors": 1,
+    "common_vectors": 1,
+    "base_menu": 6,
+    "menu": 6
+   },
+   "runtime": {
+    "injections": 6,
+    "steps": 12,
+    "base_histories": 28
+   }
+  }
+ },
+ "tiny": [
+  [
+   0,
+   "L",
+   "R",
+   [
+    2,
+    2,
+    1,
+    0,
+    1
+   ],
+   0,
+   {
+    "0": 196,
+    "3": 60
+   },
+   3
+  ],
+  [
+   0,
+   "L",
+   "R",
+   [
+    2,
+    1,
+    2,
+    0,
+    1
+   ],
+   1,
+   {
+    "0": 196,
+    "3": 60
+   },
+   3
+  ],
+  [
+   0,
+   "L",
+   "L",
+   [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   2,
+   {
+    "0": 196,
+    "3": 60
+   },
+   66
+  ],
+  [
+   0,
+   "LR",
+   "R",
+   [
+    2,
+    2,
+    1,
+    0,
+    0
+   ],
+   3,
+   {
+    "0": 196,
+    "3": 60
+   },
+   12
+  ],
+  [
+   0,
+   "",
+   "",
+   [
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   0,
+   {
+    "0": 196,
+    "3": 60
+   },
+   66
+  ],
+  [
+   0,
+   "R",
+   "LR",
+   [
+    2,
+    1,
+    2,
+    0,
+    1
+   ],
+   1,
+   {
+    "0": 196,
+    "3": 60
+   },
+   12
+  ],
+  [
+   1,
+   "L",
+   "R",
+   [
+    2,
+    2,
+    1,
+    0,
+    1
+   ],
+   0,
+   {
+    "0": 81,
+    "1": 15,
+    "2": 100,
+    "3": 60
+   },
+   0
+  ],
+  [
+   1,
+   "L",
+   "R",
+   [
+    2,
+    1,
+    2,
+    0,
+    1
+   ],
+   1,
+   {
+    "0": 81,
+    "1": 15,
+    "2": 100,
+    "3": 60
+   },
+   0
+  ],
+  [
+   1,
+   "L",
+   "L",
+   [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   2,
+   {
+    "0": 81,
+    "1": 15,
+    "2": 100,
+    "3": 60
+   },
+   0
+  ],
+  [
+   1,
+   "LR",
+   "R",
+   [
+    2,
+    2,
+    1,
+    0,
+    0
+   ],
+   3,
+   {
+    "0": 81,
+    "1": 15,
+    "2": 100,
+    "3": 60
+   },
+   0
+  ],
+  [
+   1,
+   "",
+   "",
+   [
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   0,
+   {
+    "0": 102,
+    "1": 10,
+    "2": 84,
+    "3": 60
+   },
+   0
+  ],
+  [
+   1,
+   "R",
+   "LR",
+   [
+    2,
+    1,
+    2,
+    0,
+    1
+   ],
+   1,
+   {
+    "0": 81,
+    "1": 15,
+    "2": 100,
+    "3": 60
+   },
+   0
+  ]
+ ],
+ "rejections": 17,
+ "addresses": [
+  [
+   5,
+   3,
+   8
+  ],
+  [
+   9,
+   3,
+   8
+  ],
+  [
+   5,
+   4,
+   16
+  ],
+  [
+   9,
+   4,
+   16
+  ],
+  [
+   5,
+   8,
+   256
+  ],
+  [
+   9,
+   8,
+   256
+  ],
+  [
+   5,
+   64,
+   5
+  ],
+  [
+   9,
+   64,
+   5
+  ],
+  [
+   5,
+   1024,
+   5
+  ],
+  [
+   9,
+   1024,
+   5
+  ]
+ ],
+ "systems": 1024
+}

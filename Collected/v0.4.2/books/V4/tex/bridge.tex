@@ -1,0 +1,71 @@
+\subsection{Two budgets on one table}\label{sub:bridge}
+Apply the requests of Section~\ref{sec:tables} to the eight-bit
+example of Section~\ref{sec:indexing}. A dispatcher first selects a
+representative table. A request then selects one row for a reader.
+The reader knows the public menu, selected table and encoding rule,
+but receives just the eight original bits of that row and its index.
+It does not see the request or receive the row number for free.
+Each query may probe two original bits and must still return the
+entire edge of the same extension. Count index states per delivered
+row, accounting for storage of the common table separately.
+\topic{What the requests force us to keep}
+Take $h=p=r=d=1$ with labels $L_0,L_1$ and resources $R_0,R_1$.
+Here $d$ is the ban budget. The doubling table still uses interval
+threshold zero. For a set $M$ of marks counted from the right put
+\[
+ i=[M\cap\{2,3\}\ne\varnothing],\qquad
+ j=[M\cap\{3,4\}\ne\varnothing].
+\]
+A row misses $L_i$ and occupies $R_j$. All rows are extendible
+bookings. External tests inspect these two additional attributes of a
+booking. The menu consists of exactly the following rows.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Row & Word & $M$ & Missed & Used\\
+\midrule
+$u_0$ & $00000000$ & $\varnothing$ & $L_0$ & $R_0$\\
+$u_2$ & $00000010$ & $\{2\}$ & $L_1$ & $R_0$\\
+$u_4$ & $00001000$ & $\{4\}$ & $L_0$ & $R_1$\\
+$u_{24}$ & $00001010$ & $\{2,4\}$ & $L_1$ & $R_1$\\
+$u_3$ & $00000100$ & $\{3\}$ & $L_1$ & $R_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are three possible demands and three possible bans, including
+the empty choices. Demanding $L_{1-i}$ and forbidding $R_{1-j}$
+isolates type $(i,j)$. One row per type is necessary, attaining the
+product bound of Theorem~\ref{th:extract}. The first three rows must
+stay. The last two agree on all nine requests. The two minimum tables
+end in $u_{24}$ and $u_3$, respectively.
+\topic{Now issue the same right query}
+The query $Y(\epsilon)$ must recover the entire selected word.
+For the table ending in $u_{24}$, positions 2 and 4 distinguish all
+four rows, so one state suffices. The other table contains the zero
+word and three singletons. On the all-zero branch two probes inspect
+at most two of the three positions. The unprobed singleton remains
+indistinguishable from the zero word. Two states suffice by giving
+$u_3$ its own state and probing positions 2 and 4 for the remaining
+three rows. Section~\ref{sec:access} turns identification into an answer
+for any column.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Fourth row & Rows & States with two probes & Extra bits\\
+\midrule
+$u_{24}$ & 4 & 1 & 0\\
+$u_3$ & 4 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+We used the decision-tree equivalence preceding Theorem~\ref{index:all}.
+Its formula assumes the entire family of successful words and need
+not apply to a subtable. A free row number, or knowledge of the
+isolating request that selected the row, identifies the row directly
+in the chosen table.
+
+A budget of four rows, two probes and zero advice bits forces the
+choice of $u_{24}$. Theorem~4.2 of Volume II also requires a single
+table to meet simultaneous budgets. There we count the slots and slot
+pairs used by workers. Here we count the bits the reader needs in
+addition to the delivered word.

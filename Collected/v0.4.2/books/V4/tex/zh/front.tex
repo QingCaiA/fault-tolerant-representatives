@@ -1,0 +1,74 @@
+\pagenumbering{roman}
+\thispagestyle{empty}
+\pdfbookmark[0]{书名页}{titlepage}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\noindent{\color{pine}\sffamily\bfseries 第四卷\hfill 无限延拓}\par
+\vspace{2mm}\noindent{\color{pine}\rule{\linewidth}{1.25pt}}\par
+\vspace{9mm}
+{\color{ink}\sffamily\bfseries\fontsize{33}{36}\selectfont 资源分配与匹配\par}
+\vspace{4mm}
+{\color{ink}\sffamily\large 无限系统、有效恢复与计算复杂度\par}
+\vspace{4mm}
+{\color{pine}\sffamily Resource Allocation and Matching IV}\par
+\vspace{6mm}
+{\sffamily\large\color{ink}QingCaiA\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,v/.style={circle,minimum size=7mm,inner sep=.1mm,fill=white,draw=pine,text=ink,line width=1pt}]
+\path[fill=mist] (-4,-3) rectangle (121,39);
+\foreach \i in {1,...,16}{\draw[ink!38] (123-7.6*\i,5)--(123-7.6*\i,8);}
+\foreach \a/\b/\h in {2/4/8,4/8/17,8/16/27}{
+\draw[pine,line width=1.1pt] (123-7.6*\a,8) .. controls +(0,\h) and +(0,\h) .. (123-7.6*\b,8);}
+\foreach \k in {2,4,8,16}{\fill[pine] (123-7.6*\k,8) circle (1.45mm);
+\node[ink,font=\sffamily\small] at (123-7.6*\k,2) {\k};}
+\end{tikzpicture}
+\end{center}
+\begingroup\small\renewcommand{\arraystretch}{1.12}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\smallcap{从右数的标记} & \smallcap{词长} & \smallcap{指定词}\\
+\midrule
+$2$ & 2 & \texttt{\textcolor{rust}{1}0}\\
+$2,4$ & 4 & \texttt{\textcolor{rust}{1}0\textcolor{rust}{1}0}\\
+$2,4,8$ & 8 & \texttt{\textcolor{rust}{1}000\textcolor{rust}{1}0\textcolor{rust}{1}0}\\
+$2,4,8,16$ & 16 & \texttt{\textcolor{rust}{1}0000000\textcolor{rust}{1}000\textcolor{rust}{1}0\textcolor{rust}{1}0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\footnotesize\color{ink}第 3 节的二倍运算。相邻的标记位置从右向左依次翻倍。\end{center}
+\endgroup
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par
+\vspace{1.5mm}\noindent{\color{pine}\sffamily\small 四卷修订本 0.4.2\hfill 2027 年 1 月}\par
+\endgroup
+\clearpage
+\thispagestyle{empty}\pdfbookmark[0]{本卷提要}{synopsis}
+\begingroup\raggedright
+\noindent{\sffamily\bfseries\large\color{ink}本卷提要}\par
+\medskip
+一条不能撤回的预排，可能迫使我们安排任意多条补边。我们先证明什么条件能把无限延拓化成有界的安全表，再研究没有统一行数界时怎样判空。对一类每步删去首字的系统，在显式同步输入下，至多一对借用区间相交时判空为 Ackermann 完全。若允许两次相交共用一段，深度二的情形就可能不可判。最后回到封面上的二进制词。给定成功见证后，我们从三列直接读取同一份满匹配，并求出限制回读原词次数时所需的最少索引状态。
+
+两项复杂度结论的输入不同。定理 7.4 允许同步背景变化，定理 8.1 另造一张固定运算表，只改变过滤器。后一构造即使至多有一个候选能延拓，仍无法统一判定这样的候选是否存在。
+
+第 11.3 节从安全表构造三列读取器。四卷终章 E 研究同一张表上的核账、共同延拓及长期执行。
+\vfill
+\noindent{\color{pine}\rule{18mm}{1pt}}\par
+\small
+\topic{全套卷目}
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}I}\parbox[t]{.90\linewidth}{{代表族、联合可行性与最优压缩}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}II}\parbox[t]{.90\linewidth}{{联合可行性、容量结构与最优组合}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}III}\parbox[t]{.90\linewidth}{{统计代表、在线策略与动态系统}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}IV}\parbox[t]{.90\linewidth}{\textbf{无限系统、有效恢复与计算复杂度}}\par
+\medskip
+\topic{版本与引文}
+本套均为 0.4.2 版。跨卷按卷次、节号和命题号引用，如“卷三，定理 5.1”。各卷正文从第 1 页起算。中英文的分页分别编排。各卷书目保留早期版本的出处，引用本版结论以本版正文为准。
+
+\medskip
+{\footnotesize\color{ink}人工智能系统参与研究、编写、翻译和核验。复算与形式化的范围以各卷说明为准。本修订本未经人类同行评审，未认定全球优先权。\par}
+\endgroup
+\clearpage
+\BookContents
+\input{routes}

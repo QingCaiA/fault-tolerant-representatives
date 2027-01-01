@@ -1,0 +1,53 @@
+\clearpage\phantomsection\addcontentsline{toc}{section}{全卷模型与符号对照}
+\markboth{全卷模型与符号对照}{全卷模型与符号对照}
+\section*{全卷模型与符号对照}
+先记住两个时刻。收到请求以前，我们存下一组完整答案 $T$。收到请求以后，我们可以挑出其中一个仍然可用的答案。进入每个新模型时，先问两个问题。哪些答案原本就可以存？为了存下它们，还要在各处付出多少代价？
+
+\topic{贯穿全卷的约定}
+记 $W$ 为全部原始行，$W_u$ 为能通过测试 $u$ 的那些行。代表表须满足
+\[
+ T\subseteq W,\qquad W_u\ne\varnothing\ \Longrightarrow\ T\cap W_u\ne\varnothing
+ \qquad\text{对每个允许的 }u .
+\]
+对投影 $\pi_S T$ 计数时，同一个局部选择无论在总表中用了多少次，都只算一次。原菜单就无法回答的列，无须作答。代表表也不可能凭空增加答案。
+
+\par\noindent\begingroup\small\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{.16\linewidth}p{.32\linewidth}p{.43\linewidth}@{}}
+\toprule
+位置 & 一条完整行 & 要检验的限制\\
+\midrule
+第一部分\newline 第 1 至 4 节 & 先给出三份用量的类别计数，再要求有三条实际的人岗匹配边 & 压力合计至多二。图模型中只有 $A$ 的边可以带名。第 4 节还要给投影计费。\\
+第二部分\newline 第 5、6 节 & 每个基块作一个选择，每个配对组选一条真边 & 各块争用槽位。先修复一项需求，再问要为所有测试预留多少种原始选择。\\
+第二部分\newline 第 7、8 节 & 一份双人匹配，加上每颗星的一条边 & 每个指定的和值都要检验。不再沿用第一部分的压力上限。各子树要共用存下的记录。\\
+第三部分\newline 第 9、10 节 & 满足固定需求的一份联合选择，重点研究完美匹配 & 每次至多一个名字失效。锁定要求同一个局部身份贯穿各行。第 10 节改为每人至多两种选择。\\
+第四部分\newline 第 11、12 节 & 四人或三人的完整匹配 & 压力二。先增一名工人，再回到三人并改变一个外类的资格条件。\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\band{压力至多二、每名工人最多存两种选择、总表只存两份完整方案，是三种不同的限制。三者依次限制请求、投影和整表。}
+
+\clearpage
+\phantomsection\pdfbookmark[1]{新旧记号对照}{vii-notation}
+\section*{从旧版字母查本版记号}
+左栏按 0.4.1 的写法排列。粗体为节号，正文和公式均用右栏的新记号。
+\par\noindent\begingroup\small\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{.09\linewidth}p{.855\linewidth}@{}}
+\toprule
+旧 & 本版记号与含义\\
+\midrule
+$n$ & \textbf{1--4、11--12} $n$ 计岗位类。\textbf{7--8} $\nu$ 计和值，范围为 $0,\ldots,\nu-1$。\\
+$d$ & \textbf{2} $\Delta$ 缺额总和。\textbf{3、11} $\sigma$ 可达类数。\textbf{5} $\gamma$ 配对组数。\textbf{8} $\ell$ 闲置槽数。\\
+$r$ & \textbf{1--4} $r$ 需求向量。\textbf{6} $\kappa$ 二元空间维数。\textbf{7--8} $\rho$ 普通槽数，不含备用槽。\\
+$D$ & \textbf{2} $D$ 双重上限测试。\textbf{4、12} $D_0$ 第零类槽集。\textbf{5} $\Omega$ 配对公共域。\textbf{7} $D_v(p)$ 可达局部和集。\textbf{10} $\vec G$ 有向图。\\
+$H$ & \textbf{4、12} $H_0$ 可再安排一人的锚槽集。\textbf{6} $\tau(R)$ 是请求族 $R$ 的最短表长。\textbf{9} $H$ 是工人。\\
+$S$ & \textbf{1、4} $S$ 被投影的工人集。\textbf{5} $S_{\rm slot}$ 占用的槽集。\textbf{6} $Q_*$ 是成功请求的子族。\\
+$F$ & \textbf{1--4} $F$ 失效名集。$F_k$ 与 $J^{\rm mat}_k$ 分别是自由菜单和匹配菜单的极值。\textbf{6} $A(x)$ 是实现所用的名字集。\\
+$b$ & \textbf{4、7--8} $b_v$ 限制投影数。\textbf{5} $\xi_v$ 是槽位的比特。\textbf{6} 均衡构造取 $b=2^\kappa$。\\
+
+\bottomrule
+\end{tabular}
+\endgroup
+
+\topic{换个角度看同一件事}
+在第 4 节的 22 行表中，调度员要存下完整安排和局部槽号。在第 8 节的 36 行表中，调度员要留够拼出各个局部和的方法。两种情况下，多给某个节点一些存储空间，根表的长度都可能不变。改变的是同一张表能否同时满足所有局部限制。

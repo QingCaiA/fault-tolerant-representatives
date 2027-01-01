@@ -1,0 +1,63 @@
+\clearpage
+\markboth{Epilogue to Volumes I--IV}{Epilogue to Volumes I--IV}
+\renewcommand{\thesection}{E}
+\renewcommand{\theHsection}{epilogue}
+\renewcommand{\theHsubsection}{epilogue.\arabic{subsection}}
+\providecommand{\theHtheorem}{}
+\renewcommand{\theHtheorem}{epilogue.\arabic{theorem}}
+\section[Epilogue. How long can one table serve?]{How long can one table serve, and how many rows must it store?}\label{cap:main}
+The two clinics at the start of Volume I kept prices and vote counts on one sheet. When the question turned to delivery on the second day, we set both requirements aside. Let us restore them and make one more promise. Every order kept today must have a place in a single complete arrangement.
+
+\subsection{Why does a discarded order matter on day three?}\label{cap:five}\ramhere{E.1}
+Send one worker each day. Yesterday's worker rests today, and one person may call in sick this morning. Three workers should suffice. How does the morning dispatcher know who went out yesterday?
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Order&Worker&Cost&Left record&Right record&Addresses\\
+\midrule
+$A$&$a$&1&$u$&0&$0,1$\\
+$B$&$b$&1&$v$&0&$0,2$\\
+$C$&$c$&1&$w$&1&$0,3$\\
+$A'$&$a$&4&$x$&0&$4,5$\\
+$B'$&$b$&4&$w$&0&$6,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Room for three orders}
+Each original order carries one vote. We may redistribute the votes once, giving each retained order positive weight. For every original order yesterday and every absence today, preserve the total eligible weight and the lowest original price, with an actual order at that price. Include the opening day. Five predecessors and a fresh start, each with four possible notices including no absence, give twenty-four tests.
+
+At the opening we count five votes, or three if $a$ is absent. Two votes belong to $a$. The three totals are thus $2,2,1$, with room for one order each. If $b$ worked yesterday and $c$ is absent, we must still be able to send $a$ at cost one. This forces $A$. The same reasoning forces $B$. The only table is $A,B,C$ with weights $2,2,1$. Every test excludes whole classes, so all twenty-four pass.
+
+\topic{Two readers of the same message}
+Each station sees its own record and sends one bit. The morning dispatcher sees only these bits and today's notice. An archivist may submit any original order, even a discarded one, to the same encoders. Given their two bits and one yes-or-no probe asking whether a particular worker was sent, the archivist must identify the order. There is no extra memory.
+
+Let the left station send 0 on $u,w$ and 1 on $v,x$. The right station copies its record. The classes of messages are
+\[
+00:\{A,B'\},\qquad 01:\{C\},\qquad 10:\{B,A'\}.
+\]
+For either pair the archivist asks whether $a$ worked. Only $A,B,C$ can occur in service, so the dispatcher knows yesterday's worker exactly. Avoiding that worker and today's absentee works indefinitely.
+
+\topic{Change one entry outside the cabinet}
+Change the left record of $B'$ from $w$ to $x$. Even if the encoders can change nightly, $A,A'$ have the same worker and right record. No probe of the worker can separate them. The left encoder must distinguish $u$ from $x$, and likewise $v$ from $x$. One bit forces $u,v$ to agree. Thus $A,B$ always send the same message.
+
+On day one use only $A,C$. Encode $u,v$ by 0 and $w,x$ by 1 on the left and copy on the right. The archive still works and the two actual choices are distinguishable, guaranteeing day two. Yet any strategy must have at least two possible first workers. After either choice one can force either remaining worker by excluding the other. Across the resulting histories all three workers can occur on day two.
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={font=\small}]
+\node at (12,22){Day two};\node at (52,22){Day three sees};\node at (96,22){Required};
+\foreach \y/\a/\b in {15/A/B,2/B/A}{
+\node[draw=pine,minimum width=15mm,minimum height=7mm] at (12,\y) {$\a$};
+\node[draw=rust,minimum width=15mm,minimum height=7mm] at (96,\y) {$\b$};
+\draw[->,pine] (20,\y)--(39,8.5);
+\draw[->,rust] (65,8.5)--(88,\y);}
+\node[fill=mist,minimum width=25mm,minimum height=10mm] at (52,8.5) {$00,\ \{c\}$};
+\end{tikzpicture}
+\end{center}
+The diagram uses the displayed code. Under any admissible code the observation in the middle is still the same on both histories. Excluding $c$ on day three forces incompatible answers. The guarantee is exactly two days. One extra bit flagging $B$, or a morning probe asking whether $a$ worked, restores indefinite service.
+
+\topic{A failure that memory cannot repair}
+Restore the original record of $B'$. Before service, reserve one common address for every retained order, including any that will never be used. Originally 0 works. Change only the addresses of $C$ to $\{1,2\}$. The pairs $AB,AC,BC$ now have addresses $0,1,2$ respectively. Every pair still has exactly one choice. The triple has none. Section~\ref{cap:address} realizes this requirement by extension to a single infinite matching.
+\input{cap-model}
+\input{cap-bounds}
+\input{cap-square}
+\input{cap-address}
+\input{cap-close}

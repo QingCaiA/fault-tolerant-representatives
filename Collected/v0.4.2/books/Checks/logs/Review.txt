@@ -1,0 +1,160 @@
+=== independent ===
+{
+  "five": {
+    "uvwxx/K1f0": {
+      "maps_mod_station_complement": 2,
+      "edges": 2,
+      "horizon": 2
+    },
+    "uvwxx/K2f0": {
+      "maps_mod_station_complement": 248,
+      "edges": 4,
+      "horizon": "infinite"
+    },
+    "uvwxx/K1f1": {
+      "maps_mod_station_complement": 2,
+      "edges": 4,
+      "horizon": "infinite"
+    },
+    "uvwxw/K1f0": {
+      "maps_mod_station_complement": 2,
+      "edges": 4,
+      "horizon": "infinite"
+    },
+    "uvwxw/K2f0": {
+      "maps_mod_station_complement": 240,
+      "edges": 4,
+      "horizon": "infinite"
+    },
+    "uvwxw/K1f1": {
+      "maps_mod_station_complement": 2,
+      "edges": 4,
+      "horizon": "infinite"
+    }
+  },
+  "nine": {
+    "admissible_maps_mod_flips": 2,
+    "fixed_original": 0,
+    "fixed_relaxed": 1,
+    "first_side_maps": [
+      1
+    ],
+    "second_side_maps": [
+      0
+    ]
+  },
+  "sweep": {
+    "distinct_problems_by_partitions": 7860,
+    "inputs": 30720,
+    "has_initial_domain": 20992,
+    "has_valid_archive": 20700,
+    "indefinite": 8211,
+    "period_comparisons_1_to_6": 184320,
+    "one_row_trim_comparisons": 128
+  }
+}
+=== finite ===
+uvwxw archive functions 8 partitions 2 vertices 4 edges 4 self 1 2step [(7, 7)] 2step fixed [(7, 7)]
+uvwxx archive functions 8 partitions 1 vertices 4 edges 2 self 0 2step [] 2step fixed []
+  maximum days 2
+nine-0 archive functions 8 partitions 2 vertices 231 edges 296 self 0 2step [(15, 240), (240, 15)] 2step fixed []
+nine-8 archive functions 8 partitions 2 vertices 231 edges 293 self 0 2step [(15, 240), (240, 15)] 2step fixed [(15, 240), (240, 15)]
+{0, 3} full intersections {0} set()
+{1, 2} full intersections set() set()
+=== pentagon ===
+pentagon 10 available names 75 only fifth-day assignments [(0, 1, 2, 3, 4, 0, 1, 2, 3, 4)]
+pentagon 11 available names 90 only fifth-day assignments [(0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 1)]
+pentagon 13 available names 124 only fifth-day assignments [(0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 1, 2, 4)]
+=== counter ===
+columns 3 5 classes 4248 kept 4788 phases 60 H variants required 648
+columns 5 7 classes 6696 kept 7956 phases 140 H variants required 1440
+columns 3 7 classes 5400 kept 6156 phases 84 H variants required 864
+=== star ===
+star finite tests 273 right F index 9 edge ('F000000000', 'F', 'F000000000')
+=== witness ===
+E.7 incompatible opening equations [2, 1]
+III.17 isolated perturbation, zero total and all singleton changes
+I.7 local weights (1,1), one root row must weigh 2. II.12 H=D
+III.T1 {(8, 3): [4, 15, 22], (5, 5): [4, 16, 20], (8, 5): [4, 19, 26]}
+III.T2 worst means of displayed programs, p=1..12 ['1/2', '1/2', '1/3', '1/2', '2/5', '1/3', '3/7', '3/8', '1/3', '2/5', '4/11', '1/3']
+=== volumes12 ===
+fourjobs reduction: capacities, tests, admitted load-test pairs 175 11550 453565
+onegap full menu: projections, column count (2, 12, 10, 22, 18, 108, 180) 192
+onegap full menu: projections, column count (2, 12, 10, 22, 18, 108, 180) 192
+onegap Q: projections (2, 5, 4, 8, 8, 11, 20)
+onegap P: choices surviving AB<=8 and C<=4 0
+fourjobs equality graph: rows, distinct forced patterns, feasible columns 264 20 165
+onegap anchors m=2..6: pairs of eligibility sets, simultaneous y choices 5456 33920
+weights ladder: rows, feasible tests, forced singles, distinct first rows, exact service sets 144 2816 9 143 143
+E.2 original vs reduced table: equal weight and cost audits 24
+=== localaudit ===
+(2, 4) ordinary 117 126 augmented 198 198
+(7, 3) ordinary 65610 67797 augmented 96228 96228
+=== boundsaudit ===
+den,L= 529997/3 45961612655/3627425199596
+A 2059908168 2063169693
+B 1644783792 1667462610
+C 1432122426 1436569421
+D 1326650185 1330529459
+E 491577305 500149232
+q1 1885517202 1889503403
+q2 1661187797 1670129415
+e1 1594450958 1602331295
+d1 4307527340 4321793266
+d2 3982438167 3996016817
+C2 2512665363 2519829974
+N 2345604755 2360405478
+=== treecheck ===
+Non-isomorphic representatives: 6919
+Labelled via orbits: 68812800 via bipartite Pruefer: 68812800
+Excluded by exact projection: Counter({'edge': 6532, 'partition': 258, 'missing': 111, 'joint': 18})
+Independent calculations complete. Comparing the supplied reader and deployment now.
+=== readers ===
+{
+  "reader": {
+    "prefix_tests": 41778,
+    "extra_selected_edges": 2288
+  },
+  "copies": {
+    "base_rows": 9,
+    "copies_exponent": 64,
+    "listed_budget": [
+      2,
+      2,
+      1,
+      0,
+      2
+    ],
+    "row_ids": 166020696663385964544,
+    "literal_max_archive_ids": 16,
+    "actual_right_alphabet": 36893488147419103232,
+    "base_index": 0,
+    "block_keys": [
+      [
+        0,
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        1,
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      [
+        18446744073709551615,
+        [
+          0,
+          36893488147419103230,
+          0
+        ]
+      ]
+    ]
+  }
+}
+PASS: 10 independent routines and 1 comparison with the book implementation.

@@ -1,0 +1,41 @@
+\clearpage
+\subsection{Can one more probe save storage?}\label{cap:price}\ramhere{E.8}
+Count $d_T$ before deleting rows. Topic T2 in Volume III optimizes service cost, while Theorem~\ref{cap:trim} requires daily legality. We can preserve both objectives in one reduction. For a public period $p\ge1$, let $V_p(T)$ be the least, over deterministic programs legal forever, of the supremum over ban paths of the limsup of the mean execution price. Use $+\infty$ for infeasibility. Audits still check original minima query by query. Station functions can be chosen by phase or prescribed in advance for each phase. Compare programs under the same restrictions.
+
+\begin{theorem}[Truncation by original price]\label{cap:priced}
+Fix a table $T$ passing the static checks of Section~\ref{cap:protocol}. Order each stored class by increasing original price, breaking ties in any fixed order. Retain the first
+\[
+ B_f=\left\lceil\frac{d_T}{f+1}\right\rceil
+ \qquad\text{rows per class, or take } B_f=1 \text{ if }s\le f .
+\]
+Keep all rows of a shorter class. The resulting single table $T_*$ admits one weighting passing the original static checks and satisfies, simultaneously for all $p\ge1$,
+\[
+           V_p(T_*)=V_p(T),\qquad |T_*|\le d_T B_f .
+\]
+For one specified $p$ there is also a value-preserving table of at most $d_T\min\{B_f,p+1\}$ rows.
+\end{theorem}
+
+\begin{proof}
+\emph{Choose reachable representatives first.}
+Fix a feasible program. A night vertex records the phase, dispatched original identifier and private state. Keep only vertices reachable from the opening. The phase and identifier determine the station messages. Each next ban gives an edge priced by its target. There is no other memory, so every path from the opening is realizable. The finite graph contains a cycle. Its largest simple cycle mean $\lambda$ is the worst long-run mean. The adversary can reach and repeat the cycle. Conversely, subtract $\lambda$ from each edge price. Removing closed walks can only increase the adjusted sum, and the remaining simple paths have bounded sums. The single opening cost does not affect the limit.
+
+Let $\phi(v)$ be the maximum adjusted sum along finite paths from $v$, including the empty path. Cycle removal ensures attainment. For each reachable class in each phase choose a reachable representative minimizing $c(v)+\phi(v)$. If an old representative $v$ answers with $y$, redirect the leaf to the representative $v'$ of the class and phase of $y$. Then
+\[
+       c(v')+\phi(v')\le c(y)+\phi(y)\le\lambda+\phi(v).
+\]
+A shared leaf still has one answer. Use the chosen private code for each representative and any previously permitted code for each remaining original identifier. The archive still works. Redirect the opening by class. The chosen phase domains are closed under these transitions.
+
+\emph{Move to cheaper rows.}
+In each phase place the surviving representatives first and move the others one by one. Each deleted representative has $B_f$ retained alternatives in its class, all no dearer, with distinct keys by archiving. Use the ceiling formula first. At most $d_T-1<B_f(f+1)$ other representatives have been placed. Some candidate key therefore holds at most $f$. Place the new representative there and update the counts. Each key receiving a new representative finishes with at most $f+1$.
+
+The $t$ representatives at such a key have different occupancy sets. For $t>1$, ask a bit distinguishing two of the sets. Both branches shrink, so induction gives identification in at most $t-1$ probes. Use the source class and ban to look up the old target class and return its new representative in the next phase. The old answer was computed offline and consumes no second probe budget. For unchanged keys just redirect leaves. If $s\le f$, the morning reader can itself repeat the archive questions within its own budget. One row per class then suffices. It receives no output from the archivist.
+
+Carry over the old potentials. Every new target costs at most its old price. Sum the displayed inequality along a path, cancel intermediate potentials and divide by path length to bound the limsup by $\lambda$. Redistribute the stored mass within each class. Each minimum survives, projections do not grow and the same matching works. Conversely, restore the original table weights and run the subtable program, whose archive already covers the whole menu. This also handles infeasibility.
+
+There are finitely many functions and bounded trees, so a feasible optimum is attained. For one fixed period, stop after the first step and keep one representative per active class per phase plus a cheapest row per class. Take the shorter of the two constructions. If infeasible, keeping only class minima suffices.
+\end{proof}
+
+\topic{Nine classes and two morning probes}
+Take $d_T=9,f=2,s=4$. Retain three rows per class. If all three candidate keys held three other representatives each, that would require nine other classes when only eight exist. Add one representative at a key holding at most two. Two probes suffice. The same 27-row bound works for all periods. For $p=1$ a separate 18-row bound suffices, but it need not use the cheapest two rows per class.
+
+\band{Check common extension before trimming. Comparing programs at each fixed period gives no effective bound on an optimal period. Truncating the raw menu could discard the only row sharing an address with another class.}

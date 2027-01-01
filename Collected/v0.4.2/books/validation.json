@@ -1,0 +1,112 @@
+{
+  "RAM-zh.pdf": {
+    "pages": 438,
+    "blank_verso": [
+      96,
+      190,
+      322
+    ],
+    "internal": 2430,
+    "urls": 122,
+    "bookmarks": 351
+  },
+  "1z": {
+    "pages": 89,
+    "body_start": 13,
+    "start_in_collection": 7,
+    "labels": 86,
+    "old_labels_retained": 78,
+    "internal": 358,
+    "urls": 43,
+    "bookmarks": 60
+  },
+  "2z": {
+    "pages": 93,
+    "body_start": 9,
+    "start_in_collection": 97,
+    "labels": 77,
+    "old_labels_retained": 62,
+    "internal": 373,
+    "urls": 26,
+    "bookmarks": 75
+  },
+  "3z": {
+    "pages": 131,
+    "body_start": 13,
+    "start_in_collection": 191,
+    "labels": 104,
+    "old_labels_retained": 85,
+    "internal": 569,
+    "urls": 31,
+    "bookmarks": 106
+  },
+  "4z": {
+    "pages": 116,
+    "body_start": 7,
+    "start_in_collection": 323,
+    "labels": 118,
+    "old_labels_retained": 94,
+    "internal": 616,
+    "urls": 22,
+    "bookmarks": 100
+  },
+  "RAM-en.pdf": {
+    "pages": 470,
+    "blank_verso": [
+      96
+    ],
+    "internal": 2498,
+    "urls": 124,
+    "bookmarks": 351
+  },
+  "1e": {
+    "pages": 89,
+    "body_start": 13,
+    "start_in_collection": 7,
+    "labels": 86,
+    "old_labels_retained": 78,
+    "internal": 358,
+    "urls": 43,
+    "bookmarks": 60
+  },
+  "2e": {
+    "pages": 98,
+    "body_start": 9,
+    "start_in_collection": 97,
+    "labels": 77,
+    "old_labels_retained": 62,
+    "internal": 378,
+    "urls": 27,
+    "bookmarks": 75
+  },
+  "3e": {
+    "pages": 144,
+    "body_start": 13,
+    "start_in_collection": 195,
+    "labels": 104,
+    "old_labels_retained": 85,
+    "internal": 583,
+    "urls": 31,
+    "bookmarks": 106
+  },
+  "4e": {
+    "pages": 132,
+    "body_start": 7,
+    "start_in_collection": 339,
+    "labels": 118,
+    "old_labels_retained": 94,
+    "internal": 631,
+    "urls": 23,
+    "bookmarks": 100
+  },
+  "epilogue-zh.pdf": {
+    "pages": 20,
+    "internal": 61,
+    "bookmarks": 11
+  },
+  "epilogue.pdf": {
+    "pages": 23,
+    "internal": 64,
+    "bookmarks": 11
+  }
+}

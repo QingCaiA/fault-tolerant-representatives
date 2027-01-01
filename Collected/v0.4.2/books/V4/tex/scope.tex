@@ -1,0 +1,29 @@
+\newmarks\ramkey
+\newcommand{\ramhere}[1]{\label{loc:#1}\marks\ramkey{#1}}
+\newcommand{\ramoff}{\marks\ramkey{off}}
+\expandafter\def\csname ram@off\endcsname{}
+\newcommand{\ramfoot}{\ifcsname ram@\firstmarks\ramkey\endcsname\csname ram@\firstmarks\ramkey\endcsname\fi}
+\fancyfoot[LO,RE]{\small\color{pine}\ramfoot}
+\expandafter\def\csname ram@1\endcsname{\hyperlink{key1}{\rmfamily\bfseries §1\quad\normalfont\small $p(w)$ prescribed edge, $\epsilon$ empty word}}
+\expandafter\def\csname ram@2\endcsname{\hyperlink{key2}{\rmfamily\bfseries §2\quad\normalfont\small $P,F$ demands and bans, $r,d$ caps}}
+\expandafter\def\csname ram@3\endcsname{\hyperlink{key3}{\rmfamily\bfseries §3\quad\normalfont\small $r$ marker count, $d$ interval offset}}
+\expandafter\def\csname ram@4\endcsname{\hyperlink{key4}{\rmfamily\bfseries §4\quad\normalfont\small $r$ candidate word index}}
+\expandafter\def\csname ram@5\endcsname{\hyperlink{key5}{\rmfamily\bfseries §5\quad\normalfont\small $q_m=k_m+d$, $I_m=[q_m,m)$}}
+\expandafter\def\csname ram@6\endcsname{\hyperlink{key6}{\rmfamily\bfseries §6\quad\normalfont\small $r$ history variables, $m$ position}}
+\expandafter\def\csname ram@7\endcsname{\hyperlink{key7}{\rmfamily\bfseries §7\quad\normalfont\small $D$ cover depth, $b$ pair cap}}
+\expandafter\def\csname ram@8\endcsname{\hyperlink{key8}{\rmfamily\bfseries §8\quad\normalfont\small $d$ interval offset, $D$ cover depth}}
+\expandafter\def\csname ram@9\endcsname{\hyperlink{key9}{\rmfamily\bfseries §9\quad\normalfont\small $F$ safe table, $s$ rows}}
+\expandafter\def\csname ram@10\endcsname{\hyperlink{key10}{\rmfamily\bfseries §10\quad\normalfont\small $n$ length, $t$ probes, $D_t(n)$ states}}
+\expandafter\def\csname ram@11\endcsname{\hyperlink{key11}{\rmfamily\bfseries §11\quad\normalfont\small $D$ cover depth, $D_t(n)$ index states}}
+\expandafter\def\csname ram@E.1\endcsname{\hyperlink{keyE.1}{\rmfamily\bfseries §E.1\quad\normalfont\small $A,B,C$ orders, $a,b,c$ workers}}
+\expandafter\def\csname ram@E.2\endcsname{\hyperlink{keyE.2}{\rmfamily\bfseries §E.2\quad\normalfont\small $d_M$ menu classes, $T$ table, $H$ cap}}
+\expandafter\def\csname ram@E.3\endcsname{\hyperlink{keyE.3}{\rmfamily\bfseries §E.3\quad\normalfont\small $d_T$ stored classes, $p$ period}}
+\expandafter\def\csname ram@E.4\endcsname{\hyperlink{keyE.4}{\rmfamily\bfseries §E.4\quad\normalfont\small $d_T$ stored classes, $d_M$ menu classes}}
+\expandafter\def\csname ram@E.5\endcsname{\hyperlink{keyE.5}{\rmfamily\bfseries §E.5\quad\normalfont\small $m,n$ rotation lengths, $N$ minimum rows}}
+\expandafter\def\csname ram@E.6\endcsname{\hyperlink{keyE.6}{\rmfamily\bfseries §E.6\quad\normalfont\small $\ell$ address length, $\mathcal A$ common addresses}}
+\expandafter\def\csname ram@E.7\endcsname{\hyperlink{keyE.7}{\rmfamily\bfseries §E.7\quad\normalfont\small $j$ copy index, $R$ base right alphabet}}
+\expandafter\def\csname ram@E.8\endcsname{\hyperlink{keyE.8}{\rmfamily\bfseries §E.8\quad\normalfont\small $B_f$ per-class cap, $V_p$ optimal mean}}
+\expandafter\def\csname ram@A\endcsname{\hyperlink{keyA}{\rmfamily\bfseries §A\quad\normalfont\small $b$ pair cap, $D_0=d+s$}}
+\expandafter\def\csname ram@B\endcsname{\hyperlink{keyB}{\rmfamily\bfseries §B\quad\normalfont\small $d$ interval threshold, $w$ candidate}}
+\expandafter\def\csname ram@C\endcsname{\hyperlink{keyC}{\rmfamily\bfseries §C\quad\normalfont\small Bit positions depend on the code}}
+

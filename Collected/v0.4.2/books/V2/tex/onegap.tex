@@ -1,0 +1,284 @@
+\section{Thirteen slots, two eligibility graphs}\label{gap:one}\ramhere{12}
+
+Return to the three workers of Section~\ref{start}. Suppose we know
+the number of original answers to every request, which requests can
+share a row, and even all six projection counts of the original menu.
+Can we decide whether given storage limits are feasible? The following
+graphs agree on all these data, yet give opposite answers.
+
+\subsection{Twenty rows in each graph, but who uses class X?}
+Worker $A$ can use only the two slots of class zero, denoted by $D_0$.
+The edge names are $f_0,f_1$, with at most one banned. The table
+specifies the eligibility of $B,C$, whose edges are unnamed. A row
+is a legal matching using three distinct slots. Every such matching
+is available, costs are zero and pressure is at most two.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class and slots & $B$ in $P$ & $C$ in $P$ & $B$ in $Q$ & $C$ in $Q$\\
+\midrule
+$D_0:\ 0,1$ & all & all & all & all\\
+$X:\ 2,3$ & $2,3$ & none & $2$ & $2$\\
+$J:\ 4,5,6$ & $4,5$ & $4,5$ & $4,5,6$ & $4$\\
+$K:\ 7,8,9$ & all & all & all & all\\
+$L:\ 10,11,12$ & all & all & all & all\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Equal counts at each anchor and load vector}
+Fix the slot $a$ of $A$ and remove that occupied slot. In both graphs
+$D_0,K,L$ are symmetric between the other workers. Classes $X,J$ have
+two and four eligibility edges respectively, so pairing either class
+with a symmetric class gives the same count in both graphs. The counts
+for $XX,XJ,JJ$ are zero, four and two. In particular $XJ$ gives
+$2\cdot2$ rows in $P$ and $1\cdot1+3\cdot1$ in $Q$. At either anchor,
+$B,C$ have eleven and nine remaining choices, with nine in common,
+giving $11\cdot9-9=90$ rows.
+
+Both menus have $180$ original rows. Group them by anchor and full
+load vector. Any bijection within corresponding groups preserves the
+entire incidence relation between requests and rows. Five kinds of
+demand and five kinds of advance occupancy give ten unit types. At
+pressure at most two this gives $1+10+55=66$ load tests. With the
+three possible bans there are $198$ columns, with equal counts column
+by column. The only six infeasible columns reserve two units in $D_0$
+or demand two in $X$.
+
+\topic{Equal slot projections if we forget the classes}
+Use a different bijection. Send slots $2,3,4,5,6$ of $P$ to
+$5,6,4,2,3$ of $Q$ respectively, fixing the rest. This preserves
+each worker's eligibility and the anchor names, but changes the
+partition into classes. Counting distinct ordered tuples of slot
+numbers in the order $A,B,C,AB,AC,BC,ABC$, both full menus give
+\[
+ (2,12,10,22,18,108,180).
+\]
+For instance, from $12\cdot10$ pairs for $BC$ remove ten equal-slot
+pairs and two ordered pairs exhausting $D_0$. This slot permutation
+serves a different purpose from the incidence bijection above.
+
+\topic{Limits feasible only in graph $Q$}
+In the same order impose the seven upper bounds
+\[
+ \boxed{(2,5,4,8,8,11,20)} .
+\]
+In graph $Q$, for each $a=0,1$ prefix $a$ to each of these ten
+pairs $(b,c)$.
+\[
+\begin{array}{lllll}
+ (5,4)&(5,8)&(5,11)&(7,8)&(7,11)\\
+ (10,11)&(5,2)&(7,2)&(10,2)&(1-a,4)
+\end{array}
+\]
+For example, if $f_1$ fails and $X,J$ need one worker each, take
+$(0,5,2)$. The first six pairs give all unordered pairs of $J,K,L$
+including repetitions. Three more pair $X$ with these classes. The
+last pair uses $D_0$ a second time. Over both anchors the counts attain
+the stated limits.
+
+This list also proves feasibility of the other $192$ columns. Choose
+any surviving anchor. For a demand of two units of $D_0$ use the last
+pair. Otherwise use just one unit of $D_0$. Two outside demands can
+be met directly unless both are $X$. With one outside demand, add a
+different unreserved class from $J,K,L$. With no outside demand,
+take two units in an unreserved one of these three. Apart from the
+case of two advance occupancies in $D_0$, these choices respect all
+upper limits.
+
+In graph $P$, at each anchor the demands $JJ,KK,LL$ force $B$ to
+use three different outside classes, and $XJ$ forces $B$ to use
+$X$. This exhausts the eight pairs allowed for $AB$. When two units
+in $D_0$ are demanded, only $C$ can take the second slot in $D_0$.
+The two anchors force $C$ to use slots $1,0$ respectively. With a
+slot each in $J,K,L$ this requires at least five slots, exceeding
+the limit of four. A longer root table cannot repair the conflict.
+
+\subsection{One outside class without two eligible slots}
+Keep the anchor convention of Section~\ref{sec:anchor}. There are
+$n\ge5$ classes, each of capacity at least two. Worker $A$ is eligible
+for precisely the $m$ slots of class zero, $D_0$, with distinct names,
+of which up to $m-1$ may fail. Workers $B,C$ have eligible sets
+$Z_B,Z_C$ in $D_0$ and unnamed edges. Pressure is still at most two.
+Advance occupancy limits class loads only. The menu contains all
+legal matchings. Call an outside class good if it offers distinct
+slots $b_i,c_i^\ast$ to $B,C$ respectively. Suppose just one outside
+class $X$ fails this condition, leaving $g=n-2\ge3$ good classes.
+If both workers can enter $X$, their eligible sets there must be the
+same singleton.
+
+Let $\delta$ be one if either worker can enter $X$ and zero otherwise.
+Define
+\[
+\begin{aligned}
+ H_0&=\{a\in D_0:(Z_B\cup Z_C)\setminus\{a\}\ne\varnothing\},
+ &h&=|H_0|,\\
+ E&=g(g+1)/2,& M&=m\delta,\\
+ L_0&=E+\delta g,&N&=mL_0+h .
+\end{aligned}
+\]
+Here $L_0$ counts available unordered outside pairs, independently
+of the class label $L$ in the example.
+
+\begin{lemma}[Extraction by anchor]\label{gap:extract}
+At each anchor make one group for each available outside pair.
+At each $a\in H_0$ make one further group for rows using class zero at
+least twice at that anchor. A table represents the menu exactly when
+it meets all $N$ groups. Every representative table contains a
+representative subtable of exactly $N$ rows.
+\end{lemma}
+\begin{proof}
+A good class can be repeated. A worker entering $X$ can send the
+other to any good class. For $a\in H_0$ choose a second eligible slot
+of class zero and send the third worker to a good class. Thus the
+groups are nonempty and disjoint. Banning all anchor names except
+$a$ and demanding the outside pair or two units of class zero
+isolates the desired group.
+
+Conversely keep the anchor of an original answer. If two units of
+class zero are demanded, pressure is exhausted and every row in the
+extra group works. Otherwise reducing the load in class zero to one
+respects both bounds. If two outside units are demanded, the original
+answer already certifies the pair. For one outside unit, add a
+different good class with no advance occupancy, avoiding at most two
+good classes. For no outside units, use an unreserved good class
+twice. In each case an entire group answers. Keeping any one row per
+group suffices.
+\end{proof}
+
+\subsection{Two integers for seven budgets}
+The first integer $y$ counts the anchors in $H_0$ where $B$ supplies
+the extra unit in class zero. Give the rest to $C$. Use the first
+applicable line in the table. Brackets denote indicators.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Condition & Lower limit on $y$ & Upper limit on $y$\\
+\midrule
+$Z_B=\varnothing$ & $0$ & $0$\\
+$Z_C=\varnothing$ & $h$ & $h$\\
+Both nonempty, $h=m-1$ & $0$ & $h$\\
+Both nonempty, $h=m$ & $[|Z_C|=1]$ & $m-[|Z_B|=1]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the table to be constructed, the second integer $k$ counts the
+anchors where $B$ takes $X$ in every pairing of $X$ with a good class.
+If neither worker or only $C$ can enter $X$, use $k=0$. If only $B$
+can enter it, use $k=m$. When they share a single eligible slot,
+allow $0\le k\le m$. Put
+\[
+\begin{aligned}
+ d(t)&=[t>0]+[t=h=m], &d_B&=d(y), &d_C&=d(h-y),\\
+ U&=[k>0], &V&=[k<M], &q&=y+k .
+\end{aligned}
+\]
+
+\begin{theorem}[Joint budgets with one exceptional class]\label{gap:joint}
+Choose $y,k$ independently in their indicated ranges. Each choice
+gives one representative table with the following seven counts.
+Letters denote sizes of projections after duplicates are removed.
+\[
+\begin{aligned}
+ A&=m, & ABC&=N,\\
+ B&=g+d_B+U,& C&=g+d_C+V,\\
+ AB&=mg+q,& AC&=mg+h+M-q,\\
+ BC&=E+g(U+V)+d_B+d_C .
+\end{aligned}
+\]
+Every representative table has counts at least as large in every
+coordinate as one of these vectors. Thus given limits are feasible
+exactly when one choice of the parameters passes all seven tests.
+\end{theorem}
+
+\begin{proof}
+\topic{Reserve slots in class zero}
+A nonempty task set needs at least one slot. If a worker takes all
+$m$ anchors, a single stored slot fails when it is itself the anchor,
+so two slots are necessary. Any two eligible ones suffice. If only
+one worker is eligible, all tasks go to that worker. If $Z_B=Z_C=\{z\}$, then $z\notin H_0$ and each worker with tasks can store it once. A singleton intersection alone does not suffice. For $D_0=Z_B=\{0,1\}$ and $Z_C=\{0\}$ the only common slot is $0$, yet $H_0=D_0$.
+
+It remains to treat $H_0=D_0$ with both sets nonempty. Giving all tasks
+to one worker requires at least two eligible slots for that worker.
+For $0<y<m$, choose distinct $z_B,z_C$ in $Z_B,Z_C$ respectively.
+This is possible since their union has size at least two. Assign
+anchor $z_C$ to $B$ and $z_B$ to $C$, then complete the split to
+the prescribed sizes. The workers can always use $z_B,z_C$
+respectively. This proves the ranges and attains $d_B,d_C$
+simultaneously.
+
+\topic{One choice for all lower bounds}
+Retain one row per group by Lemma~\ref{gap:extract}. For each anchor,
+repeated good pairs force both workers to use all good classes. Each
+therefore needs at least $g$ slots, and $AB,AC$ each need at least
+$mg$ pairs. A pair of slot numbers for $BC$ identifies the unordered
+good pair, giving at least $E$ pairs here.
+
+If $\delta=1$, form a matrix with rows indexed by anchors $a$ and
+columns indexed by good classes $i$. In entry $(a,i)$ record who
+takes $X$ in the retained row for $Xi$. Choose a column with the
+fewest distinct workers appearing in it. Let $k$ count the entries
+$B$ in this column. Individual projections need at least $U,V$
+additional slots and their projections with $A$ need at least
+$k,M-k$ additional pairs. Every column has at least $U+V$
+orientations. An ordered $BC$ pair identifies both the good class and
+who took $X$, giving at least $g(U+V)$ more pairs. Choosing separately
+at each anchor could mix two workers even if each original column had
+only one. This explains why we take an entire column. When $\delta=0$
+the increments are zero.
+
+For each extra row assign the anchor to $B$ if $B$ uses class zero,
+and to $C$ otherwise. This assigns a row entirely in class zero to
+$B$ as well. We obtain an allowed $y$. The individual projections
+require $d_B,d_C$ more slots, and their projections with $A$ require
+$y,h-y$ more pairs. In $BC$, rows assigned to $B$ have first slot
+in class zero and those assigned to $C$ have first slot outside.
+Both parts are separate from purely outside pairs. Counting the
+slots of the assigned workers gives at least $d_B+d_C$ more pairs.
+
+\topic{Simultaneous attainment}
+Order the good classes with first class $i_0$. At each anchor $a$
+and for each good pair $i\le j$ choose $(a,b_i,c_j^\ast)$. If
+$\delta=1$, fix an eligible slot $x$ in $X$, using the unique slot
+in the shared case. Choose any $k$ anchors and use $(a,x,c_i^\ast)$
+for each good $i$ at these anchors. Use $(a,b_i,x)$ at the rest.
+For the split in class zero add $(a,z,c_{i_0}^\ast)$ at anchors
+assigned to $B$ and $(a,b_{i_0},z)$ at those assigned to $C$. Choose
+$z$ from the assigned worker's reserve slots, avoiding $a$.
+
+The good slots already occur in repeated pairs. Each orientation
+used adds only one $BC$ pair per good class. With a fixed partner
+for extra tasks, each reserve slot also adds only one pair. The two
+choices of anchors are independent. Counting gives equality in each
+coordinate. This construction may reselect rows of the graph. The
+deletion guarantee of the lemma concerns total length alone.
+\end{proof}
+
+\topic{Reading a conflict from the formula}
+In both opening graphs $g=3$, $E=6$, $h=m=2$ and $N=20$.
+Graph $P$ forces $k=2$. Taking $y=1$ meets all individual limits,
+while $y=0$ meets all pair limits. No choice meets both. In $Q$,
+$k=0,y=2$ gives the twenty rows displayed above.
+
+Sometimes the orientation must vary with the anchor. For example,
+take $m=g=3$, $Z_B=\{0\}$, $Z_C=\{1\}$ and a single shared slot
+in $X$. If both $AB,AC$ are at most twelve then $q=3$. Since
+$1\le y\le2$, we get $0<k<3$. Both orientations are needed, so
+$BC$ costs at least $6+6+2=14$ pairs, and this is attainable.
+
+In the five-row example of the epilogue to Volume IV, Section E.1,
+a related distinction appears on day three. Changing the left record
+of a discarded order preserves the ledger but alters which histories
+the morning dispatcher can distinguish. Section E.2 asks for node
+projections of a single stored table. The three pair projections here
+overlap and cannot directly be leaf sets of three nodes in one tree.
+In both settings the correspondence between actual records matters.
+
+\topic{Checking the three graphs}
+Run \texttt{python -B Checks/II/replay.py} in the accompanying
+materials. The program checks incidence and projections for $P,Q$.
+For the four-worker equality graph of Section~\ref{vfour:two} with
+capacities $(2,3,3,3,3)$, it enumerates all $264$ rows, takes the
+first row in each of the twenty disjoint groups in lexicographic
+order, and checks every request.

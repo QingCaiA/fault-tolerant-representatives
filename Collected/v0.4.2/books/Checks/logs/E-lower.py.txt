@@ -1,0 +1,40 @@
+{
+  "clock": {
+    "3": [
+      12,
+      3
+    ],
+    "5": [
+      108,
+      5
+    ],
+    "7": [
+      972,
+      7
+    ]
+  },
+  "cases": [
+    {
+      "m": 3,
+      "n": 5,
+      "d": 4248,
+      "support": 4788,
+      "joint_raw": 4789,
+      "period": 60,
+      "required_H": 648,
+      "phase_keys": 3600,
+      "source_target_checks": 2527200
+    },
+    {
+      "m": 5,
+      "n": 7,
+      "d": 6696,
+      "support": 7956,
+      "joint_raw": 7957,
+      "period": 140,
+      "required_H": 1440,
+      "phase_keys": 12600,
+      "source_target_checks": 13834800
+    }
+  ]
+}

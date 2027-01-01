@@ -1,0 +1,45 @@
+\topic{Using the diagonal level only once}
+Take $f=\mathcal E_{64}$ and $X_0=f(256+N+d+b)$. The first half of
+the table makes $X_0$ a valid initial $x$. The second half and
+\eqref{app:phase} bound a single-interval closure and the following
+machine update by $f(H_r(x))$. We may charge an extra update after
+the last phase. For $x\ge256$, $F_1(x)=2x+1$ gives $2^x\le F_2(x)$,
+so $f(x)\le F_3(x)$. Put $k=2r+5$. By monotonicity and extensivity,
+\[
+\begin{aligned}
+ f(H_r(x)) &\le F_k(F_k(x))\le F_{k+1}(x),\\
+ (f\circ H_r)^{b+1}(X_0)&\le F_{k+1}^{X_0+1}(X_0)
+                        =F_{2r+7}(X_0)=T .
+\end{aligned}
+\]
+Here $b\le X_0$ and the same $r$ works throughout. Recovering a
+continuation needs at most $T$ isolated intervals per phase and
+$Q\le T$ at each two-interval step. Thus the component count $s'$
+is at most $(b+1)T+b\le(T+1)^2$. Start with a passing entry at the
+empty history and descend through the remaining rounds, matching
+external states across components. The local bounds therefore apply
+along the same word. Iterating $p'\le5p+10T$ and adding at most $T$
+letters at the end yields
+\[
+     |w|\le 10T(5^{(T+1)^2}-1)/4+T<2^{8T^2}.
+\]
+
+For the final algorithm return to the bit model of Section~\ref{sec:disjoint}.
+Unary computation of $T$ uses at most $T$ leaf increments at recursion
+depth at most $2r+8$, with a polynomial overhead in $T$. Enumerate
+all words below the cutoff in length and lexicographic order.
+For a word, compute column reachability with predecessors in the
+synchronous graph, allowing at most $s$ extra output letters.
+Recomputing two names at a time tests conflicts, intersections, shapes
+and the degree of each interval. Per word this uses
+$\operatorname{poly}(N,|w|)$ time and $\operatorname{poly}(N)(1+|w|)$
+space. A bounded count can saturate just beyond its budget.
+Total time is $O(2^{2^{9T^2}})$ with $O(2^{9T^2})$ work bits.
+For $T\ge256$, $9T^2\le2^T$. A second application of $F_{2r+7}$
+therefore absorbs this time, and $F_{2r+8}(X_0)$ suffices.
+Take $F_\omega(X_0+2r+8)$ with an elementarily bounded argument.
+Fixing the effective name graph, chain domain and $d$ fixes $r$,
+giving a primitive recursive bound even with a binary input budget $b$
+on independent pairs. Enumeration returns a shortest successful word
+or a reliable negative answer. This proves the upper bound required
+in Theorem~\ref{th:onecost}.

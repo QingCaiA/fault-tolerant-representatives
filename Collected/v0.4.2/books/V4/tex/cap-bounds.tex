@@ -1,0 +1,40 @@
+\clearpage
+\subsection{How the archive helps us discard rows}\label{cap:length}\ramhere{E.4}
+In the five-order example the archive ruled out a useful message. Now it will shorten the table. If two identifiers of the same type write the same key, the archivist gets identical answers to every possible probe. Each night, distinct identifiers of one type must have distinct keys.
+
+\begin{theorem}[Row bounds for indefinite service on one table]\label{cap:trim}
+Under the protocol of Section~\ref{cap:protocol}, if indefinite service is possible, some table meets all the original bounds and the following size bound.
+\begin{center}\normalfont\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Calendar&Rows stored\\\midrule
+No date after the opening&$\min(2{d_M},{d_M}^2)$\\
+Prescribed public period $p$&${d_M}\min(p+1,{d_M})$\\
+Unrestricted dates&${d_M}^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All bounds can also be capped at $d_M K L_1L_2$. For each ${d_M}\ge10$ a calendar-free instance requires $2{d_M}$ rows. With unrestricted dates quadratic order is attained when alphabet size and archive probes may grow.
+\end{theorem}
+\begin{proof}[Proof of the upper bounds]
+Start from a deployable table. In each type present in that table retain at least one cheapest stored order. Divide the type's stored mass equally among the survivors. Eligibility is constant within a type, so all totals and minima persist. Projections can only shrink. The same perfect matching covers all remaining bookings. The archive still covers the original menu. The observation above also bounds each type by $KL_1L_2$ original orders.
+
+For a given period take one closed walk of length $p$. Keep at most one source representative per type on each edge, plus a cheapest order of the type. The walk still works. Take $p=1$ without a calendar.
+
+Independently, keep all rows of a type of size at most ${d_T}$. In a larger type keep any ${d_T}$ rows including a cheapest one. Fix any old edge and keep all original writes. If a source representative is gone, its type has ${d_T}$ survivors with distinct keys. At most ${d_T}-1$ other source representatives have to be avoided. Choose a survivor with a key unused by them. Copy to that key the morning readers for all bans at the old key. All occupancy bits agree. If other representatives still use the old key, its readers remain in place.
+
+Continue one representative at a time, avoiding those already replaced. Station functions, private writes and archive decoders never change. Translate targets by the new representatives on the next edge. This single subtable preserves every edge and has at most ${d_T}^2\le {d_M}^2$ rows. Use the shorter of the two constructions.
+\end{proof}
+
+\band{The freedom to choose survivors applies inside a jointly feasible table. Trimming the original menu first may lose the only combination with a common address. Also, permitting more calendar information cannot increase the minimum on a fixed instance. Some instances require changes of phase to be feasible at all.}
+
+\topic{Why a factor of two is necessary}
+Arrange the ${d_M}$ types in five groups around a pentagon, at least two per group. For type $i$ let $N(i)$ comprise both neighbouring groups. Give each type a private name and each pair of distinct nonadjacent types a shared name. For every $j\in N(i)$ add a name occurring exactly on $N(i)\setminus\{j\}$. A new name occurs only on mutually nonadjacent types. Thus the possible successors of $i$ are exactly $N(i)$. Every name misses some member of this neighbourhood. A name from a different neighbourhood covers at most one of its groups, and a pair name covers at most two types. A single ban can also force any specified neighbour.
+
+\par Each type has two orders of unit weight, one costing two and one costing one. In group $g$ modulo five, the dear order has left record $g$, the cheap one $g+1$ or $g+2$, both alternatives occurring in each group. The right leaf holds type and price class. Allow exactly these pairs with the left record. All bookings agree and admit completion. Projections are unrestricted. Take
+\[
+(L_1,L_2,K,f,s)=(5,1,1,0,{d_M}-1).
+\]
+Force a target type after an adjacent predecessor. Minimum prices force all cheap orders. Starting at any first order, four moves have displacements $-4,-2,0,2,4$ covering all five residues, and each move can force a particular type. Every type is possible on day five. Distinct groups have distinct neighbourhoods. Forcing a neighbour exclusive to one rules out a common response. Hence the groups require five different keys. Their sets of used left records must also be disjoint, leaving one record per group. The only record available to every type in group $g$ is $g$. All dear orders are forced.
+
+Conversely, keep the entire table, serve only dear orders and transmit the group. A legal choice exists at the opening and after every step. Within a key there is at most one order per type. Probe the private names and infer the last type by elimination. The next section proves the lower bound for unrestricted dates.

@@ -1,0 +1,40 @@
+\phantomsection\addcontentsline{toc}{section}{复算与证明范围}
+\section*{复算与证明范围}
+在随书材料第四卷目录下，用 Python 3.11 或更新版本执行 \texttt{python -B replay.py}，保留断言。只用标准库，逐组比对 \texttt{evidence/replay.txt}。第 10 节的两段有限范围参与证明。其他程序用于检查算例、推导中间量和故意构造的错误输入。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lp{.68\linewidth}@{}}
+\toprule
+检验脚本 & 复算对象\\
+\midrule
+\texttt{book.py} & 八行表，长度至多 14 的全部 16\,383 个末零词及 256 位的 503 个成功词。\\
+\texttt{filters.py} & 三组零环与两份量词次序相反的公式。\\
+\texttt{paths.py} & 33\,024 个两态机切口测试，45\,696 组切段参数。\\
+\texttt{fibre.py} & 729 个三列组合，59\,983 组端点，4\,947 个行列式绝对值为二的子式。\\
+\texttt{onepair.py} & 114 位旧例、三种初始段、4\,092 对同尾输入以及错误路径。\\
+\texttt{machines.py} & 三种格宽、翻位、截断、冲突和原积，详见附录~\ref{app:machines}。\\
+\texttt{finite.py} & 两读 $1\le n<64$，三读 $32\le n<16384$，三读首项的有理数核对。\\
+\texttt{bridge.py} & 五行菜单的全部 32 张子表、九个请求和自适应读树。\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{一个专门用来暴露错误的对照}
+给两个状态上的每个字母任选转移关系，初态为 0，终态为 1。枚举所有长至四的二进制词以及每个切口。要求前后两段在同一状态相接，结果与逐字检查完全一致。若只分别询问两段是否有路，出现 $4750$ 个假阳性。它说明必须保留哪项信息，不能据此推论任意状态数下的正确性。
+\clearpage
+\phantomsection\label{note:formal}
+\topic{Lean 所核验的命题}
+用 Lean 4.36.0 执行 \texttt{python -B verify\_lean.py}。脚本从空目录编译十一份源码，导入后检查 87 条公开定理的公理依赖。记录见 \texttt{evidence/lean.txt}。各项究竟接收什么前提，可查对应声明的类型。
+\begin{itemize}
+\item \texttt{Saturation} 核对相同切口状态、整数赋值上的约简、窗口下标和逐轮等价。命题~\ref{prop:singleclosure} 证明单区间前像怎样从原图得到。
+\item \texttt{Controlled}、\texttt{Bad} 和 \texttt{Rate} 从有色坏序列的假设推出轮数和控制量的增长界。由实际首项约简构造该序列及其次数估计仍是纸笔工作。
+\item \texttt{Fibre} 在两行符号及右端约束下核对小坐标、长度和次数界。\texttt{Height}、\texttt{Growth} 和 \texttt{Joint} 核对有限层迭代与阶段合并。附录~\ref{app:upper} 解释控制规模为何满足输入这些定理的预算。
+\item \texttt{Registers}、\texttt{Anchor} 和 \texttt{Machines} 核对计数更新、起始相交对、坐标和逆式。由字面格式推出全部抽象前提的论证见附录 B、C。
+\end{itemize}
+\topic{从单步语义到逐轮等价}
+打开 \texttt{Saturation.lean} 第 44--50 行。\texttt{rounds\_exact} 接收初始条件 \texttt{init} 和单步条件 \texttt{localStep}。记 $H_j$ 为第 $j$ 轮击中的历史与控制状态对，$T$ 为可直接收尾的状态对。两个前提可写成
+\[
+        H_0=T,\qquad H_{j+1}=H_j\cup\operatorname{pre}(H_j).
+\]
+结论是 $H_j$ 恰好允许至多 $j$ 步后收尾。这里的 $\operatorname{pre}$ 由给定的步关系定义。附录~\ref{app:upper} 的一次单区间闭包中，一步指追加一个孤立区间，终止条件还可由后续阶段给定。由自动机实现这些前提，要核准同一个词上的切口、非零比较和实际路径恢复，见第~\ref{part:single}、\ref{part:scan} 和 \ref{part:closure}~节。
+
+这份形式化覆盖上述抽象推理的若干环节。输入自动机的完整编译、困难性归约的全部编码细节和位复杂度的组合估计仍依赖正文和附录的证明。所引外部定理同样属于前提。

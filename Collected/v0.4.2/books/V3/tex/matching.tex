@@ -1,0 +1,58 @@
+\section{Choosing 75 of 6,720 matchings}\label{mat:main}\ramhere{16}
+In the large example the number of injections affected which footprints could be deleted. We return to a small graph and turn every positive footprint into executable edges. Each original matching still has one vote. We now restore private positions and unequal costs. Only public right vertices undergo cooldown.
+
+\topic{One graph and five colors}
+For each color $i\in[5]$ there are two left vertices $a_i,b_i$ and a private right vertex $d_i$. The public right vertices are $h_1,\ldots,h_7$. Color $i$ offers $b_i d_i$ at cost 3, and $a_i d_i$ or any $a_i h_j$ at cost 4. The first three private right vertices are permanently unavailable. Choose five edges of distinct colors with disjoint endpoints each day. The menu contains every such full rainbow matching. At most one public right vertex can be banned each day. Public right vertices used yesterday must rest today.
+
+Fix a set $X$ of $s$ public right vertices. Choose the extra $s-3$ colors using public vertices and a bijection from these $s$ colors to $X$. Each remaining color has two private edges. Thus
+\[
+ w_X=\binom{2}{s-3}s!\,2^{5-s},\qquad \min_{R_i=X}c_i=15+s.
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$s$ & Footprints & Weight per footprint & Matchings & Min.\ cost\\
+\midrule
+3 & 35 & 24 & 840 & 18\\
+4 & 35 & 96 & 3\,360 & 19\\
+5 & 21 & 120 & 2\,520 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{mat:seventy}
+With a two-day budget of 36, $Z_2=J_2=75$. Seventy rows represent all three- and four-element footprints individually. Five more suffice for all five-element footprints together.
+\end{theorem}
+
+\begin{proof}
+\emph{Rows that cannot be saved.}
+Fix a triple $X$. Use its four-point complement yesterday and impose no ban today. Only $X$ can occur, so every triple must have aggregate weight 24. Conversely, after using three points yesterday, today's four remaining points offer four triples and a unique quadruple. Subtracting $4\cdot24$ from the total determines the quadruple weight as 96. Both steps use the full original history domain.
+
+\emph{Distributing the remaining mass.}
+Every five-set meets every original footprint and so can only open. Its layer needs to preserve total mass and one-name marginals. Replace each five-set by an edge on the two points it omits. Every original edge has weight 120, so each vertex has weighted degree $6\cdot120=720$. Minimize the number of positive edges preserving these degrees. Their degree sum already determines total weight.
+
+A vertex with one incident edge exhausts the weighted degree of both endpoints of that edge. They form an isolated pair. Remove all such pairs. An odd number of vertices remains, each of ordinary degree at least two, so at least three vertices remain and there are at least as many edges as remaining vertices. Seven vertices therefore require at least five edges. Two pairs and a triangle attain the bound.
+
+\begin{center}
+\begin{tabular}{@{}c@{\quad}cc@{\qquad}ccc@{}}
+\toprule
+Edge & $12$ & $34$ & $56$ & $57$ & $67$\\
+\midrule
+Stored set & $34567$ & $12567$ & $12347$ & $12346$ & $12345$\\
+Weight & 720 & 720 & 360 & 360 & 360\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Delivering actual edges.}
+For $X=\{j_1<\cdots<j_s\}$ store the edges $a_i h_{j_i}$ for $i\le s$ and $b_i d_i$ for $i>s$. Every nonempty context has three available public points. The first three in order attain cost 18. After this choice on day one, at least $7-3-1=3$ points remain on day two. Thus the same table wins within budget and supplies every required original answer.
+\end{proof}
+
+\topic{One last audit}
+If $h_1$ is banned on day one, six public vertices remain and the original mass is
+\[
+ \binom63\,24+\binom64\,96+\binom65\,120
+ =480+1\,440+720=2\,640 .
+\]
+Only one stored five-set avoids $1$, namely $34567$. Its weight supplies precisely the last 720 units. The scheduler actually plays the triple $234$, which costs just 18. If $h_5$ is banned on day two, play $167$. Vertex $h_1$ is available again. The card of weight 720 need never be dispatched.
+
+\band{An auditor sums the weights of all eligible rows. A scheduler submits one original matching and pays for its edges. Although both read the same table, they may have quite different uses for a given row.}

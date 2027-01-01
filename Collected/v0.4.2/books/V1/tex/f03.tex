@@ -1,0 +1,26 @@
+\figV{stairs}{
+\begin{tikzpicture}[vol]
+\path[use as bounding box] (-5,-4) rectangle (115,40);
+\node[tag] at (22,37) {\Bi{Feasible sums}{可行的用量之和}};
+\fill[mist] (3,6) rectangle (41,16);
+\fill[mist] (3,16) rectangle (22,26);
+
+\draw[softline] (3,6) rectangle (41,26) (22,6)--(22,26) (3,16)--(41,16);
+\foreach \x/\l in {12.5/0,31.5/2} \node at (\x,2) {$a=\l$};
+\foreach \y/\l in {11/0,21/1} \node[anchor=east] at (1.5,\y) {$b=\l$};
+\node at (12.5,11) {$0$};
+\node[text=pine] at (12.5,21) {$1$};
+\node[text=pine] at (31.5,11) {$2$};
+\node[text=rust] at (31.5,21) {$3>2$};
+\draw[draw=pine,line width=1.2pt] (3,26)--(22,26)--(22,16)--(41,16)--(41,6);
+\draw[softline] (51,0)--(51,38);
+\node[tag] at (84,37) {\Bi{Two maximal splits}{两种极大拆分}};
+\node[boxV,fill=cloud] (p) at (84,27) {$h=2$};
+\node[boxV,draw=pine,fill=mist,minimum width=20mm] (l) at (69,12) {$(0,1)$};
+\node[boxV,draw=pine,fill=mist,minimum width=20mm] (r) at (99,12) {$(2,0)$};
+\draw[flowV] (p)--(l);
+\draw[flowV] (p)--(r);
+\node[fine] at (69,3.5) {$a\le0,\ b\le1$};
+\node[fine] at (99,3.5) {$a\le2,\ b\le0$};
+\end{tikzpicture}
+}{\Bi{Each shaded cell satisfies $a+b\le2$. The two maximal cells give the child budgets. Separate maxima would wrongly allow $(2,1)$.}{浅色格满足 $a+b\le2$。阶梯边界上的两个极大格给出两组子节点预算。若分别取左右最大值，就会误放行 $(2,1)$。}}

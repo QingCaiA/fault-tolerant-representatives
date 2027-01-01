@@ -1,0 +1,42 @@
+\clearpage
+\refstepcounter{specialtopic}\label{ram:mean}\addcontentsline{toc}{section}{T2 Public periods and long-run average cost}
+\markboth{Public periods and average cost}{Public periods and average cost}
+\section*{T2\quad Public periods and long-run average cost}\ramhere{T2}
+How much does a calendar save the dispatcher? Only the time information will change. The four orders and their weights stay fixed. Epilogue E.2 in Volume IV gives the broader protocol. Here are all the rules needed for this example.
+
+Orders $A,B,C,D$ use distinct private names, have unit weights and cost $0,0,0,1$, respectively. Yesterday's name is unavailable. Observe a ban on at most one name before choosing an order. Subtracting each single-ban total from the unbanned opening fixes each weight. All four orders remain, preserving costs and totals. For common bookings take $i*j=i$ on the natural numbers and prescribe four distinct diagonal edges. The diagonal matching can be read from all three columns.
+
+Both station records are constant. The controller keeps one bit overnight. The morning shift sees just this bit, the new ban and the permitted phase, without probes. An archivist uses the same bit and may probe two names. The opening is separate. For a public period $p$ define $V_p$ by taking the supremum over ban paths of the limsup of average cost, then minimizing over programs that always serve. Each phase allows its own readers and writers. A shorter fundamental period is allowed.
+
+ \topic{The four-order formula}
+\[
+ V_1=\frac12,\qquad V_p=\frac{\lceil p/3\rceil}{p}\quad (p\ge2).
+\]
+With unrestricted dates the optimum is $1/3$. In particular $V_3=1/3$ and $V_4=1/2$. A four-phase program has to return to the same rule after four steps, so a three-step rotation need not fit.
+
+\topic{Forcing another payment within three days}
+Fix a realizable history. Every actual morning key has at least two possible answers, since a sole answer could be banned. Suppose no continuation produces $D$ in the next two days. At least two free rows are possible on day one. They must write different bits, or banning the remaining free row would force $D$ on day two. Each free predecessor can be made to yield either of the other two free rows. Thus all three free rows are possible on day two. Two must share a key, so one can force $D$ on day three. Iteration gives a lower bound of $1/3$ even with unrestricted dates.
+
+Let $P$ contain the phases where $D$ is reachable after the separate opening. After $D$ on day $t$, at least two free successors are possible. If the phase of $t+2$ belongs to $P$, the adversary can make $D$ recur on that day from this very occurrence. Otherwise the two free successors would exhaust both keys, neither permitting $D$ the next morning, contradicting membership in $P$. A third free successor would create a shared key and allow the next ban to force $D$. If the phase is absent from $P$, the three-day argument forces the next $D$ on day $t+3$.
+
+The adversary can always take the first permitted day at distance at least two. If all phases allow $D$, this costs one payment every two days. Otherwise each run of allowed days after a gap is taken on its first day and then on alternate days. Skipping its first day would require a payment in the gap. The pattern eventually repeats every $p$ days with gaps at most three, giving at least $\lceil p/3\rceil$ payments per period. For $p\ge2$ the full pattern also satisfies $1/2\ge\lceil p/3\rceil/p$.
+
+\topic{Attaining the bound}
+Without a calendar partition the rows into $AB$ and $CD$. Take the first unbanned row in the other pair. Consecutive payments are impossible. For longer periods put $I=\{A,B,D\}$, $J=\{A,B,C\}$ and $H=\{A,C,D\}$. The entry $AD\to BC$ means that $A,D$ write this bit and the reader tries $B$ first, then $C$ if needed. Each encoding covers all four orders and one probe suffices for the archive. Morning service needs correctness only on actual rows in the source set.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Transition & Bit 0 & Bit 1\\
+\midrule
+$I\to J$&$AD\to BC$&$BC\to AC$\\
+$J\to H$&$AB\to CD$&$CD\to AD$\\
+$I\to H$&$AB\to CD$&$CD\to AC$\\
+$H\to I$&$AB\to BD$&$CD\to AB$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Open in $I$, avoiding the ban. Write $p\ge2$ as $3a+2b$ with $a\ge0$ and $b\in\{0,1,2\}$. Concatenate $a$ walks $I,J,H,I$ and $b$ walks $I,H,I$. If $a>0$, successive $J$ days enclosing $r$ two-step blocks leave just $2+2r$ possible payment days. Payments cannot be consecutive, giving at most $1+r$ of them. The periodic bound is $a+b=\lceil p/3\rceil$. If $a=0$, the alternating bound suffices. End effects disappear in the limit. Taking $p=3$ attains the unrestricted lower bound.
+
+The four orders are fixed. The companion script \textsf{Checks/average.py} checks periods one to twelve. Its separate test of every prefix average is stronger than a bound on the limiting upper average. Failure of that test alone gives no lower bound here.
+
+\input{new-results}

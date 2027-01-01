@@ -1,0 +1,23 @@
+first = 3, second = 45, prefix pairs = 14641 last-day matchings = 5445
+PASS
+PASS: K, min marginal = 1916880/529997 71096/1589991
+末组每行F取名数 [10, 10, 9, 0, 0, 0, 11, 11, 5, 5, 12, 12]
+PASS: twelve terminal rows, L = 45961612655/3627425199596
+九参数区间、512个顶点、非首池同时取舍与各项容量通过。主体≤23，合并≤34。
+T 9891746982 9913616413
+A 2059908168 2063169693
+B 1644783792 1667462610
+C 1432122426 1436569421
+D 1326650185 1330529459
+E 491577305 500149232
+q1 1885517202 1889503403
+q2 1661187797 1670129415
+e1 1594450958 1602331295
+d1 4307527340 4321793266
+d2 3982438167 3996016817
+C2 2512665363 2519829974
+none 2345604755 2360405478
+No balanced cut in 278 classes
+Denominator 10000000000 trees 6919 Counter({'edge': 6532, 'partition_q1': 240, 'missing_none': 87, 'partition_none': 18, 'joint': 18, 'missing_e1': 14, 'missing_q1': 10})
+PASS: no 12-edge tree
+PASS: finite checks in III, Section 17

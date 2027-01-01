@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>第九行买到了什么？ · 资源分配与匹配 III</title>
+<style>
+:root{--paper:#faf8f1;--ink:#1d3141;--dim:#4c626d;--line:#d2d8d3;--blue:#165B71;--rust:#A74623;--sea:#e3f0f1;--clay:#f9e9de;--white:#fffefa;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(1080px,92%);margin:auto}
+header,footer,.spread,.inline,.actions,.tick,.note{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.spread,.tick{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:20px 0}
+footer{border-top:1px solid var(--ink);padding:22px 0 44px}
+a{color:var(--blue);text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input,select{font:inherit;color:inherit}
+button,select{min-height:42px;border-radius:6px;border:1px solid #9baeb2;background:var(--white);padding:6px 12px;cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--blue);background:#eef6f5}
+button[aria-pressed="true"],button.primary,button.primary:hover:not(:disabled),button[aria-pressed="true"]:hover:not(:disabled){background:var(--blue);border-color:var(--blue);color:white}
+button:disabled{cursor:default;color:var(--dim);border-color:var(--line);background:#efeee8}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b9782d;outline-offset:4px}
+button,select,.small,small,footer,header{font-size:.885rem}
+button{font-weight:600;touch-action:manipulation}
+select{width:100%;background-color:var(--white);font-family:var(--mono),system-ui,"Microsoft YaHei",sans-serif;font-size:1rem}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.6vw,3.5rem);letter-spacing:-.025em;margin:12px 0 16px}
+h2{font-size:clamp(1.55rem,3.2vw,2.05rem);margin:8px 0 10px}
+h3{font-size:1.02rem;line-height:1.5}
+.kicker,.brand{font-size:.79rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.kicker{color:var(--rust)}.brand{color:var(--blue);display:flex;align-items:center;gap:12px}
+.volume{font:700 1.48rem var(--serif);padding-right:12px;letter-spacing:.04em;border-right:1px solid var(--blue)}
+.muted,.small,small,footer{color:var(--dim)}
+.mono,output,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hero{display:grid;grid-template-columns:1.6fr minmax(250px,1fr);gap:clamp(18px,5vw,70px);align-items:end;padding:42px 0 32px}
+.hero p{max-width:38em}
+.minima{padding:16px 0 4px;border-top:3px solid var(--blue)}
+.metrics,.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.metrics{margin:12px 0 7px}
+.metrics>div+div,.stats>div+div{border-left:1px solid var(--line)}
+.metrics strong{display:block;font:700 2.15rem/1.2 var(--serif)}
+.metrics>div:last-child{color:var(--rust)}
+.metrics i{font:italic 1.1rem var(--serif)}
+.metrics span{display:block;font-size:.82rem}
+section{padding:30px 0 34px;border-top:1px solid #9eb0b5;scroll-margin-top:14px}
+.intro{color:var(--dim);max-width:52em;margin-bottom:22px}
+.lab{display:grid;grid-template-columns:minmax(280px,.87fr) minmax(0,1.35fr);gap:clamp(24px,4vw,50px);align-items:start}
+.panel{background:var(--white);padding:clamp(16px,2.6vw,26px);border:1px solid var(--line);border-radius:10px}
+.panel>div+div,.panel>p+p,.panel>div+p{margin-top:15px}
+label,.label{display:block;font-size:.92rem;font-weight:650;margin-bottom:6px}
+.actions{gap:8px}
+.seg{display:flex;gap:0}
+.seg button{border-radius:0;flex:1}
+.seg button:first-child{border-radius:6px 0 0 6px}
+.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button+button{margin-left:-1px}
+.slab{padding:15px 0;border-block:1px solid var(--line)}
+input[type=range]{width:100%;height:38px;accent-color:var(--blue);margin:0;cursor:pointer}
+#sValue{color:var(--blue);font-weight:bold;font-size:1.35rem}
+.tick button{flex:1;padding-inline:4px;font-size:.85rem}
+.tick{gap:5px}
+.blue{color:var(--blue)}.rust{color:var(--rust)}
+.even,.odd{border-color:transparent}
+.even{color:var(--blue);background:var(--sea)}
+.odd{color:var(--rust);background:var(--clay)}
+.legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:.87rem;font-weight:600}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;background:currentColor;margin:0 7px 1px 0}
+.legend .rust::before{border-radius:50%}
+.cube{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:9px}
+.slice{display:grid;grid-template-columns:22px 1fr 1fr;gap:6px;align-items:center;text-align:center}
+.axis,.facet{font: .84rem var(--mono);color:var(--dim)}
+.facet{grid-column:1/-1;font-size:1rem;letter-spacing:.04em;text-align:center;border-bottom:1px solid var(--line);padding:4px 0 8px}
+.tile{padding:10px 5px;min-height:80px;line-height:1.2;position:relative}
+.tile:hover:not(:disabled){border-color:currentColor;background-color:var(--white)}
+.tile b{display:block;font:700 1.4rem var(--mono);letter-spacing:.055em}
+.tile span{display:block;font-size:.8rem;font-weight:550;margin-top:4px}
+.removed{background:transparent;border:1px dashed currentColor}
+.removed b{text-decoration:line-through;text-decoration-thickness:1px}
+.tile.chosen,.pill.chosen{box-shadow:0 0 0 2px var(--ink);border:1px solid var(--white)}
+.rest{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0 10px}
+.pill{color:var(--ink);border:1px solid #bccacb;font:600 1rem var(--mono);padding-inline:4px}
+.rest .pill span{font-size:.84rem;color:var(--dim);font-weight:400}
+.readout{padding:14px 0;border-top:1px solid var(--line);margin-top:12px}
+.readout strong{font:700 1.05rem var(--mono)}
+.readout .posts{font:1rem var(--mono);letter-spacing:.02em;margin:5px 0;word-spacing:.24em}
+.stats{grid-template-columns:repeat(4,1fr);padding:18px 0;margin:20px 0 0;background:var(--ink);color:white;border-radius:9px}
+.stats>div{padding-inline:8px}.stats>div+div{border-color:#526676}
+.stats output{display:block;letter-spacing:-.025em;font-size:clamp(1.28rem,2.5vw,1.8rem);font-weight:650;line-height:1.35}
+.stats span{font-size:.82rem;color:#dde7e9}
+.note{align-items:flex-start;padding:14px 18px;border-left:4px solid var(--blue);background:var(--sea);margin-top:15px}
+.note.warn{border-color:var(--rust);background:var(--clay)}
+.note strong{margin-right:4px}.note p{flex:1;margin:0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.step{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.step b{font:700 1.4rem var(--serif);color:var(--rust);min-width:1.5rem}
+.tokens{display:flex;gap:7px;flex-wrap:wrap;align-items:baseline;margin:5px 0}
+.tag{display:inline-block;padding:2px 8px;font:600 .97rem/1.6 var(--mono);border:1px solid var(--line);border-radius:5px;background:var(--paper)}
+.tag.good{background:var(--sea);color:var(--blue);border-color:#a7c8cc}
+.tag.bad{background:var(--clay);color:var(--rust);border-color:#e1bbac}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hint{font-size:.93rem;line-height:1.6}
+.result{padding:0 0 4px;font-weight:650}
+.auditHead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:15px 0}
+.auditHead strong{font:700 1.5rem/1.15 var(--mono);color:var(--blue)}
+table{border-collapse:collapse;font-size:.92rem;width:100%;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.84rem;line-height:1.4;color:var(--dim);font-weight:650}
+thead{border-top:1px solid #94a6a7}
+td:not(:first-child),th:not(:first-child){text-align:right}
+td.mono{font-weight:600}
+#auditTable td:last-child,#auditTable th:last-child{text-align:left}
+details{margin-top:20px;padding:13px 0 3px;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--blue);font-weight:650}
+details p{margin:12px 0}
+.bottom{margin-top:20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.noscript{padding:16px;border:1px solid var(--rust)}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;gap:22px;padding:28px 0 22px}
+ .minima{padding-top:10px;border-width:1px}.metrics{margin:6px 0}
+ .lab{grid-template-columns:1fr;gap:20px}.columns{grid-template-columns:1fr}
+ .panel{padding:18px}.controls{display:grid;grid-template-columns:.8fr 1.25fr;gap:14px;align-items:center}
+ .controls .slab{padding:0 0 0 16px;margin:0;border:none;border-left:1px solid var(--line)}
+ .controls>.hint{grid-column:1/-1;margin:0}
+ .tile{min-height:74px}
+}
+@media(max-width:540px){
+ main,header,footer{width:91%}header{gap:9px;padding:12px 0}
+ .brand{font-size:.73rem;letter-spacing:.08em}.volume{font-size:1.2rem}
+ header .inline{width:100%;justify-content:space-between}
+ .hero{padding-top:22px}h1{font-size:2.08rem}
+ .metrics strong{font-size:1.7rem}section{padding:24px 0}
+ .panel{padding:14px}.controls{display:block}.controls .slab{padding:12px 0;margin:12px 0;border-left:0;border-block:1px solid var(--line)}
+ .cube{gap:9px}.slice{gap:4px;grid-template-columns:17px 1fr 1fr}
+ .axis{font-size:.74rem}.tile{min-height:66px;padding:7px 0}.tile b{font-size:1.15rem;letter-spacing:.02em}.tile span{font-size:.69rem}
+ .rest{gap:5px}.pill{font-size:.92rem}
+ .stats{grid-template-columns:1fr 1fr;row-gap:13px}.stats>div:nth-child(3){border:0}
+ .note{padding:12px}.pair{grid-template-columns:1fr;gap:10px}
+ .actions>button{font-size:.82rem;padding:6px 9px}
+ table{font-size:.82rem}td,th{padding:8px 4px}th{font-size:.77rem}
+ #auditTable td:last-child{max-width:8.8rem}
+}
+@media print{
+ body{background:white;font-size:10pt}header button,.actions,.tick,footer,.readout a,input{display:none}
+ .columns,.hero,.lab{grid-template-columns:1fr 1fr}.stats{color:var(--ink);background:white;border:1px solid var(--line)}.stats span{color:var(--ink)}
+ .panel,.cube,.stats,.note,table{break-inside:avoid}section{padding:16px 0}
+}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="brand"><span class="volume">III</span><span data-en="Resource Allocation and Matching">资源分配与匹配</span></div>
+ <div class="inline">
+  <a id="pdf" href="volume-iii-zh.pdf" data-en="English PDF ↗">中文 PDF ↗</a>
+  <button id="reset" data-en="Reset">重置</button><button id="lang" lang="en">English</button>
+ </div>
+</header>
+<main>
+ <noscript><p class="noscript">请在本地浏览器中启用 JavaScript，或直接阅读两版 PDF。 Enable JavaScript for the interactive example, or read either PDF.</p></noscript>
+ <div class="hero">
+  <div>
+   <div class="kicker" data-en="Section 3　/　Twelve assignments">第 3 节　/　十二份方案</div>
+   <h1 data-en="What does the ninth row buy?">第九行买到了什么？</h1>
+   <p data-en="Four posts, one name per post. Yesterday’s names rest today. Each day can ban one more name or none. Every assignment costs one unit, and the two-day budget is two.">四个岗位各用一个名字。昨日用过的名字今天停用，每天可再禁一名，也可空禁。每份方案花一元，两天预算两元。</p>
+  </div>
+  <div class="minima">
+   <h3 data-en="Minimum rows for each task">三种任务分别最少要几行</h3>
+   <div class="metrics">
+    <div><i>Z<sub>2</sub></i><strong id="zMin"></strong><span data-en="Exact mass">精确总权</span></div>
+    <div><i>O<sub>2</sub></i><strong id="oMin"></strong><span data-en="Cost + win">保价制胜</span></div>
+    <div><i>J<sub>2</sub></i><strong id="jMin"></strong><span data-en="Both">同表兼顾</span></div>
+   </div>
+   <p class="small" data-en="These minima depend on the original weights. The slider changes only the table being tested.">最短值随原权变化。滑块只改变当前受测的表。</p>
+  </div>
+ </div>
+ <div style="margin:0 0 20px"><a href="#handover" data-en="Try the nine-crew example from Section 1.4 · Who can audit yesterday? ↓">跳到第 1.4 节的九行例 · 谁能拿昨天的卡来查账？ ↓</a></div>
+ <section id="weights">
+  <div class="kicker" data-en="01　/　Reweight">01　/　重新赋权</div>
+  <h2 data-en="Shift weight between the two colors">在两种颜色之间重新分票</h2>
+  <p class="intro" data-en="Start at +1, then switch to −1. Watch 111 and 000. Rows disappear from the table when their weight reaches zero.">先观察 +1 端点，再切到 −1。留意 111 和 000 两格。权重降到零的行就从表里删去。</p>
+  <div class="lab">
+   <div class="panel controls">
+    <div>
+     <div id="wLabel" class="label" data-en="Original weight of 000">000 的原权</div>
+     <div class="seg" role="group" aria-labelledby="wLabel"><button id="weight1" data-en="1 vote">1 票</button><button id="weight2" data-en="2 votes">2 票</button></div>
+    </div>
+    <div class="slab">
+     <div class="spread"><label for="s" data-en="Parity shift s">奇偶参数 s</label><output id="sValue" for="s"></output></div>
+     <input type="range" id="s" min="-1" max="1" value="1" step="0.05">
+     <div class="tick">
+      <button id="minus" data-en="−1">−1　端点</button>
+      <button id="zero" data-en="0　Original">0　原权</button>
+      <button id="plus" data-en="+1">+1　端点</button>
+     </div>
+    </div>
+    <p class="hint" data-en="Start every other row at 1. Add s to each even X row and subtract s from each odd X row. The four rows below the cube stay at 1.">其余各行原权为 1。偶数个 1 的 X 行加 s，奇数个 1 的 X 行减 s。下方四行始终各重 1。</p>
+   </div>
+   <div>
+    <div class="legend"><span class="blue" data-en="Even　w + s">偶行　w + s</span><span class="rust" data-en="Odd　w − s">奇行　w − s</span></div>
+    <div class="cube" id="cube"></div>
+    <div class="rest" id="rest"></div>
+    <div class="small" data-en="Each cell shows ID and new weight. Select any row, even a deleted one, to use it as yesterday’s order in the audit.">每格列编号和新权。点任一行即可将它设为查账用的昨日单据，已删行也能选。</div>
+    <div class="readout">
+     <div class="spread"><strong id="chosen"></strong><a href="#audit" class="hint" data-en="Audit this history ↓">核对这段历史 ↓</a></div>
+     <div class="posts" id="posts"></div>
+     <div id="picked" class="small"></div>
+    </div>
+   </div>
+  </div>
+  <div class="stats" aria-live="polite" aria-atomic="true">
+   <div><output id="size"></output><span data-en="Rows retained">当前保留行数</span></div>
+   <div><output id="mass"></output><span data-en="Starting mass">空局空禁总权</span></div>
+   <div><output id="checked"></output><span data-en="Mass &amp; cost checks">总权与最低价核验</span></div>
+   <div><output id="win"></output><span data-en="Two-day guarantee">能否保证赢两天</span></div>
+  </div>
+  <div class="note" id="finding"></div>
+ </section>
+ <section id="play">
+  <div class="kicker" data-en="02　/　Play two days">02　/　连走两天</div>
+  <h2 data-en="Ban p₁ first. What can you promise?">首日禁 p₁，还能保证什么？</h2>
+  <p class="intro" data-en="Pick an opening before seeing tomorrow’s ban. A safe opener has a reply to every possible second request. Changing the second ban never changes your opening.">先选首日方案，再看次日禁名。安全首行要能接住所有次日请求。改变次禁时，已选的首行保持不变。</p>
+  <div class="actions">
+   <button id="lose" data-en="Try +1　110 then t₃">试 +1　交 110 再禁 t₃</button>
+   <button id="rescue" class="primary" data-en="Try −1　111 then t₃">试 −1　交 111 再禁 t₃</button>
+  </div>
+  <div class="columns">
+   <div class="panel">
+    <div class="step"><b>1</b><h3 data-en="Choose an opening">今天先交哪一行</h3></div>
+    <div class="pair">
+     <div><label for="q1" data-en="First ban">首禁</label><select id="q1"></select></div>
+     <div><label for="opening" data-en="Retained legal row">表内合法首行</label><select id="opening"></select></div>
+    </div>
+    <div>
+     <div class="label" data-en="Safe openings under this ban">这份首禁下的安全首行</div>
+     <div class="tokens" id="safe"></div>
+    </div>
+    <div class="small" id="safety"></div>
+    <div class="actions"><button id="forceP" data-en="Ban p₁">禁 p₁</button><button id="forceC" data-en="Ban c">禁 c</button><button id="pickSafe" data-en="Use a safe row">用安全行</button></div>
+   </div>
+   <div class="panel">
+    <div class="step"><b>2</b><h3 data-en="Reveal tomorrow’s request">明天再揭晓禁单</h3></div>
+    <div>
+     <label for="q2" data-en="Second ban">次禁</label>
+     <select id="q2"></select>
+    </div>
+    <div class="actions"><button id="ban2">t₂</button><button id="ban3">t₃</button><button id="block" data-en="Find a blocking ban">找出能封死它的禁单</button></div>
+    <div><div class="label" data-en="Replies after cooldown and ban">冷却与次禁后可交的行</div><div class="tokens" id="reply" aria-live="polite"></div></div>
+    <div id="trace" class="hint"></div>
+   </div>
+  </div>
+  <p class="hint" id="coverage"></p>
+  <div class="note" id="path"></div>
+ </section>
+ <section id="audit">
+  <div class="kicker" data-en="03　/　Check the original histories">03　/　回到原历史查账</div>
+  <h2 data-en="Yesterday may be a deleted row">昨天用过的行，今天可能已经删了</h2>
+  <p class="intro" data-en="Test all 13 histories against all 15 requests. Use the same history for both tables. A deleted row remains a valid test input, even though the new policy cannot file it.">空局和十二张原单据，共 13 种历史。空禁和十四种单禁，共 15 份请求。两张表要接受同一段历史的检验。已删行可以当作昨日输入，但当前策略不能交它。</p>
+  <div class="panel">
+   <div class="pair">
+    <div><label for="history" data-en="Yesterday’s original row">昨日原行</label><select id="history"></select></div>
+    <div><label for="qAudit" data-en="Today’s ban">今日禁名</label><select id="qAudit"></select></div>
+   </div>
+   <div class="actions">
+    <button id="deleted" data-en="Check a deleted row">试一张已删行</button>
+    <button id="pairTest" data-en="P₁ then x₂₁">昨日 P₁，今日禁 x₂₁</button>
+    <button id="empty" data-en="Start, no ban">空局空禁</button>
+   </div>
+   <div class="auditHead" aria-live="polite"><strong id="balance"></strong><span id="auditMsg"></span></div>
+   <table id="auditTable">
+    <thead><tr><th data-en="ID">编号</th><th data-en="Original">原权</th><th data-en="New">新权</th><th data-en="Names in post order">四个岗位依次用名</th></tr></thead>
+    <tbody id="auditRows"></tbody>
+   </table>
+   <p id="noRows" class="small" hidden></p>
+   <div class="small" id="witness"></div>
+  </div>
+  <details id="why">
+   <summary data-en="Why does every shift pass all 195 checks?">为什么每个参数都能通过 195 次核验？</summary>
+   <p data-en="At the start, banning one name tests at most one bit of the X rows. After Pᵢ, bit i must be 1. The next ban can test at most one further bit. After X or E no X row survives.">空局单禁至多读出 X 行的一位。昨日交 Pᵢ 后，第 i 位必须是 1，今日再禁一名也至多读一位。昨日若是 X 或 E，今天没有任何 X 行能通过。</p>
+   <p data-en="When X rows survive, at least one bit is free. Pair rows that differ only in this bit. One gains s and the other loses s. Thus surviving mass is constant. All costs are one, so positive mass also guarantees a retained minimizer.">只要还有 X 行通过，就至少有一位自由。把只在这位上不同的两行配对，其中一行加 s，另一行减 s，权和不动。每行费用都是一元，正总权也就保证了表内能交出一份原价达到者。</p>
+   <p data-en="Conversely, bans on p₁,p₂,p₃,d fix the four non-X weights. Pairwise bit totals fix each edge sum, forcing changes of opposite sign across each edge. The cube is connected, so s is the sole parameter. Only the endpoints delete rows.">反过来，禁 p₁、p₂、p₃、d 可以锁定四张非 X 行的权。固定两位得到的总权锁定每条边的权和，沿边走一步差量就反号。立方体连通，只剩一个自由参数 s。只有两个端点能删行。</p>
+  </details>
+  <details id="compare">
+   <summary data-en="Compare the endpoints and test cost and winning without mass">对照两个端点与不要求统计的保价制胜检验</summary>
+   <p data-en="The audit uses exact hundredths. For Z₂ and J₂, compare the two endpoints with the interior, where all rows remain. For O₂, check all 4,096 subsets for an original minimizer in every feasible context and a safe opening for each first ban.">本页用百分之一为单位精确求和。求 Z₂ 和 J₂ 时比较两个端点与全留的内部情形。求 O₂ 时逐一检查 4,096 个子集，要求每个原可行情境都保留最低价达到者，且每份首禁都有安全首行。</p>
+   <table><thead><tr><th>s</th><th>000</th><th>111</th><th data-en="Rows">行数</th><th data-en="Win">制胜</th></tr></thead><tbody id="endpoints"></tbody></table>
+   <p id="costWitness" class="small"></p>
+  </details>
+  <div class="bottom"><a href="volume-iii-zh.pdf#page=103">第 17 节 · 五十盘与第三天</a><a href="volume-iii.pdf#page=113">Section 17 · Day three</a></div><div class="bottom"><a href="volume-iii-zh.pdf">第三卷中文 PDF ↗</a><a href="volume-iii.pdf" lang="en">Volume III · English PDF ↗</a></div>
+ </section>
+<section id="handover">
+  <div class="kicker" data-en="04　/　A different roster · Section 1.4">04　/　换一份菜单 · 第 1.4 节</div>
+  <h2 data-en="Which old cards can the auditor bring?">昨天的哪张卡，今天还能拿来查账？</h2>
+  <p class="intro" data-en="A new example with nine crews, one vote each. Always dispatch the first free crew among A, B and C. They share no names with the six numbered crews. All three tables can keep winning. Change the audit domain to see what the cheaper tables miss.">另看九个班组，每组一票。每天在 A、B、C 中按顺序派第一个可用班组。这三组与其余六组没有重名。三张表都能一直赢，换个核验范围，看看短表漏掉了什么。</p>
+  <div class="lab">
+   <div class="panel">
+    <div><h3 data-en="Choose the records to test">指定可核验的记录</h3>
+     <div class="actions" style="margin-top:10px">
+       <button id="dPolicy" data-en="Policy">策略</button>
+       <button id="dStored" data-en="Deployment">部署</button>
+       <button id="dAll" data-en="Original">原菜单</button>
+     </div>
+    </div>
+    <p class="small" id="dScope"></p>
+    <div><label for="dYesterday" data-en="Try a record from yesterday">试一张昨日单据</label><select id="dYesterday"></select></div>
+    <div><label for="dBan" data-en="Today's ban">今日禁名</label><select id="dBan"></select></div>
+    <div class="actions"><button id="dCase" data-en="After 123, ban nobody">昨日 123，今日空禁</button></div>
+   </div>
+   <div>
+    <div class="spread"><h3 id="dBest" aria-live="polite"></h3><span class="small" data-en="Counts include the opening.">核验数含开局。</span></div>
+    <div id="dResult"></div>
+    <p class="small" style="margin-top:12px" data-en="Each retained A, B and C has weight one. They use names {7,8,9}, {10,11,12} and {13,14,15}. Crew 123 uses names 1, 2 and 3, and similarly for the other numbered crews.">A、B、C 各重一，分别用 {7,8,9}、{10,11,12} 和 {13,14,15}。123 表示使用 1、2、3 三名，其他数字班组同理。</p>
+    <div style="margin-top:12px" class="note" id="dExplain"></div>
+   </div>
+  </div>
+</section>
+
+</main>
+<footer><span data-en="QingCaiA　/　Volume III v0.4.2 · §§1.4 &amp; 3　/　Offline guide">QingCaiA　/　第三卷 v0.4.2 · 第 1.4、3 节　/　离线导读</span><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+<script>
+'use strict';
+// Each bit of a mask denotes a complete original assignment.
+const X = Array.from({length:8},(_,i)=>{
+ const id=i.toString(2).padStart(3,'0');
+ return {id,names:['c','x1'+id[0],'x2'+id[1],'x3'+id[2]],sign:[...id].filter(v=>v==='1').length%2?-1:1};
+});
+const rows=X.concat([
+ {id:'P1',names:['x10','t2','t3','p1'],sign:0},
+ {id:'P2',names:['x20','t1','t3','p2'],sign:0},
+ {id:'P3',names:['x30','t1','t2','p3'],sign:0},
+ {id:'E',names:['x20','x21','x30','d'],sign:0}
+]);
+const ids=rows.map(r=>r.id),names=['c','d','t1','t2','t3','p1','p2','p3','x10','x11','x20','x21','x30','x31'];
+const histories=['',...ids],bans=['',...names],ALL=(1<<rows.length)-1;
+function maskOf(fn){return rows.reduce((v,r,i)=>fn(r,i)?v|(1<<i):v,0)}
+function list(mask){return ids.filter((id,i)=>mask&(1<<i))}
+function pop(mask){let n=0;for(;mask;mask&=mask-1)n++;return n}
+const eligible={};
+for(const h of histories){
+ const used=h?rows[ids.indexOf(h)].names:[];
+ eligible[h]={};
+ for(const q of bans)eligible[h][q]=maskOf(row=>row.names.every(x=>x!==q&&!used.includes(x)));
+}
+const contexts=histories.flatMap(h=>bans.map(q=>eligible[h][q]));
+function mass(mask,w){return w.reduce((n,v,i)=>n+((mask&(1<<i))?v:0),0)}
+function safeMask(mask){return maskOf((r,i)=>(mask&(1<<i))&&bans.every(q=>eligible[r.id][q]&mask))}
+function table(w0,tick){
+ const w=rows.map((r,i)=>i===0?w0*100:100),x=w.map((v,i)=>v+rows[i].sign*tick);
+ const mask=maskOf((r,i)=>x[i]>0),safe=safeMask(mask);
+ const uncovered=bans.filter(q=>!(safe&eligible[''][q]));
+ const checked=contexts.filter(m=>mass(m,w)===mass(m,x)&&Boolean(m)===Boolean(m&mask)).length;
+ return {w,x,mask,safe,checked,uncovered,win:!uncovered.length,size:pop(mask)};
+}
+function priceOnly(){
+ let best=ALL;
+ const feasible=Array.from(new Set(contexts.filter(Boolean))).sort((a,b)=>pop(a)-pop(b));
+ for(let mask=0;mask<=ALL;mask++){
+  if(feasible.some(m=>!(m&mask)))continue;
+  const safe=safeMask(mask);
+  if(bans.every(q=>eligible[''][q]&safe)&&pop(mask)<pop(best))best=mask;
+ }
+ return best;
+}
+const priceMask=priceOnly();
+function minima(w0){
+ const models=[-100,0,100].map(v=>table(w0,v));
+ return {z:Math.min(...models.map(v=>v.size)),o:pop(priceMask),j:Math.min(...models.filter(v=>v.win).map(v=>v.size)),models};
+}
+// The UI keeps the opening independent of the second request.
+const $=id=>document.getElementById(id);
+let english=false;
+const L=(zh,en)=>english?en:zh;
+const text=(id,v)=>{$(id).textContent=v};
+const digits='₀₁₂₃₄₅₆₇₈₉';
+const pretty=id=>id&&/^[A-Za-z]/.test(id)?id.replace(/[0-9]/g,d=>digits[Number(d)]):id;
+const banText=q=>q?pretty(q):L('空禁','No ban');
+const fmt=n=>String(n/100).replace('-','−');
+const yes=v=>v?L('能','Yes'):L('不能','No');
+const tag=(id,kind='')=>'<span class="tag '+kind+'">'+pretty(id)+'</span>';
+const tags=(mask,kind='')=>list(mask).map(id=>tag(id,kind)).join(' ')||'<span class="rust">'+L('没有可用行','No eligible row')+'</span>';
+const options=(el,values,describe,selected)=>{
+ el.replaceChildren(...values.map(v=>new Option(describe(v),v)));el.value=selected;
+};
+const start=()=>({w0:2,tick:100,q1:'p1',opening:'110',q2:'t3',h:'P1',qa:'x21'});
+let st=start(),cur;
+for(const el of document.querySelectorAll('[data-en]'))el.dataset.zh=el.textContent;
+function translate(){
+ document.documentElement.lang=english?'en':'zh-CN';
+ document.title=L('第九行买到了什么？ · 资源分配与匹配 III','What does the ninth row buy? · Resource Allocation and Matching III');
+ for(const el of document.querySelectorAll('[data-en]'))el.textContent=english?el.dataset.en:el.dataset.zh;
+ $('lang').lang=english?'zh-CN':'en';text('lang',L('English','中文'));
+ $('pdf').href=english?'volume-iii.pdf':'volume-iii-zh.pdf';
+}
+function cubes(){
+ for(let a=0;a<2;a++){
+  const slice=document.createElement('div');slice.className='slice';
+  slice.innerHTML='<div class="facet">a = '+a+'</div><span class="axis">b∖c</span><span class="axis">0</span><span class="axis">1</span>';
+  for(let b=0;b<2;b++){
+   const axis=document.createElement('span');axis.className='axis';axis.textContent=b;slice.append(axis);
+   for(let c=0;c<2;c++)slice.append(makeRow(String(a)+b+c));
+  }
+  $('cube').append(slice);
+ }
+ for(const id of ids.slice(8))$('rest').append(makeRow(id));
+}
+function makeRow(id){
+ const el=document.createElement('button');el.id='row-'+id;el.dataset.row=id;
+ el.addEventListener('click',()=>{st.h=id;renderAudit()});return el;
+}
+function renderChoice(){
+ rows.forEach((r,i)=>{
+  const el=$('row-'+r.id),removed=cur.x[i]===0;
+  el.className=(i<8?'tile '+(r.sign===1?'even':'odd'):'pill')+(removed?' removed':'')+(r.id===st.h?' chosen':'');
+  const caption=removed?L('已删','Deleted'):(i<8?L('权 ','Wt '):'× ')+fmt(cur.x[i]);
+  el.innerHTML='<b>'+pretty(r.id)+'</b> <span>'+caption+'</span>';
+  el.setAttribute('aria-label',L('查昨日行 ','Audit yesterday’s row ')+pretty(r.id)+' · '+caption);
+  el.setAttribute('aria-current',r.id===st.h?'true':'false');
+  el.title=r.names.map(pretty).join(' · ');
+ });
+ const i=ids.indexOf(st.h);
+ text('chosen',i<0?L('空局','Start'):pretty(st.h)+'　'+(cur.x[i]?L('保留','Retained'):L('已删','Deleted')));
+ text('posts',i<0?'':rows[i].names.map(pretty).join('　'));
+ text('picked',i<0?L('没有昨日占用。','No names are cooling down.'):L('岗位一至四依次如上。原权 ','Posts 1–4 in order. Weight ')+fmt(cur.w[i])+' → '+fmt(cur.x[i]));
+}
+function renderWeights(){
+ $('s').value=st.tick/100;
+ text('sValue','s = '+(st.tick>0?'+':'')+fmt(st.tick));
+ for(const [id,v] of [['weight1',1],['weight2',2]])$(id).setAttribute('aria-pressed',String(v===st.w0));
+ for(const [id,v] of [['minus',-100],['zero',0],['plus',100]])$(id).setAttribute('aria-pressed',String(v===st.tick));
+ const k=minima(st.w0);
+ text('zMin',k.z);text('oMin',k.o);text('jMin',k.j);
+ text('size',cur.size+' / 12');text('mass',fmt(mass(ALL,cur.x)));
+ text('checked',cur.checked+' / '+contexts.length);text('win',yes(cur.win));
+ $('finding').className='note'+(cur.win?'':' warn');
+ text('finding',st.tick===100?
+  L('八行都能把账算对，但 111 已被删去。若首日禁 p₁，唯一剩下的安全首行 P₁ 也用不了。','The eight-row table balances every account but deletes 111. A first ban on p₁ also removes P₁, the only safe opener left.'):
+  st.tick===-100?(st.w0===2?
+  L('111 让策略能赢。第九个名额却给了 000，它没有任何后继，只为补足总权而留下。','The policy needs 111 to win. The ninth place goes to 000, which has no successor and stays only to balance the mass.'):
+  L('撤去 000 的额外一票，000 也被删去。两个端点都只需八行，只有 −1 端点能赢。','Without the extra vote, 000 disappears too. Both endpoints need eight rows. Only −1 wins.')):
+  L('参数在两个端点之间，十二行都还在。沿每条边，一格增加的权恰好由另一格补偿。','Between the endpoints all twelve rows remain. The changes at the two ends of each cube edge cancel.'));
+ $('endpoints').innerHTML=k.models.map((m,i)=>'<tr><td class="mono">'+['−1','0','+1'][i]+'</td><td>'+fmt(m.x[0])+'</td><td>'+fmt(m.x[7])+'</td><td>'+m.size+'</td><td>'+yes(m.win)+'</td></tr>').join('');
+ text('costWitness',L('一张最短保价制胜表可选 ','One shortest table preserving cost and a win uses ')+list(priceMask).map(pretty).join(' · ')+L('。不要求保总权。','. It has no mass constraint.'));
+}
+function renderPlay(){
+ options($('q1'),bans,banText,st.q1);
+ const candidates=eligible[''][st.q1]&cur.mask,safe=candidates&cur.safe;
+ if(!(candidates&(1<<ids.indexOf(st.opening))))st.opening=list(safe||candidates)[0];
+ options($('opening'),list(candidates),id=>pretty(id)+((1<<ids.indexOf(id))&safe?L(' · 安全',' · safe'):''),st.opening);
+ $('safe').innerHTML=safe?tags(safe,'good'):'<span class="rust">'+L('没有安全首行','No safe opening')+'</span>';
+ $('pickSafe').disabled=!safe;
+ text('safety',L('全表安全首行有 ','Safe before any ban — ')+list(cur.safe).map(pretty).join(' · ')+L('。本次首禁后有 ','. This first request leaves ')+pop(candidates)+L(' 行合法，其中 ',' legal rows, of which ')+pop(safe)+L(' 行安全。',pop(safe)===1?' is safe.':' are safe.'));
+ text('coverage',cur.win?
+  L('15 份首禁各有安全首行。首禁 p₁ 强迫选 111，首禁 c 强迫选 P₁。','Every first request has a safe opener. Banning p₁ forces 111. Banning c forces P₁.'):
+  L('没有安全首行的首禁为 ','First bans leaving no safe opening include ')+cur.uncovered.map(banText).join(' · ')+L('。其中任一份都足以破坏两日保证。','. Any one of them defeats the two-day guarantee.'));
+ renderSecond();
+}
+function renderSecond(){
+ options($('q2'),bans,banText,st.q2);
+ const h=st.opening,next=eligible[h],before=next['']&cur.mask,reply=next[st.q2]&cur.mask;
+ const stops=bans.filter(q=>!(next[q]&cur.mask));
+ $('reply').innerHTML=tags(reply,'good');
+ $('block').disabled=!stops.length;
+ text('trace',pretty(h)+L(' 冷却后，未加次禁时还剩 ',' leaves ')+(list(before).map(pretty).join(' · ')||L('零行','no row'))+L('。',' before the new ban.')+
+  (!stops.length?L(' 任何单禁都挡不完。',' No single ban blocks them all.'):before?L(' 禁 ',' Banning ')+stops.map(banText).join(' / ')+L(' 中任一名就能挡完。',' blocks all replies.'):L(' 空禁也无解。',' Even an empty ban leaves no reply.')));
+ $('path').className='note'+(reply&&stops.length===0?'':' warn');
+ if(!reply){text('path',(cur.safe&eligible[''][st.q1])?
+  L('这条路径第二天失败。保持首禁不变，点“用安全行”换一张首日单据，再试同一份次禁。','This path fails on day two. Choose “Use a safe row” and try the same second ban.'):
+  L('这条路径第二天失败。当前表在这份首禁下没有安全首行。换到 −1 端点，111 就能接住任意次禁。','This path fails on day two. The current table has no safe opening under this ban. At −1, row 111 can handle every second ban.'));return}
+ const e=list(reply)[0],trace=pretty(h)+' → '+pretty(e)+'　';
+ text('path',trace+L('两天共花 2 元。','Two days cost 2 units. ')+
+  (stops.length?L('这份次禁答得出，但换一份就可能失败。','This second ban works, but another can defeat this opener.'):
+  cur.win?L('首行能接住任何次禁，全表也能应付所有首禁。','This opening handles every second ban, and the table covers every first ban.'):
+  L('这次首行安全，但另有首禁能让全表失去保证。','This opening is safe, but another first ban defeats the table.')));
+}
+function renderAudit(){
+ options($('history'),histories,id=>id?pretty(id)+(cur.x[ids.indexOf(id)]?'':L(' · 已删',' · deleted')):L('空局','Start'),st.h);
+ options($('qAudit'),bans,banText,st.qa);
+ $('deleted').disabled=cur.mask===ALL;
+ renderChoice();
+ const m=eligible[st.h][st.qa],retained=m&cur.mask,before=mass(m,cur.w),after=mass(m,cur.x);
+ text('balance',fmt(before)+(before===after?' = ':' ≠ ')+fmt(after));
+ text('auditMsg',L('原总权与新总权。合格行数 ','Original and new mass. Eligible rows ')+pop(m)+' → '+pop(retained));
+ $('auditRows').innerHTML=rows.map((r,i)=>m&(1<<i)?'<tr><td class="mono">'+pretty(r.id)+'</td><td>'+fmt(cur.w[i])+'</td><td class="'+(cur.x[i]?'blue':'rust')+'">'+fmt(cur.x[i])+'</td><td class="mono">'+r.names.map(pretty).join('　')+'</td></tr>':'').join('');
+ $('auditTable').hidden=!m;$('noRows').hidden=!!m;
+ text('noRows',L('原菜单无解，子表也无解。','Both menus are infeasible.'));
+ text('witness',m?L('最低原价均为 1。表内可交 ','Both minimum costs are 1. A retained witness is ')+pretty(list(retained)[0])+L('。零权行只供对照。','. Zero-weight rows are shown for comparison.'):L('最低价均为 ∞，没有达到者。','Both minimum costs are ∞. There is no minimizer.'));
+}
+function render(){
+ cur=table(st.w0,st.tick);renderWeights();renderPlay();renderAudit();showDomains();
+}
+$('lang').onclick=()=>{english=!english;translate();render()};
+$('reset').onclick=()=>{st=start();contract=2;oldCard=0;todayBan=0;render()};
+$('s').oninput=e=>{st.tick=Math.round(100*Number(e.target.value));render()};
+for(const [id,v] of [['weight1',1],['weight2',2]])$(id).onclick=()=>{st.w0=v;render()};
+for(const [id,v] of [['minus',-100],['zero',0],['plus',100]])$(id).onclick=()=>{st.tick=v;render()};
+function demo(tick,opening){Object.assign(st,{tick,opening,q1:'p1',q2:'t3'});render()}
+$('lose').onclick=()=>demo(100,'110');$('rescue').onclick=()=>demo(-100,'111');
+function first(q){st.q1=q;st.opening=list(eligible[''][q]&cur.safe)[0]||'110';renderPlay()}
+$('q1').onchange=e=>first(e.target.value);
+$('forceP').onclick=()=>first('p1');$('forceC').onclick=()=>first('c');
+$('opening').onchange=e=>{st.opening=e.target.value;renderSecond()};
+$('pickSafe').onclick=()=>{st.opening=list(eligible[''][st.q1]&cur.safe)[0];renderPlay()};
+function second(q){st.q2=q;renderSecond()}
+$('q2').onchange=e=>second(e.target.value);
+$('ban2').onclick=()=>second('t2');$('ban3').onclick=()=>second('t3');
+$('block').onclick=()=>second(bans.find(q=>!(eligible[st.opening][q]&cur.mask)));
+function audit(h,q){st.h=h;st.qa=q;renderAudit()}
+$('history').onchange=e=>audit(e.target.value,st.qa);
+$('qAudit').onchange=e=>audit(st.h,e.target.value);
+$('deleted').onclick=()=>audit(st.tick>0?'111':'110','t2');
+$('pairTest').onclick=()=>audit('P1','x21');$('empty').onclick=()=>audit('','');
+const handoverRows=['123','456','124','135','256','346','A','B','C'];
+const handoverSets=handoverRows.map((s,i)=>i<6?Array.from(s,Number):[7,8,9].map(j=>j+(i-6)*3));
+const menus=[[3,3,0,0,0,0,1,1,1],[0,0,1.5,1.5,1.5,1.5,1,1,1],Array(9).fill(1)];
+const queries=Array.from({length:16},(_,i)=>i);
+let contract=2,oldCard=0,todayBan=0;
+const localText=(zh,en)=>english?en:zh;
+function scoreMenu(w,h,q){
+ const last=handoverSets[h]||[];
+ return w.reduce((s,v,i)=>s+(handoverSets[i].some(n=>last.includes(n)||n===q)?0:v),0);
+}
+function showDomains(){
+ const tr=localText;
+ const selectors=['dPolicy','dStored','dAll'];
+ selectors.forEach((id,j)=>$(id).setAttribute('aria-pressed',j===contract?'true':'false'));
+ $('dScope').textContent=[
+  tr('问开局和昨日为 A、B、C 的全部情境。考察至少三天，三个班组都可能由这条策略派出。','Test the opening and crews A, B, C. Over three days or more each can be dispatched by this policy.'),
+  tr('问开局和每份表内原行。删行同时缩小核验范围。','Test the opening and every retained row. Deleting a row also removes a test history.'),
+  tr('问开局和全部九张旧卡。三张表面对相同的 160 个情境。','Test the opening and all nine old cards. All tables face the same 160 contexts.')
+ ][contract];
+ $('dYesterday').replaceChildren(new Option(tr('开局','Opening'),-1),...handoverRows.map((s,j)=>new Option(s,j)));
+ $('dBan').replaceChildren(...queries.map(q=>new Option(q||tr('空禁','No ban'),q)));
+ $('dYesterday').value=oldCard;$('dBan').value=todayBan;
+ const baseline=scoreMenu(menus[2],oldCard,todayBan);
+ const all=menus.map((w,j)=>{
+  const allowed=h=>h<0||contract===2||(contract===1?w[h]>0:h>=6);
+  let count=0,pass=0;
+  for(let h=-1;h<9;h++)if(allowed(h))for(const q of queries){
+    count++;if(scoreMenu(w,h,q)===scoreMenu(menus[2],h,q))pass++;
+  }
+  return {size:5+2*j,applies:allowed(oldCard),mass:scoreMenu(w,oldCard,todayBan),pass,count};
+ });
+ const best=all.find(o=>o.pass===o.count).size;
+ $('dBest').textContent=tr('最少 '+best+' 行 · 本次原总权 '+baseline,'Minimum '+best+' rows · Original mass '+baseline);
+ $('dResult').innerHTML=all.map((a,j)=>{
+  const ok=a.pass===a.count;
+  const here=a.applies?(a.mass===baseline?tr('相符','Match'):tr('不符','Mismatch')):tr('不在本表核验范围','Outside this audit');
+  const retained=menus[j].slice(0,6).map((v,i)=>v?handoverRows[i]+' × '+v:'').filter(Boolean);
+  return '<div style="padding:15px 0;border-bottom:1px solid var(--line)"><div class="spread"><strong>'+a.size+tr(' 行',' rows')+'</strong><span style="color:var('+(ok?'--blue':'--rust')+');font-weight:650">'+a.pass+' / '+a.count+' '+(ok?tr('全部通过','Pass'):tr('未通过','Fail'))+'</span></div><div class="small">'+retained.join('　')+'　+ A, B, C</div><div>'+tr('本次总权 ','This mass ')+a.mass+' · '+here+'</div></div>';
+ }).join('');
+ $('dExplain').textContent=tr('试着让 123 昨天上班。今天空禁时，旧表还有 456 可派。改禁 4 后，它也无法上班。单看这一份禁单，三张表又会给出相同的总权。','Try 123 yesterday. With nobody banned, the old roster can still send 456. A ban on 4 removes that crew. This single query makes all three tables agree again.');
+}
+['dPolicy','dStored','dAll'].forEach((id,j)=>$(id).onclick=()=>{contract=j;showDomains()});
+$('dYesterday').onchange=e=>{oldCard=Number(e.target.value);showDomains()};
+$('dBan').onchange=e=>{todayBan=Number(e.target.value);showDomains()};
+$('dCase').onclick=()=>{oldCard=0;todayBan=0;showDomains()};
+
+cubes();translate();render();
+</script>
+</body>
+</html>

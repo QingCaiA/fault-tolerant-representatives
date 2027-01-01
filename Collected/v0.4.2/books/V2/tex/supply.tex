@@ -1,0 +1,17 @@
+\clearpage\markboth{Whole supply plans}{Whole supply plans}
+\section{How many plans for one broken link?}\label{app:supply}\ramhere{13}
+Three independent supply lines each admit two arrangements. Start with the cheaper one on every line. Switching all three can keep supply running when one fails, but wastes money on the other two. Result~\ref{rep:collapse} allows recombination of stored edges. Here a contract accepts only preregistered whole matchings and charges the minimum original price in each state.
+
+\begin{proposition}[Independent even cycles]\label{app:cycles}
+A finite simple bipartite graph has $n\ge1$ vertices on each side, edge prices zero or one, and a unique cheapest perfect matching $M_0$. A perfect matching remains after any single edge deletion. If the maximum degree is at most two, the graph consists of $m$ disjoint even cycles and a shortest plan table $T$ has exactly $m+1$ rows.
+\end{proposition}
+\begin{proof}
+An isolated vertex precludes a perfect matching. Deleting the only incident edge of a degree-one vertex would stop supply. Hence all degrees are two. Each component is an even cycle with exactly two alternating matchings. Switching a single cycle away from its baseline must strictly increase price by optimality and uniqueness.
+
+The ordinary state forces $M_0$. Deleting a baseline edge in cycle $i$ forces a switch there. Each further switch strictly raises the price. Thus the plan switching only $i$ is the unique optimum for this failure. We can force each of the $m$ distinct backups in turn. Conversely, store them and $M_0$. If a nonbaseline edge fails, use $M_0$ again.
+\end{proof}
+
+\topic{If only continuity matters}
+For two or more cycles, keep the baseline and the plan switching every cycle. A single deletion hits at most one of these rows. A single stored matching can always be hit on one of its own edges. In the three-cycle example, continuity takes two plans and statewise optimality takes four.
+
+\band{The recent S1 manuscript also studies hardness at degree three. A separate question asks about expected savings under a distribution of failures. See \textsf{Research.md} for the scope of each comparison.}

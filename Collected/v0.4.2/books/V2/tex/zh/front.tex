@@ -1,0 +1,71 @@
+\pagenumbering{roman}
+\thispagestyle{empty}
+\pdfbookmark[0]{书名页}{titlepage}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\noindent{\color{pine}\sffamily\bfseries 第二卷\hfill 匹配结构}\par
+\vspace{2mm}\noindent{\color{pine}\rule{\linewidth}{1.25pt}}\par
+\vspace{9mm}
+{\color{ink}\sffamily\bfseries\fontsize{33}{36}\selectfont 资源分配与匹配\par}
+\vspace{4mm}
+{\color{ink}\sffamily\large 联合可行性、容量结构与最优组合\par}
+\vspace{4mm}
+{\color{pine}\sffamily Resource Allocation and Matching II}\par
+\vspace{6mm}
+{\sffamily\large\color{ink}QingCaiA\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,v/.style={circle,minimum size=7mm,inner sep=.1mm,fill=white,draw=pine,text=ink,line width=1pt}]
+\path[fill=mist] (-4,-3) rectangle (121,39);
+\foreach \x/\y in {1/6,2/18,3/30}{
+\foreach \i in {0,...,12}{\ifnum\x=1\ifnum\i<2\draw[ink!42] (20,\y)--(96,3+2.5*\i);\fi\else\draw[ink!25] (20,\y)--(96,3+2.5*\i);\fi}}
+\draw[pine,line width=1.5pt] (20,6)--(96,3) (20,18)--(96,13) (20,30)--(96,28);
+\foreach \i in {0,...,12}{\fill[pine] (96,3+2.5*\i) circle (.91mm);}
+\foreach \y/\a in {6/A,18/B,30/C}{\node[v] at (20,\y) {$\a$};}
+\end{tikzpicture}
+\end{center}
+\begingroup\small\renewcommand{\arraystretch}{1.12}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\smallcap{三个人，五类岗位} & 不允许故障 & 至多一次故障\\
+\midrule
+自由菜单的最坏值 & 12 & 25\\
+全匹配菜单的最坏值 & 11 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\footnotesize\color{ink}容量 $(2,2,3,3,3)$，压力至多二。图中只有 $A$ 的边可以带名。\end{center}
+\endgroup
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par
+\vspace{1.5mm}\noindent{\color{pine}\sffamily\small 四卷修订本 0.4.2\hfill 2027 年 1 月}\par
+\endgroup
+\clearpage
+\thispagestyle{empty}\pdfbookmark[0]{本卷提要}{synopsis}
+\begingroup\raggedright
+\noindent{\sffamily\bfseries\large\color{ink}本卷提要}\par
+\medskip
+岗位容量相同，需要预存的方案数却可能不同。我们先比较两种菜单，一种允许自由指定用量向量，另一种收录同一张资格图产生的全部合法分配。在一族达到匹配上界的图上，我们刻画了哪些个人预算和双人预算能够由同一张表同时满足。接着考察两种组合问题。交换论证可以判定单个请求是否可行，协调多个请求的答案却会对同一批记录提出更多约束。最后一部分研究一次故障下的两份完美匹配。锁定局部选择，或者让一个故障名重复出现，都可能使判定问题成为 NP 完全问题。
+
+把压力升至三并允许所有合法需求和预占，两个单禁极值又同为 66。第 10 节的困难性涉及一张二部图及其删去两条边的子图。两边各自有完美匹配，难处在于让它们边不交。
+
+第 11 节增加一名工人。第 12 节回到十三个槽，比较两张统计相同而存储要求不同的图。
+\vfill
+\noindent{\color{pine}\rule{18mm}{1pt}}\par
+\small
+\topic{全套卷目}
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}I}\parbox[t]{.90\linewidth}{{代表族、联合可行性与最优压缩}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}II}\parbox[t]{.90\linewidth}{\textbf{联合可行性、容量结构与最优组合}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}III}\parbox[t]{.90\linewidth}{{统计代表、在线策略与动态系统}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}IV}\parbox[t]{.90\linewidth}{{无限系统、有效恢复与计算复杂度}}\par
+\medskip
+\topic{版本与引文}
+本套均为 0.4.2 版。跨卷按卷次、节号和命题号引用，如“卷三，定理 5.1”。各卷正文从第 1 页起算。中英文的分页分别编排。各卷书目保留早期版本的出处，引用本版结论以本版正文为准。
+
+\medskip
+{\footnotesize\color{ink}人工智能系统参与研究、编写、翻译和核验。复算与形式化的范围以各卷说明为准。本修订本未经人类同行评审，未认定全球优先权。\par}
+\endgroup
+\clearpage
+\BookContents
+\input{revision}\clearpage\input{models}

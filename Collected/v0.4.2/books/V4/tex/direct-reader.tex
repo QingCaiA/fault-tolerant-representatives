@@ -1,0 +1,235 @@
+\subsection{Direct access from a safe table}\label{vfour:four}
+
+Lemma~\ref{lem:safe} extends a table in numerical order. A query of
+length $q$ may have exponentially many predecessors. For the doubling
+operation in Section~\ref{sec:access} we could trace a unique parent.
+Here we allocate space for new edges in a different way. The length
+of a word alone singles out at most one earlier step to inspect.
+
+\topic{What the reader receives and returns}
+Each column has a fixed infinite regular word domain with one
+canonical word per point. Fixed synchronous finite automata recognize
+the edge relation and the graphs of the partial owner functions on
+both input columns. They read words side by side, padding shorter
+tracks on the right. Inputs without owners are free.
+We use the three services of Section~\ref{sec:tables} in their
+original order.
+\begin{enumerate}
+\item An owned input can pair with a fresh free input to produce
+its owner.
+\item Any input can pair with a fresh free input to produce a fresh
+target at the same time.
+\item A nonexceptional target with no reserved input can be produced
+by two fresh free inputs.
+\end{enumerate}
+A reserved input of a target is an input it owns. It can have several
+across the two sides. All fresh points requested in one service must
+simultaneously exceed any given length on a single genuine edge.
+This is equivalent to avoiding arbitrary finite lists together,
+since bounded lengths contain only finitely many words.
+
+We are given a finite safe table $T$ of genuine edges, with no repeats
+within columns, covering all exceptional targets and every owner of
+a used input. The static data have $s$ bits, including a binary upper
+bound $M$ on coordinate lengths in $T$. Given a column and a word of
+length $q$, assume we can test occupancy in $T$ in
+$\operatorname{poly}(s+1+q)$ bit operations. At an occupied point
+we can retrieve its edge in $\operatorname{poly}(s+1+q+o)$ bit
+operations, where $o$ is the sum of the three word lengths in the
+edge. An explicit list of $T$ suffices. The separate occupancy test
+matters because a single yes-or-no answer might otherwise require
+expanding an enormous old edge.
+
+\begin{theorem}[Three-column access in a fixed synchronous background]\label{vfour:read}
+Under these hypotheses we can choose a perfect matching containing
+$T$ such that a query in any column starts afresh and returns the
+entire incident edge in $\operatorname{poly}(s+1+q+o)$ bit operations.
+Allow each coordinate to be written as $uv^m w$ with $m$ in binary
+and $|v|$ bounded by a background constant. If the table supports
+retrieval in this form in $\operatorname{poly}(s+1+q)$ bit operations,
+so does the whole matching.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Choosing fresh points within a short interval.}
+For each service combine the tests for genuine edges, domains,
+padding and freedom. To recognize freedom, project the owner graph,
+removing trailing all-blank columns, and complement within the
+input domain. Let $a\ge1$ bound the state counts of the resulting
+deterministic machines. Fix the parameter tracks of a service
+request, of maximum length $t$. For instance, the first service
+fixes a reserved input and its owner, the second just one input.
+If $B\ge t+2a+2$, we can put the lengths of all fresh words in
+\[
+                         (B,B+2a].
+\]
+
+First require each fresh word to have length at least $t+a+1$.
+Minimize the maximum length and break ties by a fixed lexicographic
+order on convolutions. After $t+a+1$ columns a shortest accepting
+continuation has at most $a$ columns, since a longer one would admit
+a cycle deletion. Hence the fresh lengths differ by at most $a$.
+In the first $a$ columns after the parameters end, every fresh track
+still carries letters. There is a simultaneous loop of length between
+$1$ and $a$. Choose the first such loop in a fixed order and repeat
+it until the shortest fresh word just exceeds $B$. The longest then
+has length at most $B+2a$, with all parameters unchanged.
+
+For the initial short witness, compute reachable states and possible
+accepting continuations layer by layer. Then choose the first viable
+tuple of letters at each column. Division gives the repetition count,
+so the short representation costs
+$\operatorname{poly}(t+1+\log(B+2))$ bit operations. All fresh
+coordinates come from one accepting run, ensuring a genuine edge.
+
+\emph{Step 2. Assigning responsibility.}
+For each target $z$ not covered by $T$ with at least one reserved
+input, choose the first such input $r(z)$ by length, column and
+lexicographic order. It is unused by safety. Distinct targets choose
+distinct inputs since ownership is single valued. Write $\omega(x)$
+for the owner of input $x$. Wherever the terms exist, a background
+constant $c$ gives
+\[
+         |r(z)|\le |z|+c,\qquad |\omega(x)|\le |x|+c.
+\]
+In the synchronous owner graph, a track running alone for more
+steps than there are states admits a cycle deletion. This contradicts
+minimality in the first bound and single-valuedness in the second.
+Finite-state search along the fixed word track decides existence
+and recovers these words in polynomial time in its length.
+To test whether an input is selected, find its owner, check the
+owner's occupancy in $T$ and compare with the first reserved input
+if appropriate.
+
+Use a common ordered alphabet of size $b$. Number all tagged words
+from zero by length, column and lexicographic order, leaving positions
+even for invalid words. Position $i$ has word length $\ell_i\le i$.
+There are $3b^\ell$ positions at length $\ell$. Summing by length
+and converting in base $b$ works in both directions in time polynomial
+in word length and index bit length. For $b=1$ there are three
+positions per length, and writing out the word still costs its length.
+
+Each unused target takes responsibility for itself and its chosen
+$r(z)$, if any. Each other unused input takes responsibility for
+itself alone. Process responsible points in numerical order,
+skipping invalid words, old points and selected inputs. For an
+integer $K\ge 3a+c+5$ put
+\[
+        B_i=M+K(i+1),\qquad I_i=(B_i,B_i+K].
+\]
+At step $i$ take all fresh lengths in $I_i$. The intervals are
+disjoint and $B_i\ge\ell_i+c+2a+2$, so Step 1 applies.
+
+\emph{Step 3. Fixing every edge.}
+Call the current point preempted if an earlier step used it as a
+fresh point. Apply the fixed choices of Step 1 throughout.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Current point & Preempted & Action\\
+\midrule
+Input $x$ & No & Service 2 on $x$\\
+Input $x$ & Yes & Skip\\
+Target $z$ with $r(z)$ & No & Service 1 on $r(z)$ to produce $z$\\
+Target $z$ with $r(z)$ & Yes & Service 2 on $r(z)$ for a fresh target\\
+Target $z$ without $r(z)$ & No & Service 3 on $z$\\
+Target $z$ without $r(z)$ & Yes & Skip\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fourth line is essential. A preempted target already has its
+edge, yet its selected input is still waiting. Being owned, that
+input could never have been used as a fresh free point.
+
+Fresh words are longer than all words in the original table,
+earlier fresh words, and all points processed so far with their
+selected inputs. Apart from inputs assigned to targets, the only
+way a point outside $T$ can appear before its turn is by preemption.
+Induction on the index now shows that each step covers exactly the
+outstanding points for which it is responsible, with no reuse.
+Every point has a finite index. The union of $T$ and all added
+edges is therefore a perfect matching. Intermediate prefixes need
+not themselves be safe tables.
+
+\emph{Step 4. Jumping to the requested edge.}
+If a point of length $t$ appeared as a fresh point, the only possible
+step was
+\[
+                  j=\left\lfloor\frac{t-M-1}{K}\right\rfloor-1 .
+\]
+If $j<0$, there was no preemption. Otherwise look up position $j$,
+compute only its action and compare its fresh points with the
+\emph{column and entire word} in question. Equal lengths alone
+cannot certify a hit. Since $t>M+K(j+1)$, we have $\ell_j\le j<t/2$.
+
+To compute that action, first use table occupancy and the owner
+graph to test whether the position has any responsibility. If so,
+recurse only to test preemption of the point at position $j$ itself,
+then apply the table. There is at most one recursive call per level
+and depth $O(\log(t+2))$. On the way back, fresh words have length
+at most the preceding query length plus $K$ and can be expanded
+for comparison.
+
+At the outermost query return the original edge for a point in $T$.
+For a query at $r(z)$, test preemption of $z$ and return the edge
+from the third or fourth line, with $|z|\le q+c$. Otherwise test
+preemption of the queried point. If preempted, return the earlier
+edge that used it, even if the point later supplied another edge
+for its selected input. If unclaimed, return its own action.
+
+Only the action finally returned can involve an enormous length
+threshold. Its position has word length at most $q+c$, so $B_i$
+has $O(s+q+1)$ bits. Step 1 gives the short representation.
+Expansion costs the actual output length. All three columns read
+the same deterministic actions, so looking up any coordinate of
+a returned edge gives that edge again.
+\end{proof}
+
+\topic{Why charge for output?}
+Even with an empty table, the longest coordinate may grow
+exponentially with query length.
+
+\begin{proposition}\label{vfour:exp}
+Let all three columns consist of all words on the same $b$ letters,
+$b\ge5$, with the empty table safe. In each fixed background above,
+one can choose a solution with longest returned coordinate
+$O(b^q)$ for queries of length $q$. There is also a fixed total
+operation satisfying the same hypotheses for which every solution,
+for each $q\ge1$, has some left query of length $q$ returning a
+coordinate of length at least $b^q-3$.
+\end{proposition}
+\begin{proof}
+For the upper bound set $M=0$ in the previous proof. The outermost
+position has word length at most $q+c$ and index less than
+$3\sum_{h=0}^{q+c}b^h$. Its interval endpoint gives the bound.
+
+For the lower bound take five distinct letters
+$0,\mathrm F,\mathrm E,\mathrm H,\#$. Define $x*y$ by the first
+applicable rule below, with $i,j\ge0$.
+\begin{enumerate}
+\item If $x=\mathrm F0^i$ and $|x|>|y|$, return $x$.
+\item If $y\in 0^*$, return $y$.
+\item If $x=\mathrm E0^i$ and $y=\mathrm Hw\#0^j$, return $w$,
+using the last separator.
+\item Otherwise return the empty word.
+\end{enumerate}
+Length comparisons, tags and copying with a one-letter delay are
+synchronous tests. All inputs are free and there are no exceptions.
+For a fixed left word choose a sufficiently long all-zero right word.
+For a fixed right word take a longer left word of the first kind.
+This gives service 2. Rule three permits both inputs to grow
+arbitrarily long together for service 3. Service 1 is vacuous.
+Of the left words of length $q$, all $b^q-2$ words other than
+$\mathrm F0^{q-1},\mathrm E0^{q-1}$ produce only all-zero words,
+including the empty word. Their products must be distinct, so one
+has length at least $b^q-3$.
+\end{proof}
+
+The reader preserves the supplied safe table and chooses the rest
+of the matching. Reproducing a previous enumeration would require
+recovering its particular choices. The linear word bound of
+Proposition~\ref{access:explicit} and the linear bit bound of
+Theorem~\ref{access:bits} depend on specific operations and input
+formats. Here the three columns still return the same edge, with
+static data size included in the time bound.

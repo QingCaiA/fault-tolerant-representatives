@@ -1,0 +1,28 @@
+\newmarks\ramkey
+\newcommand{\ramhere}[1]{\label{loc:#1}\marks\ramkey{#1}}
+\newcommand{\ramoff}{\marks\ramkey{off}}
+\expandafter\def\csname ram@off\endcsname{}
+\newcommand{\ramfoot}{\ifcsname ram@\firstmarks\ramkey\endcsname\csname ram@\firstmarks\ramkey\endcsname\fi}
+\fancyfoot[LO,RE]{\footnotesize\color{pine}\ramfoot}
+\expandafter\def\csname ram@1\endcsname{\hyperlink{key1}{\sffamily\bfseries §1\quad\normalfont\footnotesize $p(w)$ 指定边，$\epsilon$ 空词}}
+\expandafter\def\csname ram@2\endcsname{\hyperlink{key2}{\sffamily\bfseries §2\quad\normalfont\footnotesize $P,F$ 所求与所禁，$r,d$ 各自上限}}
+\expandafter\def\csname ram@3\endcsname{\hyperlink{key3}{\sffamily\bfseries §3\quad\normalfont\footnotesize $r$ 标记数，$d$ 区间偏移}}
+\expandafter\def\csname ram@4\endcsname{\hyperlink{key4}{\sffamily\bfseries §4\quad\normalfont\footnotesize $r$ 候选词序号}}
+\expandafter\def\csname ram@5\endcsname{\hyperlink{key5}{\sffamily\bfseries §5\quad\normalfont\footnotesize $q_m=k_m+d$，$I_m=[q_m,m)$}}
+\expandafter\def\csname ram@6\endcsname{\hyperlink{key6}{\sffamily\bfseries §6\quad\normalfont\footnotesize $r$ 历史变量数，$m$ 位置}}
+\expandafter\def\csname ram@7\endcsname{\hyperlink{key7}{\sffamily\bfseries §7\quad\normalfont\footnotesize $D$ 覆盖深度，$b$ 相交对上限}}
+\expandafter\def\csname ram@8\endcsname{\hyperlink{key8}{\sffamily\bfseries §8\quad\normalfont\footnotesize $d$ 区间偏移，$D$ 覆盖深度}}
+\expandafter\def\csname ram@9\endcsname{\hyperlink{key9}{\sffamily\bfseries §9\quad\normalfont\footnotesize $F$ 安全表，$s$ 表行数}}
+\expandafter\def\csname ram@10\endcsname{\hyperlink{key10}{\sffamily\bfseries §10\quad\normalfont\footnotesize $n$ 词长，$t$ 读数，$D_t(n)$ 状态数}}
+\expandafter\def\csname ram@11\endcsname{\hyperlink{key11}{\sffamily\bfseries §11\quad\normalfont\footnotesize $D$ 覆盖深度，$D_t(n)$ 索引态数}}
+\expandafter\def\csname ram@E.1\endcsname{\hyperlink{keyE.1}{\sffamily\bfseries §E.1\quad\normalfont\footnotesize $A,B,C$ 原单，$a,b,c$ 人员}}
+\expandafter\def\csname ram@E.2\endcsname{\hyperlink{keyE.2}{\sffamily\bfseries §E.2\quad\normalfont\footnotesize $d_M$ 原类数，$T$ 实存表，$H$ 表限}}
+\expandafter\def\csname ram@E.3\endcsname{\hyperlink{keyE.3}{\sffamily\bfseries §E.3\quad\normalfont\footnotesize $d_T$ 实存类数，$p$ 周期}}
+\expandafter\def\csname ram@E.4\endcsname{\hyperlink{keyE.4}{\sffamily\bfseries §E.4\quad\normalfont\footnotesize $d_T$ 实存类数，$d_M$ 原类数}}
+\expandafter\def\csname ram@E.5\endcsname{\hyperlink{keyE.5}{\sffamily\bfseries §E.5\quad\normalfont\footnotesize $m,n$ 轮长，$N$ 最短表长}}
+\expandafter\def\csname ram@E.6\endcsname{\hyperlink{keyE.6}{\sffamily\bfseries §E.6\quad\normalfont\footnotesize $\ell$ 地址长，$\mathcal A$ 共同地址集}}
+\expandafter\def\csname ram@E.7\endcsname{\hyperlink{keyE.7}{\sffamily\bfseries §E.7\quad\normalfont\footnotesize $j$ 副本号，$R$ 基础右字母数}}
+\expandafter\def\csname ram@E.8\endcsname{\hyperlink{keyE.8}{\sffamily\bfseries §E.8\quad\normalfont\footnotesize $B_f$ 每类留行限，$V_p$ 最优均价}}
+\expandafter\def\csname ram@A\endcsname{\hyperlink{keyA}{\sffamily\bfseries §A\quad\normalfont\footnotesize $b$ 相交对上限，$D_0=d+s$}}
+\expandafter\def\csname ram@B\endcsname{\hyperlink{keyB}{\sffamily\bfseries §B\quad\normalfont\footnotesize $d$ 区间阈值，$w$ 候选词}}
+\expandafter\def\csname ram@C\endcsname{\hyperlink{keyC}{\sffamily\bfseries §C\quad\normalfont\footnotesize 逐位核对，位置按编码读取}}

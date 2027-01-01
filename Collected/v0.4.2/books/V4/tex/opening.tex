@@ -1,0 +1,99 @@
+\section{One prescribed edge creates seven obligations}\label{sec:opening}\ramhere{1}
+Before adding a row to a schedule, we check for double booking.
+In an infinite table we must also ask which job had a claim on
+the slot we just used. Borrowing another slot for that job can
+create a further obligation.
+
+Start with a single booking. Each of three columns uses finite binary
+words as names, including the empty word $\epsilon$. The first two
+columns specify inputs. The third gives their product. Keep the edge
+\[
+                  p(w)=(010001010,\epsilon,0),\qquad w=10001010.
+\]
+Every left word, every right word and every product must eventually
+occur exactly once in its own column. All three entries of the booking
+are fixed. A left word $0z$ is normally reserved for product $z$.
+Here $0w$ has been spent on the one-letter product $0$. Who will now
+supply $w$?
+
+We need only one rule of the operation in Section~\ref{sec:chain}.
+A product $z=cu$ of length at least two ending in $0$ must borrow $0u$
+once it loses $0z$. The right partner is a string of zeros. Its length
+is $|z|$ if $c=0$. If $c=1$, use the distance to the next $1$, or one
+if there is none. The two leftmost ones of $w$ are four places apart.
+The first loan therefore requires $0000$.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rlllcl@{}}
+\toprule
+Step & Left & Right & Product & Right length & Interval\\
+\midrule
+$0$ & $010001010$ & $\epsilon$ & $0$ & $0$ & ---\\
+\midrule
+$1$ & $00001010$ & $0000$ & $10001010$ & $4$ & $[4,8)$\\
+$2$ & $0001010$ & $0000000$ & $0001010$ & $7$ & $\varnothing$\\
+$3$ & $001010$ & $000000$ & $001010$ & $6$ & $\varnothing$\\
+$4$ & $01010$ & $00000$ & $01010$ & $5$ & $\varnothing$\\
+$5$ & $0010$ & $00$ & $1010$ & $2$ & $[2,4)$\\
+$6$ & $010$ & $000$ & $010$ & $3$ & $\varnothing$\\
+$7$ & $00$ & $0$ & $10$ & $1$ & $[1,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last loan uses $00$, reserved for $0$. That product is already in
+the first row, so the chain closes. At step 2 the left and product
+entries have the same spelling. They are points of different columns.
+On the right all eight lengths from zero through seven occur. Each of
+the seven additional edges is forced.
+\subsection{A failure and a pattern}
+Try the shorter word $1100$, with booking $(01100,\epsilon,0)$.
+Its first two ones are one place apart, requiring right word $0$.
+Delete the first letter. In $100$ the one has no successor, which
+again requires $0$. No completion is possible. Postponing one of
+these jobs cannot help, since both edges are already forced.
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(109,24)
+\color{ink}\linethickness{.3pt}\put(6,5){\line(1,0){96}}
+\multiput(6,4)(12,0){9}{\line(0,1){2}}
+\put(6,1){\makebox(0,0){\small $0$}}\put(18,1){\makebox(0,0){\small $1$}}
+\put(30,1){\makebox(0,0){\small $2$}}\put(54,1){\makebox(0,0){\small $4$}}
+\put(102,1){\makebox(0,0){\small $8$}}
+\color{pine}\linethickness{1.1pt}
+\put(18,10){\line(1,0){12}}\put(18,10){\circle*{1.6}}\put(30,10){\circle{1.6}}
+\put(54,18){\line(1,0){48}}\put(54,18){\circle*{1.6}}\put(102,18){\circle{1.6}}
+\color{rust}\put(30,14){\line(1,0){24}}\put(30,14){\circle*{1.6}}\put(54,14){\circle{1.6}}
+\color{ink}\put(24,14){\makebox(0,0){\small $I_2$}}
+\put(42,18){\makebox(0,0){\small $I_4$}}\put(78,22){\makebox(0,0){\small $I_8$}}
+\end{picture}
+\end{center}
+The horizontal axis measures suffix length. The final column of the
+table marks the gap when the right word is shorter than the product.
+A filled endpoint belongs to the interval and a hollow endpoint is
+excluded. The three intervals meet at $2$ and $4$ without overlapping.
+Count from the right starting at one. The ones of the original word
+are at $2,4,8$. Section~\ref{sec:chain} explains why avoiding a repeated
+partner forces this doubling.
+
+\subsection{From checking a table to looking up an edge}
+\topic{Can the booking be kept forever?}
+The eight rows pass the immediate collision test.
+Section~\ref{sec:tables} gives a safety condition under which they
+extend to a matching covering every word. In some systems one can
+even bound the certificate size in advance.
+\topic{How can a filter be proved to admit no solution?}
+A filter can insist on an initial $1$ and a final $10$ and count
+the lengths of runs of zeros. In Section~\ref{sec:filter} just eighteen
+states delay the first success to a word of length $4096$.
+Sections~\ref{sec:disjoint}--\ref{sec:twopairs} let the borrowing rule
+vary as well. The way the intervals overlap can then determine whether
+an emptiness algorithm exists.
+\topic{Can we look up a single edge once the word is known?}
+For right word $0000$, step 1 gives the entire answer. The left word
+$\epsilon$ is absent from the table. Section~\ref{sec:access} builds a
+completion that returns $(\epsilon,01,011)$ for this query. Looking
+up product $011$ must give the very same row. Section~\ref{sec:indexing}
+asks how large an index is needed if we may look back at only three
+bits of the original word.
+
+\input{context}

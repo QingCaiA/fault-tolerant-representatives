@@ -1,0 +1,63 @@
+\clearpage\ramoff\phantomsection\addcontentsline{toc}{section}{Four questions beyond the present bounds}
+\markboth{Questions beyond the present bounds}{Questions beyond the present bounds}
+\section*{Four questions beyond the present bounds}
+
+\topic{1. A second two-slot class or another worker}
+Theorem~\ref{vfour:sharp} gives $n(n-1)$ for four workers with at most
+one two-slot class. Restore the capacities $2,2,3,3,3$ of
+Section~\ref{start}. Restricting $A,D$ to the same two slots still
+forces twenty rows, but the second two-slot class brings another test
+requiring complete avoidance. Do twenty rows always suffice? More
+generally, keep pressure two, zero costs, every legal matching, names
+only on edges of $A$ and at most one ban. For five or more workers,
+how do the worst minimum and the equality graphs depend on capacity?
+
+\topic{2. More pressure, the same workers}
+Keep three workers, allow pressure three and include every legal
+demand and reservation. There is an instructive boundary we can
+settle immediately. Only $A$ may carry names and at most one fails.
+Write
+\[
+        N_3=[z^3]\prod_i(1+z+\cdots+z^{c_i}).
+\]
+The worst minimum is now $2N_3$ in both models. A request $r=x$
+with no preoccupation isolates the whole load vector $x$. For any
+realized vector, keep one unnamed row if available. If all rows have
+the same name, keep one, since no row of that vector can answer the
+failure of that name. Otherwise keep two differently named rows.
+For every feasible request, even with reservations, use the load
+vector of an original answer.
+
+Conversely allow all three workers every slot and give the edges of
+$A$ distinct names. Every legal vector uses three distinct slots,
+and moving $A$ to another one of the three avoids any one failed name.
+Thus no vector can be represented by a single row. This graph menu
+is also a possible free input. The five capacities of Section~1 give
+$N_3=35-2=33$, so the two worst minima are both 66. When does a gap
+return if only some exact requests are available, or if four workers
+face pressure three?
+
+\newpage
+\topic{3. Two outside classes without distinct eligible slots}
+Theorem~\ref{gap:joint} handles one exceptional class. Keep individually
+isolable anchors, at least three good classes and pressure two, but
+allow two exceptional classes $X,Y$. Besides pairing each with good
+classes, a row may have to split $X,Y$ between the two workers.
+Can a few integers still describe the seven budgets jointly? If each
+exceptional class offers just one shared slot, how could the choice
+of a column with the fewest orientations also account for the
+orientation of $XY$ and the number of distinct $BC$ pairs?
+
+\topic{4. Several repeated names}
+Assume every edge is named and every single failure has a
+response. Allow several names to occur twice, all others once.
+For a fixed 2-factor, alternate colors on each cycle. A pair of
+present edges carrying one name must have the same final color.
+The two reference colors give a parity equation on the two cycle
+flips. A pair on one cycle gives either a contradiction or no
+restriction. Propagation solves all the equations for that factor.
+Which classes of graphs permit the factor itself to be found in
+polynomial time? A degree bound of three alone cannot suffice
+unless $\mathrm P=\mathrm{NP}$, by Theorem~\ref{rep:hard}.
+This question concerns two rows. The reassembly result for longer
+tables assumes just one possibly repeated name.

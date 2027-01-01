@@ -1,0 +1,25 @@
+\newmarks\ramkey
+\newcommand{\ramhere}[1]{\label{loc:#1}\marks\ramkey{#1}}
+\newcommand{\ramoff}{\marks\ramkey{off}}
+\expandafter\def\csname ram@off\endcsname{}
+\newcommand{\ramfoot}{\ifcsname ram@\firstmarks\ramkey\endcsname\csname ram@\firstmarks\ramkey\endcsname\fi}
+\fancyfoot[LO,RE]{\footnotesize\color{pine}\ramfoot}
+\expandafter\def\csname ram@1\endcsname{\hyperlink{key1}{\sffamily\bfseries §1\quad\normalfont\footnotesize $M$ menu, $T$ stored table, $d$ days}}
+\expandafter\def\csname ram@2\endcsname{\hyperlink{key2}{\sffamily\bfseries §2\quad\normalfont\footnotesize $D(h)$ cooldown, $r$ next request}}
+\expandafter\def\csname ram@3\endcsname{\hyperlink{key3}{\sffamily\bfseries §3\quad\normalfont\footnotesize $111$ bit string, $T$ stored table}}
+\expandafter\def\csname ram@4\endcsname{\hyperlink{key4}{\sffamily\bfseries §4\quad\normalfont\footnotesize $r$ array side, $d$ days}}
+\expandafter\def\csname ram@5\endcsname{\hyperlink{key5}{\sffamily\bfseries §5\quad\normalfont\footnotesize $J_d$ joint length, $d$ days}}
+\expandafter\def\csname ram@6\endcsname{\hyperlink{key6}{\sffamily\bfseries §6\quad\normalfont\footnotesize $T$ table, actions versus IDs}}
+\expandafter\def\csname ram@7\endcsname{\hyperlink{key7}{\sffamily\bfseries §7\quad\normalfont\footnotesize $m$ list parameter, $D$ occupancy type}}
+\expandafter\def\csname ram@8\endcsname{\hyperlink{key8}{\sffamily\bfseries §8\quad\normalfont\footnotesize $X$ occupancy, $q$ shared name}}
+\expandafter\def\csname ram@9\endcsname{\hyperlink{key9}{\sffamily\bfseries §9\quad\normalfont\footnotesize $H$ rows, $K$ states, $L_1,L_2$ alphabet sizes}}
+\expandafter\def\csname ram@10\endcsname{\hyperlink{key10}{\sffamily\bfseries §10\quad\normalfont\footnotesize $h$ previous row, $P_h$ effect}}
+\expandafter\def\csname ram@11\endcsname{\hyperlink{key11}{\sffamily\bfseries §11\quad\normalfont\footnotesize $n$ union size, $d_{abc}$ mass difference}}
+\expandafter\def\csname ram@12\endcsname{\hyperlink{key12}{\sffamily\bfseries §12\quad\normalfont\footnotesize $m=3$, one vote per injection}}
+\expandafter\def\csname ram@13\endcsname{\hyperlink{key13}{\sffamily\bfseries §13\quad\normalfont\footnotesize $H,F$ final pools, $r_i$ triple pools}}
+\expandafter\def\csname ram@14\endcsname{\hyperlink{key14}{\sffamily\bfseries §14\quad\normalfont\footnotesize $L$ minimum on extendible occupancies}}
+\expandafter\def\csname ram@15\endcsname{\hyperlink{key15}{\sffamily\bfseries §15\quad\normalfont\footnotesize $H,F$ pools, $\mu,\pi$ input laws}}
+\expandafter\def\csname ram@16\endcsname{\hyperlink{key16}{\sffamily\bfseries §16\quad\normalfont\footnotesize $d_i$ private vertex, $s$ shared count}}
+\expandafter\def\csname ram@17\endcsname{\hyperlink{key17}{\sffamily\bfseries §17\quad\normalfont\footnotesize $d=2,3$ days, $\eta$ tolerance}}
+\expandafter\def\csname ram@T1\endcsname{\hyperlink{keyT1}{\sffamily\bfseries §T1\quad\normalfont\footnotesize $U$ orders share a cooldown resource}}
+\expandafter\def\csname ram@T2\endcsname{\hyperlink{keyT2}{\sffamily\bfseries §T2\quad\normalfont\footnotesize $D$ costly row, $p$ public period}}

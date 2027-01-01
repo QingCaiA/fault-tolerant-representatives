@@ -1,0 +1,74 @@
+% !TEX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,inner=24mm,outer=22mm,top=24mm,bottom=24mm,headheight=17pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{bookmarksdepth=2}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{pine}{HTML}{00675E}
+\definecolor{rust}{HTML}{AC4930}
+\definecolor{mist}{HTML}{EBF4F2}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksnumbered=true,pdfsubject={Four-volume revision 0.4.2},pdfauthor={QingCaiA},pdftitle={Resource Allocation and Matching I. Representative families, joint feasibility and optimal compression}}
+\newif\ifVolZH\VolZHfalse
+\input{art}
+\setlength{\textfloatsep}{12pt plus 2pt minus 1pt}
+\setlength{\intextsep}{11pt plus 2pt minus 1pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.65}
+\renewcommand{\textfraction}{.10}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\band}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{pine}#1}}
+\newcommand{\chap}[2]{\clearpage\markboth{#1}{#1}\input{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\sffamily\bfseries\color{pine}Vol. I}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\bfseries\thepage}
+\fancyfoot[LO,RE]{\scriptsize\sffamily\color{pine}RESOURCE ALLOCATION AND MATCHING}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+
+\hypersetup{bookmarksdepth=2,linktoc=all,pdfdisplaydoctitle=true}
+\newcommand{\BookContents}{%
+\clearpage\phantomsection\pdfbookmark[0]{\contentsname}{voltoc}%
+\markboth{\contentsname}{\contentsname}%
+\begingroup\renewcommand{\baselinestretch}{1.02}\small
+\setlength{\parskip}{0pt}\tableofcontents\clearpage\endgroup}
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.15em}{3em}}
+\makeatother
+\newcommand{\BeginText}{\clearpage\ifodd\value{page}\else
+\thispagestyle{empty}\null\clearpage\fi\pagenumbering{arabic}}
+
+\input{scope}
+\begin{document}
+\input{front}
+\BeginText
+\chap{What must a list remember?}{opening}
+\chap{Cost and composition}{compression}
+\chap{Local and global budgets}{budgets}
+\chap{One shared failure}{network}
+\chap{When every solution contributes}{weights}
+\chap{Limits of static answers}{horizons}
+\chap{Bibliography}{sources}
+\input{subject}
+\input{finder}
+\end{document}

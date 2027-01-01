@@ -1,0 +1,30 @@
+\clearpage
+\newcounter{specialtopic}\renewcommand{\thespecialtopic}{T\arabic{specialtopic}}
+\refstepcounter{specialtopic}\label{ram:news}\addcontentsline{toc}{section}{T1 One menu, three reporting rules}
+\markboth{Three reporting rules}{Three reporting rules}
+\section*{T1\quad One menu, three reporting rules}\ramhere{T1}
+Four days bring heat or rain with exactly one change. The dispatcher knows this promise. Reports arrive immediately, one day late or never. Only reports and past actions are available, with no extra feedback. For each rule select four of the same six orders in advance to minimize worst-case total cost.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Order & Mass & Cost & Fails in heat & Fails in rain & Fast slot\\
+\midrule
+$X$ &3&1&$+$&$-$&$-$\\
+$Y$ &2&1&$-$&$+$&$-$\\
+$W_5$ &1&5&$-$&$-$&$+$\\
+$W_8$ &1&8&$-$&$-$&$-$\\
+$U_3$ &2&3&$-$&$-$&$+$\\
+$U_5$ &2&5&$-$&$-$&$-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A plus sign indicates the property named in the header. Both $U$ rows use the same resource, which must rest the following day. No other resource rests. There is one fast slot. Each retained order marked in the last column needs its own reservation at preparation time, even if the two orders would run on different days.
+
+\topic{The four positions are forced}
+Audit no ban, heat and rain, each with and without a preceding $U$. Without a preceding $U$ the totals are $11,8,9$, and with one they are $7,4,5$. Each minimum is one. Differences force masses $3,2,2,4$ on $X,Y,W,U$, hence one row of each type. Write $w,u$ for the selected reserve prices. The feasible pairs are
+\[
+              (w,u)\in\{(8,3),(5,5),(8,5)\}.
+\]
+Immediate reports always allow the safe one of $X,Y$, for a total of four. With delay consider histories in which the first two faults agree. At each of the first three decisions both current faults are compatible with the reports. Only $W,U$ are safe. Since $U$ cannot repeat and $u\le w$, these days cost at least $2u+w$. On day four the first three reports and the one-change promise determine the fault. Use $U,W,U$ and then a one-unit order. The worst costs are $15,16,19$, respectively.
+
+With no reports both faults must be covered every day. At most two uses of $U$ are possible, and alternation attains $2(w+u)$. The costs are $22,20,26$. Thus immediate, delayed and absent reports give optima $4,15,20$. The last two rules select different tables. Combining the two cheapest reserves into $(5,3)$ would give the spurious totals $12,16$. The mistake occurs before service begins.

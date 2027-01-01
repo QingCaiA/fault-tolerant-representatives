@@ -1,0 +1,4 @@
+Degree two: 120 graphs, 2676 states, including normal operation
+Key loads: 966901 cases with d_T from 1 to 12
+Bitmaps: 255 nonempty subsets of three-bit words, 1024 decodes
+PASS: whole plans, candidate loads and probe depth. Finite controls only.

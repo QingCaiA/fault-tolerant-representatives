@@ -1,0 +1,260 @@
+\section{Two plans with locked choices}\label{sec:two}\ramhere{9}
+
+The four-slot example fixed the root at $36$ rows. We now
+allow only two, drop the prescribed totals and retain restrictions
+on local identities.
+
+A dispatcher has two complete assignments on file. A failure can
+remove any number of records carrying the same name. The dispatcher
+may switch assignments, but some workers have been promised in advance
+that they will keep their slots. Even if each failure can be handled
+separately, can the two assignments keep all those promises?
+
+We work with a single fixed demand, zero costs and at most one failed
+name. A row is an original solution meeting the demand. For a row $x$
+write $A(x)$ for the union of the failure names on its chosen records.
+A block has a budget of one or two different local identities. Write
+$P$ for the blocks with budget one. Call them \emph{locked}. Slot
+competition applies within a row. Two different rows can use the same
+slot. In this section the budget is on original choices, so two
+records with the same load can still be different.
+
+\subsection{First determine what has to survive}
+Write $\Omega$ for the full set of rows. If $\Omega$ is empty, the
+empty table suffices. Otherwise put
+\[
+          I=\bigcap_{x\in\Omega} A(x).
+\]
+These are precisely the unavoidable names. To find $I$, take any
+one row, test just the names it uses, and retain those whose deletion
+makes the demand infeasible. There is no need to enumerate $\Omega$
+if a feasibility algorithm is available.
+
+\begin{proposition}\label{two:intersection}
+When $\Omega\ne\varnothing$, at most two rows suffice if and only if
+there exist $x,y\in\Omega$ with
+\[
+              \pi_P x=\pi_P y,\qquad A(x)\cap A(y)=I .
+\]
+At most one suffices if and only if some row uses only names in $I$.
+\end{proposition}
+\begin{proof}
+Only failure of a name outside $I$ needs an answer. It is lost exactly
+when both rows use that name. The projection equality enforces the locks.
+Taking $x=y$ includes a one-row solution.
+\end{proof}
+
+If the only avoidable names are $f,g$, let $\Omega_f,\Omega_g$ be
+the feasible rows avoiding the indicated name. In this case
+\[
+                 \pi_P\Omega_f\ \cap\ \pi_P\Omega_g\ne\varnothing
+                 \tag{*}\label{two:lock}
+\]
+is the exact test even for a table of unrestricted length. From any
+table simply take one witness for each failure. Without locks, the test
+always succeeds. Thus the issue is whether two possible answers agree
+on a common part.
+
+\topic{Two algorithms for restricted inputs}
+\emph{Binary choices.} Each block selects exactly one of at most
+two options. Across blocks allow only pairwise exclusions and
+service requirements with at most two supporting options per service.
+Use one bit per block in each row, fixing a unique option by a unit
+clause. Forbid each conflicting pair with a binary clause.
+For every avoidable name prohibit every pair of occurrences in
+opposite rows. Equate the bits of a locked block. For each required
+service, take the disjunction of its supporting options in each row. A missing service or an empty
+block is handled directly. First test the single-row instances to find
+$I$. Then solve the two-row formula. This is the standard implication
+graph algorithm for 2-SAT \cite{apt}. Every satisfying assignment
+specifies the original choices.
+
+\emph{Matching alone.} The input is a bipartite graph of workers and
+slots. A row need only match every worker to a different slot. The
+following network does not encode additional service quotas. Suppose
+each avoidable name occurs on just one edge and there are no locks.
+Send two units from a source to each worker. Put capacity one on an
+edge with an avoidable name and two on every other edge. Give each
+slot capacity two into the sink. Two valid rows give a full flow.
+Conversely, a full integral flow is a bipartite multigraph with worker
+degrees two and slot degrees at most two. Alternating the edges on
+paths and even cycles, including parallel pairs, gives the two
+matchings. No avoidable name occurs in both. Integrality follows by
+ordinary augmenting paths \cite{matching}. With locks one may first
+enumerate the common choices for the locked workers, discarding
+collisions and avoidable names. Delete their workers and slots, then
+run the flow test with the original set $I$ and edge capacities.
+A name that becomes unavoidable after fixing the locks still needs a
+response if it was avoidable originally. The enumeration can be costly.
+
+\subsection{Two failure names and a shared set of choices}
+\begin{theorem}\label{two:two}
+In simple balanced bipartite graphs, deciding whether two perfect
+matchings suffice subject to specified locks is NP-complete, even
+under all of the following restrictions. Both sides have maximum degree
+three, there are just two names, either failure is individually
+feasible, and every locked worker has two unmarked choices. Removing
+the locks always gives a two-row table on these instances.
+\end{theorem}
+
+\begin{proof}
+We give the construction in detail because it separates the logical
+role of an occupied slot from that of an available slot.
+
+\emph{Starting formula.}
+Use positive exact-one constraints $E(a,b,c)$ on three Boolean
+positions, allowing repeated variables. They are NP-hard by the
+following reduction from 3-SAT \cite{sat}. Force $d=0$ using $E(o,d,d)$
+and represent a variable and its negation by two positive variables
+related by $E(x,\bar x,d)$. For a clause with literals $\ell_i$,
+introduce fresh variables and impose
+\[
+ E(s_1,s_2,s_3),\qquad E(s_i,\overline{\ell_i},h_i)
+                       \quad(1\le i\le3).
+\]
+The last constraints allow exactly $s_i\le\ell_i$, with the spare
+variable filling the remaining place. Thus the selected literal must
+be true and any true literal can be selected.
+
+\emph{A bit recorded by a vacancy.}
+Order the occurrences of each resulting variable cyclically, using
+a loop for a single occurrence. Write $i^+$ for the next occurrence.
+Create two slots $T_i,F_i$ and one locked worker $L_i$ eligible for
+either, with no name. Set $t_i=1$ if $L_i$ \emph{leaves} $T_i$ free,
+and $t_i=0$ if $L_i$ leaves $F_i$ free. Give each position its own
+slot $D_i$ and worker $Z_i$. The latter can use $T_i$ or $F_{i^+}$
+with name $g$, or $D_i$ without a name.
+
+\emph{One block per clause.}
+Use local indices $1,2,3$ for its positions. Add fresh slots
+$U_1,U_2,V$ and six workers with exactly the choices below.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Worker & Name $f$ & Unmarked\\
+\midrule
+$A_1$ & $T_1$ & $U_1,D_1$\\
+$A_2$ & $T_2$ & $U_1,U_2$\\
+$A_3$ & $T_3$ & $U_2$\\
+$B_1$ & $F_1$ & $V$\\
+$B_2$ & $F_2$ & $V,D_2$\\
+$B_3$ & $F_3$ & $V,D_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counting $L,Z$ as well gives twelve workers and twelve slots per
+clause. Each $T_i,F_i$ has one lock neighbour, one clause neighbour
+and one cycle neighbour. All degrees on both sides are at most three.
+
+\emph{When $g$ fails}, all $Z_i$ must occupy their $D_i$. Two of the
+three $A$ workers must take $U_1,U_2$ and the third must take a free
+$T$. One $B$ worker takes $V$ and the other two take free $F$ slots.
+Thus each clause has exactly one true position. Conversely, for any
+choice of that position the other two $A$ workers can fill both $U$
+slots and the $B$ workers can be assigned as stated.
+
+\emph{When $f$ fails}, only $Z$ workers can occupy the released $T,F$
+slots. There are exactly as many vacancies as $Z$ workers, and every
+vacancy has only one such neighbour. Thus
+\[
+                         t_i+1-t_{i^+}=1 .
+\]
+The bits must be constant around each variable cycle. Conversely,
+consistent bits assign the $Z$ workers. In order, assign the $A$
+workers to $D_1,U_1,U_2$ and the $B$ workers to $V,D_2,D_3$.
+
+Either system is feasible separately. Condition \eqref{two:lock}
+requires the two bit strings to agree, exactly the original exact-one
+problem. The construction is polynomial. Feasibility of each failure
+can be tested by matching, and a proposed pair can be checked directly.
+This proves membership in NP as well.
+\end{proof}
+
+\begin{corollary}\label{two:repair}
+In this construction the least number of locks that must be released
+is
+\[
+  \min_v\sum_C
+    \left|\#\{\text{positions true in clause } C\text{ under }v\}-1\right|,
+\]
+where $v$ ranges over assignments to the variables of the positive
+exact-one instance.
+\end{corollary}
+\begin{proof}
+Fix the assignment on the variable cycles. Within a clause with $j$
+true positions, the minimum number of bits changed to leave exactly
+one true is $|j-1|$. Changes in different clauses concern disjoint
+positions. Release exactly the locks at changed bits.
+\end{proof}
+
+\subsection{The same obstruction with private names}
+One might attribute the difficulty entirely to the two large groups
+of edges disabled by $f$ and $g$. In fact the names can all be private.
+
+\begin{theorem}\label{two:private}
+Two-row feasibility is NP-complete in simple balanced bipartite
+graphs of maximum degree three on both sides even when every named
+edge has a different name. Only entirely unmarked workers are locked.
+The input can include a two-row solution after the locks are released.
+\end{theorem}
+\begin{proof}
+Use the same positive exact-one instance and locked workers. Keep the
+$T_i,F_i$ slots and the same meaning of a bit. Give every edge of
+every other worker a separate name. For a clause add slots
+$U,V_1,V_2,V_3$ and six further slots collectively called $D$.
+The choices other than $D$ are
+\[
+\begin{array}{c|ccccc}
+ \text{worker}&Z_i&A_i&B_i&W_i&H\\ \hline
+ \text{choices}&T_i,F_{i^+}&T_i,U&F_i,V_i&V_i&V_1,V_2,V_3 .
+\end{array}
+\]
+Each column in the next array specifies the two workers eligible for
+one separate $D$ slot. There are no other edges.
+\[
+\begin{array}{cccccc}
+ Z_1&Z_2&Z_3&A_2&W_1&W_2\\
+ A_1&A_3&B_1&B_2&B_3&W_3
+\end{array}
+\]
+There are sixteen vertices per side per clause and the degrees have
+the required bounds.
+
+First check the promise, without using a satisfying assignment.
+In one row release $T_1,F_2,F_3$ per clause and in the other release
+all three $T$ slots. In this display $D$ means the slot of the worker
+using it.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$Z_1,Z_2,Z_3$ & $A_1,A_2,A_3$ & $B_1,B_2,B_3$ & $W_1,W_2,W_3$ & $H$\\
+\midrule
+$D,D,D$ & $T_1,D,U$ & $V_1,F_2,F_3$ & $D,D,V_3$ & $V_2$\\
+$T_1,T_2,T_3$ & $D,U,D$ & $D,D,D$ & $V_1,V_2,D$ & $V_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every slot is used once in each row. Every named worker changes
+edges. Thus every name is avoidable.
+
+With locks enforced, remove their common assignment from a valid
+pair. The remainder is a simple bipartite graph of degree two at every
+remaining vertex, since named edges cannot repeat. Each $D$ must
+use both edges. Apart from $H$, every remaining worker therefore uses
+exactly one other edge. Each released $T$ or $F$ has to use both of
+its nonlock neighbours. From the $Z$ workers we get
+$t_i=t_{i^+}$. Worker $A_i$ uses $U$ precisely for a false bit.
+The two edges at $U$ force exactly one true position.
+
+Conversely, given a satisfying assignment, take both edges at every
+$D$ and both nonlock edges at each released slot. Add $A_iU$ at
+false positions, $B_iV_i$ at true positions, $W_iV_i$ everywhere and
+the two edges from $H$ to the $V_i$ of the false positions. All
+remaining degrees are two. Color each even cycle alternately and
+restore the same locked edges to both rows. This gives the required
+perfect matchings. Membership in NP follows as before.
+\end{proof}
+
+Condition \eqref{two:lock} used the fact that only two names were
+avoidable. The next section gives a different reason why any feasible
+table can be reorganized into two rows in a model with many names.

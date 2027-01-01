@@ -1,0 +1,333 @@
+\section{Four workers at pressure two}\label{vfour:two}\ramhere{11}
+
+Once the first worker has chosen a slot, the three-worker problem
+has two jobs left. Asking for one unit in each of two outside classes
+$i,j$ fixes both their classes. With a fourth worker, the other three
+may use $i,j,k$. A single row then answers $ij,ik,jk$. Which graphs
+leave the least room to reuse rows?
+
+\subsection{Fixing the capacities before taking the worst case}
+Take $n\ge5$, $c_0\ge2$ and $c_i\ge3$ for all $i>0$. Thus at most one
+class has two slots, a change from the thirteen slots of
+Section~\ref{start}. Each of $A,B,C,D$ takes one slot in a simple
+eligibility graph, with all four slots distinct. The menu contains
+every such matching. Only edges of $A$ may carry names, at most one
+per edge. Names may repeat. All costs are zero. The nonnegative
+integer vectors $p,r$ still satisfy
+\[
+ p+r\le c,\qquad |p|+|r|\le2,\qquad |p|=\sum_i p_i .
+\]
+At most one name may also be banned. The same row must avoid the ban
+and have loads $r\le x\le c-p$. Write $\tau(G)$ for the fewest
+original rows that retain an answer to every originally feasible
+request. The graph $G$ includes the naming. An empty menu has value
+zero.
+
+\begin{theorem}[Worst case and equality for four workers]\label{vfour:sharp}
+For every fixed capacity vector as above,
+\[
+ \max_G\tau(G)=2e=n(n-1),\qquad e=\binom n2 .
+\]
+A graph attains equality if and only if some class $t$ has the
+following two properties.
+\begin{enumerate}
+\item Every complete matching uses at least two slots in $t$.
+\item For every unordered pair $ij$ outside $t$, including $i=j$,
+the answers to the demand for these two units include at least two
+different failure names and no unnamed answer.
+\end{enumerate}
+\end{theorem}
+
+\topic{A graph attaining the bound}
+Restrict $A,D$ to the same two slots of class zero. Give the edges
+of $A$ distinct names and let $B,C$ use all outside slots. All $e$
+outside pairs, including repetitions, are available. Banning one
+name forces the other anchor. The resulting $2e$ nonempty groups of
+answers are disjoint, and each group has constant loads and name.
+One row per group suffices, giving exactly twenty rows for five
+classes. Even with many vacant slots in each outside class, the two
+workers confined to class zero force this division into groups.
+
+\subsection{A short list of tests for advance occupancies}
+In the tests below we display only the load conditions and retain
+the ban throughout. Write $E_{ij}$ for a unit in each of $i,j$
+with $i\ne j$, and $U_i$ for two units in $i$. Call the two-slot
+class $b$ if it exists, and the others ordinary. Put $a_i=2$ except
+that $a_b=1$. Use also
+\[
+\begin{aligned}
+ Q_i&:\ 1\le x_i\le a_i, & V_i&:\ x_i\le a_i-1,\\
+ D_{ij}&:\ x_i\le a_i,\ x_j\le a_j, &
+ R_j&:\ x_b\le1,\ x_j\ge1 .
+\end{aligned}
+\]
+Use distinct indices for $D_{ij}$, and use $R_j$ only when $b$ exists
+and $j\ne b$. Auxiliary tests may be stronger than actual requests.
+
+\begin{lemma}\label{vfour:reduce}
+For any answer to an original request, some test on the list accepts
+that answer and implies the original request.
+\end{lemma}
+\begin{proof}
+For a class $i$ of capacity at least four, mark
+$\max(0,4-c_i+p_i)$ units of the answer outside $i$ as positive
+demands. At most $p_i$ marks are needed, and a marked unit can be
+reused. Retain the units marked for the original demands and count
+the union. This removes the corresponding advance occupancies
+without increasing pressure. If none remain, complete the demands
+to two units.
+
+If only three-slot classes have advance occupancies left, two in one
+class give $V_i$ and one in each of two classes gives $D_{ij}$. One
+occupancy and a demand in the same class give $Q_i$. In the remaining
+case mark two units outside that class, including any demand already
+present. Two advance occupancies in $b$ give $V_b$. One in $b$
+with another elsewhere gives $D_{bj}$, and with a demand gives $Q_b$
+or $R_j$. If it stands alone, choose a unit outside $b$ to get $R_j$.
+\end{proof}
+
+\topic{Reusing a budget of two rows}
+For an upper bound, treat the absence of a name as a fresh color and
+even allow this color to be banned. Call a load test a column. In
+each column we may designate up to two answers of different colors,
+then add new colors until two are present or all available colors
+have appeared. After any single ban the selected rows still answer
+whenever possible. For nested passing sets, proceed from smallest to
+largest, adding colors in this way. The entire chain still costs at
+most two rows. Under the actual protocol an isolated column with an
+unnamed answer needs only that answer.
+
+Reserve two places for each of $M$ columns. If $I$ designated places
+use only $L$ distinct original rows, the completed table has at most
+$2M-(I-L)$ rows. We call $I-L$ the saving. Columns with fewer than
+two available colors leave further places unused. All these choices
+reuse actual matchings.
+
+\subsection{A class used at least twice in every row}
+Suppose $x_t\ge2$ throughout. Call the $n-1$ classes other than $t$
+outside classes. Give each distinct outside pair $E_{ij}$ a budget
+of two rows and give each outside class $i$ one chain
+\[
+ U_i\ \subseteq\ \{x_i\ge1\}.
+\]
+Inclusion refers to passing sets. This gives $e$ budgets. At most
+two units lie outside, so the end of the chain covers $E_{ti}$ and
+ordinary outside $Q_i$. Extend the chains as follows.
+\begin{itemize}
+\item Extend any distinct outside pair to $\{x_t=2\}$ and then
+$U_t$. If $b$ lies outside, insert $\{x_t=2,\ x_b\le1\}$ immediately
+after the pair. This handles $Q_t,D_{ti}$ for ordinary $t$. The
+test $V_t$ is impossible. If $t=b$, all tests requiring $x_b\le1$
+are impossible.
+\item Arrange the outside classes in a circle. For each ordinary
+outside $i$ with successor $j$, append $V_i$ to the chain of $j$.
+When $j$ occurs, $i$ occurs at most once. The test $D_{ij}$ for two
+ordinary outside classes is automatic.
+\item If $b$ lies outside, extend a further distinct pair containing
+$b$ to $Q_b$ and another avoiding $b$ to $V_b$. The tests $R_t$ and
+$D_{bi}$ for outside $i$ require only $x_b\le1$, covered by the union
+of $Q_b,V_b$. For ordinary outside $j$, $R_j$ just asks for $j$ to
+occur.
+\end{itemize}
+An automatic test can be appended to any chain. Even if one specified
+distinct outside pair is reserved, the required starting pairs can be
+chosen separately. When $b$ lies outside, at least three pairs contain
+it and at least three avoid it. Hence $2e$ rows suffice.
+
+If a distinct outside pair has no answer, just one available name,
+or an unnamed answer, treat it separately and save at least one row.
+If every distinct pair requires two rows, the two colors for each
+pair already ensure that every outside class occurs and cover all
+the tests following the first in the chains above. It remains to
+pay the actual cost of each $U_i$ with $i\ne t$. Any repeated pair
+costing less than two gives a strict saving. Conversely, the double
+demands outside $t$ have disjoint passing sets, so if each costs two
+we have equality. This finishes this branch.
+
+\subsection{When four distinct classes are impossible}
+Join each worker to the classes in which that worker is eligible.
+If four distinct classes are impossible, some group of workers has
+fewer neighbors than members. Indeed, search along alternating paths
+from unmatched workers in a maximum matching. Every class reached is
+matched, since otherwise we can augment. Its mate is also reached, so
+more workers than classes are reached. We have dealt with the empty
+menu and with two workers confined to one class. Two cases remain.
+
+\topic{Three workers confined to two classes $t,u$}
+Here $x_t+x_u\ge3$. The $m=n-2$ other classes together occur at most
+once. If $b$ is central, put $t=b$. Give each outside class $j$ two
+chains. On rows containing $j$, put $\ell=x_t$, so $x_u=3-\ell$.
+A feasible test demanding $j$ can impose only an upper or a lower
+bound on $\ell$ in addition. Start the two chains at $\ell\ge1$ and
+$\ell\le2$, replacing the latter by $\ell\le1$ if $t=b$. Both chains
+end at the presence of $j$. If $b$ lies outside, append $V_b$ to a
+chain of some $j\ne b$.
+
+Use four central chains
+\[
+ V_u\subseteq U_t,\quad V_t\subseteq U_u,\quad
+ D_{tu}\subseteq Q_t\subseteq E_{tu},\quad Q_u\subseteq E_{tu}.
+\]
+If $t=b$, the union of $Q_t,V_t$ covers $R_u$. A mixed central and
+outside test $D$ constrains only the central class $i$, so $Q_i,V_i$
+together suffice. If $b$ lies outside, $R_t,R_u$ ask only that the
+respective central class occur, covered by its $Q,U$.
+
+The total is at most $4m+8\le2e$, and we can save another row.
+Choose an outside $j$ whose chains were not extended by $V_b$.
+If $j$ never occurs there are unused places. If some row passes
+both initial tests, share it. Otherwise a row containing $j$ has
+either $\ell=0$, passing $V_t$, or $x_u\le1$, passing $V_u$.
+Share it between the starts of the corresponding outside and central
+chains.
+
+\topic{All four workers confined to three classes}
+Each row in a shortest table has a request answered by it alone.
+Encode the names, the absence of a name and the empty ban by distinct
+rational numbers. Write $z$ for the row color, $f$ for the banned
+code and $(u)_k=\prod_{a=0}^{k-1}(u-a)$. The request polynomial is
+\[
+ (z-f)\prod_i (x_i)_{r_i}(c_i-x_i)_{p_i}.
+\]
+It is nonzero on a legal row exactly when the row answers the request.
+Set unused variables to zero and eliminate one coordinate using the
+total load four. At most two load variables remain, of total degree
+at most two, with degree at most one in $z$. The space has dimension
+at most $2(1+2+3)=12$. Evaluating the private request polynomials on
+the table gives a nonsingular diagonal matrix. They are independent,
+so the table has at most $12<2e$ rows.
+
+\subsection{When four distinct classes are possible}
+Let $S$ be the union of the eligible classes of $B,C,D$ and let $Y$
+be its complement, with $\sigma=|S|\ge3$ and $z=n-\sigma$. Call an edge of $A$
+an active anchor if it extends to a matching covering all workers.
+It is a good anchor if, with this edge fixed, the other three can use
+three distinct classes outside its class $a$. Call its color good.
+There is a good color. Every anchor in $Y$ is good.
+
+Reserve two places for each $E_{ij}$ with at least one end in $S$
+and each $U_i$ with $i\in S$, giving
+\[
+ 2M=2\left(e-\binom z2+\sigma\right).
+\]
+Other double demands are impossible. For $y\in Y,j\in S$, every
+available color in $E_{yj}$ can use four distinct classes. Fix an
+anchor at $y$, take three distinct classes for the other workers and,
+if $j$ is absent, move an eligible worker there. Use the same construction when adding a second color. Each color used then covers $Q_y$ and every applicable $R_y$.
+
+\topic{The saving from a good anchor}
+Write $k=|S\setminus\{a\}|$. First use one row with the other three
+workers in distinct classes for all three pairs between those classes,
+saving two. For each missing class, change one eligible worker in the
+initial row to that class. Share the new row on its two new pairs,
+saving one each time. Finally reuse a selected row on $E_{aj}$ for
+each $j\in S\setminus\{a\}$. The saving is
+\[
+ 2+(k-3)+k=2k-1\ge \sigma+1 .
+\]
+When $z=0$ we have $\sigma\ge5$ and save at least $\sigma+2$. Each selected row
+uses four distinct classes, and together they cover $S$. This color
+therefore answers all applicable $Q_j,R_j$ for $j\in S$, every $D$
+and every ordinary $V$. Only $V_b$ may cost extra.
+
+Given two good colors, choose one good anchor of each, including one
+in $Y$ if possible. Both colors can be designated in the same column.
+After completing the positive columns pay at most two more rows for
+$V_b$. If $z=0$, each family saves at least $\sigma+2$. If $z\ge2$, the
+initial budget already excluded pairs inside $Y$. Either way the
+total is strictly below $2e$. If $z=1$, an anchor in $Y$ saves
+$2\sigma-1\ge \sigma+2$. In its absence all columns involving $Y$ are empty.
+Again the inequality is strict.
+
+\subsection{Completing the table with just one good color}
+Write $f$ for the sole good color. If all active anchors have that
+color, each positive column costs only one row and $V_b$ at most one
+more, giving at most $M+1<2e$. Otherwise let $W$ be the nonempty menu
+after removing color $f$. For the auxiliary columns already answered
+by the good anchor we need only one available answer in $W$ in case
+$f$ fails. Still handle $V_b$ on the full menu.
+
+All anchors in $W$ lie in $S$, so each of the $z\sigma$ columns between
+$Y$ and $S$ can use at most the good color $f$, leaving at least one place vacant. The good anchor saves places by sharing rows among occupied positions. Vacant places are counted separately. Say the good anchor saves
+$\sigma+\epsilon$, where $\epsilon\ge1$ and $\epsilon\ge2$ if $z=0$.
+In each case below a fixed anchor in $W$ saves another $\sigma$ places on
+the positive columns. This leaves a margin below $2e$ of at least
+\[
+ B_0=2\binom z2+z\sigma+\epsilon
+\]
+for auxiliary columns. Where a column already has a good color
+designated, the new color is different.
+
+\topic{Only three classes for the last three workers, $\sigma=3$}
+Fix any active anchor in $W$. From a distinct-class assignment of the
+other three retain the two slots outside the anchor class. After
+removing the anchor slot there is still a matching covering the other
+three workers. Augment the two edges to three by an alternating path.
+Both previously matched right slots stay matched. The resulting row
+covers $S$ with multiplicities $2,1,1$. It serves three distinct pairs
+and one repeated pair, saving three.
+
+This row answers ordinary $Q,D$ and misses at most one ordinary $V$.
+If $b\in S$, allow five more rows for $Q_b$, two $R_j$ and two internal
+$D_{bj}$. For $y\in Y$ the test $D_{by}$ is covered by $Q_b,V_b$.
+If $b\in Y$, it never occurs in $W$. Allowing two more rows for $V_b$
+in the full menu gives a cost of at most eight. Here $z\ge2$, so
+$B_0\ge9$.
+
+\topic{At least four classes, two of the last three workers confined
+to a pair $u,v$}
+These two can split between $u,v$. The remaining worker can reach
+every leaf class $j\in S\setminus\{u,v\}$. There are at least two
+leaves, so any one can be avoided in a distinct-class assignment of
+the last three. Thus anchors in $W$ must lie in $u,v$.
+
+Choose three distinct central slots in $W$ for $A$ and the two
+restricted workers, using both classes. If $b$ is central and some
+row of $W$ has $x_b\le1$, start from such a row and require exactly
+one of the three slots to be in $b$. Indeed, if the three workers all
+start in one class, move one of the restricted workers eligible in
+the other to that vacant class.
+
+Fix these slots and send the fourth worker to each leaf in turn.
+Suppose $u$ is used twice. The $\sigma-2$ rows each answer $E_{uj},E_{vj}$
+and also serve $E_{uv},U_u$, saving $\sigma$. No leaf $U_j$ is feasible
+in $W$. Only color $f$ can serve it in the full menu, leaving another vacancy per leaf. These columns are disjoint from the cross pairs just counted. This raises the margin to $B_0+\sigma-2\ge4$. This covers ordinary
+$Q,D$ and ordinary $V$ except possibly $V_u$. If a central $b$ must
+be repeated, no column requiring $x_b\le1$ is feasible in $W$.
+Otherwise our rows use $b$ at most once and cover $S$, giving every
+applicable $Q_b,R_j,D_{bj}$. Pay at most one row for the ordinary
+repeated class's $V$ and two for $V_b$ on the full menu.
+
+\topic{At least four classes, with no such pair of workers}
+For any anchor class $a$ in $W$, the other three cannot take three
+distinct classes in $S\setminus\{a\}$. By the alternating path
+argument, one worker can use only $a$ or two are confined to $a$
+and one other class, since the union of all three neighborhoods still
+contains at least three classes after removing $a$. The second case
+is excluded. There is only one worker confined to a single class,
+since two would again be confined to a pair. All anchors in $W$
+therefore lie in one class $t$.
+
+Fix an active anchor and another eligible $t$ slot for that worker.
+Each remaining worker can reach at least two outside classes, since
+otherwise that worker and the confined one would be restricted to a
+pair. For every distinct outside pair $ij$ they can split between,
+take a row $ttij$. Every outside class occurs in some pair. Besides
+their own $E_{ij}$ these rows serve $\sigma-1$ columns $E_{ti}$ and one
+$U_t$, saving $\sigma$.
+
+Ordinary $V_t$ is impossible in $W$. If $b=t$, every column requiring
+$x_b\le1$ is also impossible there. All remaining auxiliary columns
+except $V_b$ have been covered. If $b\ne t$, after avoiding $t,b$
+each worker still has a choice and together they reach at least
+$\sigma-2\ge2$ classes. They can therefore split between distinct classes,
+so our list already has a row avoiding $b$. If $b=t$, only the good
+color can answer $V_b$. Thus at most one further row is needed, while
+$B_0\ge2$.
+
+Every graph permitting four distinct classes has now given a strict
+inequality. Together with the earlier branches and the opening example
+this proves Theorem~\ref{vfour:sharp}. Reassignment used the full
+matching menu. Reuse of a color relied on fixing an edge of $A$.
+Both steps need reexamination if rows can be named independently or
+arbitrarily removed from the menu.

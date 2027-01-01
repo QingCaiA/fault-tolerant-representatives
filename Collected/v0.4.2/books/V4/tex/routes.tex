@@ -1,0 +1,35 @@
+\clearpage\markboth{Reading paths}{Reading paths}
+\phantomsection\pdfbookmark[1]{Starting from one booking}{routes}
+\section*{Starting from one booking}
+The three columns record a left input, a right input and their product.
+Each name is a finite word, yet there are infinitely many names to cover.
+Once we prescribe a row, can we still fill the columns? The question
+changes with the information we have in hand.
+
+\topic{Given one word, can we honour the booking?}
+Start with $10001010$ in Section~\ref{sec:opening}. Cover the last
+seven rows and try to reconstruct them from the first. Now try $1100$.
+In each case we can supply the next row. Only the first word avoids
+reusing a right name. Section~\ref{sec:tables} gives conditions under
+which a finite table admits an infinite completion.
+Section~\ref{sec:chain} turns the test into a property of the word.
+
+\topic{Given only an automaton, can we rule out every word?}
+A short list of successful bookings may suffice even when inspecting
+the failures one by one would take forever. Section~\ref{sec:filter}
+fixes the operation. Sections~\ref{sec:disjoint}--\ref{sec:twopairs}
+also allow the operation and borrowing rule to vary. Compare the
+two interval diagrams in Section~\ref{sec:scope} to see how two
+overlapping pairs can give rise to different decision problems.
+
+\topic{Given a matching, how do we recover the same row?}
+Return to $10001010$ and look up one edge from all three directions.
+Section~\ref{sec:access} also supports queries outside the written
+table. The five bookings of Section~\ref{sub:bridge} show how two
+equally short lists can differ by one bit of advice for the reader.
+
+\band{For the complexity proof of Theorem~\ref{th:onecost}, start
+with the guide in Appendix~\ref{app:upper}. Try the initial segment of
+Appendix~\ref{app:lower} on the invalid path of length $114$ in
+Section~\ref{sub:rate}. Appendix~\ref{app:machines} examines the three
+encodings bit by bit.}

@@ -1,0 +1,42 @@
+\section{How far does a static answer travel?}\label{sec:end}\ramhere{8}
+The dispatcher at the start of this book knew all possible questions and
+had the complete schedules on hand. Remove one of these conveniences.
+Can we still make a finite list? Can we store less than the list itself?
+Can we use it without knowing what happens the day after tomorrow?
+
+\subsection{Which resource names can a query forget?}
+Suppose a row is just a finite set $A$ of resources. It survives a ban
+$F$ if $A\cap F=\varnothing$. Let $W$ and the universe be finite.
+Only bans of size at most $d$ are allowed. An alternative to deleting
+rows is to keep a subset $X$ of the resource names and replace every
+ban by $F\cap X$. Call $X$ sufficient if this leaves the existence of
+a surviving row unchanged.
+
+A \emph{hitting set} meets every row of $W$. It is inclusion-minimal
+if deleting any one of its elements destroys this property.
+Damaschke and Molokov \cite{hitunion} studied the union of all such
+minimal sets subject to a size bound. In our model that union tells
+us exactly which resource names the query must retain.
+
+\begin{proposition}\label{prop:core}
+There is a unique least sufficient set. It is the union of the
+inclusion-minimal hitting sets of $W$ of size at most $d$.
+\end{proposition}
+\begin{proof}
+A ban leaves no survivor precisely when it hits every row. A hitting
+ban contains a minimal hitting set, which the stated union retains.
+A non-hitting ban remains non-hitting when reduced. Conversely, if $x$
+belongs to a minimal hitting set $B$ of allowed size, use $F=B$.
+Forgetting $x$ leaves at most $B\setminus\{x\}$, which misses
+some row. Every sufficient set must contain $x$.
+\end{proof}
+
+Let $W$ consist of two disjoint pairs of suppliers and allow two
+failures. All four names occur in minimal hitting sets. Two rows and
+four names are necessary. If instead only one failure is allowed, we
+still need both rows but can forget every name for the yes-or-no
+answer. A dispatcher also required to deliver a surviving schedule
+cannot in general act on that reduced question.
+
+\input{oracle}
+\input{bits}

@@ -1,0 +1,32 @@
+\clearpage
+\subsection{One table and three scopes of verification}\label{cap:protocol}\ramhere{E.2}
+\topic{Before service}
+An original order is identified by its tuple of leaf choices in a finite ordered tree. Screen orders by the business rules and then by individual extendibility of the prescribed edges $P_i$ to a perfect matching. The resulting original menu $M$ is finite and nonempty. Multiple completions of one order count once. Each order has an occupied set $R_i\subseteq X$ of names from a finite set $X$, a positive rational initial weight $w_i$ and a rational cost $c_i$. Orders with the same occupied set have the same \emph{type}. Write
+\[
+d_M=|\{R_i:i\in M\}|,\qquad
+\mathcal U=\{\varnothing\}\cup\{\{z\}:z\in X\}.
+\]
+Write $\bot$ for a fresh start with $R_\bot=\varnothing$. After order $y$ and under today's ban $u\in\mathcal U$, order $i$ is available exactly when $R_i\cap(R_y\cup u)=\varnothing$. Write $A_{yu,i}$ for this indicator.
+
+\begin{definition}[Static acceptance]\label{cap:static}
+Choose a nonempty table $T\subseteq M$ with positive weights $x_i$ fixed once before play. For every $y\in M\cup\{\bot\}$ and $u\in\mathcal U$ require
+\begin{align*}
+\sum_{i\in T}A_{yu,i}x_i&=\sum_{i\in M} A_{yu,i}w_i,\\
+\min_{i\in T:\,A_{yu,i}=1} c_i&=\min_{i\in M:\,A_{yu,i}=1}c_i .
+\end{align*}
+The empty minimum is infinite. For each finite minimum supply a retained order attaining it. Impose a root bound $H$, bounds $b_v$ on distinct projected subtuples at nodes, and a single perfect matching $\mathcal M$ accessible consistently from all three columns, with
+\[
+ |T|\le H,\qquad |\pi_v T|\le b_v\quad(\forall v),\qquad
+ \bigcup_{i\in T} P_i\subseteq\mathcal M .
+\]
+Even a discarded order can be yesterday's order for auditing. Joint fulfilment covers all retained orders, including unused ones. Only retained projections incur storage charges.
+\end{definition}
+
+\topic{Identifiers on the tree}
+In both the five-order example and the nine-order example in Section~\ref{cap:address}, add a leaf invisible to either station that records the original identifier. Two other leaves hold the station records. The root admits just the listed triples of records and identifiers. Set unspecified projection caps to the root cap. Identical observations at both stations can hide different identifiers, occupied sets or bookings.
+
+\topic{Writing at night and acting in the morning}
+Observe today's ban and deliver a legal retained order. Every ban remains possible after every legal prefix. Service requires legality. The price minimum is an audit obligation. Each night the stations independently encode fixed genuine projections of the order, using alphabets of sizes $L_1,L_2$. The controller may add a private symbol with $K$ possible values. Together these form the key, overwriting the previous one. The private writer may use the delivered identifier and the information then allowed. Rules are fixed within a public phase. Only the first delivery is exceptional. The first night already uses the prescribed encoders. There is no test flag or extra record of time, past bans or history.
+
+The next morning the dispatcher has only the key, the new ban and the allowed phase. At most $f$ adaptive probes of membership in yesterday's occupied set precede delivery. In a separate archive test each night, the same encoders must accept any injected $i\in M$. From the key and phase the archivist must recover $i$ with at most $s$ occupancy probes. If several private writes are used for an order, all must decode. Archive answers cannot reach the dispatcher. A test imposes no additional booking on $\mathcal M$.
+\input{cap-graph}

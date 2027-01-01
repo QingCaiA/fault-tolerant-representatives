@@ -1,0 +1,75 @@
+\clearpage\phantomsection\addcontentsline{toc}{section}{Reading across the models}
+\markboth{Reading across the models}{Reading across the models}
+\section*{Reading across the models}
+Imagine two moments. Before a request arrives, we store a set $T$
+of complete answers. After it arrives, we may choose a surviving
+member of $T$. Which answers can ever be stored, and what else do
+they cost locally? Those are the two questions that change from part
+to part.
+
+\topic{One convention throughout}
+Let $W$ be the original rows and $W_u$ the rows passing test $u$.
+For a representative table we require
+\[
+ T\subseteq W,\qquad
+ W_u\ne\varnothing\ \Longrightarrow\ T\cap W_u\ne\varnothing
+ \quad\text{for every allowed }u .
+\]
+A projection $\pi_S T$ counts a local choice once, regardless of
+how often the full list uses it. A failed column of the original menu
+requires no answer. A valid table cannot create one.
+
+\par\noindent\begingroup\small\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{.15\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}@{}}
+\toprule
+Where & One complete row & What must be checked\\
+\midrule
+I, \S\S1--4 & Three units of class counts, then three actual worker--slot
+edges & Total pressure at most two. An edge of $A$ alone may carry a
+name in the graph model. Section 4 also charges projections.\\
+II, \S\S5--6 & A choice from every base block and one genuine pair
+per pair group & Slots compete. A single demand is repaired first.
+A list for all tests needs enough alternative identities.\\
+II, \S\S7--8 & A two-worker matching plus one edge per star &
+Every prescribed sum is tested. The pressure bound from Part I
+has been dropped. Subtrees share stored records.\\
+III, \S\S9--10 & A joint choice for a fixed demand, specialized
+to perfect matchings & At most one name fails. A lock fixes a local
+identity across rows. Section 10 instead limits every worker to two
+choices.\\
+IV, \S\S11--12 & Assignments of four or three workers & Pressure two. Add a worker, then return to three and vary eligibility in one class.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\band{A two-unit pressure, two stored choices for a worker and two
+whole solutions are three different restrictions. Check which object
+is being counted before transferring a bound.}
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Notation changes}{vii-notation}
+\section*{From old letters to the new notation}
+Look up a letter from 0.4.1 at left. Bold numbers identify sections. Use the notation on the right in the text and formulas.
+\par\noindent\begingroup\small\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{.09\linewidth}p{.855\linewidth}@{}}
+\toprule
+Old & Current use\\
+\midrule
+$n$ & \textbf{1--4, 11--12} $n$ job classes. \textbf{7--8} $\nu$ sums from $0$ to $\nu-1$.\\
+$d$ & \textbf{2} $\Delta$ total deficit. \textbf{3, 11} $\sigma$ reachable classes. \textbf{5} $\gamma$ pair groups. \textbf{8} $\ell$ idle slots.\\
+$r$ & \textbf{1--4} $r$ demand vector. \textbf{6} $\kappa$ binary dimension. \textbf{7--8} $\rho$ ordinary slots, excluding the reserve.\\
+$D$ & \textbf{2} $D$ double cap. \textbf{4, 12} $D_0$ class-zero slots. \textbf{5} $\Omega$ common domain. \textbf{7} $D_v(p)$ attainable local sums. \textbf{10} $\vec G$ digraph.\\
+$H$ & \textbf{4, 12} $H_0$ anchors admitting another worker. \textbf{6} $\tau(R)$ minimum length on requests $R$. \textbf{9} $H$ a worker.\\
+$S$ & \textbf{1, 4} $S$ projected workers. \textbf{5} $S_{\rm slot}$ occupied slots. \textbf{6} $Q_*$ a subfamily of successful requests.\\
+$F$ & \textbf{1--4} $F$ failed names. $F_k$ and $J^{\rm mat}_k$ are extrema for free and matching menus. \textbf{6} $A(x)$ names used by a realization.\\
+$b$ & \textbf{4, 7--8} $b_v$ projection cap. \textbf{5} $\xi_v$ slot bit. \textbf{6} $b=2^\kappa$ in the balanced construction.\\
+
+\bottomrule
+\end{tabular}
+\endgroup
+
+\topic{A useful change of viewpoint}
+The dispatcher in Section~4 stores 22 complete assignments and
+their slot lists. In Section~8 each of 36 assignments must be
+recoverable from stored subtotals. In both cases adding storage at one node can leave
+the root length unchanged. What changes is whether a single table
+can meet all local limits at once.

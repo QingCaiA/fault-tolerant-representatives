@@ -1,0 +1,128 @@
+% !TEX program = xelatex
+\documentclass[11pt]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,left=22mm,right=22mm,top=23mm,bottom=24mm,headheight=16pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,xeCJK,fancyhdr,hyperref}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf]\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\definecolor{ink}{HTML}{142E43}\definecolor{pine}{HTML}{00675E}\definecolor{mist}{HTML}{EAF4F1}
+\hypersetup{pdftitle={资源分配与匹配 第一卷 中文导读},pdfauthor={QingCaiA},colorlinks=true,urlcolor=pine}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}资源分配与匹配\quad 第一卷}
+\fancyhead[R]{\small\sffamily\color{pine}中文导读}
+\fancyfoot[L]{\small\sffamily QingCaiA}\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{1.22}
+\newcommand{\head}[2]{\noindent{\small\color{pine}\sffamily\bfseries #1}\par{\LARGE\sffamily\bfseries\color{ink}#2}\par\medskip}
+\newcommand{\markit}[1]{\par\smallskip{\color{pine}\bfseries\sffamily #1}\par\nobreak}
+\newcommand{\note}[1]{\par\medskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par}
+\raggedbottom
+\begin{document}
+\head{01\quad 正文第 1 节}{明天才知道谁请假，今晚先存几份方案？}
+有两家诊所，每天各要一名供货商。四名供货商 $a,b,c,d$ 每人只能去一家。任意两名都可以，约定字母靠前的去第一家。比如 $ac$ 就是一份能直接执行的安排。
+
+明天至多一人请假。今晚必须把可用的安排存好，明天只能从中挑。先试一个自然的办法。对每种情况，把字母顺序最靠前的可用安排记下来。
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+谁请假 & 无 & $a$ & $b$ & $c$ & $d$\\
+\midrule
+各自挑第一份 & $ab$ & $bc$ & $ac$ & $ab$ & $ab$\\
+提前协调 & $ab$ & $cd$ & $cd$ & $ab$ & $ab$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+第一种办法去重后还要存三份。第二种只存 $ab$ 和 $cd$。它们没有共用的人，任何一次请假最多毁掉一份。只存一份肯定不够，安排里任意一个人请假就会失败。所以两份恰好最少。
+
+书中把每份完整安排称为一行（row），每种将来可能遇到的情况称为一列（column）。表格为了展示方便，把两个策略写成两行。数学上数的是每个策略用了几种不同的完整安排。
+
+\note{读到 $\forall e\,\exists x\in T$ 时，可以在心里读成“无论明天遇到哪种原本能应付的情况，今晚存好的表里总能挑出一份可用的安排”。表 $T$ 先固定，选哪一份可以等到明天。}
+
+\newpage
+\head{02\quad 正文第 1 至 3 节}{同一张表，换一个问题，答案就变了}
+现在给 $ab$ 标价 0，给 $ac,bc$ 标价 1，其余安排标价 2。还是刚才的五种情况。要求每次给出最便宜的可行安排。
+
+\markit{两份为什么不够了}
+无人请假时，只有 $ab$ 价格为 0。若 $a$ 请假，最便宜的是 $bc$。若 $b$ 请假，最便宜的是 $ac$。这三种情况分别迫使我们保留三份不同的安排。上一页第一种办法刚好达到下界。
+
+如果每份安排原本各有一票，问的是还有几票可用，并且不准改票数，那么只看无人请假这一种情况，就知道六份都得保留。正文第 7 节进一步允许重新分配正权重，但要求预先一次定好。
+
+\markit{从四个人走到许多部门}
+把一份完整计划拆给若干部门。某部门能用多少资源，取决于外面已经用掉多少。若剩余额度为 5，而本部门真正可能用的量只有 $0,2,4,7$，那么记成 4 就够了。给定外部选择，额度 4 与 5 放行的本地方案完全相同。
+
+正文第 3 节把这种取整用于多项额度。设 $K_v$ 是节点 $v$ 要区分的额度组合数，$\beta_v$ 是一份本地方案最多涉及的故障名数，允许再禁 $d$ 个名字。在文中的有限可加模型里，保住每种请求的最低价及一份达到者，可以构造满足下式的表。
+\[
+                    |T_v|\le K_v\binom{\beta_v+d}{\beta_v}.
+\]
+\note{这是构造保证。某个具体菜单的最短表还可能更小。若两项额度总是一起变动，把它们的所有取值随意组合，就可能把实际不会出现的情况也算进去。}
+
+\newpage
+\head{03\quad 正文第 4 节}{为什么多给一个位置，反而省三份？}
+把六项主要请求排成三行两列。另有一项校验请求 $\star$，单独占用一个左侧位置和一份完整安排。校验项要求左右两个开关同时打开，六项主要请求在指定故障下却要求两者都关闭。我们按这些有故障的请求计数。左侧有几个位置，就可以保存几种不同的局部安排。
+
+为方便看图，用同一个字母标出可以共用一份左侧安排的格子。两幅图中相同字母各自成组，左右两图独立编号。
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{cc@{\qquad\qquad}cc}
+\multicolumn{2}{c}{按列分组}&\multicolumn{2}{c}{按行分组}\\
+\midrule
+\color{pine}A & B & \color{pine}A & \color{pine}A\\
+\color{pine}A & B & B & B\\
+\color{pine}A & B & \color{pine}C & \color{pine}C\\
+\bottomrule
+\end{tabular}
+\end{center}
+例子有两条规则。能共用同一左侧安排的一组格子，必须全在同一行或同一列。要共用一份完整安排，还得在同一行。正文第 4.4 节用二元选择和真实匹配实现这两条规则。
+
+\markit{左侧有三个位置}
+扣掉校验项，只剩两个组。每行才两格，若有一组只占一行，另一组至多取三格，两组装不下六格。因此只能像左图那样按列分。每列的三格需要三份不同的完整安排。加上校验项，共 $3+3+1=7$ 份。
+
+\markit{左侧有四个位置}
+现在可以按右图分成三组，每组只要一份完整安排。不同的行必须分开，所以加上校验项恰好需要 $3+1=4$ 份。
+\note{一个局部选择可以被许多份完整安排反复使用。把局部选择的种数压到最低，有时会妨碍全局共享。}
+
+\newpage
+\head{04\quad 正文第 5、6 节}{什么时候能把各部门的表拼在一起？}
+先看一个部门。五个人中要挑三个人值班。每一份安排只能避开两个人，要应对五种单人请假，至少需要 $\lceil5/2\rceil=3$ 份。编号用 $0$ 至 $4$，可以直接试试下面三份。
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+值班人员 & 这份安排可避开的人 & 新增保障\\
+\midrule
+$012$ & $3,4$ & $3,4$\\
+$034$ & $1,2$ & $1,2$\\
+$123$ & $0,4$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+在书中的排班模型里，故障名可以表示某项主位资格失效。供应商仍能补位。若供应商完全退出，问题就变了。正文第 5 节将这种计数推广到能用整数环流表达和还原的排班与配对。可以把网络的一条割想成一条分界线。每份安排穿过分界线时，能为故障预留的余量有限。要避开的标记越多，所需安排就可能越多。每条割给一个下界，证明的关键是这些下界在文中的条件下一起就够了。
+
+\markit{现在有两个部门}
+即使甲乙各有一份能避开故障的安排，如果它们没有放在同一份完整计划里，调度员仍然用不了。只有一个共同需要防范的故障名时，可以把双方避开它的安排放到同一行，再补齐其他位置。
+
+固定一个非空需求层，各块资源互不争用，资格要求可分解，费用为零，并满足文中的网络条件。只限制各部门的局部预算，且每个部门都能存下自己的最短表。设这些最短表的长度最大为 $k$。若部门与共同故障名的关联图是森林，总表最短恰为 $k$。若全图恰有一个圈，最短为 $k$ 或 $k+1$。
+\note{边界在“同一行”。即使只需要两份候选，要求两个故障由同一位置或不同位置分别避开，也可能引入困难的路径选择问题。正文第 6 节最后给出精确的复杂度结论。}
+
+\newpage
+\head{05\quad 正文第 7、8 节}{两次出现的 143，原因完全不同}
+把两排顶点摆成 11 列，相邻的点可沿横边或竖边配对。每个点恰好配到一次。这张梯形图的左端有两种摆法，放一条竖边，或者放上下两条横边。剩下的宽度分别少一列、两列。从空图和一列各有一种开始，逐次相加得到 144 种完美匹配。
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+在第 7 节指定的服务和故障规则下 & 保留份数\\
+\midrule
+每次按固定字典序选第一份，最后取并 & 143\\
+提前协调，只要有一份可用 & 10\\
+允许预先重赋正权，仍要保住每次的总质量 & 143\\
+\bottomrule
+\end{tabular}
+\end{center}
+第一次的 143 来自选择顺序。放弃固定顺序，就能把它降到 10。第二次的 143 来自统计问题本身。除两种交替匹配外，每一份匹配都能由它提供的完整服务集认出。把所有需求逐项倒推，就能算出各类原有的质量。重赋权只能合并那两份交替匹配。
+
+\markit{读完以后，还可以问三个问题}
+要存多少种安排，与要记多少个资源名，是同一回事吗？若每份方案漏掉的服务数、占用的资源数和请求规模都有统一上界，查询器每次能返回一份解或可靠地说无解，能在有限步内制好表吗？如果允许用程序恢复安排，所需位数和显式表长是什么关系？第 8 节分别给出证明，并用两天的排班说明在线策略还缺少什么。
+
+\markit{核验与阅读范围}
+中文版和英文版共用节号与公式号。翻到卷首的四条证明路线和本卷符号表，可按定理号回查。随附程序复算具体例子。全卷没有完成统一的 Lean 形式化，模型审查和文献核对也不构成人类同行评审或全球优先权认定。希望先读应用，可以从第 4 节的六格例子和第 7 节的梯图开始，再回到第 2、3 节看一般构造。
+\end{document}
+

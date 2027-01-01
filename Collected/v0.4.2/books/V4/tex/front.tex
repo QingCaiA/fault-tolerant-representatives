@@ -1,0 +1,80 @@
+\pagenumbering{roman}
+\thispagestyle{empty}
+\pdfbookmark[0]{Title page}{titlepage}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\noindent{\color{pine}\sffamily\bfseries VOLUME IV\hfill Infinite extensions}\par
+\vspace{2mm}\noindent{\color{pine}\rule{\linewidth}{1.25pt}}\par
+\vspace{9mm}
+{\color{ink}\sffamily\bfseries\fontsize{31}{36}\selectfont Resource Allocation\\[1pt]and Matching\par}
+\vspace{4mm}
+{\color{ink}\sffamily\large Infinite Systems, Effective Recovery\\[2pt]and Computational Complexity\par}
+\vspace{4mm}
+{\color{pine}\sffamily Four volumes in discrete mathematics}\par
+\vspace{6mm}
+{\sffamily\large\color{ink}QingCaiA\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,v/.style={circle,minimum size=7mm,inner sep=.1mm,fill=white,draw=pine,text=ink,line width=1pt}]
+\path[fill=mist] (-4,-3) rectangle (121,39);
+\foreach \i in {1,...,16}{\draw[ink!38] (123-7.6*\i,5)--(123-7.6*\i,8);}
+\foreach \a/\b/\h in {2/4/8,4/8/17,8/16/27}{
+\draw[pine,line width=1.1pt] (123-7.6*\a,8) .. controls +(0,\h) and +(0,\h) .. (123-7.6*\b,8);}
+\foreach \k in {2,4,8,16}{\fill[pine] (123-7.6*\k,8) circle (1.45mm);
+\node[ink,font=\sffamily\small] at (123-7.6*\k,2) {\k};}
+\end{tikzpicture}
+\end{center}
+\begingroup\small\renewcommand{\arraystretch}{1.12}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\smallcap{Marks from the right} & \smallcap{Length} & \smallcap{Word}\\
+\midrule
+$2$ & 2 & \texttt{\textcolor{rust}{1}0}\\
+$2,4$ & 4 & \texttt{\textcolor{rust}{1}0\textcolor{rust}{1}0}\\
+$2,4,8$ & 8 & \texttt{\textcolor{rust}{1}000\textcolor{rust}{1}0\textcolor{rust}{1}0}\\
+$2,4,8,16$ & 16 & \texttt{\textcolor{rust}{1}0000000\textcolor{rust}{1}000\textcolor{rust}{1}0\textcolor{rust}{1}0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\footnotesize\color{ink}The doubling operation of Section 3. Marked positions double from right to left.\end{center}
+\endgroup
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par
+\vspace{1.5mm}\noindent{\color{pine}\sffamily\small Four-volume revision 0.4.2\hfill January 2027}\par
+\endgroup
+\clearpage
+\thispagestyle{empty}\pdfbookmark[0]{Synopsis}{synopsis}
+\begingroup\raggedright
+\noindent{\sffamily\bfseries\large\color{ink}Synopsis}\par
+\medskip
+One irrevocable booking can force arbitrarily many additional edges.
+We give conditions under which a bounded safe table certifies an
+infinite completion. We then study emptiness without a uniform row
+bound. For the single-owner chains studied here, emptiness with explicit synchronous data and at most one overlapping pair is Ackermann-complete. Allowing two pairs that share an interval makes it undecidable even at depth two. Returning to the
+binary words above, we construct direct access to one perfect matching
+from all three columns and determine the minimum number of index
+states when probes of the original word are limited.
+
+The inputs differ. Theorem 7.4 allows the synchronous background to vary. Theorem 8.1 constructs a different fixed operation and varies only the filter. Even the promise that at most one candidate extends can leave existence undecidable.
+
+Section 11.3 constructs a reader from a safe table. Epilogue E combines auditing, common extension and indefinite service on one table.
+\vfill
+\noindent{\color{pine}\rule{18mm}{1pt}}\par
+\small
+\topic{The four volumes}
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}I}\parbox[t]{.90\linewidth}{{Representative Families, Joint Feasibility and Optimal Compression}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}II}\parbox[t]{.90\linewidth}{{Joint Feasibility, Capacity Structure and Optimal Composition}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}III}\parbox[t]{.90\linewidth}{{Statistical Representatives, Online Strategies and Dynamical Systems}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}IV}\parbox[t]{.90\linewidth}{\textbf{Infinite Systems, Effective Recovery and Computational Complexity}}\par
+\medskip
+\topic{Edition and references}
+All four volumes belong to revision 0.4.2. Cite the volume, section and numbered statement, for example, Vol.~III, Theorem~5.1. Main text starts at page 1 in each volume. Pagination varies by language. Earlier versions in the bibliographies document the history of the results.
+
+\medskip
+{\footnotesize\color{ink}AI systems assisted with research, writing, translation and verification. Each volume specifies the scope of its checks. This revision has not undergone human peer review and makes no claim of global priority.\par}
+\endgroup
+\clearpage
+\BookContents
+\input{routes}

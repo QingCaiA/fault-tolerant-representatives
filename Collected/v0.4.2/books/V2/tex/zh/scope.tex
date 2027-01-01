@@ -1,0 +1,19 @@
+\newmarks\ramkey
+\newcommand{\ramhere}[1]{\label{loc:#1}\marks\ramkey{#1}}
+\newcommand{\ramoff}{\marks\ramkey{off}}
+\expandafter\def\csname ram@off\endcsname{}
+\newcommand{\ramfoot}{\ifcsname ram@\firstmarks\ramkey\endcsname\csname ram@\firstmarks\ramkey\endcsname\fi}
+\fancyfoot[LO,RE]{\footnotesize\color{pine}\ramfoot}
+\expandafter\def\csname ram@1\endcsname{\hyperlink{key1}{\sffamily\bfseries §1\quad\normalfont\footnotesize $n$ 岗位类数，$r$ 需求向量}}
+\expandafter\def\csname ram@2\endcsname{\hyperlink{key2}{\sffamily\bfseries §2\quad\normalfont\footnotesize $\Delta$ 缺额总和，$F$ 失效名集}}
+\expandafter\def\csname ram@3\endcsname{\hyperlink{key3}{\sffamily\bfseries §3\quad\normalfont\footnotesize $J^{\rm mat}_k$ 匹配极值，$r$ 需求}}
+\expandafter\def\csname ram@4\endcsname{\hyperlink{key4}{\sffamily\bfseries §4\quad\normalfont\footnotesize $D_0$ 零类槽，$H_0$ 锚槽}}
+\expandafter\def\csname ram@5\endcsname{\hyperlink{key5}{\sffamily\bfseries §5\quad\normalfont\footnotesize $\gamma$ 配对组数，$\xi_v$ 槽位比特}}
+\expandafter\def\csname ram@6\endcsname{\hyperlink{key6}{\sffamily\bfseries §6\quad\normalfont\footnotesize $A(x)$ 用名，均衡例 $b=2^\kappa$}}
+\expandafter\def\csname ram@7\endcsname{\hyperlink{key7}{\sffamily\bfseries §7\quad\normalfont\footnotesize $\nu$ 和值种数，$\rho$ 普通槽数}}
+\expandafter\def\csname ram@8\endcsname{\hyperlink{key8}{\sffamily\bfseries §8\quad\normalfont\footnotesize $\nu$ 和值种数，$\ell$ 闲置槽数}}
+\expandafter\def\csname ram@9\endcsname{\hyperlink{key9}{\sffamily\bfseries §9\quad\normalfont\footnotesize $A(x)$ 行的用名集}}
+\expandafter\def\csname ram@10\endcsname{\hyperlink{key10}{\sffamily\bfseries §10\quad\normalfont\footnotesize $\vec G$ 加回弧后的有向图}}
+\expandafter\def\csname ram@11\endcsname{\hyperlink{key11}{\sffamily\bfseries §11\quad\normalfont\footnotesize $D$ 第四人，$b$ 两槽类}}
+\expandafter\def\csname ram@12\endcsname{\hyperlink{key12}{\sffamily\bfseries §12\quad\normalfont\footnotesize $D_0$ 第零类，$X$ 外类}}
+\expandafter\def\csname ram@13\endcsname{\hyperlink{key13}{\sffamily\bfseries §13\quad\normalfont\footnotesize $T$ 预案表，$m$ 偶圈数}}

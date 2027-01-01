@@ -1,0 +1,100 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Controlled.lean OK
+Bad.lean OK
+Rate.lean OK
+Height.lean OK
+Growth.lean OK
+Registers.lean OK
+Fibre.lean OK
+Anchor.lean OK
+Joint.lean OK
+Machines.lean OK
+Saturation.lean OK
+'U24.Controlled.step' does not depend on any axioms
+'U24.Controlled.lift_arg' does not depend on any axioms
+'U24.Controlled.lift_count' does not depend on any axioms
+'U24.Controlled.regular' does not depend on any axioms
+'U24.Controlled.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Controlled.cut' depends on axioms: [propext, Quot.sound]
+'U24.Controlled.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Controlled.rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Bad.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Bad.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Rate.monotone' does not depend on any axioms
+'Independent.Rate.lifts' depends on axioms: [propext, Quot.sound]
+'Independent.Rate.lower' depends on axioms: [propext, Quot.sound]
+'Independent.Rate.upper' depends on axioms: [propext, Quot.sound]
+'Independent.Rate.gm' depends on axioms: [propext, Quot.sound]
+'Independent.Rate.growth' depends on axioms: [propext, Quot.sound]
+'Independent.Rate.gl' depends on axioms: [propext, Quot.sound]
+'Independent.Rate.room' depends on axioms: [propext, Quot.sound]
+'Independent.Rate.hierarchy' depends on axioms: [propext, Quot.sound]
+'Independent.Rate.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Layer.F_zero' does not depend on any axioms
+'U24.Layer.F_step' does not depend on any axioms
+'U24.Layer.F_regular' does not depend on any axioms
+'U24.Layer.level' does not depend on any axioms
+'U24.Layer.iterate' does not depend on any axioms
+'U24.Layer.compose' does not depend on any axioms
+'U24.Layer.height_cap' depends on axioms: [propext, Quot.sound]
+'U24.Layer.single' depends on axioms: [propext, Quot.sound]
+'U24.Layer.round_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Layer.stage' depends on axioms: [propext, Quot.sound]
+'U24.Layer.phases' depends on axioms: [propext, Quot.sound]
+'U24.Layer.diagonal_bound' does not depend on any axioms
+'U24.Layer.linear_count' does not depend on any axioms
+'U24.Layer.first_level' depends on axioms: [propext, Quot.sound]
+'U24.Layer.doubling' depends on axioms: [propext, Quot.sound]
+'U24.Layer.exp_bound' depends on axioms: [propext, Quot.sound]
+'U24.Layer.eighth' depends on axioms: [propext, Quot.sound]
+'U24.Layer.tower' depends on axioms: [propext, Quot.sound]
+'U24.Layer.tower_cap' depends on axioms: [propext, Quot.sound]
+'U24.Layer.growth_asc' does not depend on any axioms
+'U24.Layer.growth_strict' depends on axioms: [propext, Quot.sound]
+'U24.Layer.growth_large' depends on axioms: [propext, Quot.sound]
+'U24.Layer.growth_cap' depends on axioms: [propext, Quot.sound]
+'U24.Layer.tower64_large' does not depend on any axioms
+'U24.Layer.tower64_cap' depends on axioms: [propext, Quot.sound]
+'U24.Layer.concrete_single' depends on axioms: [propext, Quot.sound]
+'U24.Layer.concrete_phases' depends on axioms: [propext, Quot.sound]
+'U24.Registers.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Registers.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Registers.zero' depends on axioms: [propext, Quot.sound]
+'U24.Registers.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Registers.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Registers.dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Registers.checked_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Registers.long_run' depends on axioms: [propext, Quot.sound]
+'U24.Fibre.row_of_cut' depends on axioms: [propext, Quot.sound]
+'U24.Fibre.split_signs' does not depend on any axioms
+'U24.Fibre.opposite' depends on axioms: [propext, Quot.sound]
+'U24.Fibre.no_root' depends on axioms: [propext, Quot.sound]
+'U24.Fibre.unit_or_small' depends on axioms: [propext, Quot.sound]
+'U24.Fibre.small_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Fibre.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Fibre.size' depends on axioms: [propext, Quot.sound]
+'U24.Anchor.lock' depends on axioms: [propext, Quot.sound]
+'U24.Anchor.forced_one' depends on axioms: [propext, Quot.sound]
+'U24.Anchor.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Anchor.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Anchor.copy_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Joint.prefix_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U24.Joint.uniform' depends on axioms: [propext, Quot.sound]
+'VolumeIV.Machines.firstBlank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeIV.Machines.hot_equal' does not depend on any axioms
+'VolumeIV.Machines.guard_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeIV.Machines.hit_in_order' depends on axioms: [propext, Quot.sound]
+'VolumeIV.Machines.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeIV.Machines.final_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeIV.Machines.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeIV.Machines.pair_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeIV.Machines.swapped_inverse' does not depend on any axioms
+'VolumeIV.same_boundary' does not depend on any axioms
+'VolumeIV.reduce_one' depends on axioms: [propext, Quot.sound]
+'VolumeIV.same_witness' depends on axioms: [propext, Quot.sound]
+'VolumeIV.rounds_exact' depends on axioms: [propext]
+'VolumeIV.closed_contains_runs' does not depend on any axioms
+'VolumeIV.spurious' does not depend on any axioms
+'VolumeIV.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VolumeIV.append_bound' depends on axioms: [propext, Quot.sound]
+87 public theorem declarations inspected in 11 modules.

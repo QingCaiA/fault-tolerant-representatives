@@ -1,0 +1,15 @@
+\topic{Block numbers consume message space}
+The five- and nine-order examples have $k=0$. The large example makes $2^k$ copies of each base order. An identifier is now $(i,j)$ with $0\le j<2^k$. The right station sees $j$. For a base symbol $0\le r<R$, the transmitted message and the actual alphabet size are
+\[
+                 r+Rj,\qquad L_2=R\,2^k.
+\]
+The second entry of \textsf{budget} is $R$. The block fixes the $k$ address bits following the first three bits. A common address forces all retained orders into one block. Projection bounds for the additional field are nonbinding. For $k>0$ we also require $R$ to cover the number of distinct base right projections.
+
+Why solve just the base problem? Restrict a successful deployment to its retained block and divide weights by $2^k$. Within that block the right messages in each phase use at most as many values as there are base right projections, so they can be relabelled within $R$ symbols. Conversely use block zero, multiply weights by $2^k$ and reuse the base policy. The archivist recovers the block and base message by quotient and remainder, then decodes the base identifier. In \textsf{large.json}, $R=2$ and $k=64$, so the right alphabet has $2^{65}$ symbols.
+
+\topic{What the kernel checks}
+The proofs in \textsf{Checks/Formal} link long-run service to trimming. The calendar takes phase unions and the trees query true occupancy bits. With exhaustive finite lists the key-by-key test is equivalent to the existence of a service edge. Archiving includes deleted identifiers. The quadratic subtable preserves the whole class graph, hence all finite horizons and positive periods at once.
+
+The proofs cover clearing rational denominators, equal division within classes, projection budgets and retention of a given matching. Positive rational feasibility on the same support uses explicit ordered additive laws. The pentagon bound holds for all $d_M\ge10$. Under local hypotheses rotations force phase synchronization, period divisibility and the backup records. The next section has a cross-phase execution proof and a cumulative cost bound given normalized representatives and nonnegative potentials.
+
+Input extraction, full instantiation and attainment in the rotation family, infinite completion and the full mean-cost argument still require the text. The proof directory translates legacy identifiers.

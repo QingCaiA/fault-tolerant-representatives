@@ -1,0 +1,17 @@
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{本卷的四条证明路线}
+\markboth{本卷的四条证明路线}{本卷的四条证明路线}
+\section*{本卷的四条证明路线}
+同一张由真实解组成的表，能否在整体上足够短，又在每个局部都足够省？本页沿这条问题线索，区分本卷的论证、作者早期报告中的结果和已有文献提供的工具。
+
+\topic{一\quad 从资格关系到最坏情形的精确表长}
+\hyperref[thm:cells]{定理~\ref*{thm:cells}} 用连通分量判定一次共同故障能否让每个指定行分别成为唯一答案。八点图的例子说明，分别对菜单取两个最大值，与在同一份菜单上比较，是两个不同的问题。\hyperref[thm:cmp-width]{定理~\ref*{thm:cmp-width}} 沿需求链使用已有的偏斜集对界 \cite{frankl}，再用逐层最大反链和嵌套支撑同时达到宽度之和。
+
+\topic{二\quad 从局部规则到完整原解}
+\hyperref[thm:cmp-cut]{定理~\ref*{thm:cmp-cut}} 把剩余额度向下取到实际可达用量，并在各个切口构造可还原的见证。对早期报告 \cite{qsg} 使用的周期族，引理~\ref{lem:cmp-moves} 列出全部极小实现。由此可以精确比较四盘情形下两种策略的代价，整体协调只需 98 行，最好的逐盘字典序也要 136 行。第 4 节用四中心匹配进一步解释早期专题集 \cite{notes} 中的联合预算障碍。
+
+\topic{三\quad 从网络割到困难性分界}
+单个网络的环流分解有文献 \cite{uos} 中的前例。作者早期的单故障报告 \cite{gate} 讨论如何还原真实排班和配对、按极大需求分层，以及森林与单圈情形。\hyperref[net:hardness]{定理~\ref*{net:hardness}} 再向前一步。对任意固定的 $q\ge 2$，即使两个叶节点的最短表长都等于 $q$，且各给出一张最短表，判断总表能否只用 $q$ 行，仍可以编码一个有向不交路径问题。
+
+\topic{四\quad 从一份可行解到所有可行解的总质量}
+对专题集 \cite{notes} 中的梯图，定理~\ref{thm:jnt-ladder} 与~\ref{thm:jnt-ladder-mass} 区分了保留可行性与精确总量的代价。对各圈独立且概率相同的模型，定理~\ref{thm:jnt-moment-color} 在指定条件下用测试图的色数刻画额外支撑能否保持有界。第 8 节再区分表长、查询代价和编码长度，其中的查询协议把否定回答也计入 Alon 的多部集对界 \cite{alon}。

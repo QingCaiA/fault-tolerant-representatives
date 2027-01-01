@@ -1,0 +1,24 @@
+\figV{rectangle}{
+\begin{tikzpicture}[vol]
+\path[use as bounding box] (-4,-3) rectangle (115,45);
+\draw[softline] (55,0)--(55,43);
+\foreach \dx in {0,61}{
+ \begin{scope}[xshift=\dx mm]
+ \foreach \i in {0,1,2}{
+   \foreach \j in {0,1}{
+    \node[fine] at (10+17*\j,31-9*\i) {$(\i,\j)$};
+   }
+ }
+ \node[boxV,fill=sand,draw=rust,minimum width=8mm] at (45,22) {$\star$};
+ \end{scope}
+}
+\begin{scope}[on background layer]
+\foreach \x in {2.5,19.5} \draw[strongV,fill=mist,rounded corners=2pt] (\x,9)--++(15,0)--++(0,26)--++(-15,0)--cycle;
+\foreach \y in {9,18,27} \draw[strongV,fill=mist,rounded corners=2pt] (63.5,\y) rectangle ++(32,8);
+\end{scope}
+\node[tag] at (25,41) {\Bi{3 left words}{左侧存 3 种}};
+\node[tag] at (86,41) {\Bi{4 left words}{左侧存 4 种}};
+\node at (25,2) {$3+3+1=\mathbf{7}$};
+\node at (86,2) {$1+1+1+1=\mathbf{4}$};
+\end{tikzpicture}
+}{\Bi{Each outline uses one left word. A column still needs three different full rows. Cells in the same horizontal pair can share a single full row. The extra test $\star$ uses one more word.}{每个框共用一个左侧词。竖排三格仍需三份完整方案，横排两格却可合用一份。校验项 $\star$ 另占一个词的位置。}}

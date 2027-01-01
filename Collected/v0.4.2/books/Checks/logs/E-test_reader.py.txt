@@ -1,0 +1,1 @@
+{"large": {"explicit_edges": 10, "n": 1024, "right_rank_bits": 4093}, "small": {"normal_pairs": 4351, "queries": 13107, "right_ranks": 4345}}

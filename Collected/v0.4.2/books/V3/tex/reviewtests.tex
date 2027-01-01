@@ -1,0 +1,21 @@
+\clearpage
+\topic{Four checks that can be run separately}
+Paths here are relative to \texttt{checks}. The main program calls all four checks. Run the second rank implementation separately for comparison.
+\begin{verbatim}
+python -B domains.py
+python -B check8.py
+python -B check8.py --plain
+python -B check14.py
+python -B check15.py
+\end{verbatim}
+\topic{Domains and indexing}
+The script \texttt{domains.py} enumerates all 512 supports on the nine rows. It solves the opening equations over the rationals and tests the survivors against the relevant subsets of 160 original contexts. The policy uses only the three disjoint crews. The opening equations already exclude every support smaller than five.
+
+The script \texttt{lists/indices.py} exhausts $5\,040$ indices in small mixed-radix systems. For the four values of $m$ in the checks it tests interval endpoints, carries and sampled round trips. Local name sets are sorted by their integer masks. Masks test intersections and order local sets. A weight is recorded by a binary exponent, an integer correction and a multiplicity. The exponent uses the consecutive index. Occupancies in $\mathcal G$ have no power term.
+
+\topic{Ranks and positive support}
+The script \texttt{check8.py} reconstructs a Gram matrix from the first three blocks of the fifteen boards. Symmetry gives 56 blocks of order at most 275. The two eliminations share the matrix generator. They yield rank lower bounds modulo a prime at $m=3$. The upper bounds and the justification of the block decomposition still require the text.
+
+The script \texttt{check14.py} tests a small final matrix and two local ranks. It counts $2\,312$ occupancies affected by the single-point change. The net increment is $336$, hence $1\,008$ for three changes. It does not enumerate all solutions on the extendible part.
+
+The script \texttt{check15.py} recomputes the 256 terms from list multiplicities. Counting first with yesterday fixed and then with today fixed checks $K$ and the two margins. Section~\ref{fill:section} also evaluates the sums by grouping them on paper.

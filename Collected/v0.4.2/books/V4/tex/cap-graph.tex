@@ -1,0 +1,23 @@
+\subsection{One vertex for a set of possible predecessors}\label{cap:graph}\ramhere{E.3}
+Fix a statically accepted table. Put $\mathcal R=\{R_i:i\in T\}$ and ${d_T}=|\mathcal R|$. A vertex is a set $I\subseteq\mathcal R$ that can handle every opening ban, meaning that for each $u$ some $w\in I$ avoids $u$. Test the edge $I\to J$ as follows.
+\begin{enumerate}
+\item For each $w\in I$ choose a retained representative $r(w)$ with occupied set $w$. Specify both station functions on all projection values and a private write for each original identifier. Test the full archive. Within each key, stop at a single identifier. Otherwise try an occupancy bit that splits the group into two nonempty parts. Both children must succeed within the remaining depth.
+\item For each key and $u$ form the group $G$ of types whose representatives write this key. Ignore empty groups. Stop if a single $v\in J$ avoids $u$ and every $w\in G$. Otherwise split as above within the allowance of $f$ probes, now stopping at a common target type.
+\end{enumerate}
+The two tests share the encoders. Constant probes can be skipped, so this recursion exhausts the possible readers. The graph is finite, and an edge carries an executable program.
+
+\begin{theorem}[Indefinite service]\label{cap:cycle}
+Without a calendar after the opening, indefinite service is equivalent to a loop. With a public period $p$ it is equivalent to a closed walk of exactly $p$ steps. With a program prescribed separately for each date it is equivalent to a directed cycle.
+\end{theorem}
+\begin{proof}
+Collect the types actually delivered across histories each day. Every ban is possible, so each collection is a vertex. Choose one actual delivery per type and keep its private write. Every next ban can follow this occurrence. The original morning program must therefore work on these representatives. Report its output type and choose an admissible archive write for every remaining identifier. This gives an edge. An infinite walk repeats a vertex. For public period $p$ let $I_t$ collect the actual types across histories on day $t$, starting at $t=1$. Before selecting representatives take the union within each phase after the opening,
+\[
+ I_r^*=\bigcup_{\substack{t\ge2\\ t\equiv r\pmod p}}I_t .
+\]
+Every phase occurs in this tail. At some occurrence of each representative, every ban has an answer in the next phase union. Station functions and readers agree within that phase, yielding a closed walk of $p$ edges. Take $p=1$ for the calendar-free case.
+
+Conversely, fix the closed walk. At the opening avoid the ban in the first vertex and deliver the representative assigned by the first edge. Subsequently, when a reader reports type $v$, deliver the representative for $v$ on the \emph{next} edge, wrapping around to the first. Eligibility depends only on occupancy. Induction gives legal service and the archive test holds on each edge. With unrestricted dates one may start directly on any cycle since its first vertex handles every opening ban.
+\end{proof}
+
+\topic{When must failure appear?}
+With unrestricted dates, $h$ days correspond to $h-1$ edges. On the last day any retained order of the reported type works. Only the first $h-1$ nights are tested here. There are at most $2^{d_T}-1$ vertices, so surviving $2^{d_T}$ days suffices. In an acyclic graph give sinks rank one and other vertices one plus the largest successor rank. The maximum rank is the guaranteed horizon, zero for an empty graph. For a specified period inspect the diagonal of the Boolean adjacency matrix raised to power $p$.

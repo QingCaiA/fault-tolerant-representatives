@@ -1,0 +1,2 @@
+Body: blocks, largest, columns, ranks (full, excluding GGG): 56 275 2028807 1999647 1980693
+Opening increment and rank lower bounds (all, outside): 37 59989447 59648275

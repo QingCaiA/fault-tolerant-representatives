@@ -1,0 +1,3 @@
+# Preserve the archived bytes on all platforms.
+books/** -text
+*.zip -text

@@ -1,0 +1,30 @@
+\figV{levels}{
+\begin{tikzpicture}[vol]
+\path[use as bounding box] (-5,-4) rectangle (116,40);
+\coordinate (z) at (24,0);
+\coordinate (t) at (24,36);
+\foreach \x/\i/\s in {4/1/a,24/2/b,44/3/c}{
+ \coordinate (d\i) at (\x,12);
+ \coordinate (u\i) at (\x,24);
+ \draw[linegrey] (z)--(d\i) (u\i)--(t);
+}
+\foreach \a/\b in {1/1,1/2,2/1,2/3,3/2,3/3} \draw[linegrey] (d\a)--(u\b);
+\begin{scope}[on background layer]\fill[mist] (-3,8.5) rectangle (51,15.5);\end{scope}
+\foreach \i/\s/\r in {1/a/ab,2/b/ac,3/c/bc}{
+ \node[thing,fill=pine,draw=pine] at (d\i) {$\s$};
+ \node[boxV,minimum height=5.5mm,minimum width=8mm] at (u\i) {$\r$};
+}
+\node[boxV,minimum height=5.5mm] at (z) {$\varnothing$};
+\node[boxV,minimum height=5.5mm] at (t) {$abc$};
+\draw[softline] (56,-1)--(56,37);
+\node[tag] at (68,35) {$j$};
+\node[tag] at (85,35) {\Bi{Width}{宽度}};
+\node[tag] at (105,35) {$B_j-B_{j-1}$};
+\draw[softline] (61,31)--(115,31);
+\foreach \y/\j/\x/\b in {27/0/3/1,21/1/3/2,15/2/3/3,9/3/1/4}{
+ \node at (68,\y) {$\j$};\node at (85,\y) {$\x$};\node at (105,\y) {$\b$};
+}
+\draw[softline] (61,5.5)--(115,5.5);
+\node[text=pine] at (88,1) {$3+6+9+4=22$};
+\end{tikzpicture}
+}{\Bi{Three service labels, with $ab$ denoting $\{a,b\}$. Read upward for stronger demands. The singletons give width three for $j=0,1,2$. At $j=3$ only the empty demand remains.}{三个服务标签组成的偏序，$ab$ 表示 $\{a,b\}$。越向上需求越强。$j=0,1,2$ 时，三个单点构成最大反链。$j=3$ 时只剩空需求。}}

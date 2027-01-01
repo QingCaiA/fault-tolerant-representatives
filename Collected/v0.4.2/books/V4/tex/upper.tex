@@ -1,0 +1,491 @@
+\section{The uniform upper bound in Theorem~\ref{th:onecost}}\label{app:upper}\ramhere{A}
+The gap between two independent overlapping pairs may contain
+arbitrarily many isolated intervals. To stay within one
+$\mathbf F_\omega$ computation for an input budget $b$, we will use
+the same dimension in every phase. We derive a cutoff from the
+original input, checking the hypotheses of Lemma~\ref{lem:fixedwalk}
+of Section~\ref{sec:disjoint} each time the segment graph changes.
+
+\input{proofmap}
+\subsection{What a control cell represents}\label{part:cells}
+Retain the single-owner, synchronous function, forcing and service
+promises. Let $N$ count the bits of the explicit coding of
+Section~\ref{sec:disjoint}, the binary budget $b$ and any prescribed
+shapes. Use $b=1$ for a single pair. Throughout this appendix put
+$D_0=d+s$, where $s$ counts states of the normalized name graph.
+Use one fixed integer base $\beta$, say the output alphabet size plus two.
+
+Write $u=w^{\rm rev}$ and let $u_m$ be its first $m$ letters.
+In increasing order of right endpoints put
+$q_m=|K(u_m^{\rm rev})|+d$. When $q_m<m$, the point is long and
+the mark in $u_m$ is on letter $\ell_m=m-q_m$. Letters start at one.
+A boundary is indexed by the number of letters to its left.
+Take names only for $m\ge2$. Functionality gives $q_m\le m+D_0$.
+Short points sharing a name are thus at distance at most $D_0$.
+A long point $m$ need only be compared with short points
+$i=q_m-h\ge2$, $0\le h\le D_0$. Two long points sharing a name
+have equal left endpoints, hence belong to the same component.
+
+Let $A_0$ check the external filter, the original edge, the last
+letter, domain restrictions and short--short distinctness. For
+each fixed distance, use shared output and bounded delay to detect
+a bad suffix. Take the union of bad cases before complementing.
+When a hidden track outlasts the visible track, include reachability
+to a final state using only hidden letters. Project before reversing
+the single visible word. For definiteness, determinize $A_0$ once.
+
+The union of a component's intervals is an interval. If the last
+right end of the previous component is $p$, all left ends of the
+next one are at least $p$, with equality allowed. A step extends a
+history $U$ of length $p$ through the last right end of the next
+component. The initial history is empty. Verify the new long points
+and their marks and forbid any other new long point on the way.
+A final tail without new long points is allowed.
+
+\topic{Position types and external states}
+Keep the finite monoid $M$ and morphism $\mu$ of
+Section~\ref{sec:disjoint}. The fixed tests include long and short
+status, domain, marking and digit queries after deleting each
+$0\le h\le D_0$ initial letters. Record the unmarked transformations
+of deterministic automata for these tests. Include the last letter,
+the transformation before the last letter, emptiness and, for each
+entry state, whether some nonempty prefix or nonempty proper prefix
+reaches a long point. These records compose because a prefix lies
+in the first piece or extends it by a prefix of the second.
+Insert the special marked transition only at query time.
+\[
+\begin{gathered}
+ \tau_i=(\mu(U_{<i}),U_i,\mu(U_{>i})),\qquad
+ \mathcal T=M\times\Sigma\times M,\quad r=1+2|\mathcal T|,\\
+ Z=\beta^p,\qquad L_\tau=\sum_{i:\tau_i=\tau}\beta^i,\qquad
+ R_\tau=\sum_{i:\tau_i=\tau}\beta^{p-i}.
+\end{gathered}
+\]
+Here $U_i$ is one letter. Only the second line contributes numerical
+variables. Also cap each type multiplicity at two. An old position
+passing the original mark test with a given continuation has singleton
+type. A second occurrence would give two legal marks on the same
+input. Argue this before imposing further cuts. Two queries on
+different prefixes may refer to the same old position.
+
+Use distinct nonzero digits for right letters, with weights starting
+at one and multiplying by $\beta$ to the right. To evaluate $J_h(Y)$,
+skip $h$ letters of $Y^{\rm rev}$. Reversed position $i$ contributes
+its digit times $\beta^{|Y|-i-h}$ where both tracks are present.
+Extra output letter $j$ has weight $Z(Y)\beta^{j-1-h}$, for at most
+$s$ extra letters. Single-mark types give the former digits, separate
+regular tests the latter. Hence $J_h$ is linear for fixed control.
+Concatenation relabels each piece's types by the other's transformation.
+Multiply $R$ in the first by $Z$ in the second, and $L$ in the second
+by $Z$ in the first. For any number of pieces each coordinate is
+separately affine in the entire variable group of any one piece.
+
+Let $E$ start as $A_0$ and grow only by adjoining deterministic
+word readers. Its current state belongs to the control cell.
+Its transformation table stays outside $\mu$. A cell holds a list
+of polynomials, accepting when some entry is nonzero. Our invariant
+applies only to control and numerical data actually obtained from
+the beginning of a word. Given a legal history up to the cut, the
+list accepts exactly when a legal continuation exists from this
+state on the same word. For a predecessor, multiply a chosen
+continuation entry by all applicable long--short differences, and
+for a pair also by the long--long difference. Require the entire
+product $G$ to be nonzero when choosing paths.
+
+\subsection{Three segment graphs and the single-interval predecessor}\label{part:single}
+Let $m_0=|M|,\ t_0=|\mathcal T|,\ e_0=|E|$, counting states for the
+last quantity. Within this phase take
+\begin{equation}\label{app:graphs}
+\begin{aligned}
+ C&=e_0m_0^2\,3^{t_0}, & P&=C!,\\
+ R&=C(P+1)^{t_0+1}, & R_f&=R(C+2)^{t_0+1}.
+\end{aligned}
+\end{equation}
+Here $C$ is a graph size bound. The base graph stores the prefix
+product, guessed remaining product, capped counts and current state
+of $E$. On reading $c$, the old remaining product must equal $\mu(c)$
+times the new one. The prefix product starts at the identity and
+the remaining product ends there. Backward induction from that end
+certifies the stream of types on any complete path. At each cut
+match the states of $E$.
+
+The second graph adds the total length and each singleton position
+modulo $P$. Write a position on first occurrence, clearing it on
+repetition. Other types have no position. Projecting a walk of length
+at least $C$ to the base graph yields a closed segment of length at
+most $C$. Its types were already saturated on entry, since otherwise
+a count would increase. Repeating to length $P$ restores all residues.
+At any cyclic vertex of the enlarged graph, erase internal cycles of
+a projected return to obtain a simple return of length at most $C$
+and lift in the same way. Thus $C,P,R$ satisfy
+Lemma~\ref{lem:fixedwalk}. The third graph further stores the same
+positions and total length capped at $C$, using at most $R_f$ states.
+On concatenation any resulting singleton came from a unique
+singleton and can be shifted by the preceding length. Use these
+third-graph records for history cells too.
+
+For each edge use the invertible affine update in
+Proposition~\ref{prop:singleclosure} on this segment's coordinates.
+The edge gives the type. Hold the other segments fixed. Listing
+all monomials through degree $e$, including the constant, gives an
+invertible linear update in dimension $v(e)=\binom{r+e}r$. Write
+\[
+ \mathcal N(P,R,v)=PRv(R+v^2P+1)+P .
+\]
+A nonzero path of prescribed length $n\ge C$ may be replaced by
+a short prefix, repeated closed walk of length $P$ and short tail.
+Their two short lengths sum to $t<\mathcal N(P,R,v)+R$.
+Repetition requires exactly $n\ge\max(C,t)$ and $n\equiv t\bmod P$.
+The power sums of a single copy acquire the factor
+$(\beta^{n-t}-1)/(\beta^P-1)$, making the segment coordinates affine
+in $\beta^n$. For free lengths, accumulate spans of reachable vectors
+at each vertex. One layer of unchanged total dimension gives closure,
+so an actual path of length at most the vertex count times the lifted
+dimension suffices. Both replacements preserve endpoints.
+
+\topic{Eliminating one isolated interval backwards}
+Use the three cuts of Section~\ref{sec:disjoint} and
+Proposition~\ref{prop:singleclosure}, writing $V=UA'$, $T'=VB'H$.
+For an old mark take $A'=\epsilon$ and the final length $n$ equal
+to the marked position. In the other rows $n=|V|$.
+Always $1\le n\le p+|A'|$. For input degree $a$, the following
+bound the output degree by $a'$ and the two free lengths together by $M_1$.
+\begin{equation}\label{app:single}
+\begin{aligned}
+ e&=4(a+D_0+1), & N_1&=\mathcal N(P,R,v(e)),\\
+ a'&=2e+2(C+N_1+R),& M_1&=2R_f v(a').
+\end{aligned}
+\end{equation}
+Four pieces and at most $D_0+1$ comparisons give $e$. When $n<C$
+we know the exact length and enumerate the last segment.
+Otherwise at least $C$ letters precede it and all its positions
+saturate the small-value records in the new history. Use the second
+graph for this segment and select templates by residue. Substitute
+$Y=\beta^n$ as $L_\tau(U)$ or $Z(V)$ and multiply by
+$\prod_{i=0}^{\max(C,t)-1}(Y-\beta^i)$ to enforce the lower bound.
+Substitution has degree at most two, giving $a'$ above.
+Preserving nonvanishing including this extra factor, shorten $B'$
+and then $A'$ with the third graph. If this changes $n$, rebuild
+the last piece at its new length. The residue is unchanged and the
+nonzero product guarantees legal repetition. Conversely every passing
+branch supplies a genuine extension this way. Their union is the
+single-interval predecessor, with $p'\le 2p+2M_1$.
+
+
+\subsection{One backward step for a pair}\label{part:pair}
+Write the two right ends as $m_1<m_2$, the left ends as $q_1,q_2$
+and the corresponding marks as $\ell_1,\ell_2$. Require $q_i\ge1$ and
+\[
+       p\le\min(q_1,q_2)\le\max(q_1,q_2)<m_1<m_2.
+\]
+Enumerate weak orders of these five boundaries and any marks after
+$p$. A mark at $p$ is old. Merging ties leaves at most six nonempty
+new pieces. A new mark is on the last letter of a piece. An old mark
+uses a singleton type of $U$. Verify each mark on its own prefix
+$u_{m_i}$, even if $\ell_2$ precedes $m_1$. Prefix hit records exclude
+extra long points. Prescribe a shape by retaining the appropriate
+ordering of $q_1,q_2$. For overlap length one, require adjacent cuts at
+$\max(q_1,q_2)$ and $m_1$ and enumerate the one letter between them.
+
+Let $n$ denote the column of lengths. Start row $i$ of $V$ with the
+indicator of the pieces in $(q_i,m_i]$. For an old mark put
+$h_i=\ell_i$. For a new one subtract the indicator of $(p,\ell_i]$
+and put $h_i=p$. Thus the equations $m_i-q_i=\ell_i$ are equivalent
+to the following system with a useful additional property.
+\begin{equation}\label{app:sign}
+ Vn=h,\qquad V_{ij}\in\{-1,0,1\},\quad 0\le h_i\le p,\qquad
+ V_{ij}<0\ \Longrightarrow\ h_i=p.
+\end{equation}
+
+\topic{Choosing content before lengths}
+Fix endpoints in the third graph for each piece and match the states
+at every join. Take $a$ as continuation degree. At most $2(D_0+1)+1$
+comparisons give degree at most $A=a+2D_0+3$ separately in the variables
+of each piece and in the old history. Fix all lengths first. Apply the
+fixed-length lemma to each of the at most six pieces successively,
+with the others as parameters. Preserve the same nonzero $G$ throughout.
+Now use
+\[
+\begin{aligned}
+ R_2=C_2&=R_f,\qquad P_2=R_2!,\\
+ B&=C_2+\mathcal N(P_2,R_2,v(A))+R_2+P_2.
+\end{aligned}
+\]
+Here $P_2$ denotes a period. Each cyclic vertex in the third graph
+has a simple return of length at most $R_2$, so this period suffices.
+Short lengths are fixed. Write each other length as
+$n_j=b_j+P_2x_j$, using the least length $b_j$ meeting the lower
+bound and congruence, with integer $x_j\ge0$. For short pieces take
+$b_j=n_j$ with no variable. In either case $b_j\le B$.
+Write $\mathbf b$ for these values and $v_j$ for columns of $V$.
+Template substitution gives
+\begin{equation}\label{app:fibre}
+\begin{aligned}
+ P_2\sum_j v_j x_j &=h-V\mathbf b,\\
+ H(x)&=\sum_\nu A_\nu(U)\,\beta^{P_2\langle e_\nu,x\rangle}\ne0 .
+\end{aligned}
+\end{equation}
+Each exponent coordinate is in $0,\ldots,A$ and each coefficient has
+old-history degree at most $A$. Each piece was affine in
+$\beta^{n_j}$, so at most $(A+1)^6$ exponents remain after collection.
+Equal residues do not identify repetition counts on different pieces.
+
+\topic{One degree bound for all dependent columns}
+Use distinct piece indices. For dependent active columns, the zero,
+proportional and three-column minor cases in Lemma~\ref{lem:pairwindow}
+give an integral kernel direction $z$ of support at most three, with
+$|z_i|\le2$ and some entry positive. From a solution with nonzero value
+walk along $-z$ to the nonnegative boundary $y$, leaving
+$0\le y_j<z_j$ for some $j$. On the return segment $y+tz$ the second
+line of~\eqref{app:fibre} is a Laurent polynomial in $Y=\beta^{P_2t}$.
+Its exponent span is at most $A\sum_i|z_i|\le6A$. It is nonzero at
+the original solution, hence has at most $6A$ distinct roots after
+removing a common power. Some $0\le t\le6A$ therefore works on the
+return path, taking the original solution if closer. Fix this
+coordinate at $y_j+tz_j\le12A+1$ and repeat on the others.
+\[
+                    S=12A+1,\qquad Q=6(B+P_2 S).
+\]
+After at most six eliminations, at most two independent columns
+remain. The constant part of the total length is bounded by $Q$.
+The vector $c$ moved to the right satisfies $|c_i|\le Q$.
+
+\topic{The determinant-two branch}
+A determinant of magnitude two forces all entries to be signs,
+with exactly one row changing sign. By~\eqref{app:sign}, after row
+and column permutations the two active lengths $X=P_2x_j,Y=P_2x_k$
+satisfy
+\[
+          -X+Y=p-c_1,\quad \sigma(X+Y)=h_2-c_2,\quad
+          \sigma\in\{-1,1\}.
+\]
+For $\sigma=1$ we have $2X=h_2-p+c_1-c_2\le2Q$. Otherwise
+$X+Y=c_2-h_2\le Q$. We may fix one more active length at most $Q$.
+The geometric condition matters. In $-X+Y=1,\ X+Y=2t+1$ both
+variables can be arbitrarily large, but the first right side cannot
+equal a history length at least $2t+1$.
+
+Enumerate independent column sets of size at most two, retaining
+only unit determinants in size two. Give the other repetition counts
+values $0,\ldots,S$, allowing one to reach $\lfloor Q/P_2\rfloor$.
+Check that the constant length total is at most $2Q$.
+With no columns left require a vanishing right side. With one,
+solve from a nonzero entry and check the other equation. With two
+use the integral inverse. Each remaining active length has the form
+\begin{equation}\label{app:unit}
+ P_2x_j=\epsilon_{j1}h_1+\epsilon_{j2}h_2+c_j^*,\qquad
+ \epsilon_{ji}\in\{-1,0,1\},\quad |c_j^*|\le4Q.
+\end{equation}
+Test nonnegativity and divisibility by $P_2$. The one-column
+consistency check tests zero for an expression of the same form.
+Each active length is at most $2p+4Q$, giving $p'\le5p+10Q$.
+After substitution in~\eqref{app:fibre}, the exponent coefficient
+of each $h_i$ is in $[-2A,2A]$. Multiply by $\beta^{2A(h_1+h_2)}$
+and use $Z(U)$ or a singleton $L_\tau(U)$ for $\beta^{h_i}$.
+Negative constant powers are rational. The resulting degree is at
+most $A+4A+4A=9A$, also for coinciding old positions. Each passing
+branch recovers integral lengths by~\eqref{app:unit} and then a single
+collection of actual paths by its templates. Conversely, successive
+replacements and kernel moves preserve at least one passing branch
+for every feasible history.
+
+
+\subsection{Passing position tests to the next phase}\label{part:scan}
+The previous elimination left integer tests on old positions.
+Incorporating fresh branch automata into $\mu$ repeatedly could
+destroy the uniform dimension. One shared scanner suffices. Its size
+is independent of polynomial coefficients and list lengths.
+
+Take $L_*=4Q+1$. Use $t_0+1$ labelled slots for $p$ and all singleton
+positions, with a special value for an empty slot. Store each residue
+modulo $P_2$ and each value capped at $L_*$. For each pair store
+the signed difference clipped to $[-L_*,L_*]$. Use the uniform $Q$
+above, independent of any individual branch. These data suffice for
+all the tests in~\eqref{app:unit}. For a sum compared with a constant,
+both terms are nonnegative and the constant has magnitude at most
+$4Q$, so capping them first is safe. For a difference use the recorded
+signed difference. Subtracting two capped terms could lose the answer.
+Coincident marks may read the same slot twice. Retain the original
+third-graph records to check transition and cut data too.
+
+Guess remaining products and check types as in the third graph.
+For each first occurrence write its current position and keep its
+capped distance to the current end. Use the older distances to fill
+the difference table when a new singleton appears. On repetition
+erase the position and its row and column. Relabelling on concatenation
+cannot turn a repeated type back into a singleton. Update the length
+slot with each letter.
+
+Keep the scanner separate from the previous external machine.
+An upper bound on the scanner state count is
+\[
+ U_*=R_f\big(32(P_2+1)(L_*+2)\big)^{8(t_0+1)^2}.
+\]
+Each slot needs presence, residue, small value and distance. Each
+ordered pair needs one further signed value. This bound also allows
+the old records and overcounts the old external state. Determinize
+only the new scanner. At each queried boundary read the result from
+branches with identity remaining product. All guesses ending there
+on a given prefix agree by uniqueness of the backward products.
+Other guesses in the subset remain available for later boundaries.
+Now take the product with the previous external machine. This gives
+at most $e_0 2^{U_*}$ external states.
+
+This order preserves a common path. To query the new pair predecessor
+at $U$, use the scanner to certify the old records. The paths through
+the pair start in the old external component of the product state.
+Their final old-machine state is used to query the next list.
+If several isolated intervals must be crossed before reaching $U$,
+run the new product machine through all these pieces. Its record at
+$U$ is for the entire prefix. The scanner does not restart at the
+preceding isolated interval.
+
+\subsection{From one predecessor to all finite histories}\label{part:closure}
+Fix $E$ and start from an arbitrary list $F$. Adjoin the one-interval
+predecessors of the lists as they stood at the beginning of the round.
+In each cell, use graded lexicographic order to cancel leading terms
+divisible by retained leading monomials. Divisors may include earlier
+additions to that cell in this round. The leading monomial strictly
+decreases and degree does not increase. Keep a nonzero remainder as
+soon as its leading monomial is irreducible. Wherever earlier entries
+all vanish, the remainder has the value of its source. One may process
+the seed list the same way.
+
+Consequently after $j$ rounds the disjunction on each actual history
+means exactly that $F$ can be reached through at most $j$ more isolated
+intervals. In the induction, if all earlier rounds vanish but the
+current round accepts, take its first nonzero remainder. Its divisors
+vanish at that point. Tracing it to its generator gives a bounded
+actual path by~\eqref{app:single}, reaching an accepting history
+of the preceding round. Conversely, the subtraction identity implies
+that a nonzero generator leaves either its remainder or some retained
+entry nonzero. A full round without additions gives stability. Denote
+this closure by $\mathcal S(F)$.
+
+To bound termination take $K_0\ge256$ dominating $N,D_0,r,\beta,C,P,R,R_f$,
+the external and cell counts, the seed degree and the initial tail graph
+size. Set $g(y)=2^{y^8}$. If $y\ge K_0$ bounds the degree at the start
+of the round, then~\eqref{app:single} gives
+\[
+ e\le 12y,\quad v(e)\le(13y)^y\le 2^{y^2},\quad
+ N_1\le 2^{4y^2},\quad a'\le 2^{5y^2},\quad M_1\le 2^{7y^3}.
+\]
+Thus $g(y)$ bounds the new degree and $M_1$. From each productive
+round take one newly retained leading exponent vector, coloured by
+its cell. An earlier same-colour vector cannot be componentwise at
+most a later one, or the latter would still be reducible. Starting
+at $x\ge g(K_0)$ and numbering from zero, vector $i$ has coordinates
+bounded by $x_i=g^i(x)$.
+
+Give each colour a copy of $\mathbb N^r$. After vector $v$ is used in
+a dimension-$j$ copy, sort its successors there by the first coordinate
+below $v$ and the value at that coordinate. Dropping the coordinate,
+constant in each class, preserves the exclusion in each new copy.
+One copy is replaced by at most $jx_i$ copies of dimension $j-1$.
+A zero-dimensional copy disappears. Since $x_i+jx_i\le g(x_i)$,
+$x_{i+1}$ still controls the number of copies. At maximum dimension
+$j$, the number of top-dimensional uses is at most the initial copy
+count. There is at most one more lower-dimensional stretch, including
+the first and last stretches. Put
+\[
+ H_{-1}(y)=y,\qquad H_j(y)=(g\circ H_{j-1})^{y+1}(y).
+\]
+Induction on dimension bounds the control after any finite productive
+prefix by $H_r(x)$. One extra $g$ after each lower-dimensional stretch
+pays for the next top-dimensional use. Hence $L$ productive rounds
+give $L\le g^L(x)\le H_r(x)$, excluding infinite iteration.
+With the hierarchy of Section~\ref{sec:disjoint}, $g(y)\le F_3(y)$.
+Start at $H_{-1}\le F_3$. If $H_{j-1}\le F_{2j+3}$ then
+$g\circ H_{j-1}\le F_{2j+3}^{\,2}\le F_{2j+4}$. Thus
+\begin{equation}\label{app:phase}
+             L,\ g^L(x)\ \le\ H_r(x)\ \le\ F_{2r+5}(x).
+\end{equation}
+
+
+\subsection{A uniform bit bound over all phases}\label{part:bits}
+To finish without another long point, track the initial $A_0$ and
+the long-point recognizer. Exclude new long points letter by letter
+and require final acceptance by $A_0$. Give cells allowing such a
+finish the list $\{1\}$ and the others the empty list, defining
+$F_{\rm end}$. A shortest tail is no longer than the vertex count of
+this product. Let $\mathcal P_2$ be the pair predecessor computed
+in~\eqref{app:fibre}--\eqref{app:unit}.
+\[
+ B_0=\mathcal S(F_{\rm end}),\qquad
+ B_{i+1}=\mathcal S(\mathcal P_2(B_i)).
+\]
+Cutting at the first two-vertex component shows that $B_i$ means
+exactly $i$ further independent pairs, with unrestricted isolated
+intervals. The pieces share boundary states and each component
+starts at or beyond the preceding right end. No cross-component
+overlap arises. Conversely, splitting any successful word into
+components witnesses the indicated predecessors. Test $B_b$ on the
+empty history for the exact budget and the union of $B_0,\ldots,B_b$
+for an upper bound. Each layer runs its external machine from the
+word's beginning. Change this machine after a pair predecessor and
+hold it fixed within each single-interval closure. A prescribed list
+of shapes is processed in reverse order.
+
+\topic{Accounting for the finite controls}
+Set $\mathcal E_0(y)=y,\ \mathcal E_{j+1}(y)=2^{\mathcal E_j(y)}$.
+Use $z=256+N+d+b$ above the dividing line and reset $z=H_r(x)$
+below it, where $x$ was the parameter on entry to the completed phase.
+Each row gives a cumulative bound within its group, including state
+and position labels for the transition tables.
+\begin{center}\small
+\begin{tabular}{@{}p{.68\linewidth}r@{}}
+\toprule
+Quantity & Bound\\
+\midrule
+Padding, lengths and delay buffers & $\mathcal E_6(z)$\\
+Single marks, short pairs and $A_0$ & $\mathcal E_{14}(z)$\\
+Transformations, prefix records, types and $r$ & $\mathcal E_{22}(z)$\\
+Equation~\eqref{app:graphs}, tail graph and initial $g(K_0)$ & $\mathcal E_{40}(z)$\\
+\midrule
+Pair template values $P_2,B,S,Q,9A$ & $\mathcal E_8(z)$\\
+Scanner, determinization and new external machine & $\mathcal E_{16}(z)$\\
+Rebuilt~\eqref{app:graphs} and next $g(K_0)$ & $\mathcal E_{40}(z)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a current bound $v\ge256$, a record of at most $v^{16}$ entries
+from $v$ values has at most $v^{v^{16}+1}\le\mathcal E_2(v)$ possibilities.
+Including transition entries, product graphs and polynomial table
+scans as used below fits in $\mathcal E_3(v)$. One powerset or
+factorial also fits. Enumerate parallel records of each kind
+together, never nesting powersets once per index.
+\begin{enumerate}
+\item Take products for the fixed tracks, domains, graph and padding
+formats and add counters for lengths and marking. Each synchronous
+test uses one prescribed edge or two name graphs. A first application
+of $\mathcal E_3$ covers tuples of explicit input states,
+letters, flags and counters. A second covers delay buffers of at most
+$D_0+O(1)$ letters and the state for the projected tail.
+\item List the distances and extra output positions together.
+Guess the start of a bad suffix and project. Reversal only reverses
+arrows and exchanges initial and final states. Determinize the union
+of bad cases for complementation and the mark queries in parallel.
+Take the product of the remaining external conditions with the short
+pair test, determinizing once more if needed. These parallel lists and
+powersets add at most eight levels. Each unmarked transformation on
+$v$ states has at most $v^v$ choices. Their product and prefix flags
+form one tuple construction. Taking the triple of a position type
+costs another, within eight further levels.
+\item Given $e_0,m_0,t_0$, compute $C$, $C!$, $R$, $R_f$ and
+$g(K_0)$ in succession, each using at most three levels.
+Take $K_0$ to be the maximum of the listed quantities and $256$.
+The tail graph is just a product of initial automata.
+\item Restart at $z=H_r(x)$. We have $A\le4z+3$,
+$v(A)\le(5z+4)^z$, $R_2\le z$, $P_2\le z^z$. Substituting into
+$\mathcal N,B,S,Q$ now uses fixed-degree polynomials only, within
+eight levels. Next enumerate the records bounded by $U_*$ and apply
+one powerset and a product with the old machine. Finally rebuild the
+three graphs as in item 3.
+\end{enumerate}
+These estimates concern the parameters controlling paths and degrees.
+Every branch of the list shares the same $P_2,Q$ and scanner. We
+neither take automaton products over branches nor assume unit-time
+arithmetic on large rational coefficients.
+
+\input{phaseend}

@@ -1,0 +1,15 @@
+\subsection{Checking a complete solution}\label{cap:cert}\ramhere{E.7}
+Start from the original orders. Check individual eligibility and extendibility, then reconstruct all historical totals by identifier. A solution supplies retained identifiers, fixed positive weights, projections, price witnesses and a reader for one extension. On each edge verify that station functions use only the permitted records and that the private writes and archive reader handle \emph{every} original identifier. Run the morning tree for each actual representative and ban. Check that each leaf points into the next phase. The two edits in Section~\ref{cap:five} fail at different tests, shared encoding and joint fulfilment.
+
+Suppose terminating individual and batch tests are available, with recovery of a common perfect matching on success. For an explicit finite menu enumerate supports by size up to Theorem~\ref{cap:trim}, checking projections, joint bookings and minimum prices. Test positive weights by maximizing $\delta\ge0$ subject to the audit equations and $x_i\ge\delta$. Discard the support if the linear program is infeasible. Otherwise the unbanned opening fixes total mass, giving a bounded feasible set. Strict feasibility is then equivalent to a positive optimum. Build the graph and test the calendar. The first successful size is minimal. Refuting feasibility or proving minimality may require repeating the enumeration. A size bound alone supplies no terminating algorithm when the underlying emptiness problem is undecidable.
+
+\topic{Reproducible checks}
+In the companion directory \textsf{Checks/E}, \textsf{replay.py} rebuilds the five- and nine-order star examples and others from the input trees. The independent checker \textsf{check.py} can repeat the search for negative answers and minimality in this subclass. The scripts \textsf{fixed.py} and \textsf{lower.py} test finite parameters of the two lower bounds. The original \textsf{DayTrim.lean} checks local steps in decoding, finding spare keys, replacing representatives, counting and marking a minimum. We now use these steps on one common subtable.
+
+\topic{Two edits that challenge the same solution}
+Change only the left record of $B'$ to $x$. A verifier assigning station codes only to the three retained orders can still succeed. Injecting $A',B'$ into the same archive reveals the obstruction to a common morning answer. In a separate trial change just the two addresses of $C$. Testing each pair still succeeds. Testing a common address fails. Omitting either obligation can lead to accepting an invalid solution.
+
+\input{cap-checks}
+
+\band{Return to the discarded order. It needs no cabinet slot or reserved address. It still contributes one vote to the original accounts, and the archivist must recognize it. To decide whether an order can be discarded, first ask who can still inquire about it afterwards.}
+\input{cap-price}
