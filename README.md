@@ -12,6 +12,10 @@ Which plans must be stored before a failure or a request is known? The epilogue 
 
 [四卷终章](Collected/v0.4.2/books/V4/epilogue-zh.pdf)　·　[Epilogue](Collected/v0.4.2/books/V4/epilogue.pdf)　·　[修订说明 / Revision notes](Collected/v0.4.2/books/NOTES.md)　·　[Lean 证明范围 / Proof coverage](Collected/v0.4.2/books/Checks/Formal/README.md)
 
+**相关研究软件 / Related research software**　[Resource Matching Engine v0.1.0](https://github.com/QingCaiA/resource-matching-engine/releases/tag/v0.1.0)　·　[软件 DOI 10.5281/zenodo.25873139](https://doi.org/10.5281/zenodo.25873139)
+
+QingCaiA (2027). *Resource Matching Engine / 资源分配与匹配通用引擎*, v0.1.0 [Software]. Zenodo. 该研究预览版用于求解和核验有限资源分配与匹配实例。专著的随书验证程序可独立运行。The MIT-licensed preview solves and verifies finite instances. The book's own checks run independently.
+
 | 卷 | 中文 | English |
 |---|---|---|
 | I | [代表族、联合可行性与最优压缩](Collected/v0.4.2/books/V1/volume-zh.pdf) | [Representative families, joint feasibility and optimal compression](Collected/v0.4.2/books/V1/volume.pdf) |
