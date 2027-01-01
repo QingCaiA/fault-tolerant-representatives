@@ -1,0 +1,63 @@
+\clearpage
+\subsection{As the statistical tolerance tends to zero}\label{sus:perturb}
+
+In Example~\ref{sus:ten} a winning policy needs just one cell of the array, yet exact statistics force all one hundred to appear together. Two questions arise. Does the gap persist if two original weights change slightly and the audit remains exact? If we keep the original data and allow a small error in each reading, do we still need 142 rows to run the roster?
+
+Return to the menu in Section~\ref{sus:menu}. Fix $r\ge3$ and $3\le d\le\infty$. Keep unit daily costs, a one-day cooldown and an independent choice of an empty or singleton ban each day. For indefinite play the budget applies to every prefix. Write $w=(L+R)/2$ and let $\mathbf e_i$ denote the coordinate vector for identifier $i$. Put
+\[
+       a=5r+12,\qquad b=r^2+3r+12,\qquad m=r^2+7r+14 .
+\]
+Originally $Z_d=a<b=J_d$, and $\operatorname{supp}L$ is the unique minimum statistical support.
+
+For $0\le\eta<1$ define $J_d(\eta)$ using the same $w$, replacing only the statistical equations in the joint requirement by
+\[
+  \sum_i x_i=\sum_i w_i,\qquad
+  |(Ax)_s-(Aw)_s|\le\eta(Aw)_s\quad\text{for every original context }s.
+\]
+An original zero must still read zero. The cost and winning requirements are unchanged.
+
+\begin{proposition}[Weights and tolerance]\label{sus:sensitive}
+\leavevmode
+\begin{enumerate}
+\item For $0<\varepsilon<1/2$ replace the original weights by
+\[
+       w'=w+\varepsilon(\mathbf e_{F_{12}}-\mathbf e_{F_{11}}).
+\]
+Under an exact audit of the new data, $Z'_d=J'_d=b$.
+\item Keep the original weights $w$. For every $0<\eta<1$ we have $J_d(\eta)\le a+1$, and
+\[
+       J_d(0)=b,\qquad \lim_{\eta\downarrow0}J_d(\eta)=a+1 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Change the input weights first. Proposition~\ref{sus:line} gives $\ker A=\mathbb R(R-L)$, and $w'$ remains strictly positive. The real solutions of $Ax=Aw'$ are exactly
+\[
+       x=(1-\theta)L+\theta R
+                    +\varepsilon(\mathbf e_{F_{12}}-\mathbf e_{F_{11}}).
+\]
+Row $F_{11}$ has weight $\theta-\varepsilon$ and $Z_g$ has weight $r(r-1)(1-\theta)$. These two coordinates require $\varepsilon\le\theta\le1$. Every other coordinate is nonnegative throughout this interval. The left endpoint lacks only one cell, leaving $m-1$ rows. Interior points use all $m$ rows. The right endpoint still has support $\operatorname{supp}R$. Since $m-1-b=4r+1>0$, the right endpoint is shortest. It still wins indefinitely, proving the first claim.
+
+Now keep the input weights and allow statistical error. Take
+\[
+          x=L+\eta(\mathbf e_{F_{11}}-\mathbf e_{Z_g}).
+\]
+Row $Z_g$ retains $r(r-1)-\eta>0$. All rows of $L$ remain and the total is unchanged. Every entry of $A$ is zero or one, so each reading changes by at most $\eta$ in absolute value. Every positive original reading is an integer because $Aw=AL$ and $L$ is integral. Every original zero corresponds to a zero test vector since $w$ is strictly positive. Hence the relative error bound holds. Retaining $L$ preserves cost. Adding $F_{11}$ enables indefinite play by Theorem~\ref{sus:threshold}. The support has exactly $a+1$ rows.
+
+Suppose a sequence of positive tolerances tends to zero with at most $a$ rows needed each time. The finite menu gives a subsequence with constant support $S$. Nonnegativity and fixed total mass give a further subsequence of weights converging to an exact solution supported inside $S$. Since $|S|\le a$, uniqueness at the minimum forces $S=\operatorname{supp}L$. That support has no array cell and loses within three days. Changing the positive weights on a fixed support cannot change its legal moves or their costs. Thus $a+1$ is also a lower bound for sufficiently small positive tolerances.
+\end{proof}
+
+\topic{Back to the 184 rows}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Input and audit & Exact statistics alone & Joint size\\
+\midrule
+Original $w$, exact & 62 & 142\\
+Modified $w'$, exact & 142 & 142\\
+Original $w$, tolerance $\eta>0$ & 62 (baseline) & At most 63\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moving a little mass between two input rows can remove the short endpoint. Allowing a little slack in the readings lets us restore an executable row with arbitrarily small positive weight. The limit supplies no explicit threshold. At $\eta=1/1000$ we can verify the 63-row construction, leaving its optimality at that tolerance open. A prescribed lower bound on individual positive weights would also require a new check.

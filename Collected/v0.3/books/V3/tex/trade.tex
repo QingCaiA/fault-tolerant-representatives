@@ -1,0 +1,565 @@
+\section{How much memory can one more row save?}\label{trade:storage}
+
+On the first day two stations jointly file a service order. On the second
+day a controller must choose an inspection order from the same group.
+The group name appears on the first order. Now take that record away.
+How much must the controller remember? How much can each station tell
+it from the resources that station used yesterday?
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\smallcap{One menu of 86 rows} & 59 rows & 60 rows & 61 rows\\
+\midrule
+Fewest private states, no messages & infeasible & 6 & 3\\
+Fewest bits sent, one private state & infeasible & 4 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two minima hold different quantities fixed. With 60 rows one can
+also use two states and one bit from each station. Each column allows
+a fresh choice of table. We will see where the extra row goes and why,
+if all old identifiers must stay, the same saving takes 62 rows.
+
+\subsection{Who can read yesterday's record?}
+
+An original identifier \(e\) in the menu \(M\) specifies a pair of
+local lists \(e_L,e_R\). The lists are disjoint on the day of use, with
+total occupancy \(W_e=R_e=e_L\cup e_R\). Only listed pairs may be filed.
+Each day's request bans either no name or one arbitrary name. A ban
+may recur. After yesterday's successful row \(h\), the eligible original
+rows are
+\[
+ P(h,q)=\{e\in M:W_e\cap(W_h\cup q)=\varnothing\},
+ \qquad W_\bot=\varnothing .
+\]
+Both stations record a success together. Failure clears both records.
+There is no successful pass. We require two successive successes within
+a total cost budget. The second request may depend on the first day's
+public record.
+
+Choose \(S\subseteq M\) with at most \(H\) rows before play. For every
+\(h\in M\cup\{\bot\}\) and every \(q\), preserve the surviving mass,
+the minimum original cost and, where feasible, an original minimizer
+in the table. The weights \(x\) are chosen once, strictly positive on
+\(S\) and zero off it. Every original identifier can be filed under an
+empty first ban. Its history stays in the test even if we delete it.
+
+\topic{Inputs during play}
+On the first day the controller sees the request, the complete identifier
+filed, the joint outcome and the cost. On the second it can read the
+day, the current request, the fixed program and table, and three items.
+\begin{itemize}
+\item One private state saved by the controller, with at most \(K\)
+possible values.
+\item One symbol from each station, with alphabet sizes at most
+\(\ell,r\) on the left and right. Each station sees only its actual
+local list and the joint outcome. It receives neither the request nor
+the full identifier. The two symbols are sent simultaneously before
+the second ban arrives, with no interaction.
+\end{itemize}
+All components are deterministic. The environment checks actual occupancy.
+The controller cannot read the old environment, the current eligible
+set or the answers to an external audit. Initially we check all original
+histories separately from the messages used in play. In
+Section~\ref{trade:environment} the same three items must also support
+the audit.
+
+In comparison with zero-error coding with side information \cite{side}, a controller receiving a code can choose any of several legal replies. Since the messages are sent first, each possible second ban must still leave a common reply for that code.
+
+\begin{lemma}[First requests sharing a code]\label{trade:keys}
+Fix a table that passes the mass and cost tests, and a two-day budget \(B\).
+A winning policy exists precisely when the following choices are possible.
+For each first ban \(q\), choose \(e_q\in S\cap P(\bot,q)\) and a
+private state \(k_q\). Choose two local functions \(f_L,f_R\) respecting
+the alphabet bounds. Partition the first bans by the triple
+\[
+ \bigl(k_q,f_L((e_q)_L), f_R((e_q)_R)\bigr).
+\]
+For each nonempty class \(D\) and every second ban \(s\), require
+\[
+ \bigcap_{q\in D}\{e\in S\cap P(e_q,s):c_{e_q}+c_e\le B\}
+ \ne\varnothing .
+\]
+\end{lemma}
+\begin{proof}
+The same triple and second ban force the same answer. Conversely, an
+identifier chosen in advance from each intersection supplies the entire
+second-day program. Different requests leading to the same first row
+may leave different private states.
+\end{proof}
+
+Consider the three possible answer sets
+\(\{a,b\},\{a,c\},\{b,c\}\) meet in pairs but have no common answer.
+In the menu below, a single empty second ban will suffice to distinguish
+different groups.
+
+\subsection{Building complete orders from two local lists}
+
+Take \(p\ge1\) batches of ordinary positions, of sizes
+\(k_1\ge\cdots\ge k_p\ge1\). Each station has one fixed position 0
+and ordinary positions \((h,j)\), where \(1\le h\le p,\ 1\le j\le k_h\).
+Each position has a distinct demand name. Let \(U_i\) be the demand
+names at station \(i\), let \(U=U_L\cup U_R\), and put
+\(m=|U_L|=|U_R|=1+\sum_h k_h\).
+
+A group \(g\) has active stations \(I_g\), a set \(C_g\) of demand names
+it can omit and \(d_g\) key positions. Each position has a
+\emph{one-sided group}. Its own station is active, it omits just that
+position's demand name, and it has three keys. Each batch also has a
+\emph{two-sided group} \(D_h\). Both stations are active, it omits all
+\(2k_h\) demand names in that batch, and it has five keys. Neither
+fixed position belongs to a batch. Even a station that is inactive in a
+group must file a nonempty list.
+
+\topic{Service orders cost 1}
+Write \(A_g(F)\) for a service order with key set \(F\subseteq[d_g]\).
+Its mask is \(s=\sum_{t\in F}2^{t-1}\). A three-key group allows every
+mask from 0 to 7. A five-key group allows only the first row below.
+The second row will appear in the elimination argument.
+\begin{center}
+\begingroup\setlength{\tabcolsep}{2.6pt}\small
+\begin{tabular}{@{}c*{15}{r}@{}}
+\toprule
+\(s\)&0&1&2&4&5&8&9&10&11&12&15&21&22&25&26\\
+\(\lambda_s\)&2&\(-1\)&\(-1\)&\(-2\)&2&\(-1\)&\(-1\)&1&1&1&\(-1\)&\(-1\)&1&1&\(-1\)\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+Station \(i\) first takes \(U_i\setminus C_g\). An inactive station
+stops here. An active one also takes a dedicated tag \(\mathsf a_{ig}\),
+five keys \(\mathsf z_{ig1},\ldots,\mathsf z_{ig5}\), and for each
+\(t\in[d_g]\) the key \(\mathsf x_{igt}\) if \(t\in F\) and
+\(\mathsf w_{igt}\) otherwise. In a two-sided group both stations use
+the same \(F\). The letter and all subscripts identify a resource.
+
+\topic{Inspection orders cost 2}
+Group \(g\) has orders \(B_{gt}\) for \(1\le t\le d_g\). Station \(i\)
+takes a tag \(\mathsf c_{igt}\) unique to that inspection, then a key for
+every group \(f\) in which it is active. It takes \(\mathsf x_{igt}\)
+if \(f=g\) and \(\mathsf z_{ift}\) otherwise. This is why even a
+three-key service order needs five keys to block other groups.
+Between them the stations also take the colors
+\(\{y_j:j\in[d_g],\,j\ne t\}\). The left takes all colors except that
+the right takes \(y_3\) in right-sided and two-sided groups.
+
+The resource pools thus share exactly \(y_3\). Write \(L0,R0\) for the
+fixed groups. The only conflict between \(B_{L0,1}\) and \(B_{R0,2}\)
+is \(y_3\), used at opposite stations. Separate local cooldown checks
+would get this original history wrong.
+Every allowed service and inspection identifier has original weight 1.
+The menu has
+\[
+ |M|=2m(8+3)+p(15+5)=22m+20p
+\]
+complete rows.
+
+\begin{lemma}[Safe opening orders]\label{trade:safe}
+Take a two-day budget of 3. Two consecutive successes consist of a
+service order and an inspection order in the same group, in either
+order. The pair \(A_g(F),B_{gt}\) is compatible exactly when \(t\notin F\).
+With all inspections retained, the only safe opening in each group
+is \(A_g(\varnothing)\). A collection of these openings handles all
+first bans exactly when the corresponding \(C_g\) cover \(U\).
+\end{lemma}
+\begin{proof}
+Two service orders share a fixed demand name unless they come from the
+two fixed groups. In that case they share every ordinary demand name.
+Any two inspections each use at least two of the first three colors.
+A service order conflicts with another group's inspection on a
+\(\mathsf z\) key. Within its own group only the corresponding
+\(\mathsf x\) key can conflict. This exhausts the possible transitions.
+
+After an opening inspection, banning one dedicated service tag of the
+group blocks every successor. After \(A_g(F)\) with \(t\in F\),
+banning \(y_t\) can leave only inspection \(t\) in that group, already
+blocked by its key. For \(F=\varnothing\), the inspection with the
+same index avoids a banned color, a color outside the group has no
+effect, and any other ban hits at most one inspection in the group.
+Testing the colors one by one also shows that every inspection in the
+group is needed to open safely there.
+
+A banned demand name requires an opening in a group that omits it.
+Once all demands are covered, both fixed groups are present. Any
+other single ban hits at most one group's safe opening, leaving another.
+\end{proof}
+
+\subsection{Why one group needs an extra row}
+
+After \(A_g(\varnothing)\), banning \(y_t\) isolates \(B_{gt}\).
+Each inspection must therefore keep weight 1. This test still applies
+when yesterday's order has been deleted. For service orders write
+\(\Delta_s=x_{A_g(F)}-1\) within each group. At the start, subtracting
+the mass under a ban on \(\mathsf a_{ig}\) from the mass under no ban
+gives the group's service mass. After \(B_{gt}\), an empty ban reads the
+mass with bit \(t\) zero. Banning \(\mathsf x_{igj}\) reads the mass
+with two bits zero. Inclusion and exclusion now give
+\begin{equation}\label{trade:moments}
+ \sum_{F\supseteq T}\Delta_s=0
+ \qquad (T\subseteq[d_g],\quad |T|\le2).
+\end{equation}
+Sum only over allowed masks. Conversely, a ban at the start tests at
+most one bit of each group's service orders. A previous inspection and
+a new ban test at most two bits. A previous service leaves inspections
+alone as candidates. Equation~\eqref{trade:moments} preserves the mass
+for every prescribed pattern on up to two bits. This covers every test
+and preserves the mass in each cost class. Taking the first eligible
+retained row in order of cost and identifier supplies an original minimizer.
+
+\begin{proposition}[All statistical solutions]\label{trade:endpoints}
+In a three-key group take \(x_{A_g(F)}=1+(-1)^{|F|}\eta_g\), where
+\(-1\le\eta_g\le1\). In a five-key group take
+\(x_{A_g(F)}=1+\theta_g\lambda_s\), where
+\(-1/2\le\theta_g\le1/2\). The parameters are independent across
+groups. Delete rows of weight zero. Counting inspections, a one-sided
+group needs at least 7 rows and can retain a safe opening at that size.
+A two-sided group needs at least 18 rows, or 19 with a safe opening.
+\end{proposition}
+\begin{proof}
+In a three-key group each pair of bits occurs together in one two-bit
+mask and the full mask. Their deviations are opposites. The singleton
+equations and the total give the remaining deviations. Each endpoint
+keeps four service orders. The choice \(\eta_g=1\) keeps the masks
+with an even number of set bits, including zero.
+
+For five keys set the free coordinate \(\Delta_{15}=-\theta_g\).
+Encode \(T\) itself as a mask. Read the following equations from left
+to right. At each step only the indicated coordinate remains unknown.
+\begin{center}
+\begingroup\setlength{\tabcolsep}{3.3pt}\small
+\begin{tabular}{@{}l*{14}{r}@{}}
+\toprule
+Equation &3&6&12&20&17&16&5&9&10&1&2&4&8&0\\
+Index solved &11&22&12&21&25&26&5&9&10&1&2&4&8&0\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+For example, the first two steps give
+\(\Delta_{11}=\Delta_{22}=-\Delta_{15}\), equation 20 gives
+\(\Delta_{21}=-\Delta_{22}\), and equation 5 gives
+\(\Delta_5=-\Delta_{15}-\Delta_{21}=2\theta_g\).
+The full vector is \(\theta_g\lambda_s\) as tabulated.
+The unused equations 18 and 24 ask for
+\(\Delta_{22}+\Delta_{26}=0\) and \(\Delta_{25}+\Delta_{26}=0\),
+both satisfied.
+
+Nonnegativity gives the stated intervals. In a five-key group the
+negative endpoint deletes masks 0 and 5, the positive endpoint deletes
+only 4, and the interior keeps all 15 service orders. With five
+inspections these choices cost 18, 19 and 20 rows.
+\end{proof}
+
+\subsection{Exact conditions on the three information budgets}
+
+\begin{theorem}[Storage, messages and private states]\label{trade:main}
+Put \(C=14m+18p\). No table qualifies if \(H<C\). For \(H\ge C\), put
+\[
+ u=\min(p,H-C),\qquad a=1+\sum_{h=u+1}^p k_h .
+\]
+Positive integer budgets \(K,\ell,r\) are feasible exactly when
+\begin{equation}\label{trade:grid}
+ \boxed{\begin{aligned}
+ a&\le K\ell, & a&\le Kr,\\
+ 2a&\le K(\ell+r-1), & 2a+u&\le K\ell r .
+ \end{aligned}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Proposition~\ref{trade:endpoints} gives \(C\). Fix a winning machine.
+Let \(T\) be the batches whose two-sided groups it actually uses to open,
+with \(t=|T|\le u\). A ban on a demand outside those batches forces
+the corresponding one-sided group. Thus each side uses at least
+\(a_T=m-\sum_{h\in T}k_h\) one-sided groups.
+
+Take a first-day history for each group used and give all histories
+the same empty second ban. Different groups have disjoint sets of
+eligible inspections. By Lemma~\ref{trade:keys} they require distinct
+triples. Lay these out in \(K\) layers of \(\ell\) rows and \(r\)
+columns. Rename the symbol sent on each station's constant list to 0.
+Left-sided groups fit only in column 0 and right-sided groups only
+in row 0. These axes together contain \(\ell+r-1\) cells per layer.
+Counting each axis, their union and the entire array gives
+\eqref{trade:grid} with \(a_T,t\) in place of \(a,u\).
+
+For fixed \(t\) the largest batches minimize \(a_T\). Taking another
+batch of size \(k\) reduces the requirement on each side by \(k\) and
+the total \(2a_T+t\) by \(2k-1\ge1\). Thus choosing the largest \(u\)
+batches can only decrease the four requirements. This proves necessity.
+
+Conversely, take the positive endpoint in the two-sided groups of the
+largest \(u\) batches, the negative endpoint in the other two-sided
+groups, and the positive endpoint in every one-sided group. This costs
+\(C+u\) rows. Use as openings just those \(u\) two-sided groups and
+the \(a\) uncovered one-sided groups on each side. They cover all demands.
+
+First place one-sided groups in the cells exclusive to their own axis.
+The numbers still needing intersection cells are
+\[
+ \bigl(a-K(\ell-1)\bigr)_+,\qquad \bigl(a-K(r-1)\bigr)_+ ,
+\]
+where \(z_+=\max(z,0)\). If just one term is positive, its own axis
+bound keeps it at most \(K\). If both are positive, the third bound
+keeps their sum at most \(K\). Thus there are enough intersections.
+Two-sided groups fit anywhere else by the fourth bound.
+
+On day one file the first selected zero-mask order avoiding the ban, in
+a fixed order of preference. Store its layer privately. Each active
+station recognizes the group by its dedicated tag and sends its own
+coordinate. An inactive station sends 0. On day two recover the group
+from the triple and file its lowest-index inspection avoiding the new
+ban. The total cost is 3. The group also identifies yesterday's zero-mask
+order, so the controller can report mass and a minimizer on histories
+actually visited.
+\end{proof}
+
+\begin{example}[Placing six groups]\label{trade:86}
+Take \(p=1,k_1=2\), so \(m=3,\ C=60\).
+Abbreviate the ordinary one-sided groups to \(L1,L2,R1,R2\).
+Set \(K=1\). With 60 rows we have \(a=3,u=0\).
+Three symbols per station give nine message pairs but only five cells
+on the axes. An extra symbol on the right suffices.
+With 61 rows we have \(a=1,u=1\). Each cell below stands for one
+message pair. The left station selects a row and the right a column.
+\begin{center}
+\begin{tabular}{c|cccc}
+60 & 0 & 1 & 2 & 3\\\hline
+0 & \(L0\) & \(R0\) & \(R1\) & \(R2\)\\
+1 & \(L1\) & & &\\
+2 & \(L2\) & & &
+\end{tabular}
+\qquad
+\begin{tabular}{c|cc}
+61 & 0 & 1\\\hline
+0 & & \(R0\)\\
+1 & \(L0\) & \(D_1\)
+\end{tabular}
+\end{center}
+Ban the first ordinary demand on the left. The two tables open with
+\(A_{L1}(\varnothing)\) and \(A_{D_1}(\varnothing)\), respectively.
+Now ban \(y_2\). The pairs \((1,0)\) and \((1,1)\) lead to
+\(B_{L1,2}\) and \(B_{D_1,2}\). When comparing masses, put both
+tables back into the \emph{same} original history. There are 161 names,
+hence \(87\cdot162=14\,094\) original contexts.
+\end{example}
+
+\topic{Fixed-width communication}
+The two lines round separately, costing
+\(\lceil\log_2\ell\rceil+\lceil\log_2 r\rceil\) bits.
+For fixed \(K,H\) write
+\[
+ b=\left\lceil\log_2\left\lceil a/K\right\rceil\right\rceil,\qquad
+ \delta=\mathbf1\{K(2^{b+1}-1)<2a\}.
+\]
+The minimum number of bits sent to the controller is
+\[
+ \max\left\{2b+\delta,\quad
+ \left\lceil\log_2\left\lceil(2a+u)/K\right\rceil\right\rceil\right\}.
+\]
+Each side needs at least \(b\) bits. Exactly \(2b\) forces an even
+split, which may fail the third bound. With at least \(2b+1\) bits,
+give one side \(b\) and the other the rest. The axes then contain at
+least \(3\cdot2^b-1\ge2^{b+1}\) cells per layer. Total capacity depends
+only on the sum of the bit counts. We charge just the two lines before
+the second request. No such message is needed on day one.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Private state limit \(K\) & 1 & 2 & 3 & 4 & 5 & \(\ge6\)\\
+\midrule
+Minimum bits with 60 rows & 4 & 2 & 1 & 1 & 1 & 0\\
+Minimum bits with 61 rows & 2 & 1 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{What one extra row buys}
+Take one batch of \(n\) ordinary positions. Increase the row limit
+from \(C\) to \(C+1\). With no messages, set \(\ell=r=1\) to see the
+minimum private state count fall from \(2(n+1)\) to 3. With one state,
+the initial requirement of at least \(\lceil\log_2(n+1)\rceil\) bits
+per side falls to two bits in total. The saving is unbounded. The
+horizon remains two days. To defeat a third day the adversary can ban
+a dedicated service tag after the second day's inspection.
+
+Requiring all \(C\) old rows to stay changes the price. A shortest
+winning table must use negative endpoints in all two-sided groups.
+Each position then needs its own safe opening, forcing positive endpoints
+in every one-sided group. Switching a two-sided group to its positive
+endpoint restores 0 and 5 and withdraws 4. Keeping 4 as well forces an
+interior parameter and costs two extra rows per batch. If the weights
+may be reassigned before play, use
+\(u=\min(p,\lfloor(H-C)/2\rfloor)\) in \eqref{trade:grid} and recompute
+\(a\) accordingly. If the old positive weights must also stay fixed,
+the initial mass under no ban already rules out any new positive row.
+
+\clearpage\markboth{Environment and shared channels}{Environment and shared channels}
+\section{Who else needs yesterday's history?}\label{trade:environment}
+
+With 61 rows, three private states suffice to win without messages.
+Now hand the controller an order filed yesterday. After the order is
+taken away, it must report today's surviving mass for any new ban.
+The examiner may choose the order from any original history.
+Changing the range of orders available to the examiner takes the state
+count from three to eighty-one.
+
+\subsection{Recovering original rows from numbers}
+
+Write \(P_h=P(h,\varnothing)\) for the effect of yesterday's row.
+Consider any finite menu with one-day cooldown on names, strictly
+positive original weights and all single bans. Write \(z_h(q)\)
+for the original surviving mass. Then
+\begin{equation}\label{trade:recover}
+ \begin{aligned}
+ D_h&=\{v:z_h(\varnothing)>z_h(\{v\})\}
+      =\bigcup_{e\in P_h}W_e,\\
+ P_h&=\{e\in M:W_e\subseteq D_h\}.
+ \end{aligned}
+\end{equation}
+The first line identifies names in use by some surviving row. For the
+second, every name in \(D_h\) avoids yesterday's occupancy. Thus any
+original row contained in \(D_h\) is eligible. The reverse inclusion
+holds by definition of the union. In a statistically correct table the
+union over surviving retained rows gives the same \(D_h\). Additional
+transition rules hidden from the names would require a fresh check of
+the second line.
+
+\begin{proposition}[Two environment sizes]\label{trade:monitor}
+Count the empty start as a separate input state. For all original
+previous rows the minimum number of environment states needed to
+answer the next day's statistical queries is
+\[
+ N_{\rm orig}=20m+20p+2 .
+\]
+Restrict the previous rows to all rows of the particular table built
+in Theorem~\ref{trade:main}. The minimum becomes
+\(N_{\rm dep}=C+u+1\).
+\end{proposition}
+\begin{proof}
+Equation~\eqref{trade:recover} distinguishes different effects.
+Storing the effect suffices. Filter it by today's ban and replace it
+on confirmation by the new effect, returning to the start on failure.
+
+Each three-key group gives seven nonempty sets of inspection successors.
+All full masks give the same empty set. Each five-key group gives
+fifteen nonempty sets. Nonempty sets in different groups are disjoint.
+A previous inspection leaves service orders in its own group with
+one specified bit zero. Singleton masks distinguish the positions in a
+three-key group, and the first four singleton masks distinguish all five
+positions in a five-key group. There are \(6m+5p\) inspections. Including
+the start gives
+\[
+ (14m+15p+1)+(6m+5p)+1 .
+\]
+The specified deployed table retains only even masks in three-key
+groups. It contains no full mask, so all retained previous rows have
+distinct original effects. The preserved statistics still distinguish
+them. Add the start for the second formula.
+\end{proof}
+
+The deployed environment accepts \emph{any} successful action in the
+table, including actions that a winning policy would never choose.
+In the 86-row example the original environment stays at 82 states.
+The deployed environment grows from 61 to 62 states while the controller
+without messages shrinks from six to three. With the date known and
+only successful first days counted, the original environment needs
+81 states. We use that convention next.
+
+\subsection{Auditing through the same messages}
+
+The two stations still send simultaneously before the second ban, each
+seeing only its own list and the joint outcome. The first update must
+now also accept any successful original identifier supplied by an
+external test, including a deleted one. With just its private state,
+the two symbols and the current request, the controller must report
+the mass, minimum original cost and a retained original minimizer, or
+report infeasibility. It must also win both days in ordinary play.
+
+\begin{theorem}[Shared channels]\label{trade:joint}
+For every \(H\ge C\) the exact conditions on the shared channels are
+the same, namely
+\begin{equation}\label{trade:audit}
+ \boxed{\begin{aligned}
+ 7m+1&\le K\ell,\qquad 7m+1\le Kr,\\
+ 14m+1&\le K(\ell+r-1),\\
+ 20m+20p+1&\le K\ell r .
+ \end{aligned}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use the empty first ban in every test. As the second ban is still
+unknown, different original effects need different triples. Otherwise
+some query in \eqref{trade:recover} gets a wrong answer. Left-sided
+service orders have \(7m\) nonempty effects, confined to column 0.
+Right-sided ones likewise occupy row 0. A full mask on either side
+produces the empty effect, requiring one extra cell on each axis and
+at least one extra cell in the union. Counting all effects after a
+success gives the last bound.
+
+Conversely, reserve one intersection for all full masks. Both the
+constant list and a local full mask send 0. Place the \(7m\) nonempty
+effects on each side in the exclusive cells first, then split the
+remaining \(K-1\) intersections. If just one side overflows, its excess
+is \(7m-K(\ell-1)\) or \(7m-K(r-1)\), at most \(K-1\) by the
+corresponding bound. If both do, use the union bound on the two axes.
+Each station recognizes a two-sided service order's group and mask
+and identifies any inspection by its own \(\mathsf c\) tag. Assign
+these orders to arbitrary remaining cells.
+
+The controller stores the layer from the complete identifier. On day
+two it recovers the original effect, filters by the ban and uses the
+table to sum weights and select a minimizer. During ordinary play it
+opens safely from the \(C\)-row table. A minimizer on day two is then
+a compatible inspection from the correct group.
+\end{proof}
+
+For \(m=3,p=1\), no messages requires \(K\ge81\). With one state
+each side needs at least 22 symbols, and \((22,22)\) suffices. The
+two fixed-width lines cost ten bits together. Restoring all 26 rows
+to recover the entire 86-row menu changes neither answer.
+
+\band{\textbf{Two ways of counting.} To win, choose a policy and
+count the histories it visits. In an audit of all original histories
+the examiner may choose a yesterday the policy never visits. When
+single-ban masses recover the whole eligibility set, deleting rows
+cannot reduce that second task.}
+
+\topic{What carries over to other menus}
+Fix the original histories, first-day inputs and encoding permissions.
+Send the code before the second ban. Under the assumptions of
+\eqref{trade:recover}, any code that answers all original mass queries
+also determines the original effect. Switching to another table that
+passes the mass and cost tests requires only a new static readout.
+If that table has a two-day winning policy under the same cost budget,
+use its first action, then choose a cheapest retained eligible row from
+the recovered effect. The cost cannot increase. Thus once a joint table
+exists, further increases in the row limit leave the feasible information
+budgets for shared channels unchanged. Asking the stations again after
+the second ban, or testing only histories visited in play, removes the
+guarantee that one code covers all second bans or all original histories.
+
+
+\clearpage\topic{Indexing a record and remembering a decision}
+In the 86-row menu, increasing the limit from 60 to 61 lets us choose different first moves. The controller then needs only three states without messages. A supervisor may still ask about a crew the controller would never select. The auditor must distinguish its effect on tomorrow's options.
+
+The reader in Volume~IV, Section~10 can probe a few bits of a fixed original word. Each query starts afresh and every answer must describe the same extension. The states count the extra index stored with the word. Here the stations and controller must commit their messages and private state before the second ban. They are then free to choose any valid successor. Inputs admitting no common answer supply lower bounds in both problems. Comparing the numbers requires matching both the access rules and the prescribed outputs.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.225\linewidth}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+\toprule
+Result & Visible at answer time & Required output\\
+\midrule
+Volume~I, Prop.~8.3 & Tree and query, no further input access & Complete matching for that leaf\\
+This volume, Thm.~\ref{trade:joint} & Second ban, messages and private state & Mass, cost and a stored minimizer, or infeasibility\\
+Volume~IV, Thm.~10.1 & Index and a bounded number of probes & Entire edge in the chosen extension\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A test of the access rule}
+In Volume~IV, Section~10.7 two minimum tables each have four rows and agree on the feasibility of all nine requests. Each row comes with an eight-bit word. The reader can probe two bits. For one table a single state suffices, while the other requires two states. Giving away the row identifier would distinguish the four words immediately.
+
+In the two-station problem, an analogous change would let the controller read yesterday's full row. The controller could then determine yesterday's occupied set, look up today's eligible rows and select a cheapest one without asking either station. With the date known and a winning opening selected, the second-day budget holds by Theorem~\ref{crit:test}. The original communication bounds apply precisely when this extra access is unavailable.

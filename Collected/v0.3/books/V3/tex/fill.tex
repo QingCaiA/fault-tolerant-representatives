@@ -1,0 +1,212 @@
+\section{Balancing every opening account}\label{fill:section}
+
+The previous section tested only day two. If a passing table had already assigned too much mass to one name at the opening, no addition of positive rows could repair it. We prove that the lists leave a positive margin wherever one is needed.
+
+Use the lists of Section~\ref{large:section}. Call the first three blocks the body. Each original injection has unit weight. Divide both original and candidate weights by the number of original injections for the proof and multiply back after construction. The total mass of the candidate is still unspecified.
+\begin{proposition}[Opening completion]\label{fill:bounds}
+For all parameters in Section~\ref{large:section}, any nonnegative table on extendible occupancies satisfying every second-day total can meet all opening totals by adding at most $n-1$ isolated occupancies, with all existing weights unchanged. Every complete statistical table needs at least $r+1$ isolated occupancies.
+\end{proposition}
+
+\topic{Plan of proof}
+Four classes of genuine first-day records bound the total weight on the extendible part. We then decompose the remaining opening marginals into actual injections. Subtraction works edge by edge for 52 boards and for the asymptotic family. For 47 boards the upper bound on the extendible mass is larger and we first subtract at the pool level. Both methods keep every candidate weight on the extendible part.
+
+\subsection{A bound from four classes of history}
+The first $a$ boards of the final block take $a$ names from $H$. The remaining $s$ boards sample without replacement from $a+1+2s$ names. The two extendible layers take at most one further name from $H$. Their original probability is
+\[
+ p=\frac{\binom{2s}s+(a+1)\binom{2s}{s-1}}
+          {\binom{a+1+2s}s}.
+\]
+The body and final block use disjoint names. The original uniform distribution on injections is a product. Write $\mu$ and $\pi$ for the induced distributions on body and final occupancies. Let $\lambda(X,v)$ be the candidate weight on the pair of occupancies $X,v$, extended by zero outside the extendible part. Fix an extendible $v$ and put $y_v(X)=\lambda(X,v)/\pi(v)$. For every original body occupancy $Y$ yesterday,
+\[
+ \sum_{X\cap Y=\varnothing} y_v(X)=
+ \sum_{X\cap Y=\varnothing}\mu(X).
+\]
+Indeed, multiply the difference by $\pi(v)$ and sum over $v$ disjoint from yesterday's final block. Each such sum vanishes by testing the empty ban today. The matrix in~\eqref{mass:disjoint} is invertible, so the terms before summation already vanish. The candidate table need have no product structure.
+
+\topic{Four experiments}
+Use type $P$ in all three blocks yesterday, or switch block $i$ alone to the variant using $q$ and no $E$. In each block choose the doubled pool, its pair, the other singletons, the $C$ name and any required $E$ name uniformly. Impose no ban today. Each experiment averages some of the preceding equalities.
+
+Write $R,M$ for a block's $r_i,m_i$. Today's type $(u,z,d)$ takes $e=3-u-z-d$ names from $E$. If today takes one name per $A$ pool, disjointness has probability $1/3$ in yesterday's doubled pool and $2/3$ in each other pool. This gives a common factor $(2/3)^R/2$. When today doubles a pool, yesterday must double a different pool, with probability $(R-1)/R$, and choose the omitted name in today's doubled pool, reducing $2/3$ to $1/3$. Removing the common factor leaves the following local factors for switched and ordinary histories, respectively,
+\[
+ Q=\left(\frac{R-1}{2R}\right)^d\frac{M-z}{M},\qquad
+ P=Q\frac{3-e}{3}.
+\]
+The last factor in $P$ accounts for yesterday's extra choice from $E$. We must also check the shared name across blocks. Put $w_0=\prod_i P_i$. When only block $i$ switches, take
+\[
+ w_i=\mathbf1_{\{\sum_j u_j=0\}} Q_i\prod_{j\ne i}P_j.
+\]
+Even if a different block uses $q$ today, the entire switched experiment gives zero.
+
+With no ordinary $I$, we have $w_0>0$. Any ordinary $I$ today forces yesterday to use $q$ and no $E$ in that block. Continuation is then possible precisely for one ordinary $I$ with no $q$ anywhere today. Its corresponding $w_i$ is positive, witnessing a legal disjoint predecessor.
+
+Let $c_0$ be the least positive $w_0$, and $c_i$ the least positive $w_i$ where $w_0=0$. Put $\delta_i=(r_i-1)/(6r_i)$. On ordinary types $G,D,P$ the local factor $P$ is respectively
+\[
+ \frac{M-1}{3M},\qquad \delta_i,\qquad 2\delta_i\frac{M-1}{M}.
+\]
+Using $q$ today only increases these three values. The variant of $I$ gives $1/3$. Thus $c_0=\prod_i\delta_i$. On an ordinary $I$ we have $Q=1$, so $c_i=\prod_{j\ne i}\delta_j$. Take all $D$ or replace block $i$ by ordinary $I$ to attain the two minima.
+
+\topic{Bounding an arbitrary nonnegative solution}
+On extendible body occupancies, $\sum_{i=0}^3w_i/c_i\ge1$. Sum against $y_v$ and apply the four experiment equalities to get
+\[
+ \begin{aligned}
+ \sum_X y_v(X)
+ &\le\sum_{i=0}^3\frac{\sum_X y_v(X)w_i(X)}{c_i}
+ =\sum_{i=0}^3\frac{\mathbb E_\mu w_i}{c_i}=K,\\
+ \ell:=\sum_{X,v}\lambda(X,v)
+ &\le K\sum_{v\ \mathrm{extendible}}\pi(v)=pK.
+ \end{aligned}
+\]
+Since $w_i\le1$ and $\delta_i\ge1/12$, we have $K\le 12^3+3\cdot12^2=2\,160$. The uniform estimate below even allows the looser bound $K\le23\,328$.
+\subsection{Decomposing the residual into injections}
+Put $T=1-\ell$. We have to supply isolated rows of mass $T$. For each name the required amount is its opening marginal in the original distribution less its marginal on the candidate extendible part. All candidate weights on that part must stay fixed.
+
+Let $\epsilon$ be the minimum over selection probabilities of all allowed body edges and omission probabilities of all body names in the original distribution. First consider 52 boards and the asymptotic family. We will verify that
+\begin{equation}\label{fill:room}
+                  \ell\le pK<\min\{\epsilon,1/10\}.
+\end{equation}
+For 47 boards only the computation of the body margins and the numerical threshold for the final block change. See Section~\ref{fill:pool}.
+
+\topic{The body}
+Assign an arbitrary original injection to each positive extendible occupancy. Subtract their weights edge by edge from the original body edge probabilities. At most $\ell$ is subtracted from each edge, leaving strictly positive residuals on allowed edges. Each board has row sum $T$. Each name has column sum at most its original selection probability, bounded by $1-\epsilon<T$. Dividing by $T$ gives a fractional injection with row sums one and column sums at most one.
+
+Add dummy rows, filling one unit per row from the column deficits until the matrix is square with all margins one. Every collection of rows has at least as many positive neighbor columns as rows, by mass balance. Thus the positive support contains a permutation. Indeed, if a maximum matching misses a row, follow unmatched edges to columns and matched edges back to rows from that row. A free column would permit augmentation. Otherwise all reached columns have mates in the reached rows, with the starting row still unmatched, contradicting the neighbor bound. Subtract the minimum permutation weight along its edges. All margins remain equal. Repeat until zero, removing at least one positive edge each time. Drop dummy rows to obtain a convex combination of original body injections.
+
+\topic{The final block}
+Put $\rho=s(a+1)/(a+1+2s)$, the expected extra number of $H$ names used by the last $s$ boards. The original selection probabilities for a particular $H$ name and a particular $F$ name are respectively
+\[
+ h=\frac{a+\rho}{2a+1},\qquad f=\frac{s}{a+1+2s}.
+\]
+Suppose $\ell<\min(h,1-h,f,1-f)$ and $\rho>2$. After subtraction and division by $T$, each coordinate lies in $(0,1)$ and their sum is $a+s$. Each row subtracted uses at most $a+1$ names from $H$, so the normalized $H$ total is at least
+\[
+ \frac{a+\rho-(a+1)\ell}{T}
+      =a+2+\frac{\rho-2+\ell}{T}>a+2 .
+\]
+If two coordinates in a pool are fractional, move them in opposite directions at fixed sum until one reaches zero or one. The starting point is a convex combination of the two endpoints, each with fewer fractional coordinates. Once each pool has at most one fractional coordinate, integrality of the total leaves either none or exactly two. In the latter case move across pools one last time. The $H$ total rounds to adjacent integers, both at least $a+2$. Every resulting occupancy is isolated. Assign $a$ of its chosen $H$ names to the restricted boards and fill the others in order to obtain an original injection.
+
+\topic{Combining and shortening}
+Take the product of the normalized decompositions and rescale by $T$. Each row is isolated by its final block and contributes nothing to day two. Every opening name marginal is restored. Their sum divided by the common row size $k$ recovers total mass, so both empty and singleton bans are correct. Every column uses body and final-block names in the fixed ratio $(6b+7):(a+s)$. This is a nontrivial homogeneous constraint. More than $n-1$ added rows therefore give dependent name indicators. Each column sums to $k>0$, so every nonzero relation has both signs. Move along a relation on the added columns alone until the first coefficient vanishes. Delete it and repeat until at most $n-1$ rows remain.
+
+\topic{Why every complete table needs at least $r+1$ isolated rows}
+Conversely, extract the extendible part of any complete statistical table. Subtract as above and let $m(D)$ be the sum of residual name marginals in pool $D$. In block two, each $A_{2j}$ has its own compulsory board and may also serve one extra board. Subtract the demand of the compulsory board in each pool, obtaining
+\[
+  d_j=m(A_{2j})-T>0,\qquad
+  d_0=T-\sum_{j=1}^r d_j>0 .
+\]
+These are the residual demands of the extra board in pool $j$ and in $E_2$, respectively. Positivity follows from the strict margins on allowed edges. Even a completion preserving only name marginals can read these quantities from pool totals. Isolated rows doubling pool $j$ must have mass $d_j$, while rows doubling no pool in block two must have mass $d_0$. The classes are disjoint, forcing at least $r+1$ rows.
+\subsection{Rational arithmetic for 52 boards}
+\topic{Reducing 256 terms to two rows}
+In one block, assign the $R$ compulsory boards first. Then choose any extra name from a doubled pool, the possible $C$ name and the ordered $E$ names. After removing the common factor $3^R$, type $(u,z,d)$ has multiplicity
+\[
+ N(u,z,d)=(2R)^d M^z\frac{3!}{(3-e)!}.
+\]
+The shared name $q$ has four possible ownership patterns. Within each pattern there are four choices of $(z,d)$ per block, giving $4\cdot4^3=256$ terms. First sum over $(z,d)$ locally. In the table, $A,B$ sum $N$ for $u=0,1$ respectively, $S_0,S_1$ sum $NP$ in the same order, and $U_0$ sums $NQ$ for $u=0$.
+\[
+\begin{array}{c|rrrrr}
+(R,M)&A&B&S_0&S_1&U_0\\ \hline
+(2,4)&102&46&14&13&39\\
+(7,3)&234&99&40&30&90
+\end{array}
+\]
+For example, $S_0=2(M-1)+2(R-1)+2(R-1)(M-1)=2(RM-1)$ from $G,D,P$. Similarly $S_1=RM+R+M-1$ and $U_0=3S_1$. With three entries in block order for each quantity, put
+\[
+ \Phi(x,y)=\prod_i x_i+\sum_i y_i\prod_{j\ne i}x_j,\qquad
+ D=\Phi(A,B)=12\,829\,752.
+\]
+Today at most one block can use $q$ after an ordinary test. None can use it after a switch. Thus
+\[
+\begin{aligned}
+ D\,\mathbb E_\mu w_0 &= \Phi(S_0,S_1)=76\,800,\\
+ D\,\mathbb E_\mu w_i &= U_{0,i}\prod_{j\ne i}S_{0,j}
+    =\begin{cases}62\,400&i=1,\\50\,400&i=2,3.\end{cases}
+\end{aligned}
+\]
+Substitution of $\delta_1=1/12$ and $\delta_2=\delta_3=1/7$ gives
+\[
+ K=\frac{588\cdot76\,800+49\cdot62\,400+2\cdot84\cdot50\,400}{D}
+ =\frac{2\,361\,800}{534\,573}.
+\]
+
+\topic{Which edge has the smallest margin?}
+Bars now denote averages under the \emph{original body injections}. For block $i$, $D\bar u_i=B_i\prod_{j\ne i}A_j$. To obtain $D\bar z_i$, replace only $A_i,B_i$ in $\Phi(A,B)$ by the counts with $z=1$, namely $6M(R+1),M(2R+3)$. For $D\bar d_i$ use $6R(M+2),2R(M+3)$. For example, in block two,
+\[
+ D\bar d_2=210\,(102\cdot234+46\cdot234+102\cdot99)
+             +84\cdot102\cdot234 .
+\]
+\[
+\begin{array}{c|rrr}
+ i&D\bar u_i&D\bar z_i&D\bar d_i\\ \hline
+ 1&2\,518\,776&8\,811\,504&8\,811\,504\\
+ 2,3&2\,362\,932&7\,658\,388&11\,398\,212
+\end{array}
+\]
+Suppress the block index. By symmetry within pools, an edge at a compulsory board has probability $1/3$. At the remaining three boards the respective edge probabilities are
+\[
+ (\bar z/M,(1-\bar z)/3),\quad
+ (\bar d/(3R),(1-\bar d)/3),\quad
+ ((1-\bar u)/3,\bar u).
+\]
+Selection rates for specified $A,C,E$ names are $(R+\bar d)/(3R),\bar z/M,\bar e/3$, where $\bar e=3-\bar u-\bar z-\bar d$. The shared name has rate $\sum_i\bar u_i$. The table gives omission probabilities above $1/3$ for every name. The smallest edge probability occurs when the extra board in block two or three takes one specified $E$ name. Hence
+\[
+ \epsilon=\frac{D-11\,398\,212}{3D}=\frac{13\,255}{356\,382}.
+\]
+For $(a,s)=(17,10)$ we have $\rho=180/38>2$, $h,f\in(1/10,9/10)$ and
+\[
+ p=\frac{2483}{365\,893},\qquad
+ pK=\frac{451\,103\,800}{15\,045\,886\,053}<\epsilon<\frac1{10}.
+\]
+\subsection{For 47 boards it suffices to record the pool}\label{fill:pool}
+Change to $(a,s)=(14,8)$, leaving the body unchanged. Now
+\[
+ p=\frac{946}{40\,455},\qquad
+ \epsilon<pK=\frac{446\,852\,560}{4\,325\,230\,143}<\frac{11}{100}.
+\]
+The edge estimate no longer suffices. In each of blocks two and three the three tightest edges connect one board to one pool. If we specify the pool first, the names within it can be assigned after subtraction.
+
+A body occupancy determines the pool at each compulsory board. On the other three boards it suffices to know $z$, the doubled pool if any, and $u$. Treat $q$ as a singleton pool. When $q$ occurs, its user is the block taking one fewer local name.
+
+Replace $\epsilon$ by the least original probability $\epsilon'$ among all allowed pool choices at individual boards and all name selection and omission events. Using the preceding table of averages, the board-to-pool probabilities are
+\[
+ 1,\quad \bar z,\quad 1-\bar z,\quad
+ \bar d/R,\quad 1-\bar d,\quad \bar u,\quad 1-\bar u .
+\]
+Every name has selection probability above $1/6$ and omission probability above $1/3$. The minimum of the seven entries occurs when the extra board in block two or three does not double a pool,
+\[
+ \epsilon'=1-\bar d_2=\frac{D-11\,398\,212}{D}
+ =\frac{13\,255}{118\,794}>\frac{11}{100}.
+\]
+For each event subtract the candidate mass on that event from its original probability. The deduction is at most $\ell$. In a given pool each residual demand $l_i$ of a board and each residual use $c_j$ of a name is positive. Both the original and the subtracted table balance within that pool, so $\sum_i l_i=\sum_j c_j=:D'$. Every board drawing on this pool accepts every name in it. Place $l_i c_j/D'$ on the corresponding edge. Combining all pools gives row sums $T$ and column sums less than $T$, the latter by the strictly positive remaining omission masses. Block two retains positive demand for each doubling choice and for no doubling. Thus the lower bound of $r+1$ still applies.
+
+The final block satisfies $11/100<h,f<89/100$ and $\rho=8\cdot15/31>2$. The remaining decomposition and support arguments apply unchanged.
+\subsection{A uniform estimate as the number of boards grows}
+Return to edge subtraction. In a single block summation over the four pairs $(z,d)$ gives
+\[
+ A=6M(R+1)+6(2R+1),\qquad B=M(2R+3)+3(2R+2).
+\]
+Since $1/3\le B/A\le1$, the probability of three ordinary blocks is $(1+\sum_i B_i/A_i)^{-1}\ge1/4$. Any specified block uses $q$ with probability at least $1/12$. This covers the edges at $q$ and its omission probability. Conditional on all blocks being ordinary, each available edge at a compulsory board or the last board has probability $1/3$. Each $A,C$ name is omitted with probability at least $1/3$. Type $P$ alone contributes $4RM/A$ to omission of any given $E$ name, at least $4/15$ by $A\le6(R+1)(M+2)$. The two remaining boards give the conditional edge probabilities and lower bounds
+\[
+\begin{array}{c|cc}
+ C\cup E
+ &\displaystyle\frac{3(2R+2)}A\ge\frac1{M+2}
+ &\displaystyle\frac{2(2R+1)}A\ge\frac1{2(M+2)}\\[7pt]
+ (\bigcup_j A_j)\cup E
+ &\displaystyle\frac{2(M+2)}A\ge\frac1{3(R+1)}
+ &\displaystyle\frac{2M+2}A\ge\frac1{4(R+1)}
+\end{array}
+\]
+The two columns refer to the first and second parts of each list. Since $R+1\le3b$ and $M+2\le2b$, these probabilities are at least $1/(12b)$. Multiplication by the all-ordinary probability, at least $1/4$, gives $\epsilon\ge1/(48b)>1/(100b)$.
+
+Set $v=\lceil\log_2 b\rceil\ge2$ and $a=s=t=32+10v$. Now $f=t/(3t+1)$ and $h=(t+t(t+1)/(3t+1))/(2t+1)$, so $1/10<h,f<9/10$ and $\rho>t/3>2$. Comparing factors in the binomial quotient gives
+\[
+ p\le(t+2)\frac{\binom{2t}t}{\binom{3t+1}t}
+    =(t+2)\prod_{j=0}^{t-1}\frac{2t-j}{3t+1-j}
+    \le(t+2)(2/3)^t .
+\]
+\[
+ 100bKp\le 100\cdot2^v\cdot23\,328(t+2)(2/3)^t .
+\]
+At $v=2$ the right side is below $0.36$. Each increment multiplies it by $2(t+12)(2/3)^{10}/(t+2)$, at most $2\cdot(64/54)(2/3)^{10}<1$. This proves~\eqref{fill:room} and completes Proposition~\ref{fill:bounds}.\hfill$\square$
+
+\topic{Checks and scope}
+The companion script \texttt{checks/check15.py} counts injections and edge probabilities from the lists at both local sizes. It fixes yesterday and counts today's options, then reverses the direction and combines 256 terms. Both calculations are compared with the factored sums above. It also checks the final block by counting injections. Completion for arbitrary nonnegative second-day solutions rests on the decomposition proved in this section.
+
+Starting with any joint table, keep its weights on $\mathcal R$, change the blocks in $\mathcal A$ and redo the isolated part by this section. The result is a strictly shorter statistical table. This comparison applies to every joint table without first solving for the shortest support on $\mathcal R$. To construct a winning table one can keep the original aggregate weights on $\mathcal R$, use the single-point adjustments of the preceding section at three designated locations, and complete the opening as above. Play uses only the resulting fixed positive rows. This procedure does not determine the two exact minima for the full protocol.

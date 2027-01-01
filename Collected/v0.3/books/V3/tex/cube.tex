@@ -1,0 +1,68 @@
+\section{What does the ninth row buy?}\label{cube:intro}
+
+Four positions each need one name. Yesterday's four names rest today. The request may ban one additional name or none. Each assignment costs one unit per day and the budget is two. There are twelve specified assignments. All names $\mathsf c,d,t_i,p_i,x_{i0},x_{i1}$ are distinct, with $i=1,2,3$. Give each assignment one vote, then give $000$ a second vote.
+\begin{center}
+\begin{tabular}{@{}lccccr@{}}
+\toprule
+ID & Post 1 & Post 2 & Post 3 & Post 4 & Weight\\
+\midrule
+$X_{abc}$ & $\mathsf c$ & $x_{1a}$ & $x_{2b}$ & $x_{3c}$ & $1+\mathbf1_{abc=000}$\\
+$P_1$ & $x_{10}$ & $t_2$ & $t_3$ & $p_1$ & 1\\
+$P_2$ & $x_{20}$ & $t_1$ & $t_3$ & $p_2$ & 1\\
+$P_3$ & $x_{30}$ & $t_1$ & $t_2$ & $p_3$ & 1\\
+$E$ & $x_{20}$ & $x_{21}$ & $x_{30}$ & $d$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bits $a,b,c$ vary independently. The two slices below fix the first bit. Blue cells have even parity, orange cells odd parity. A horizontal step, a vertical step or a jump to the corresponding cell in the other slice changes color.
+\cubes{Left}{Right}
+\topic{Try a card}
+After $110$ the only options today are $P_1,P_2$. A ban on $t_3$ takes out both. After $111$ there is also $P_3$. No name occurs on all three cards. A single ban can no longer block them all.
+\begin{theorem}\label{cube:cost}
+The twelve rows have minima $Z_2=8,\ O_2=8,\ J_2=9$. Removing the extra vote for $000$ makes all three minima eight, yet one shortest statistical table still loses.
+\end{theorem}
+\subsection{Why the opening move can be forced to be 111}
+Any two $X$ rows share $\mathsf c$, and any two $P$ rows intersect. Row $E$ is disjoint only from $P_1$. The disjoint successors of an $X$ row are precisely the $P_i$ indexed by its one bits. Hence $111$ is the only safe $X$. All successors of $P_2$ or $P_3$ use $\mathsf c$, while $E$ has a single successor. For $P_1$ the three successors $E,100,111$ have empty intersection.
+
+Only two safe cards remain, $P_1$ and $111$. They are disjoint and cover every opening ban. Banning $p_1$ forces $111$, and banning $\mathsf c$ forces $P_1$. For example, against $p_1$ then $t_2$, play $111,P_2$. If the second ban changes to $t_3$, change only the second card to $P_3$.
+
+\subsection{How many bits can an audit read?}
+In the language of contingency tables we ask which margins are fixed by observation \cite{ds}. Each such margin must be recovered with an admissible crew from yesterday and at most one leave slip.
+
+With empty history, subtract the total after banning a name from the unrestricted total. This recovers the mass using that name. Taking $p_1,p_2,p_3,d$ fixes the four non-$X$ weights individually. After subtracting their contributions we know the total $X$ mass and the marginal totals for each bit.
+
+To read two bits together, use $P_i$ as yesterday's card. Today's $X$ rows lie on the face with bit $i$ equal to one. On that face ban $x_{j1}$ and subtract from the unbanned total. This gives the mass with both bits $i,j$ equal to one. Subtraction from the one-bit margins and the total gives the other three combinations. Conversely these data suffice. No $X$ survives after an $X$ or $E$. After $P_i$, an additional ban can read at most two bits.
+
+Let $\delta_{abc}$ be the difference between an exact table weight and the original one. Fix any two bits. The differences in the two remaining cells sum to zero. Each step along a cube edge therefore reverses the sign. A single real parameter $s$ describes all solutions,
+\[
+ x(X_{abc})=w(X_{abc})+(-1)^{a+b+c}s,\qquad -1\le s\le1.
+\]
+The interval enforces nonnegativity. Only its endpoints can save rows. Both also retain the four non-$X$ cards at weight one each.
+\begin{center}\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$s$ & $000$ & Other even, each & Odd, each & Rows & Win?\\
+\midrule
+$+1$ & 3 & 2 & 0 & \statcell{8} & No\\
+$-1$ & 1 & 0 & 2 & \gamecell{9} & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since exact totals here preserve costs, Theorem~\ref{crit:test} only asks whether both safe cards are present. Endpoint $+1$ lacks $111$, while $-1$ retains it. All twelve rows remain in the interior. This proves the claims for $Z_2$ and $J_2$. Removing the extra vote makes $000$ disappear at $-1$ as well. The two endpoints now tie in size and only one wins.
+
+\band{The ninth row plays a surprising role. The strategy forces us to keep $111$, yet the extra place at the winning endpoint goes to $000$. That card has no successor at all. Its sole task is to balance the accounts.}
+
+\subsection{Why eight rows are needed even without statistics}
+After an $X$ with just one bit set, an empty ban forces the corresponding $P_i$. A ban on $\mathsf c$ after $P_1$ forces $E$. We also need $111$. Two further contexts require
+\[
+ (P_2,x_{31})\ \longrightarrow\ X_{a10},\qquad
+ (P_3,x_{21})\ \longrightarrow\ X_{b01}.
+\]
+If these are the only two additions, banning $x_{11}$ after $P_3$ forces $b=0$. But a ban on $x_{21}$ after $P_1$ then leaves no reply, since $E$ also uses that name. At least four $X$ cards are necessary.
+
+Keep the four odd rows and $P_1,P_2,P_3,E$. After $P_2$ or $P_3$, the intersection of $111$ and the corresponding single-bit row consists exactly of the two names common to all original successors. After $P_1$ the three rows $100,111,E$ have empty intersection. All non-$X$ cards needed by the other histories remain, as do both safe openings. Thus $O_2=8$, completing the proof of Theorem~\ref{cube:cost}.
+
+\subsection{From bits back to assignments}
+Give post $j$ a left vertex and name $u$ a right vertex. Draw the assignment of $u$ to post $j$ as an edge of color $j$. A complete assignment gives four edges of distinct colors with disjoint endpoints. For instance, the right endpoints of $111$ in order are $\mathsf c,x_{11},x_{21},x_{31}$. Those of $P_2$ the next day are $x_{20},t_1,t_3,p_2$. Check that no name repeats across days, then read each edge back by color.
+
+Only the twelve listed matchings are authorized here. Recombining the edges freely subject to disjoint endpoints adds rows. For example, replace the last edge of $000$ by the last edge of $P_1$. Section~\ref{list:main} admits all such recombinations. We first stay with specified menus and ask a finer question about time. If the table can already win two days, can the third day still force new cards?

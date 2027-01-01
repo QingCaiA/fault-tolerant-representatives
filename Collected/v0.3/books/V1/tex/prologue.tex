@@ -1,0 +1,90 @@
+\clearpage\markboth{General introduction}{General introduction}
+\phantomsection\addcontentsline{toc}{section}{General introduction to the four volumes}
+\section*{Will the same table work tomorrow?}
+Two clinics each need one delivery tomorrow morning. Four suppliers $a,b,c,d$ can each make one delivery. Any pair will do, with the earlier letter serving the first clinic. Write down the schedules tonight. By morning at most one supplier will be unavailable. Which schedules should we keep?
+
+Give each of the six original schedules a price and one vote. Three people will consult the table. The dispatcher wants a schedule that works, the buyer wants one of minimum cost, and the auditor wants to know how many original schedules would have worked.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Schedule & $ab$ & $ac$ & $ad$ & $bc$ & $bd$ & $cd$\\
+\midrule
+Original cost & 0 & 1 & 2 & 1 & 2 & 2\\
+Original weight & 1 & 1 & 1 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{The dispatcher needs two schedules}
+Keep $ab,cd$. One absence can rule out at most one of the two. A single schedule would be vulnerable to the absence of either of its suppliers.
+\topic{The buyer needs three}
+With no absence, with $a$ absent and with $b$ absent, the unique cheapest schedules are $ab,bc,ac$, respectively. The other two absences leave $ab$ available. These three schedules are necessary and sufficient.
+\topic{The auditor can put all six votes on two schedules}
+Suppose the weights may be changed once, tonight. Give $ab$ and $cd$ three votes each. With everyone present the total is six, and any one absence leaves exactly three votes. If the original weights must stay in place, the first of these queries alone forces us to keep all six schedules.
+
+\band{The buyer needs three schedules and the auditor needs two. Suppose they share one table. The weights can change, but every schedule available for use must have positive weight. Will five schedules suffice?}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{subsection}{Prices and votes on the same support}
+\section*{Prices and votes on the same support}
+Write $x_{uv}$ for the new weight assigned to schedule $uv$, with a zero for a deleted schedule. Subtract the total with $a$ absent from the total with everyone present. Precisely three votes must involve $a$. The same holds for each of the other three suppliers. Draw the six schedules as edges on four vertices.
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \a/\b/\d/\e/\off in {a/b/c/d/0,a/c/b/d/43,a/d/b/c/86}{
+\begin{scope}[shift={(\off,0)}]
+\draw[ink!32,line width=.6pt] (0,0)--(23,20)--(23,0)--(0,20)--cycle;
+\draw[pine,line width=1.8pt] (0,20)--(23,20) (0,0)--(23,0);
+\foreach \i/\j/\lab in {0/20/\a,23/20/\b,0/0/\d,23/0/\e}
+\node[draw=pine,circle,fill=white,inner sep=1pt,minimum size=6mm] at (\i,\j) {$\lab$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\noindent\smallcap{Three views of one graph}\quad In each drawing the two bold edges have no common endpoint. Their weights must agree.
+
+Add the totals at $a$ and $b$ and subtract the totals at $c$ and $d$. Every edge crossing between the two groups cancels. This leaves $2x_{ab}-2x_{cd}=0$. Repeat for the other two partitions to get
+\[
+ x_{ab}=x_{cd},\qquad x_{ac}=x_{bd},\qquad x_{bc}=x_{ad}.
+\]
+The buyer needs $ab,ac,bc$, one edge from each opposite pair. A positive weight on each forces a positive weight on its opposite. All six schedules must stay. The original weights attain this bound.
+
+\topic{Two kinds of weight}
+The buyer pays the original price. The auditor adds up the new weights. Giving $cd$ three votes neither gives its suppliers extra delivery capacity nor lowers their price. Section 7 of this volume expresses this distinction using linear equations and mandatory original witnesses. Volume III lets the row actually used yesterday change today's eligibility.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{subsection}{Two clinics, two local lists}
+\section*{Two clinics, two local lists}
+Now let each clinic keep a list of the suppliers who might serve it. For the three schedules $ab,ac,bc$ needed by the buyer, the first clinic records $a,b$ and the second records $b,c$. Can the clinics pick independently from their lists?
+
+The combination $bb$ cannot make both deliveries. Even if every name on each list occurs in an optimal solution, the two clinics must know which names can be used together. Given a table $T$, let $\pi_S T$ keep just the positions in $S$ and remove duplicates. The budgets in Volume II ask if a \emph{single} table $T$ can meet every limit on $|\pi_S T|$.
+\[
+  |\pi_1 T|=2,\qquad |\pi_2 T|=2,\qquad |T|=3.
+\]
+Multiplying the list sizes gives four, which includes $bb$. Section 4 of Volume II adds a third worker and charges separately for individuals and pairs. Sections 7 and 8 also prescribe sums. These models have their own eligibility conditions. The two clinics illustrate only the projection.
+
+\topic{A second day of deliveries}
+Set aside prices and votes. On day one everyone is available. On day two both suppliers used yesterday must rest, and one more supplier may be absent. If the absence is known in advance, include that supplier on day one. Two people are still available on day two.
+
+If the absence is revealed only on day two, any schedule chosen on the first day leaves two suppliers, either of whom could now be absent. Even the full table cannot guarantee success. Here we deliberately fix the opening request. Let $q$ be the second request, $x,y$ the two schedules and $P(x,y,q)$ the condition that both days are legal. The difference lies in the order of the first two quantifiers.
+\[
+  \forall q\ \exists x\ \exists y\ P(x,y,q)
+  \qquad\quad
+  \exists x\ \forall q\ \exists y\ P(x,y,q).
+\]
+Volume III asks a finer question. If the original menu admits a winning strategy, will a smaller table still win? How many additional rows must stay if the auditor may ask about a deleted schedule?
+
+\clearpage
+\phantomsection\addcontentsline{toc}{subsection}{Finding and reading a solution}
+\section*{Finding and reading a solution}
+On the previous page the second request had yet to arrive. Now suppose one booking has already been promised. Later queries may start in any column and all answers must agree with the same completed assignment. When the candidate set is infinite, we must distinguish finding the table from reading it.
+
+\topic{What does one call cost?}
+\hyperref[thm:oracle]{Theorem~\ref*{thm:oracle}} bounds the number of oracle calls in terms of missed services, occupied resources and request sizes. When all four bounds are zero, it suffices to ask once whether any legal candidate exists. Theorem 2.1 of Volume IV restates the protocol. If legality itself requires extending a booking to an infinite perfect matching, even that one question can lack a uniform terminating algorithm. Volume IV gives precise decidable and undecidable classes.
+
+\topic{Who can still see the original input?}
+The same set of answers can have different access costs. \hyperref[prop:bits]{Proposition~\ref*{prop:bits}} requires the entire matching to be recovered without consulting the input. In Sections 9 and 10 of Volume III, two stations can send messages to a controller with private memory. Section 10 of Volume IV retains the word and limits the number of bits probed per query. Compare costs only after specifying what is still available, what can be read and whether every answer must refer to the same solution.
+
+\topic{Two arguments to follow across the volumes}
+\begin{description}
+\item[Common witnesses] Sections 5 and 6 recover a whole row from a circulation and then align several blocks. Section 10 of Volume II brings two marked edges into one matching graph. In both reductions, identify the schedule responsible for avoiding both marks.
+\item[Common support] \hyperref[prop:jnt-rank]{Proposition~\ref*{prop:jnt-rank}} protects minimum-cost witnesses during elimination. Section 2 of Volume III also protects the rows needed by a winning strategy. Section 5 shows how one free statistical parameter can force a whole array of candidates into the support.
+\end{description}
+\band{Across these volumes we specify the original solutions, the admissible queries and the required answers. Each change of model calls for a fresh check of what can still be read and which choices remain legal.}

@@ -1,0 +1,96 @@
+\pagenumbering{roman}
+\thispagestyle{empty}
+\pdfbookmark[0]{书名页}{titlepage}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\noindent{\color{pine}\sffamily\bfseries 第三卷\hfill 因果策略}\par
+\vspace{2mm}\noindent{\color{pine}\rule{\linewidth}{1.25pt}}\par
+\vspace{9mm}
+{\color{ink}\sffamily\bfseries\fontsize{33}{36}\selectfont 资源分配与匹配\par}
+\vspace{4mm}
+{\color{ink}\sffamily\large 统计代表、在线策略与动态系统\par}
+\vspace{4mm}
+{\color{pine}\sffamily Resource Allocation and Matching III}\par
+\vspace{6mm}
+{\sffamily\large\color{ink}QingCaiA\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,v/.style={circle,minimum size=7mm,inner sep=.1mm,fill=white,draw=pine,text=ink,line width=1pt}]
+\path[fill=mist] (-4,-3) rectangle (121,39);
+\foreach \i in {0,...,9}{
+\foreach \j in {0,...,9}{\fill[pine!74] (47+2.6*\i,6.5+2.6*\j) circle (.72mm);}}
+\draw[pine] (18,18.2)--(43,18.2) (74,18.2)--(99,18.2);
+\node[v] at (16,18.2) {$L$};\node[v] at (101,18.2) {$R$};
+\node[ink] at (29,23) {$\theta=0$};\node[ink] at (87,23) {$\theta=1$};
+\node[ink] at (29,12) {$62$};\node[ink] at (87,12) {$142$};
+\end{tikzpicture}
+\end{center}
+\begingroup\small\renewcommand{\arraystretch}{1.12}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\smallcap{同一份 184 行菜单} & 两天 & 三天及以后\\
+\midrule
+精确总权 & 62 & 62\\
+最低原价与制胜策略 & 16 & 16\\
+同一张表兼顾两者 & \statcell{62} & \gamecell{142}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\footnotesize\color{ink}七名菜单，$r=10$。核查所有原历史，第三天首次出现 80 行差额。\end{center}
+\endgroup
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par
+\vspace{1.5mm}\noindent{\color{pine}\sffamily\small 四卷修订本 0.3\hfill 2027 年 1 月}\par
+\endgroup
+\clearpage
+\thispagestyle{empty}\pdfbookmark[0]{本卷提要}{synopsis}
+\begingroup\raggedright
+\noindent{\sffamily\bfseries\large\color{ink}本卷提要}\par
+\medskip
+今天的安排会让哪些选择在明天消失？我们在请求到来前选定一批完整方案，给每份方案一次性赋权。即使逐一核对所有原历史，幸存总权与最低费用都准确，这批方案也可能只够用两天。我们给出两日判据，用十二行的小例说明在线选择的代价，再构造第三天才出现的表长差额。考察方案数、消息与记忆的取舍之后，我们回到全部合法单射。即使每份原单射只计一次，统计最短表也可能删掉所有安全首选。
+
+精确性至关重要。保持总权不变，容许每个统计读数有任意小的正相对误差，封面例用 63 行就能一直赢。另有一族全开单射菜单，每份原单射各计一票。其两日联合与统计最短值之差按名字数的平方增长，两者之比却趋于一。
+\vfill
+\noindent{\color{pine}\rule{18mm}{1pt}}\par
+\small
+\topic{全套卷目}
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}I}\parbox[t]{.90\linewidth}{{代表族、联合可行性与最优压缩}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}II}\parbox[t]{.90\linewidth}{{联合可行性、容量结构与最优组合}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}III}\parbox[t]{.90\linewidth}{\textbf{统计代表、在线策略与动态系统}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}IV}\parbox[t]{.90\linewidth}{{无限系统、有效恢复与计算复杂度}}\par
+\medskip
+\topic{版本与引文}
+本套均为 0.3 版。跨卷按卷次、节号和命题号引用，如“卷三，定理 5.1”。各卷正文从第 1 页起算。中英文的分页分别编排。各卷书目保留早期版本的出处，引用本版结论以本版正文为准。
+
+\medskip
+{\footnotesize\color{ink}人工智能系统参与研究、编写、翻译和核验。复算与形式化的范围以各卷说明为准。本修订本未经人类同行评审，未认定全球优先权。\par}
+\endgroup
+\clearpage
+\BookContents
+\markboth{阅读路线}{阅读路线}\phantomsection\pdfbookmark[1]{阅读路线}{reading}
+\topic{怎样读这一卷}
+从第~\ref{domain:three}~小节看同一菜单为何需要五行、七行或九行，再用第 2 节的判据重做第 3 节的十二行例。想知道封面上的 80 行花在何处，可直接读第 4、5 节。第 6 节区分执行动作和报告结果。第 7、8 节撤去指定整行的自由。第 9、10 节把昨天的记录交给两站保管，考察它们必须告诉控制器什么。
+\input{route}
+\clearpage
+\markboth{符号与约定}{符号与约定}
+\section*{读表之前}
+第一卷问一份原方案能替谁接受外部检验。第二卷问几项存储预算能否落到同一批原编号上。本卷再往前走一天。若一份方案用到了工人甲，明天的名单就必须让甲休息。换成同价的另一份方案，今天的账目或许毫无变化，明天能上工的人却已经换了。
+\topic{一张表，三种长度}
+\begin{center}\small
+\begin{tabular}{@{}l p{.74\linewidth}@{}}
+\toprule
+$M,\ S$ & 原菜单与事前选定的子表。每行是一份可以执行的完整方案。\\
+$R_i,\ c_i$ & 行 $i$ 占用的公名集合及其原费用。公名是可被禁用的资源标识。\\
+$w_i,\ x_i$ & 严格正的原权与重赋后的权。$x_i=0$ 表示删行。\\
+$Z_d$ & 逐原情境保留合格总权的最短表长。\\
+$O_d$ & 逐原情境保留最低原价与一份达到者，并保持给定预算下因果制胜能力的最短表长。\\
+$J_d$ & 同一张固定正权表同时完成以上两项的最短表长。\\
+\bottomrule
+\end{tabular}\end{center}
+\topic{一日冷却}
+除另有说明，昨天成功使用的公名今天停用，明天恢复。今天还可以另禁一个公名，也可空禁。记 $[n]=\{1,\ldots,n\}$。用单个字母表示单禁时省略集合括号。各节的组号、局部字母及参数从头定义。
+\band{每个最短值都要重新选表。比较两张最短表时，一张可能删除另一张用到的编号。表长相差 80，并不意味着在原表后面添上 80 行就够。}
+\topic{何时算赢}
+先看今天的请求，再选今天的行。每一天都要成功。无限期指同一策略可以一直运行，按日满足规定的费用要求。本卷的无限期例子都使用有限菜单。

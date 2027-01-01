@@ -1,0 +1,49 @@
+\phantomsection
+\addcontentsline{toc}{section}{Computational appendix}
+\section*{Computational appendix}
+Unpack the archive and run the following command from the parent of the \texttt{checks} folder for this volume. Use Python 3.11 or later with assertions enabled. Only the standard library is needed. See \texttt{evidence/replay.txt} for the expected output.
+\begin{center}\texttt{python -B checks/replay.py}\end{center}
+\begingroup\small\topic{Reading the checks}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Sections 1--3. Visit all $1\,024$ supports for five workers. For the twelve rows, generate $195$ contexts, compute rank 11 over the rationals, check the parity direction and endpoints, and test cost preservation and winning on all $4\,096$ supports.
+\item Sections 4--6. For $r=2,3,5,10$, rebuild eligibility from every original footprint and ban. Compare both endpoints and iteratively remove moves lacking a continuation. The script \texttt{days/obstruction.py} merges suffixes with equal sets of losing moves at a common prefix and counts minimum obstructions. For three and four groups compare the original neighbor sets of actions.
+\item Sections 7--8. The script \texttt{lists/verify.py} rebuilds local matrices and counts at four parameter values. A separate \texttt{lists/audit.py} checks multiplicities, grouped observations, exponents and $1\,521$ original policy paths for $m=3$. Over sixty million occupancies are handled in groups without expanding the entire matrix.
+\item Sections 9--10. The script \texttt{trade/check.py} checks $160\,742$ original contexts in five instances. The script \texttt{trade/channels.py} tests local codes and bit counts. Stored weights in \texttt{trade/example.json} are doubled. Omitted rows are deleted.
+\item Sections 11--16. Run \texttt{three8.py} for three boards with eight names. The lists and programs under \texttt{large} support the following check. Finally enumerate the original five-color matchings and check $736$ merged contexts. The weight-ratio result in Section 12 follows from the rectangle argument.
+\end{itemize}
+
+\topic{Separate tolerance check}
+\begin{center}\texttt{python -B checks/sensitivity.py}\end{center}
+Rebuild the menu at $r=2,3,10$. At $r=10$ the $16\,095$ contexts give rank 183 modulo 1009. Together with the nonzero kernel vector $R-L$ this gives real rank 183. The program tests the two constructions in Proposition~\ref{sus:sensitive} separately with a weight transfer or a tolerance of $1/1000$. It checks winning as well. The case $r=2$ is an equal-size control. The right limit uses compactness.
+\endgroup\input{reviewtests}
+\clearpage
+\begingroup\small\subsection*{Querying two unit-weight tables}
+In \texttt{checks/large}, inspect the opening and reply from Section 13. Names are numbered from zero, $0$ is the shared name and $-1$ is the empty ban. Replace 47 by 52 for the other lists.
+\begin{verbatim}
+from variants import Table
+table = Table(47)
+x = table.move(0)
+y = table.move(11, x)
+assert set(x).isdisjoint(y)
+assert table.lookup(x)[2] > 0
+assert Table(47, False).lookup(x)[2] == 0
+\end{verbatim}
+The outputs of \texttt{lookup} are the canonical identifier for the occupancy, its original aggregate weight and the table weight of the input identifier itself. These explicit statistical and joint tables differ by $1\,008$ rows. Both retain many isolated occupancies. Here is how to set their weights.
+
+In the final layer taking $a+j$ names from $H$, each occupancy has original multiplicity $w_j=(a+j)!\,s!/j!$. The layer mass is proportional to $W_j=\binom{a+1}j\binom{2s}{s-j}$. For ordinary $G,D$ combinations of the first three groups, use the normalization in Section~\ref{mass:section} with the following constant parameter at every point of the layer. Unlisted parameters vanish. Other combinations keep their original aggregate weights.
+\[
+ f_0=f_1=-1,\qquad f_2=\frac{6W_0+5W_1}{4W_2},\qquad
+ f_6=-\frac{2W_0+W_1}{4W_6}.
+\]
+Since $\sum_j W_j f_j=\sum_j jW_j f_j=0$, total mass and opening marginals are preserved. The two pools have name frequencies $(a+j)/(2a+1)$ and $(s-j)/(2s)$, both affine in $j$. Layers $j\ge2$ are isolated and invisible on day two. This table drops every safe opening.
+
+For each of the three desired openings, fix its $E$ indices and $A$ point. In its last-group occupancy $v$, pair four unused $H$ names with four used $F$ names. For no replacement, the first two replacements, the last two and all four respectively, add at this point
+\[
+ \frac83,\qquad-\frac{8w_0}{3w_2},\qquad
+ -\frac{8w_0}{3w_2},\qquad\frac{8w_0}{3w_4}.
+\]
+Multiplication by the layer multiplicities gives equal magnitudes canceling name by name. The value at $v$ becomes $5/3$. In the isolated layers the parameters stay strictly between $-1$ and $1/3$ by substitution of the two sets of factorials. Each change adds 336 rows net. The program checks these conditions over the rationals and follows the three opening rules for all $28\,372$ request pairs across the two examples. The gap between the full minima still requires Sections 13--15.
+
+\band{These checks cover particular instances and constructions. The general conclusions rely on the proofs in the text. The volume has no end-to-end formal verification in Lean.}
+
+\endgroup

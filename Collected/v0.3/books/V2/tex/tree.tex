@@ -1,0 +1,758 @@
+\section{One matching table, many local budgets}\label{tr:tree}
+
+Section~\ref{ex:reserve} allowed the other blocks to impose any
+residual capacity. We now put all the blocks in one tree. Their
+choices have to fit together in a row at the root.
+
+Two workers must take different slots. Three ordinary slots are open
+to both, and a reserve slot is open only to the second worker. There
+are nine assignments. We will make each of them indispensable by
+allowing one failure at a time. Now attach a small task to each slot.
+Together the tasks must supply exactly the requested number of units,
+which may be zero, one, two or three.
+
+The nine assignments and four totals give $36$ indispensable
+\emph{classes} of answers. Can one list of $36$ full answers use only
+the few local records each office can afford to store?
+
+\subsection{Forcing actual matchings}
+
+Use $r\ge3$ ordinary slots $0,\ldots,r-1$ and a reserve slot $\ast$.
+A complete matching has the form $w=(i,j)$, where worker $A$ takes
+an ordinary slot $i$ and worker $B$ takes any slot $j\ne i$. The edge
+from $A$ to $i$ bears failure name $i$. Edges of $B$ are unmarked.
+All costs are zero. There are $r^2$ matchings in the menu $R$.
+
+For distinct ordinary slots $i,j$, allow only slots $i,j,\ast$ in
+the following tests. A test specifies a required slot as well as the
+allowed slots.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & Required slot & Possible rows before failure\\
+\midrule
+$D_{ij}$ & $\ast$ & $(i,\ast),(j,\ast)$\\
+$P_{i,j}$ & $i$ & $(i,\ast),(i,j),(j,i)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each test is asked with no failure and with each possible single
+failure. For example, failing $j$ removes every row with first
+coordinate $j$, but $B$ may still take $j$.
+
+\begin{proposition}\label{tr:force}
+On this fixed menu the minimum lengths without and with the option
+of a single failure are $r$ and $r^2$, respectively.
+\end{proposition}
+\begin{proof}
+Without failures the $r$ reserve rows $(i,\ast)$ suffice. By the
+$D$ tests at most one such row may be omitted. If $(i,\ast)$ is
+missing, $P_{i,j}$ requires an orientation of each of the $r-1$ pairs
+$\{i,j\}$, which is no saving.
+
+With failures, $D_{ij}$ with $j$ failed forces $(i,\ast)$.
+To force $(i,j)$ ask for slot $j$ in $P_{j,i}$ and fail $j$.
+This removes both $(j,\ast)$ and $(j,i)$. Thus every matching
+is the sole answer to some column.
+\end{proof}
+
+The last test is worth checking by hand. Asking for $i$ instead would
+let $(i,\ast)$ survive. Which worker uses a slot matters even when
+two assignments use the same set of slots.
+
+\subsection{How large is this example among free menus?}
+
+Treat each reserve row as a type $i$ and the two orientations of a
+pair as one type $ij$. Make a graph on the types. All ordinary types
+are adjacent to one another. Each pair type $ij$ is adjacent only to
+$i$ and $j$. Each basic test now asks for either endpoint of one edge.
+
+Allow arbitrary finite menus of these types, repeated identities
+meaning distinct records of the same type, each with at most one name.
+For this eligibility graph write $F_0,F_1$ for the two worst-case
+minimum lengths. This is the graph eligibility model of
+\cite[Section 1]{volone}. We include the argument to show exactly
+where the free choice of identities enters.
+
+\begin{proposition}\label{tr:free}
+For the eligibility graph just defined,
+\[
+         F_0=\binom r2+1,\qquad F_1=r^2.
+\]
+Thus the fixed matching menu attains the free single-failure maximum.
+\end{proposition}
+\begin{proof}
+In a minimum table each row has a private column, meaning one answered
+by no other retained row. Otherwise it could be dropped. Conversely,
+one can use a family of rows with private columns as the whole free
+menu. On this menu every row is needed.
+
+Without failures, each type used by the family occurs once and has an
+unused neighbor. If $t$ ordinary types are unused, all pair types with
+both endpoints used must be unused too. At least
+$t+\binom{r-t}{2}\ge r-1$ types are therefore missing. Omitting exactly
+$r-1$ ordinary types works, since every retained type then has an
+unused neighbor.
+
+With one failure, a type occurs at most twice. Two copies would need
+different labels to be distinguished, and a third row of the same
+type would have to disable both with one failure. Let $y_v$ be two
+minus the multiplicity at type $v$. We have
+\[
+                     y_i+y_j+y_{ij}\ge2.
+\]
+Indeed, if $ij$ occurs once, at least one neighbor must occur at most
+once. If $ij$ occurs twice, its two private tests must fail different
+names. They need either an unused neighbor or two different neighbors
+of multiplicity one. The case of zero occurrences is immediate.
+Summing over all pairs counts each deficit at most $r-1$ times, so
+the total deficit is at least $r$. The resulting bound is
+$2(r+\binom r2)-r=r^2$. Proposition~\ref{tr:force} attains it.
+\end{proof}
+
+On a fixed instance, one failure multiplies the required length by
+$r$. Across free menus, $F_1-2F_0=r-2$. Comparing these statements
+requires keeping track of when the input is allowed to change.
+
+\subsection{Attaching quantities to the slots}
+
+Write $[n]_0=\{0,\ldots,n-1\}$ for $n\ge1$. Add one or more
+independent stars. Each star has a new worker who must take exactly
+one of $n$ private slots. Index its edges by $x\in[n]_0$ and read
+$x$ as both resource use and service delivered. The star edges are
+unmarked. A complete row consists of $w\in R$ and the chosen edge of
+each star, subject to a total $s<n$. For each original column, the
+new tests ask for every exact total $s\in[n]_0$. A capacity of $n-1$,
+a reservation of $n-1-s$ and minimum service $s$ enforce this equality.
+We do not impose a bound of two on the sum of these last two numbers.
+
+Any two decompositions of the same $s$ for the same $w$ are
+interchangeable at the root. This remains true for costs depending
+only on $s$, including a common unit price on all stars. The
+private columns of Proposition~\ref{tr:force} force a row from
+every class $(w,s)$. Conversely, one row from each class suffices.
+Each class is nonempty since a single star can supply $s$. Thus
+\[
+                          \tau=nr^2 .
+\]
+The same reasoning applies to any nonempty family $R$ of slot
+patterns, all forced by private tests, if the full rows are formed by
+adjoining these independent stars. In this generality $\tau=n|R|$.
+
+\topic{What a node must store}
+Place the slot leaves and star leaves on a finite rooted tree in
+any order. A slot leaf records who occupies it, with $-$ for idle.
+For an ordinary slot the roles are $-,A,B$, and for the reserve
+slot they are $-,B$. Each star leaf records its actual chosen edge.
+An internal row stores one pointer to a retained row of each child.
+Following all pointers must recover an original tuple. The budget $b_v$
+counts rows at node $v$, even when some rows are used by many parents.
+The root is denoted by $o$.
+
+For a node $v$, let $P_v$ consist of all restrictions of $w\in R$
+to its slot leaves. Let $h_v=|P_v|$. Without slots there is one
+empty projection. For the two-worker example, count the matchings
+entirely inside the node, add the distinct single occupied roles
+(slot and worker) arising from crossing matchings, and add one if a
+matching can lie entirely outside. The three contributions have two,
+one and zero occupied slots, respectively. Put $n_v=n$ if the node
+contains a star, and $n_v=1$ otherwise.
+
+\begin{definition}
+The \emph{weak requirement} asks for one simultaneous choice of all
+pools, such that the root contains a shortest table. Under the
+\emph{strong requirement}, process the nodes from children to parents.
+At each step any row of any currently representative table must
+either be deletable without losing coverage, or replaceable by a row
+using the retained pool with exactly the same choices outside the
+node, again without losing coverage.
+\end{definition}
+
+The strong requirement is the fixed-exterior principle also used in
+the construction of Volume~I \cite[Section 3]{volone}. Here its exact
+storage cost can be read off the projections.
+
+\begin{proposition}\label{tr:strong}
+The simultaneous minimum budgets for the strong requirement are
+$h_v n_v$ at every node $v$.
+\end{proposition}
+\begin{proof}
+A local state consists of a slot projection $p\in P_v$ and a subtotal
+$t\in[n_v]_0$. Each state can be retained by one original row. At
+an internal node restrict $p$ to the children and put all of $t$ in
+one child containing a star, using zeros elsewhere. If there is no
+such child, $t=0$. Replacing one decomposition by another of the
+same state preserves the exterior and the root class.
+
+For necessity, assume all previously processed nodes still realize
+every local state. The construction above then makes each state at
+the current node available before pruning. Extend $p$ to some
+$w\in R$ and take subtotal zero outside the node. The resulting
+row can be placed in a table containing just one row from each class,
+since all other classes also remain available. Deleting this row
+would lose its private test. A replacement with the exterior fixed
+must have the same projection and subtotal to stay in its class.
+This forces every state, proving the induction.
+\end{proof}
+
+\subsection{An exact criterion for the weak requirement}
+
+For sets of integers use $\sum_i D_i$ for the set of all sums obtained
+by taking one element from each set. Write $p|_u$ for the restriction
+of the slot pattern to child $u$.
+
+\begin{theorem}[Sets of attainable subtotals]\label{tr:sets}
+The weak requirement holds exactly when there exist sets
+$D_v(p)\subseteq[n_v]_0$ satisfying all three conditions
+\begin{align}
+ \sum_{p\in P_v}|D_v(p)| &\le b_v &&\text{at each node},\label{tr:budget}\\
+ D_v(p)&\subseteq\sum_{u\text{ child of }v}D_u(p|_u)
+                        &&\text{at each internal node},\label{tr:add}\\
+ D_o(w)&=[n]_0 &&(w\in R).\label{tr:root}
+\end{align}
+Moreover every such set contains zero.
+\end{theorem}
+\begin{proof}
+Start with the root rows of a shortest table. Trace their pointers
+and collect the subtotals used at each projection. This gives all
+three conditions. Conversely choose, once per parent state, a
+decomposition in \eqref{tr:add}. Each component points to the child
+state with this subtotal and the indicated restriction of $p$.
+At a leaf the data specify an original slot role or star edge. By
+induction the recovered tuple has exactly the desired projection and
+subtotal. At the root it is a legitimate matching with the required
+total. If a state has several parents, the same decomposition serves
+them all because no other part of the tuple is inspected.
+
+Every projection extends to a root pattern. Trace a decomposition
+for that pattern at total zero. All summands are nonnegative, so every
+descendant subtotal is zero. This argument applies to any solution
+of the three conditions.
+\end{proof}
+
+In this model any representative root table can be shortened in
+place by keeping one row from each class. No local budget increases.
+The theorem is also a finite decision procedure. It can require
+searching many sets, which motivates the numerical tests below.
+
+
+\subsection{Two shapes where counts suffice}
+
+Call a node mixed if its subtree contains both slots and stars.
+First suppose every node has at most one mixed child. Compute
+\[
+ C_v=\min\left\{n_v,\left\lfloor b_v/h_v\right\rfloor,
+                 \prod_{u\text{ child of }v} C_u\right\},
+\]
+omitting the product at leaves.
+
+\begin{proposition}\label{tr:radix}
+Under this restriction the weak requirement is equivalent to $C_o=n$.
+On arbitrary trees this equality is sufficient.
+\end{proposition}
+\begin{proof}
+Let $a_v$ be the smallest size of $D_v(p)$ over $P_v$. At a node
+with a mixed child, take a projection of that child attaining its
+minimum. It extends to a parent projection because it comes from
+$R$. Every other child either has just one projection or has only
+subtotal zero. Thus $a_v$ is at most the product of the child minima.
+This holds also when no child is mixed. The budget gives the other
+bound, so $a_v\le C_v$ by induction. At the root $a_o=n$.
+
+For sufficiency, $C_o=n$ implies all $C_v$ are positive. For each
+$(w,s)$ start at the root with code $a=s$ and multiplier $L=1$.
+Entering a node $v$ with $0\le a<C_v$, we want subtotal $La$.
+Order its children and put $M_i=\prod_{j<i} C_{u_j}$. Send to child
+$u_i$ the code and multiplier
+\[
+       a_i=\left\lfloor a/M_i\right\rfloor\bmod C_{u_i},
+       \qquad L_i=L M_i .
+\]
+The mixed radix expansion gives $\sum_i L_i a_i=La$. A slot leaf
+has code zero. A star leaf has value at most the original $s$, so
+its edge exists. The multipliers depend only on the tree and the
+budgets. The local code and the slot projection therefore fix all
+descendant choices. Store each such pair once, using at most
+$h_v C_v\le b_v$ rows. This construction works even when several
+children are mixed.
+\end{proof}
+
+For instance, with two independent star leaves and all other
+budgets large, each star in isolation can be fixed at zero by
+using the other for the entire total. The least common budget
+for the two stars is $\lceil\sqrt n\rceil$. Put the stars together
+below a pure numerical node to apply Proposition~\ref{tr:radix}.
+In contrast the strong requirement needs $n$ at each star.
+These savings depend on the freedom to choose the decomposition.
+If the stars instead have unit prices one and zero, the unique
+cheapest decomposition is $(0,s)$ and the second star needs $n$ rows.
+
+\topic{A root with two mixed children}
+Assume the root has two children, each with a star. Only their budgets
+$B_L,B_R$ and the root budget are constrained. Below them all requested
+subtotals can be supplied for every projection. Suppose $b_o\ge n|R|$.
+Join left projection $p$ to right projection $q$ when they belong to the
+same $w\in R$. No vertex of this bipartite graph is isolated.
+
+\begin{theorem}\label{tr:bip}
+The weak requirement is equivalent to the existence of integers
+$1\le a_p,b_q\le n$ such that
+\[
+ \sum_p a_p\le B_L,\qquad \sum_q b_q\le B_R,\qquad
+                 a_p b_q\ge n\quad\text{on every edge }pq.
+\]
+\end{theorem}
+\begin{proof}
+The product counts possible pairs of subtotals, giving necessity.
+For the converse give $p$ the values $[a_p]_0$. Give $q$ all
+nonnegative multiples of $t_q=\min_{p\sim q} a_p$ below $n$.
+There are $\lceil n/t_q\rceil\le b_q$ of these. On edge $pq$ use
+$s\bmod t_q$ on the left and $t_q\lfloor s/t_q\rfloor$ on the right.
+The remainder fits every neighboring left pool. Each child can put
+its entire subtotal on a single star and take the indicated slot
+projection. All choices now point to rows fixed in advance.
+\end{proof}
+
+\begin{example}[Charging only the extra rows]\label{tr:two}
+Take $r=2k$, $k\ge2$, and $n=2$. Put $k$ ordinary slots and a star
+on the left, and the rest, the reserve and a second star on the
+right. The workers' locations split the graph into four complete
+bipartite components.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Where the workers are & Left & Right & Extras\\
+\midrule
+Both left & $k(k-1)$ & $1$ & $1$\\
+Both right & $1$ & $k^2$ & $1$\\
+$A$ left, $B$ right & $k$ & $k+1$ & $k$\\
+$B$ left, $A$ right & $k$ & $k$ & $k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, with both on the right there are $k$ choices for $A$,
+then $k$ for $B$ including the reserve. In each row of the display
+every left pattern can be combined with every right pattern.
+
+Every projection needs zero. Those that also supply one must meet
+every edge. In a complete bipartite component one whole side must be
+selected, since two omitted opposite vertices would be adjacent.
+Choosing the smaller side adds just $2k+2$ rows in total. In contrast,
+the scalar test $C_o=2$ would require every projection on at least
+one side of the root to have two rows, adding at least $k^2+k+1$.
+This linear versus quadratic comparison concerns extras beyond
+the mandatory zero rows. Including those rows, the two costs differ
+by a factor of at most two.
+\end{example}
+
+
+\clearpage
+\section{When does counting lose the possible sums?}\label{tr:limits}
+
+Each of two pools offers two choices. If both offer $\{0,1\}$,
+the four pairs realize only three sums. If the second offers
+$\{0,2\}$, they realize four. At a single split we were free to
+choose the step on the right after inspecting all of its partners.
+With a second split lower down, making this choice can impose
+inconsistent demands on the same local record.
+
+\subsection{A numerical test and its exact range}
+
+Keep the model of Section~\ref{tr:tree}. Replace each set $D_v(p)$
+by a positive integer $m_v(p)\le n_v$. The numerical test asks for
+one simultaneous assignment satisfying
+\begin{align}
+ \sum_{p\in P_v}m_v(p)&\le b_v &&\text{at every node},\label{tr:intb}\\
+ m_v(p)&\le\prod_{u\text{ child of }v}m_u(p|_u)
+                              &&\text{at internal nodes},\label{tr:intp}\\
+ m_o(w)&=n &&(w\in R).\label{tr:intr}
+\end{align}
+Taking cardinalities in Theorem~\ref{tr:sets} shows necessity.
+
+\begin{theorem}\label{tr:threshold}
+For $n\le3$ the numerical test is sufficient on every tree. For each
+$n\ge4$ there are matching instances on which it accepts infeasible
+budgets. For $n=4$ one can take a full binary tree.
+\end{theorem}
+
+\begin{proof}[Proof for $n\le3$]
+Take $D_v(p)=[m_v(p)]_0$ everywhere. To realize zero use zero in
+every child. To realize one, the product is at least two, so some
+child has width at least two. To realize two, the product is at least
+three. Either one child has width at least three, or two children
+have width at least two. Take a two in the first case and two ones
+in the second. These are all possible targets. Fixing any such
+choices gives the required pointers.
+\end{proof}
+
+\subsection{The first obstruction has four slots}
+
+Take $r=3,n=4$. Pair each of the four slots with a separate star,
+making a node $U_i$ for $i\in\{0,1,2,\ast\}$. The two children of
+the root are
+\[
+                  L=(U_0,U_1),\qquad R'=(U_2,U_\ast).
+\]
+There are $9\binom{7}{4}=315$ original full rows. Indeed the four
+star values sum to at most three, giving the binomial coefficient
+on adding a slack variable. The shortest table without local limits
+has $36$ rows.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Node & $h_v$ & $b_v$ & Numerical allocation\\
+\midrule
+Ordinary slot & 3 & 3 & One per role\\
+Reserve slot & 2 & 2 & One per role\\
+Each star & 1 & 2 & Two values\\
+Ordinary $U_i$ & 3 & 4 & Two idle, one per used role\\
+$U_\ast$ & 2 & 3 & Two idle, one for $B$\\
+$L$ & 7 & 14 & $4+4\cdot2+2\cdot1$\\
+$R'$ & 5 & 11 & $4+3\cdot2+1$\\
+Root & 9 & 36 & Four per matching\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A two-slot pattern with neither slot occupied has width four.
+With one occupied it has width two, and with both occupied it has
+width one. Every matching leaves exactly two idle slots. Multiplying
+the widths along the two branches gives four, so the displayed
+allocation passes the numerical test.
+
+\begin{proof}[Proof of failure at $n=4$]
+We must rule out \emph{every} reallocation, including ones that give
+the extra units to occupied roles. At each $U_i$ each role needs
+one row. At most one role can have two. Call that role active.
+By \eqref{tr:intp}, every matching must use at least two active
+roles. Over all nine matchings this requires at least $18$ active
+occurrences. The frequencies at a fixed slot are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Slot & Idle & $A$ & $B$\\
+\midrule
+Any ordinary slot & 4 & 3 & 2\\
+Reserve & 6 & 0 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+At an ordinary slot, $A$ can be there in three matchings and $B$ in
+two. The reserve is used in just three. The sum of the largest entries
+over the four slots is $3\cdot4+6=18$. Each maximum is strict.
+Every active role is therefore idle.
+
+If a table exists, apply this conclusion to the cardinalities of its
+sets. An occupied role must give zero. An idle slot $i$ has values
+$\{0,x_i\}$ for a fixed positive $x_i$. Any two slots can be the
+idle pair, since the other two can accommodate the workers. To make all
+four totals, the two idle values must be one and two in some order.
+Already on three slots this would require different colors at both
+ends of every edge of a triangle. This is impossible. The contradiction
+did not use the budgets at $L,R'$.
+\end{proof}
+
+This argument identifies exactly what is missing in a restricted
+case. Suppose each matching activates exactly two units, each unit
+has one fixed positive option when active, and the upper pools are
+unrestricted. Form the graph on the units with the active pairs as
+edges. For four totals the assignment is possible precisely when
+this graph is bipartite. Necessity follows as above. For sufficiency
+give the two sides weights one and two, and recover $s$ with
+$s\bmod2$ and $2\lfloor s/2\rfloor$. Here the graph is $K_4$.
+
+\subsection{How long an interval can all matchings supply?}
+
+Take $d\ge2$, $r=d+1$ and $N=d+2$ slots including the reserve.
+There are $d$ idle slots in every matching. Each slot still forms
+a unit $U_i$ with its own star. Give $U_i$ the budget $h_{U_i}+1$,
+its slot leaf $h_{U_i}$ and its star two rows. Above the units
+allow at least $nh_v$ rows at node $v$. This leaves the grouping
+of the units arbitrary. Only the bottom budgets can obstruct storage.
+
+Define numbers
+\[
+    A_0=1,\qquad z_j=A_{\max(0,j-2)},\qquad
+    A_{j+1}=A_j+z_j\quad(j\ge0).
+\]
+The first few $z_j$ are $1,1,1,2,3,4,6$. Think of them as the
+positive options at successive units. Three initial ones ensure
+that one is still available after two units disappear.
+
+\begin{theorem}\label{tr:interval}
+In this family the numerical test works up to width $2^d$, meaning
+it accepts precisely $n\le2^d$. The actual budgets admit a table
+precisely for $n\le A_d$.
+\end{theorem}
+
+\begin{proof}
+\emph{Which options can be lost together?}
+A unit has at most one active role. For any two specified slots
+there is a matching where both are inactive. Of the specified slots
+occupy exactly those whose active role is idle. If both must be
+occupied, assign an ordinary one to $A$ and the other to $B$.
+If just one must be occupied, give it to $B$ and put $A$ in an
+ordinary slot outside the pair. If neither is to be occupied,
+there remain at least two slots, including an ordinary one.
+This proves the assertion even if some units have no active role.
+
+Thus some matching has at most $d$ active units. The product bound
+gives $n\le2^d$. Conversely, when $n=1$ use only zero throughout. For $n\ge2$,
+activating the idle role at every
+unit leaves exactly $d$ active units per matching. Give each idle
+role width $\min(2,n)$, the others one. Above the units use the
+product of child widths capped at $n$, separately for each projection.
+This attains the claimed numerical threshold.
+
+\emph{An upper bound from the first gap.}
+Suppose a real solution exists. List all positive options in
+nondecreasing order $x_0,\ldots,x_{N-1}$, inserting zero at units
+with no option. These values are fixed across all matchings. For
+each $k<N$, take a matching that disables the last $\min(k,2)$
+positions before $k$, specifying an additional position if needed.
+The earlier options can supply at most
+$\sum_{j<\max(0,k-2)} x_j$. If one more than this were less
+than $x_k$, it would be a missing target below $n$, since all later
+positive choices are at least $x_k$ and $x_k<n$. Hence
+\[
+     x_k\le1+\sum_{j<\max(0,k-2)}x_j\le z_k .
+\]
+The second inequality follows by induction since
+$A_j=1+\sum_{i<j} z_i$. Now disable the last two positions.
+Even the sum of all remaining options is at most $A_d-1$.
+The different prefix arguments can use different matchings because
+the list of options must work for every matching.
+
+\emph{A construction with no gaps.}
+Use the idle roles and assign $z_0,\ldots,z_{N-1}$ in any fixed
+order to the slots, first for $n=A_d$. All these values are
+strictly below $A_d$. In any one matching, if position $j$ survives
+and $k$ previous positions survived, then $j-2\le k\le j$, giving
+\[
+                           z_k\le z_j\le A_k .
+\]
+Inductively the previous survivors cover $[A_k]_0$. Adding its
+translate by $z_j$ leaves no gap and covers at least $[A_{k+1}]_0$.
+These interval calculations may use unrestricted subset sums.
+A decomposition of a requested $s<n$ uses only partial sums at
+most $s$, so it respects the original capacity.
+
+To recover a row go backwards through surviving options. Take the
+current one if it does not exceed the remaining target. After a
+choice, the remainder is below $A_k$ by the displayed bounds, whether
+the option was taken or skipped. Store a pointer for each required
+state as in Theorem~\ref{tr:sets}. For $n<A_d$ omit all options
+at least $n$. They could not occur in a decomposition of a smaller
+target.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Idle slots $d$ & 2&3&4&5&6&7&8&9\\
+\midrule
+Numerical width &4&8&16&32&64&128&256&512\\
+Realizable width &3&4&6&9&13&19&28&41\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Completion of Theorem~\ref{tr:threshold}]
+Given $n\ge4$ take $d=\lceil\log_2 n\rceil$. At $d=2$ the gap
+is $3<4$. For $d\ge3$, $A_3=4$ and each step at most doubles, so
+$A_d\le2^{d-1}<n\le2^d$. Theorem~\ref{tr:interval} supplies the
+claimed instances.
+\end{proof}
+
+
+\subsection{The exact cost of restoring the numerical width}
+
+Set $n=2^d$ and retain the two-row limit at each star. Allow extra
+rows at the units $U_i$ only. Write $a_i$ for the number of roles
+at $i$ given a positive option. All these roles must use the same
+positive value $x_i$, since the star has to supply zero too.
+The cost is
+\[
+                       c=\sum_i\max(0,a_i-1).
+\]
+Each unit has its own allowance. Leaving it unused does not create
+an extra allowance elsewhere.
+
+\begin{theorem}\label{tr:repair}
+With the unrestricted upper pools of Theorem~\ref{tr:interval},
+the minimum cost is $2d-3$.
+\end{theorem}
+\begin{proof}
+Choose three ordinary slots and give them the value one only when
+idle. At least one is idle. Give the remaining $d-1$ slots the
+successive values $2,4,\ldots,2^{d-1}$, each available in every
+role. Assign the low bit to the first available one of the three
+slots and all higher bits to their designated slots. The $d-2$
+ordinary slots in the second group cost two extra rows each and
+the reserve costs one.
+
+The four-slot obstruction proves the lower bound for $d=2$. Take
+$d\ge3$. For the lower bound we may activate at least one role at
+each unit for free. If none was active, give the idle role a positive
+choice, adding a second star edge if necessary. Every matching must
+have at least $d$ active units. If it has exactly $d$, their values
+must be the powers $1,2,\ldots,2^{d-1}$ of two. Indeed, the $2^d$
+subsets must give all $2^d$ targets without repetition. Once the
+first $k$ sorted values cover $[2^k]_0$ exactly, the next value must
+be $2^k$, since a smaller value duplicates a sum and a larger one
+leaves a gap. In particular, among $d+1$ fixed values there are at
+most two indices whose removal leaves this precise list of powers.
+The extra value is either unique or duplicates just one of the powers.
+
+Let $C,U,V$ be the sets of slots inactive in the idle role, in the
+$A$ role and in the $B$ role respectively. The reserve has no $A$
+role and is not counted in $U$. Counting missing roles gives
+\[
+                   c=2d+3-(|C|+|U|+|V|).
+\]
+We show that at most six roles can be missing.
+
+\emph{An idle role is missing.}
+Any three slots can be idle together, so $|C|\le2$. Each member
+of $C$ contributes at most one further missing role. If $|C|=2$,
+assign both workers outside $C$. The remaining $d$ slots must all
+be active. Each allowed occupied role outside $C$ can be realized
+in such an assignment. Hence $U,V$ are contained in $C$, and the
+total is at most four.
+
+If $|C|=1$, take $i\in(U\cup V)\setminus C$. Assign the corresponding
+worker to $i$ and the other worker outside $C$ as well. Exactly $d$
+units remain active. Deleting $i$ from the $d+1$ values outside $C$
+must therefore leave the list of powers. At most two different $i$
+can do so. Even if both are in both $U$ and $V$, the total is at most
+$1+1+4=6$.
+
+\emph{All idle roles available, both $U,V$ nonempty.}
+Fix $i\in U$ and assign $A$ there. For any $j\in V\setminus\{i\}$,
+assign $B$ to $j$. Deleting $j$ from the list outside $i$ must
+leave exactly the powers. Hence $|V|\le3$. Reversing the argument
+gives $|U|\le3$.
+
+\emph{All idle roles available, at most one of $U,V$ nonempty.}
+If at least six occupied roles are missing, select six of them. Since
+at most one of $U,V$ is nonempty, these roles belong to six distinct
+slots. Mark the slots. In particular $d+2\ge6$. Each can be
+made inactive by some matching. Even allowing every other slot to be
+active, deletion of any one marked value must leave all targets
+attainable.
+
+Sort the values. For a prefix let $T$ be one plus its sum, and $Q$
+be $T$ minus its largest marked value, or $T$ if none has appeared.
+The next value $x$ must satisfy $x\le Q$. Otherwise delete that largest
+marked value, or any marked value if none has occurred. The prefix
+then gives at most $Q-1$ and no later positive value can give the
+missing target $Q<x<n$.
+
+Adding an unmarked value thus gives at most $(2T,2Q)$ componentwise.
+Adding a marked value gives $(T+x,T)\le(T+Q,T)$. Both upper-bound
+maps are monotone and commute. Starting at $(1,1)$, six applications
+of the second map give
+\[
+        (2,1),(3,2),(5,3),(8,5),(13,8),(21,13).
+\]
+The other $d-4$ steps can only double both coordinates. Thus
+$Q\le13\cdot2^{d-4}<2^d$ at the end, contradicting coverage after
+loss of the largest marked value. This completes the lower bound.
+\end{proof}
+
+\subsection{What if the two intermediate budgets stay fixed?}
+
+Return to $n=4$ with $b_L=14,b_{R'}=11$. The distinction between
+a local repair and one that propagates up the tree is now measurable.
+
+\begin{proposition}[Four-slot calculation]\label{tr:finite}
+With these two intermediate budgets, the minimum cost in extra
+unit rows is three.
+\end{proposition}
+\begin{proof}
+For the upper bound give each ordinary slot the value one both
+when idle and when occupied by $A$. Let the reserve offer one only
+when idle. This costs three. In the half containing $B$, exactly one
+slot offers one. Retain subtotals $\{0,1\}$ there. In the other
+half both slots offer one. Retain $\{0,2\}$. The presence of $B$ is
+visible in the projection. This uses $14$ rows on the left and $10$
+on the right. Each requested total is recovered from its two binary
+digits.
+
+For instance, take the matching $(0,1)$. In slot order $0,1,2,\ast$
+the roles are $(A,B,-,-)$. Here are the four tuples of star edges
+for this matching. The same two child records on the left can be
+reused for two different totals, and likewise on the right.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Total $s$ & Left star values & Right star values\\
+\midrule
+0 & $(0,0)$ & $(0,0)$\\
+1 & $(1,0)$ & $(0,0)$\\
+2 & $(0,0)$ & $(1,1)$\\
+3 & $(1,0)$ & $(1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Why two extra rows cannot suffice}
+Recall that a role is active if its unit makes a positive subtotal
+available as well as zero. Each slot has at most one positive value
+across all roles, because its star has room for only two values including
+zero. If the role has no such option, call the slot inactive in a
+matching using that role.
+
+For the lower bound suppose $c\le2$. Call a slot \emph{universal} if
+all of its roles are active. Call an ordinary slot \emph{light} if at
+most one of its three roles is active. A light slot can be made inactive
+together with any other nonuniversal slot. First choose an inactive role
+at the other slot. The light slot has at least two inactive roles, and
+at most one conflicts with the first choice. Any such compatible pair
+of roles extends to a matching. Indeed, the two remaining slots include
+an ordinary one, so the workers still unassigned can be placed there.
+
+Whenever two slots are inactive together, the other two must supply
+all four totals. With positive options $x,y$ they can produce only
+$0,x,y,x+y$. Thus both must be active and their options must be $1$
+and $2$ in some order. Each value is fixed by its star, independently
+of the matching.
+
+There must be a universal slot. Otherwise, among the three ordinary
+slots at least one is light, since each nonlight ordinary slot costs
+at least one. Make this light slot inactive in turn with each of the
+other three slots. Every pair among those three must then have values
+$1$ and $2$ in some order, which is impossible.
+
+The universal slot is unique. An ordinary one costs two and the reserve
+costs one if universal. If the reserve is universal, at least two
+ordinary slots are light. If an ordinary slot is universal, both other
+ordinary slots are light. Thus every pair among the three nonuniversal
+slots contains a light slot and can be made inactive together. The
+universal slot consequently has one of the values $1,2$, and all three
+other slots have the opposite value.
+
+Consider the half containing the universal slot. Every projection
+there must store at least two subtotals. Otherwise it stores only zero
+by Theorem~\ref{tr:sets}, and the opposite half has two equal positive
+options, insufficient for four totals. Moreover the two slots opposite
+the universal slot can be made inactive together. For that matching
+the first half must store all four subtotals on its projection.
+The two halves have seven and five distinct projections,
+respectively, as counted in the four-slot table of Section~8.2.
+The required budget is therefore at least
+\[
+        4+2(h_v-1)=2h_v+2
+        =\begin{cases}
+            16 & (v=L),\\
+            12 & (v=R').
+          \end{cases}
+\]
+This exceeds the corresponding cap, $14$ or $11$, a contradiction.
+
+\end{proof}
+
+\band{The root length is still $36$. The extra rows buy compatible
+ways of decomposing those same $36$ answers. The cost is one with
+loose upper pools and three with the stated caps.}

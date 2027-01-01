@@ -1,0 +1,272 @@
+\section{What must a list remember?}\label{sec:start}
+
+Two clinics need a delivery each morning. Four suppliers, $a,b,c,d$,
+can each make one delivery. Any two distinct suppliers work. The two
+clinics agree to take the earlier and later letters, respectively, so
+that $ac$ denotes one particular schedule. A dispatcher can store
+complete schedules tonight and choose one tomorrow, after learning
+which supplier, if any, failed.
+
+Five situations are possible. Taking the first available schedule in
+alphabetical order is a reasonable policy for each of them.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Failed supplier & none & $a$ & $b$ & $c$ & $d$\\
+\midrule
+First available & $ab$ & $bc$ & $ac$ & $ab$ & $ab$\\
+Coordinated choice & $ab$ & $cd$ & $cd$ & $ab$ & $ab$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line requires three schedules. The second needs only two.
+One cannot suffice, since a supplier used in that schedule may fail.
+The saving arose before the first delivery, when we decided which
+answers to reuse.
+
+Now give $ab$ cost zero, $ac$ and $bc$ cost one, and the other
+schedules cost two. The first line is forced if each answer must have
+minimum cost. Replacing $ac$ and $bc$ by $cd$ still gives a delivery
+on every day but pays more on two of them. Finally, give each schedule
+mass one and ask for the original total mass of all surviving schedules.
+If retained masses cannot be changed, even the no-failure question
+requires all six schedules.
+
+\band{A list of length two, three or six is optimal in the same example.
+The difference lies in what a correct answer has to preserve.}
+
+\noindent The general introduction allows a single reweighting. Totals alone then take two schedules, while totals and minimum prices together still require six. Section 7 uses this reweighting convention.
+
+\subsection{One row must answer the whole question}
+
+Let $W$ be a finite menu of complete, individually identified solutions,
+called \emph{rows}. A column $e$ is a test fixed before the table is
+chosen. Write $C(x,e)=1$ when row $x$ passes. In the opening example
+the columns are failures. More generally $e=(p,F)$ specifies a joint
+demand $p$ and a set $F$ of failed labels. A row with support $A(x)$
+must meet the demand and have $A(x)\cap F=\varnothing$.
+
+This order of decisions also occurs in $K$-adaptability \cite{kad}.
+There one typically fixes the number of recourse choices and optimizes
+a worst-case objective. Here we minimize the list length subject to a
+separate guarantee for each originally feasible column. The matrix
+form of representativity appears explicitly in \cite{groenland}.
+
+\begin{definition}
+A \emph{representative table} for feasibility is a subset $T\subseteq W$
+such that
+\[
+ \forall e\quad
+ (\exists x\in W\ C(x,e)=1)\ \Longrightarrow\
+ (\exists y\in T\ C(y,e)=1).
+\]
+Its minimum possible size is $\tau$. A cost-preserving table also
+preserves the minimum cost in each column, with $\min\varnothing=+\infty$.
+In either case the chosen row must be recoverable as an original solution.
+\end{definition}
+
+For feasibility the reverse implication is free because $T\subseteq W$.
+For cost one may mask each column to keep only its minimizers. If two
+deliveries are due together, a row that covers the first and another
+that covers the second do not certify that the joint column succeeds.
+This elementary issue reappears when an auxiliary flow is decoded into
+an actual matching.
+
+Let $E_x=\{e:C(x,e)=1\}$. For an explicitly listed matrix we are
+covering $\bigcup_{x\in W}E_x$ by a minimum number of sets $E_x$.
+This is set cover \cite{karp}. Conversely any finite set cover instance
+with coverable universe has this form. The point of using more structure
+is to obtain guarantees without first generating all rows, or to compute
+an exact answer by exploiting how the rows are built.
+
+\topic{A useful test for lower bounds}
+A column is \emph{private} to $x$ in $T$ if $x$ is its only passing row
+in $T$. A table is inclusion-minimal precisely when each of its rows
+has a private column. Indeed, deleting $x$ loses a column precisely in
+this case. This test does not in general establish minimum size.
+With rows covering $\{1\},\{2\},\{1,2\}$, for example, the first two
+form an inclusion-minimal table twice as long as the optimum.
+
+The private-column test becomes exact when we ask how long a shortest
+table can be in the worst case. Suppose a nonempty class of finite
+menus is closed under deleting rows, keeping the same tests and the
+same passing relation on survivors. Then
+\[
+ \sup_W \tau(W)=\sup\{|W|:\text{every row of }W\text{ has a private column in }W\},
+\]
+where both sides range over that class. A minimum table is itself
+an admissible menu and all its rows have private columns. Conversely,
+if every row of a menu has a private column, all its rows are required.
+The suprema are maxima when finite, but both can be infinite. For
+example, take all finite subsets of the positive integers as menus
+and let test $j$ accept only row $j$. In a structured model, check
+deletion closure first. One may have no way to delete just one
+complete schedule by editing the input.
+
+\subsection{One failed label and two copies of a cell}
+
+We first separate eligibility from failure. An entry $M_{ip}=1$ of a
+fixed finite zero--one matrix means that a row of type $i$ can meet demand $p$.
+The menu may contain many distinct rows of one type. Each row carries
+at most one failure label, assigned freely. A test may disable all
+rows of any one label. There is no bound on the finite supply of labels.
+For a fixed menu $W$, let $\tau_0(W)$ and $\tau_1(W)$ denote its
+minimum lengths when we allow no failure and at most one failure,
+respectively. Take the two maxima separately,
+\[
+                  F_i(M)=\max_W\tau_i(W)\qquad(i=0,1).
+\]
+The cell counts below show that both maxima are finite. For instance,
+a single eligible cell has $F_0=1$ and $F_1=2$, since two different
+labels suffice for every test.
+
+Make a graph $G$ whose vertices are the eligible cells. Distinct cells
+$s=(i,p),t=(j,q)$ conflict if $M_{iq}=1$ or $M_{jp}=1$. In the
+absence of failures a private family is precisely a choice of pairwise
+nonconflicting cells, with one row for each. Thus $F_0=\alpha(G)$,
+the independence number.
+
+Here is a way to test a family of cells without guessing the names
+of the failed labels. For $S\subseteq V(G)$ draw a left and right copy
+of each $s\in S$. Link $s_L$ to $t_R$ if $s\ne t$ and $M_{iq}=1$.
+A link says that the row of $s$ must be disabled by the test of $t$.
+Call $S$ \emph{admissible} if $s_L$ and $s_R$ are in different
+connected components for every $s$. Let $i(S)$ count the isolated
+vertices of $G[S]$.
+
+\begin{theorem}[A test using only eligibility]\label{thm:cells}
+For unrestricted assignment of single labels to original identities,
+\[
+                 F_1(M)=\max_{S\ \mathrm{admissible}}
+                              \bigl(|S|+i(S)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Associate a private row and test with each chosen occurrence of a cell.
+The row label and the disabled label must differ. An unlabeled row or
+an empty ban can be assigned a fresh, unused symbol for this argument.
+For different occurrences every cross acceptance before the failure
+forces equality of the row label on the left and the disabled label
+on the right. Along a path these equalities propagate. Conversely,
+assigning one distinct symbol per component realizes all equalities and
+all required inequalities if the two copies of every cell stay apart.
+
+It remains to justify counting a cell more than once. Two occurrences
+of a cell must have different labels, and their tests must disable those
+labels in reverse order. A third occurrence cannot pass privately since
+it would have to disable both labels. A neighbouring cell could neither
+disable both rows with one test nor have its own row carry both labels.
+Hence only isolated cells can be doubled. Conversely one can double
+every isolated cell using two new labels exchanged between its tests.
+No other chosen cell is affected. The private-family observation proves
+the formula.
+\end{proof}
+
+For comparison, suppose the eligible cells are covered by $r$ all-one
+rectangles. Any two occurrences assigned to one such rectangle must
+disable each other. Hence $2\alpha(G)\le F_1\le 2r$, the lower bound
+by doubling an independent set. Equality follows when $r=\alpha(G)$.
+One also gets $F_1\le 2\operatorname{rank} B$ for any real matrix
+$B$ whose nonzero pattern is $M$. To see this, take a private family
+and form $L_{st}=B_{i_s p_t}$, allowing repetitions. Encode the labels
+by distinct real numbers and put row and disabled labels on the
+diagonals of $D$ and $D'$ respectively. Then $DL-LD'$ is diagonal
+with no zero diagonal entry. Its rank is the size of the family and
+is at most $2\operatorname{rank} B$.
+
+\subsection{Why doubling can be too optimistic}
+
+A useful special case makes the obstruction visible. Take a finite
+simple graph $D$ with $n$ vertices. Types are vertices and each demand
+is an edge, eligible at either endpoint. Write $N[v]$ for $v$ together
+with its neighbours. Let $\gamma$ be the least size of a dominating
+set, and let $\gamma_{1/2}$ be the minimum of $\sum_v z_v$ subject to
+\[
+ z_v\in\{0,\tfrac12,1\},\qquad
+ \sum_{u\in N[v]}z_u\ge1\quad(v\in V(D)).
+\]
+After multiplying by two this is integer $\{2\}$-domination
+\cite{dom}. Allowing arbitrary real weights would change the problem.
+
+\begin{proposition}\label{prop:dom}
+For this incidence matrix,
+\[
+       F_0=n-\gamma,\qquad F_1=2(n-\gamma_{1/2}).
+\]
+\end{proposition}
+\begin{proof}
+Without failures, a used vertex needs an unused neighbour to supply
+a private edge. The unused vertices therefore form a dominating set,
+and conversely.
+
+With a single failure let $m_v$ count private rows of type $v$.
+Then $m_v\le2$ since rows of the same type need distinct labels and
+all but one would have to be disabled together. Put $z_v=1-m_v/2$.
+A singly used vertex needs an unused or singly used neighbour. A
+doubly used vertex needs an unused neighbour or two distinct singly
+used neighbours, because its two private tests disable different
+labels. These are exactly the displayed inequalities.
+
+Conversely give the singly used vertices distinct labels. For their
+private edges use unused neighbours when possible, or disable the
+chosen singly used neighbour. A doubly used vertex with an unused
+neighbour can use two fresh labels and disable each in turn. Otherwise
+borrow the two labels of two singly used neighbours. To isolate one
+copy, choose the edge to the neighbour carrying the other label and
+disable that label. Each test concerns only its endpoints, so all
+these choices work simultaneously.
+\end{proof}
+
+\begin{example}[Two worst-case lengths on the same graph]\label{ex:five}
+Keep the edges $12$ and $34$ of a complete graph on four vertices.
+Subdivide each of the four other edges once. In Figure~\ref{fig:eligibility} a bracket
+marks a new vertex. The crossing at the center is not a vertex.
+
+\input{f01}
+
+The closed neighbourhoods of $[13]$ and $[24]$ are disjoint.
+Half a unit on each original vertex attains the resulting bound
+$\gamma_{1/2}\ge2$. Two original vertices could cover all subdivision
+vertices only by taking one of the pairs $12,34$, leaving the other
+pair undominated. One original vertex and one new vertex cover at
+most three new vertices. Two new vertices cover only themselves among
+the new vertices. Any three original vertices suffice. Thus
+$\gamma=3$, so Proposition~\ref{prop:dom} gives $F_0=8-3=5$ and
+$F_1=2(8-2)=12$.
+
+The two maxima require different menus. To attain five without
+failures, use one row for vertex $4$ and one for each subdivision
+vertex. Each has an edge to an unused vertex. To attain twelve with
+one failure, give each original vertex one row with a distinct label.
+At $[ij]$ use two rows bearing the labels of $i$ and $j$, respectively.
+For a row at $[ij]$ bearing the label of $i$, test the edge to $j$
+and disable the label of $j$. For a row at an original vertex, test
+its unsubdivided edge and disable the other endpoint's label. Thus
+every row has a private column.
+
+\newpage
+In fact, for this graph,
+\[
+              \tau_1(W)=12\quad\Longrightarrow\quad\tau_0(W)=4.
+\]
+Take a shortest table of twelve rows and put $z_v=1-m_v/2$ as in
+Proposition~\ref{prop:dom}. The total weight is two. The disjoint
+closed neighbourhoods of $[13]$ and $[24]$ each require at least one,
+so the weights at $[14]$ and $[23]$ vanish. Interchange the pairs to
+see that all four subdivision vertices have weight zero. Their
+neighbourhood inequalities give $z_i+z_j\ge1$ for each subdivided
+edge $ij$. The original vertices give the same inequalities for
+$12$ and $34$. Each pair has a complementary pair, so all six sums
+are one and each original vertex has weight $1/2$.
+
+All eight types therefore occur in $W$. Without failures the four
+original vertices cover every edge, and the four disjoint edges
+$1[13],2[24],3[23],4[14]$ force at least four rows.
+\end{example}
+
+\topic{Where the model changes}
+Here we could design a worst-case menu. In the next two sections the
+input can already have fixed costs, labels and identities. A construction
+must use the rows it receives. Later we will also charge separately
+for the distinct local choices used by one global table. These three
+quantifier orders lead to different bounds.

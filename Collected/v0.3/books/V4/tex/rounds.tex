@@ -1,0 +1,30 @@
+\topic{The round invariant and witness recovery}
+Let $\mathcal L_j(c)$ be the list after round $j$ in cell
+$c=(\lambda(U),q_0)$. At cuts passing all tests so far we claim
+\begin{equation*}
+\begin{aligned}
+ &\exists f\in\mathcal L_j(c)\quad f(\xi(U))\ne0\\
+ &\quad\Longleftrightarrow\quad
+ \text{an accepting continuation from $(U,q_0)$ uses at most $j$ long points.}
+\end{aligned}
+\end{equation*}
+The base case is tail reachability, including the empty tail. Suppose
+the equivalence holds at round $j$. Retain every old acceptance.
+Any other successful continuation has a first new long point.
+Cut there. By induction some entry of the next cell is nonzero.
+Proposition~\ref{prop:singleclosure} takes a preimage of the product
+of this entry with all comparisons on the piece. The actual word
+witnesses a nonzero branch. Conversely a passing branch supplies a
+single word satisfying all comparisons and ending in the designated
+state. Append a genuine continuation by induction. Separate path
+replacements for different factors would fail here. On the domain
+$\{0,1\}$ both $x$ and $1-x$ have nonzero witnesses, but their
+product vanishes everywhere.
+
+Reduction preserves both directions. After an existing list
+$\mathcal D$, replace $f$ by $f-mg$ with $g\in\mathcal D$.
+If an entry of $\mathcal D$ is nonzero, both unions accept.
+Otherwise $f-mg$ and $f$ agree at the point. Iterate over the round.
+Stop only after a full round with no addition. At this point adjoining
+the preimage accepts no further points. Induction on the number of
+long points in any finite successful continuation proves completeness.

@@ -1,0 +1,7 @@
+Revision 0.3
+Python 3.11.9
+Windows AMD64
+Tectonic 0.17.0+20260731
+python -B checks/replay.py
+python -B checks/verify_marks.py
+Exit status: 0

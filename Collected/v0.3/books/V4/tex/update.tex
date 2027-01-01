@@ -1,0 +1,18 @@
+\topic{Fixing the operation}
+The hardness proof in Theorem~\ref{th:onecost} allows the explicit
+synchronous background to vary. Fixing the right-name graph, effective
+chain domain and threshold $d$ fixes the number $r$ of position
+variables. Appendix~\ref{app:upper} then gives a primitive recursive
+bound even with a finite input budget $b$ for independent pairs.
+Theorem~\ref{th:twoedges} constructs another fixed operation in which
+one interval participates in two comparisons. Varying only the filter
+suffices for undecidability.
+
+\topic{Length and count}
+With a bound on overlap length, shift the left endpoints and let
+finite control check the discarded portions, as in
+Proposition~\ref{prop:shrink}. Without such a bound,
+Theorem~\ref{th:independent} can still eliminate a bounded number of
+independent pairs in phases. The instances of Theorem~\ref{th:pairs}
+have neither bound. Trying larger budgets can find a witness but
+cannot halt on every negative instance.

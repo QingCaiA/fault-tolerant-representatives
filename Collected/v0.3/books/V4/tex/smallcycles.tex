@@ -1,0 +1,19 @@
+\topic{Why there are enough small cycles}
+Here is the estimate used above~\cite{wcost}. Put $\theta=0.677$.
+By Lemma 19 of~\cite{periodref} and the prime counting bounds, a small
+fixed $\epsilon>0$ ensures that for all sufficiently large $x$ there
+are $\gg x/\log x$ primes $p$ in $[\epsilon x,x]$ with a prime divisor
+$q\mid p-1$ satisfying $q>p^\theta$. If $q$ fails to divide the cycle
+period $o(p)$, then $q^2>p$ gives $o(p)\le(p-1)/q<x^{1-\theta}$.
+All such exceptional primes divide
+\[
+                  \prod_{1\le j\le x^{1-\theta}}(2^j-1).
+\]
+Its bit length is $O(x^{2-2\theta})=o(x/\log x)$, so exceptions do
+not affect the order of the count. Each $q$ accounts for at most
+$O(x^{1-\theta})$ primes since $p\equiv1\pmod q$. This leaves
+$\gg x^\theta/\log x$ distinct values of $q$. Scan small primes,
+simulate each cycle and collect previously unused odd prime divisors
+of its period. For $x$ a sufficiently large fixed power of $n$, the
+product must exceed $2^n$. A cycle length may be used in several
+copies. Trial division, simulation and tabulation take polynomial time.

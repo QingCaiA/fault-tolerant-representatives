@@ -1,0 +1,43 @@
+\begingroup\small
+\phantomsection\label{guide:upper}
+\topic{Proof guide\quad From a single word to a bit algorithm}
+Read the word in reverse, cutting after an interval component.
+A history is the prefix already read. The \emph{predecessor} of a
+condition consists of histories admitting a step that meets the
+condition. Three kinds of data must survive each step.
+
+\topic{1\quad A common witness\quad \ref{part:cells}--\ref{part:single}}
+Fix the prefix and its automaton state. Multiply one continuation
+test by the name comparison factors. The product must be nonzero
+on a single path. Separate paths could disagree on the state at
+the cut. Lemma~\ref{lem:fixedwalk} retains the endpoints when
+shortening the description of a path. Changing a free length
+requires rebuilding the last segment at its new length.
+
+\topic{2\quad Integral lengths\quad \ref{part:pair}}
+Each new mark contributes at most one length equation. When two
+columns have absolute determinant two, a row with a negative
+coefficient has the history length $p$ on the right before constants
+are moved. The other right-hand side is at most $p$. By
+\eqref{app:sign} one active length is at most $Q$. Enumerating it
+leaves integral coefficients in~\eqref{app:unit}.
+
+\topic{3\quad Passing the control state\quad \ref{part:scan}--\ref{part:closure}}
+Start the new scanner at the beginning of the word. Read the residues
+and truncated differences at the cut. Restarting there could lose a
+unique earlier position. Only the external control acquires the new
+states. The position types stay fixed, so~\eqref{app:phase} applies
+in the same dimension $r$ throughout.
+
+\topic{From lengths to time\quad \ref{part:bits}}
+A budget of $b$ independent pairs permits at most $b+1$ single-interval
+closure phases. Recovering one path lets us sum the length bounds,
+giving $|w|<2^{8T^2}$. We can now enumerate words below this cutoff
+on the original automata, charging bit operations throughout.
+
+\band{The \hyperref[note:formal]{formalization notes} identify
+two premises of the round invariant. The constructions below
+must justify initialization and one-step predecessor semantics
+for the actual machines.}
+\endgroup
+\clearpage

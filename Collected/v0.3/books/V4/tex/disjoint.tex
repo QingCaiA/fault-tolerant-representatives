@@ -1,0 +1,173 @@
+\section{Disjoint intervals and a finite search bound}\label{sec:disjoint}
+
+Suppose that the next borrowed name is a hundred letters shorter than its target. How far back must we look to discover whether the name has already been used? The answer has two parts. Only a bounded number of earlier targets can matter. Their positions, however, can lie arbitrarily far behind the current one. We shall keep enough information to test equality at those positions, and then bound the number of times we need to do so.
+
+We retain the single-owner chain obtained by deleting the first letter. The prescribed edge must pass the filter and survive unchanged. All tests concern the chosen word. In this section the synchronous graph of the function $K$ may vary with the input. Let $N$ count the bits of the explicit automata, alphabets, initial and accepting sets, transition tables and the binary nonnegative integer $d$. The number of tapes is fixed. We use ordinary bit costs. We assume the service and forcing promises, so that distinct nonempty borrowed names suffice for extension.
+
+\subsection{Which names can collide?}
+
+Read $u=w^{\rm rev}$ from position 1. For $2\le m\le |u|$, put
+\[
+ z_m=(u[1..m])^{\rm rev},\quad a_m=K(z_m),\quad
+ k_m=|a_m|,\quad q_m=k_m+d .
+\]
+Call $m$ long if $q_m<m$ and short otherwise. A long point contributes the half-open interval $[q_m,m)$. If the normalized graph automaton for $K$ has $s$ states, then $k_m\le m+s$. Otherwise a repeated state on the input padding would allow a nonempty output segment to be repeated on the same input, contradicting functionality. Normalize first, including domain and padding checks. Put $D=d+s$.
+
+\begin{lemma}[\cite{disjoint}]\label{lem:localnames}
+Disjointness and distinctness together are equivalent to the following tests.
+\begin{enumerate}
+\item Compare pairs of short points at distance at most $D$ and reject equal names.
+\item At each long point $m$ require $q_m\ge p$, where $p$ is the previous long point, or zero if there is none.
+\item At $m$ long, require $a_m\ne a_i$ for every short $i=q_m-h\ge2$ with $0\le h\le D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The second test is exactly disjointness in increasing order of right endpoints. For long $i<m$ it gives $q_i<i\le q_m$, so their names have different lengths. If $i<m$ collide and $m$ is short, then $m\le q_m=q_i\le i+D$, making $i$ short too. If only $m$ is long, equality forces $i\le q_m\le i+D$. These are all possibilities.
+\end{proof}
+
+\begin{example}
+Take $D=3$, $p=10$, $m=17$ and $q_m=11$. The possible short competitors are $8,9,11$. Position 10 is long. Forgetting everything before the previous long point would lose two comparisons. Equality of lengths merely selects the candidates. Two different words of length $11-d$ are still different resources.
+\end{example}
+
+The first test is regular. For each fixed distance run two copies of the graph with a common output, delaying one input by that distance. Project out the common name, guess a bad suffix and take the complement. A hidden padded tail is handled by reachability on blank visible tracks. Combine this with the filter, domain, last letter and prescribed-edge tests in an automaton $A_0$ on $u$. Only its path endpoints will be needed in the construction of individual segments.
+
+\subsection{One prescribed length per step}
+
+Let $U$ be the history up to the previous long point, $|U|=p$. Extend it to the next long point $m$, and write $q=q_m$ and $\ell=m-q$. In the forward convolution, mark the first output blank shifted $d$ places to the right. Project out the output and reverse the marked input. The unique mark is at $\ell$. This order matters when the tapes have unequal lengths.
+
+Write the extended history as $T'=VBH$ and its length-$q$ prefix as $Q$. Each row allows arbitrary, possibly empty, new pieces $A,B$ where used. The final piece $H$ must have the positive length indicated.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Order & $V$ & Mark & $Q$ & $|H|$\\
+\midrule
+$\ell\le p$ & $U$ & position $\ell$ of $U$ & $VB$ & $\ell$\\
+$p\le\ell\le q$ & $UA$ & end of $V$ & $VB$ & $|V|$\\
+$p\le q\le\ell$ & $UA$ & end of $VB$ & $V$ & $|V|$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row, for example, $|A|=q-p$ and $|B|=\ell-q$. The length still to read is $q$. Each row enforces $|T'|=\ell+|Q|$ and $|Q|\ge p$. Check that the only new long point is at the end, using the automaton for the long-point predicate on prefixes. After the last step a free tail with no long point may finish the chosen path of $A_0$.
+
+\subsection{Recording the whole name}
+
+Use a distinct digit for each output letter. Choose these digits from $\{1,\ldots,b-1\}$. Encode $y$ by $\sum_i {\rm digit}(y_i)b^{i-1}$, an injection since the leading high digit is nonzero. Write $J_h(Y)$ for the code of the name of $Y^{\rm rev}$ after deleting its first $h$ letters, taking zero for an invalid target. Record validity separately. At a long step the remaining test is
+\begin{equation}\label{eq:collisionprod}
+\prod_{\substack{0\le h\le D,\ |Q|-h\ge2\\
+                 |Q|-h\ \text{short}}}
+ \bigl(J_0(T')-J_h(Q)\bigr)\ne0 .
+\end{equation}
+
+For each $h$ a single mark suffices to ask which output digit is aligned with it. Start the graph after deleting $h$ letters, guess the output and project. Functionality ensures that all answers describe the same name. Use a finite monoid morphism $\mu$ recording the unmarked state transformations of these tests, the long and short predicates, and the finite information about prefixes and end marks needed above. For example, for every entry state record whether a nonempty proper prefix reaches a long point. Keep $A_0$ outside this monoid.
+
+A position has type $\tau_i=(\mu(Y_{<i}),Y_i,\mu(Y_{>i}))$ in a finite set $\mathcal T$. Its type determines the outcome of any single-mark test. Store multiplicities capped at two, $\mu(Y)$, and $r=1+2|\mathcal T|$ numbers
+\[
+ Z=b^{|Y|},\qquad L_\tau=\sum_{\tau_i=\tau} b^i,\qquad
+ R_\tau=\sum_{\tau_i=\tau} b^{|Y|-i}.
+\]
+A digit at reversed position $i$ contributes its value times $b^{|Y|-i-h}$. The at most $s$ extra output letters past the input contribute regular choices of rational multiples of $Z$. Thus each $J_h$ is linear once the finite information is known. To concatenate two pieces, relabel their types by the other piece's transformation. Multiply the first piece's $R$ by the second's $Z$, and the second's $L$ by the first's $Z$. Add the resulting sums and multiply the two $Z$'s. Four pieces give degree at most four.
+
+If the mark lies inside $U$, its type there occurs only once. Two occurrences would pass the same mark test after the same extension. Hence $b^{|H|}=L_\tau(U)$ in the first row of the table. In the other two rows it equals $Z(V)$. The length can be unbounded while its exponential is already a polynomial in the available numbers.
+
+\input{state}
+
+\subsection{A path of exactly the required length}
+
+A segment is a path in a finite graph. Track the product already read and guess the product still to come. On a letter $c$, require that the old remaining product equal $\mu(c)$ times the new one. The identity at the appropriate end of each track certifies every edge type. Include the capped counts and the states along the $A_0$ path. Let $C$ bound the number of vertices and put $P=\operatorname{lcm}(1,\ldots,C)$.
+
+Add total length and positions of singleton types modulo $P$, clearing a position when its count reaches two. A repeated vertex in the base graph gives a closed walk using only already saturated types. Repeating a simple cycle to length $P$ restores all residues. Hence in the enlarged graph every vertex on a cycle admits a length-$P$ return, and any path of length at least $C$ visits such a vertex. Write $R$ for the enlarged vertex bound.
+
+\begin{lemma}\label{lem:fixedwalk}
+Give each edge an invertible rational matrix of dimension $v$, and fix an initial vector, endpoints and a final linear functional. At each cyclic vertex $z$ choose a length-$P$ return $\gamma_z$. If some path of length $n\ge C$ evaluates to a nonzero value, one of the same length does so in the form
+\[
+ \alpha\gamma_z^j\beta,\quad j\ge0,\qquad
+ |\alpha|<N_0,\quad |\beta|\le R,
+ \qquad N_0=PRv(R+v^2P+1)+P .
+\]
+\end{lemma}
+\begin{proof}
+Let $A_z$ be the matrix of $\gamma_z$, and $S_i(z)$ the span of vectors reachable there in $i$ steps. Define
+\[
+ U_i(z)=A_z^{-\lfloor i/P\rfloor}S_i(z).
+\]
+Appending the return gives $U_i(z)\subseteq U_{i+P}(z)$. Sum the dimensions over all cyclic vertices and $P$ consecutive layers. The sum increases weakly and is bounded by $PRv$. For $W=R+v^2P+1$, sampling at multiples of $W$ gives a window $[a,a+W)$ of equality $U_i=U_{i+P}$ at every cyclic vertex, with $a\le PRvW$.
+
+To propagate equality, split at the last preceding cyclic vertex. Each possible final segment $e:y\to z$ has length $1\le c\le R$ and matrix $M_e$. For $m>R$,
+\[
+\begin{aligned}
+ U_m(z)&=\sum_{e:y\to z} T_e(m)U_{m-c}(y),\\
+ T_e(m)&=A_z^{-\lfloor m/P\rfloor}M_e A_y^{\lfloor(m-c)/P\rfloor}.
+\end{aligned}
+\]
+Suppose equality holds through layer $i-1$ with $i\ge a+W$. Set $m=i+P$. Then $T_e(m-jP)=A_z^j T_e(m) A_y^{-j}$. The map being iterated is invertible on a space of dimension $v^2$, so its initial term lies in the span of the next $v^2$ terms. For $1\le j\le v^2$, the induction gives $U_{m-jP-c}(y)=U_{m-c}(y)$ and $U_{m-jP}(z)=U_i(z)$. The window width guarantees that all starting layers used lie in $[a,i)$. Substitution gives $U_m(z)\subseteq U_i(z)$, proving equality.
+
+Take the window rank $\rho(i)=\sum_{t=i}^{i+P-1}\sum_z\dim U_t(z)$ where $z$ ranges over cyclic vertices. In the difference of two consecutive ranks, only the two end layers survive. Every summand in that difference is nonnegative. Two consecutive samples among $0,W,\ldots,(PRv+1)W$ must agree, forcing equality term by term at each intervening layer. Write $J=v^2$. The earliest source index is $m-JP-c\ge a+P+1$, the last forward shift starts at $i-c<i$, and $m-jP>R$. Thus every recurrence used is in range. In a shortest dependence among iterates of an invertible operator the initial coefficient cannot vanish, since applying the inverse would give a shorter dependence. The zero matrix is immediate. No matrices are commuted.
+
+Keep the actual tail after the last cyclic vertex. Reduce the length of the preceding path by multiples of $P$ to $[a,a+P)$ if it reached $a$. The span at the old length is the corresponding power of $A_z$ applied to the span at the new length. A functional nonzero on that span is nonzero on some actual generating path.
+\end{proof}
+
+\subsection{A finite list for arbitrarily many steps}
+
+\begin{proposition}\label{prop:singleclosure}
+For each discrete control, represent the ability to finish by a list of rational polynomials in the history coordinates. A list accepts if some member is nonzero. This representation is effectively closed under taking one disjoint long step backwards.
+\end{proposition}
+\begin{proof}
+Choose the cut and finite data. Multiply a chosen continuation polynomial by the product in \eqref{eq:collisionprod} \emph{before} choosing paths. Separate witnesses for the factors would not suffice. If the continuation degree is at most $a$, the joint degree is at most $e=4(a+D+1)$. A graph edge of type $\sigma$ acts by
+\[
+ Z'=bZ,\quad L'_\tau=L_\tau+[\tau=\sigma]bZ,\quad
+ R'_\tau=bR_\tau+[\tau=\sigma].
+\]
+This affine map is invertible. On monomials of degree at most $e$ including the constant it induces an invertible linear map of dimension $v(e)=\binom{r+e}{r}$.
+
+Eliminate $H$ first. Store in the finite history also lengths and singleton positions capped at $C$. For $n=|H|<C$ enumerate the actual paths. For $n\ge C$, the prefix before $H$ already has length at least $n$, so every position of $H$ has saturated small-value data in the result. Use Lemma~\ref{lem:fixedwalk} with $v=v(e)$. For a template set $t=|\alpha|+|\beta|$, check $n\equiv t\bmod P$ and put $Y=b^n$. Repeating the cycle multiplies its one-copy power sums by
+\[
+                  \frac{Yb^{-t}-1}{b^P-1}.
+\]
+Each coordinate of $H$ is now affine in $Y$. Use the extra factor $\prod_{i=0}^{\max(C,t)-1}(Y-b^i)$ to exclude short lengths and negative repetition counts. Substituting $Y$ from the cut table gives degree at most
+\[
+                    a'=2e+2(C+N_0+R).
+\]
+The graph for free segments includes the small-value data. Let $R_f$ bound its vertices. Taking spans of all vectors reachable up to a given length, one gains dimension at most $R_fv(a')$ times in total. A layer without growth is closed under every edge. Thus $B$ and then $A$ may be replaced by actual paths of combined length at most $M=2R_fv(a')$. Substitution of these constants leaves only the old coordinates. Take the union of the finite choices. The new history length is at most $2p+2M$ since $|H|\le p+|A|$.
+\end{proof}
+
+\topic{Rebuilding the final piece after shortening}
+Freeze the other pieces and view the numeric record as a polynomial in the free piece being replaced. Shorten the two free pieces successively, preserving the boundary data and the one joint nonvanishing condition each time. The old length of $H$ may now be wrong. Recompute $n=\ell$ or $n=|V|$. For a small length the capped record forces the original exact value. For a large one the residues and the exclusion factors force $n-t$ to be nonnegative and divisible by $P$. Rebuild $H$ with this new $(n-t)/P$ repetitions. The affine formula evaluates the actual path at that length. For $n=t$ the cycle is used zero times and the geometric sum vanishes. An empty $A$ or $B$ has the identity transformation, zero counts and a zero-length run.
+
+\subsection{How many rounds are needed?}
+
+Start with the list $\{1\}$ wherever an admissible tail alone can finish, and the empty list elsewhere. Keep the old lists and apply Proposition~\ref{prop:singleclosure} to the lists as they stood at the beginning of the round. In each control reduce each new leading monomial by an existing divisor, in graded lexicographic order. Subtract the appropriate monomial multiple until zero or an irreducible leading monomial is reached. Keep any nonzero remainder. Degrees do not increase. Where all old and already retained polynomials vanish, reduction leaves the value unchanged. Thus the union still means completion within the current number of steps.
+
+\input{rounds}
+
+Stop at the first round with no addition. Each productive round supplies a leading exponent vector coloured by its control. No earlier vector is componentwise at most a later one of the same colour. Otherwise the later leading monomial could still be reduced.
+
+Only leading-monomial nondivisibility is needed. For instance neither $xy-1$ nor $x^2$ reduces $x$, yet $x=yx^2-x(xy-1)$ is already in their ideal. Adding a remainder need not enlarge the ideal strictly. For recovery, if all old entries vanish, take the first new remainder nonzero at the point. All earlier divisors used in its reduction vanish there, so its original generating polynomial has the same value~\cite{audit}.
+
+This separation of colours, dimension and rate is an instance of the controlled bad-sequence method for Dickson's lemma~\cite{dickson}. A colour is a discrete control cell and a vector is a leading exponent. We retain the one-step rate because termination alone gives no such time bound.
+
+We quantify this argument using the fast-growing hierarchy \cite{schmitzFG}. Superscripts on functions mean iteration.
+\[
+ F_0(x)=x+1,\qquad F_{j+1}(x)=F_j^{\,x+1}(x),\qquad F_\omega(x)=F_{x+1}(x).
+\]
+Let $K_0\ge64$ dominate the sum of $N,D,r,b,C,P,R,R_f$, the control count, the tail graph size and the time to build the finite tables. These quantities have elementary bounds in $N$. There are only a fixed number of stages of products, projections, subset constructions, transformation tables and residue vectors, with $P\le C!$. Fixed-distance tests are combined in parallel before complementation. A binary $d$ costs at most one exponential to expand.
+
+\input{bounds}
+
+\begin{theorem}[\cite{ack}]\label{thm:ackupper}
+Put $g(x)=2^{x^8}$, $X=g(K_0)$ and $T=F_{2r+5}(X)$. Every positive instance has a successful word of length less than $2^{2T}$. Both decision problems lie in $\mathbf F_\omega$. With a fixed name graph, its domain and $d$, varying the external filter admits a primitive recursive bound.
+\end{theorem}
+\begin{proof}
+If $x\ge K_0$ bounds the old degree, the formulas above give $e\le12x$, $v(e)\le2^{x^2}$, $N_0\le2^{4x^2}$, $a'\le2^{5x^2}$ and $M\le2^{7x^3}$. One application of $g$ suffices. Start the first vector with bound $X$.
+
+Give each colour a copy of $\mathbb N^r$. After seeing $v$ in a dimension-$j$ copy, classify all later members of that copy by the first coordinate where they fall below $v$ and the value there. Drop this constant coordinate in each class. The same exclusion holds within each new copy. This replaces one copy by at most $jx$ copies of dimension $j-1$, or removes a zero-dimensional copy. The updated bound $g(x)$ covers both the number of copies and all coordinates.
+
+Starting with at most $x$ copies of dimension at most $j$, the final bound after any finite sequence is at most
+\[
+ H_{-1}(x)=x,\qquad H_j(x)=(g\circ H_{j-1})^{x+1}(x).
+\]
+Indeed the highest dimension can be used at most $x$ times. The at most $x+1$ intervening runs of smaller dimensions are covered by induction. Since the control strictly increases, this also bounds the number of steps. For $x\ge64$, $g(x)\le F_2(F_2(x))\le F_3(x)$. Induction now gives $H_j(x)\le F_{2j+5}(x)$, using two iterations of $F_{2j+3}$ to dominate $g\circ H_{j-1}$.
+
+Thus the productive rounds $L$ and all their bounds $M$ are at most $T$. A shortest finishing tail needs at most $T$ letters by finite reachability. Iterating $p\mapsto2p+2T$ from zero gives length at most $2T(2^L-1)+T<2^{2T}$. Enumerate words below this cutoff in length order. Each can be checked in polynomial time in $N+|w|$ by reconstructing names along accepting paths. The extra exponentials fit inside $F_\omega(X+2r+6)$. For fixed $r$ a finite level suffices. The filter contributes to the size of the finite graphs but does not change $r$. More explicitly, computing $T$ by unary iteration takes at most $T$ unit increments at the leaves and depth at most $2r+6$. Scanning takes polynomial time in $T$. Enumeration retains no coefficients. On a fixed suffix keep the reachable states and predecessors column by column, allowing at most $s$ extra columns to recover the right name. Discard the records before testing another pair. With fixed arity and explicit alphabets and tables this costs $O(2^{3T})$ bits of space and $O(2^{2^{3T}})$ bit steps overall. The at least two iterations of $F_{2r+5}$ in $F_{2r+6}(X)$ absorb the extra exponential layers.
+\end{proof}
+
+This last enumeration explains why the bit bound needs no estimate of rational coefficient heights. Polynomials establish the cutoff. The enumerator uses the original automata and can return a shortest successful word, or a reliable negative answer.

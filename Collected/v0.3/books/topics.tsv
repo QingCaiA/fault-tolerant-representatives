@@ -1,0 +1,80 @@
+1	sec:start	代表表	Representative table	保留每个成功列的一份原解	An original solution for every feasible test
+1	thm:cells	资格矩阵	Eligibility matrix	从连通分量判定一次故障	A component test for one failure
+1	prop:dom	半整数支配	Half-integral domination	图的关联矩阵与最坏长度	Worst length for a graph incidence matrix
+1	lem:cmp-skew	偏斜集对	Skew set pairs	沿私有列的单侧相交	One-sided intersections along a chain
+1	thm:cmp-width	偏序需求	Ordered demands	逐层宽度与最低费用	Layer widths and minimum costs
+1	thm:cmp-cut	树的切口	Tree cuts	可达用量与保价见证	Attainable loads and optimal witnesses
+1	prop:cmp-order	字典序	Lexicographic orders	逐盘次序与整体协调	Board orders and global coordination
+1	thm:jnt-coloring	冲突图	Conflict graph	色数怎样控制表长	Coloring as a bound on table length
+1	thm:jnt-tree	投影预算	Projection budgets	同一张表上的六项限制	Six constraints on one table
+1	net:minimum	标记弧	Marked arcs	由割的余量读出最少行数	Minimum length from cut slacks
+1	net:repair	记录恢复	Record recovery	同时保留全部零流标记	Preserving all zero marks together
+1	net:forest	关联森林	Incidence forests	独立叶的见证对齐	Aligning witnesses across leaves
+1	net:cycle	单圈	One cycle	同位与异位的着色判据	Equal or distinct positions
+1	net:hardness	指定故障名	Designated names	显式局部记录的困难性	Hardness for explicit local records
+1	prop:jnt-rank	正权消元	Positive weights	保护指定行的秩界	Elimination with protected rows
+1	thm:jnt-ladder-mass	梯图	Ladder graphs	逐项精确核账	Exact totals for a ladder
+1	thm:jnt-moment-color	矩与着色	Moments and coloring	共同概率与额外支撑	Common bias and extra support
+1	prop:core	极小击中集	Minimal hitting sets	请求须记住的资源名	Names needed to answer a query
+1	thm:oracle	询问预算	Oracle calls	同时计入正答与否答	Charging both positive and negative calls
+1	prop:bits	自包含编码	Self-contained codes	离开原件后的完整恢复	Recovery without access to the input
+2	start	槽与类别	Slots and classes	从可执行的三人排班读用量	Loads in a three-worker assignment
+2	cap:freevalue	自由菜单	Unrestricted menus	两类小容量下的最坏表长	Two small capacities
+2	cap:cycles	重端	Heavy endpoints	配对结构中的连通性	Connectivity in the pairing argument
+2	cap:jobsvalue	全匹配菜单	All matchings	资格图产生的全部原行	All rows of an eligibility graph
+2	an:groups	锚槽	Anchor slots	每个锚槽强制哪些行组	Forced groups for each anchor
+2	an:main	局部预算	Local budgets	个人与搭档的共同向量	Individuals and pairs on one table
+2	ex:main	一次交换	One exchange	消除一处局部缺陷	Repairing a local defect
+2	ex:align	对齐	Alignment	把两套槽位对应起来	Reconciling two sets of slots
+2	ex:six	局部障碍	Local obstructions	四点、六点与二元标记	Four and six points, binary labels
+2	ex:reserve-thm	备用数	Reserves	每种负载要留多少实现	Realizations needed for a load
+2	ex:words	均衡故障	Balanced failures	名字出现的频率	Frequency of each name
+2	tr:strong	强要求	Strong requirement	各节点同时达到下界	Simultaneous node minima
+2	tr:sets	可达和值	Attainable sums	弱要求的集合判据	A set test for the weak requirement
+2	tr:threshold	整数检验	Integer test	计数与真实拼接的分界	Counts versus realizable combinations
+2	tr:repair	修复代价	Repair cost	上层预算宽松的连续区间	Intervals under loose upper budgets
+2	tr:finite	四槽例	Four slots	半树预算收紧的代价	Tight budgets on both halves
+2	two:intersection	锁定块	Locked blocks	相同身份与故障名交集	Equal choices and common names
+2	rep:collapse	两行重组	Recombination	用保留的边组成新匹配	New matchings on retained edges
+2	rep:factor	二因子	Two-factors	交替染色与标记相对位置	Alternating colors and marked edges
+2	rep:hard	嵌套二部图	Nested bipartite graphs	删去两条边后的困难性	Hardness with just two deletions
+3	open:roster	冷却	Cooldown	昨日占用与今天禁单	Previous use and the current ban
+3	domain:three	核账范围	Audit domains	策略、部署与原历史	Policy, deployment and original history
+3	crit:test	安全首选	Safe openings	两日制胜与最低原价	Winning in two days at original prices
+3	crit:preview	预知请求	Foresight	两日请求对预先给定	Both requests known in advance
+3	crit:automatic	自动制胜	Automatic preservation	何时可省去策略检验	When the strategy test follows
+3	crit:finite	有限期秩界	Finite horizons	保护一张保价制胜表	Protecting a winning table
+3	cube:cost	立方体	Cube	十二行中的第九行	The ninth row in the twelve-row menu
+3	sus:line	统计线段	Statistical segment	一维核与两个端点	A one-dimensional kernel
+3	sus:threshold	第三天	Third day	一格怎样迫使全阵出现	One cell forces an array
+3	sus:growth	例外占用	Exceptional occupancies	二次上界的附加条件	Conditions for a quadratic bound
+3	sus:sensitive	统计容差	Statistical tolerance	原权扰动与零点右极限	Input perturbation and a right limit
+3	act:five	逐动作替换	Action replacement	保留胜策与按编号重放	Winning and replaying identifiers
+3	list:price	全开单射	All injections	十五盘的特制正权	Tailored weights on fifteen boards
+3	list:rank	绝对秩	Exact rank	核与开局新增维数	Dimensions added by the opening
+3	trade:main	消息与记忆	Messages and memory	两站与控制器的取舍	Two stations and a controller
+3	trade:joint	共用通道	Shared channel	同一编码如何兼顾核账	One code for execution and auditing
+3	three:theorem	三盘反演	Three boards	由次日读数反推占用	Recovering the occupancy masses
+3	large:family	单位原权	Unit weights	绝对差额与相对代价	Additive and relative costs
+3	fill:bounds	开局补全	Opening completion	从次日读数回到完整协议	From day two to the full protocol
+3	mat:seventy	彩虹匹配	Rainbow matchings	从原图恢复逐边见证	Recovering the actual matching
+4	sec:opening	预排	Booking	指定一条不可撤回的边	One irrevocable edge
+4	th:extract	有限提取	Finite extraction	一次询问也须可靠停机	Terminating calls, including failure
+4	lem:safe	逐点延拓	Extension	从安全表到满匹配	From a safe table to a matching
+4	th:reserve	安全证书	Safe certificates	证书行数的上限	An upper bound on certificate size
+4	prop:force	删首链	Deletion chain	强迫行与右名判重	Forced rows and repeated names
+4	th:double	二倍运算	Doubling	从右数的标记位置	Positions counted from the right
+4	th:period	截止值	Cutoff	最早成功词的长度	Length of a first successful word
+4	th:fixedhard	固定背景	Fixed background	过滤器的判空代价	Filter emptiness
+4	lem:fixedwalk	定长路径	Fixed-length walks	保留端点与非零条件	Endpoints and nonzero tests
+4	prop:singleclosure	单步前像	One-step preimage	从后续条件回推真实路径	Working back to an actual path
+4	thm:ackcomplete	不交区间	Disjoint intervals	统一判空的复杂度	Uniform emptiness
+4	prop:shrink	交长限制	Bounded overlap	改变阈值并恢复原区间	Shifting the threshold
+4	th:onecost	独立相交对	Independent pairs	输入给定有限对数上限	An input bound on the pair count
+4	th:twoedges	共用区间	Shared interval	两次相交与不可判定性	Two overlaps and undecidability
+4	th:pairs	无界对数	Unbounded pair count	分离的二元组	Separated pairs of intervals
+4	access:bits	三列访问	Three-column access	同一延拓的完整边	A whole edge of one extension
+4	index:all	索引状态	Index states	原词回读的精确代价	Exact cost of limited probes
+4	sub:bridge	双重预算	Two budgets	两张最短表与回读状态	Minimum tables and index cost
+4	guide:upper	证明路线	Proof guide	定理 7.4 的统一上界	The upper bound in Theorem 7.4
+4	note:formal	形式化范围	Formal verification	逐轮等价需要哪些前提	Assumptions behind round semantics

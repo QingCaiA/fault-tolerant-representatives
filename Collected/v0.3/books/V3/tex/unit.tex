@@ -1,0 +1,105 @@
+\section{Counting injections on the same fifteen boards}\label{unit:section}
+
+Return to the fifteen lists of Section~\ref{list:main}. At $m=3$ the original weights in Theorem~\ref{list:price} cost the joint table 26 extra rows. Keep the lists, costs, bans and cooldown rule unchanged. Make just one change. Count each original injection once. How many extra rows do we need now?
+
+Compare two occupancies. Fix a choice $v=EF^2$ in the final block. With $G=ABCe$ in each of the first three blocks, two injections give the same occupancy because the last two boards can trade names. Switch the first two blocks to $D_A=A^2Be$. Each now admits two local assignments, raising the multiplicity to eight. Counting injections gives aggregate weights two and eight respectively. We will need both numbers.
+
+\begin{theorem}\label{unit:bound}
+Take the fifteen boards of Section~\ref{list:main}, with $m\ge3$ and every legal injection available. Each injection costs one and the two-day budget is two. Suppose each original injection $f$ has weight satisfying
+\[
+             0<\ell\le w_f\le u<(m-1)^2\ell .
+\]
+Then every table preserving statistics admits a causal win for two days, so $J_2=Z_2$. The interval restriction does not apply to the new positive weights on stored rows.
+\end{theorem}
+
+Corollary~\ref{list:generic} gives an open dense set of weights with no gap. The all-ones vector is one particular point. Density alone cannot decide whether it belongs to that set. We will use nonnegativity instead. Dropping a small family of safe replies would force the weight of another occupancy below zero.
+
+\subsection{How two ordinary blocks move together}
+
+Use the notation of Section~\ref{list:inverse}. For each occupancy $X$, write $w_X$ and $x_X$ for its original and stored aggregate weights, and put $\delta_X=x_X-w_X$. Take $x_X=0$ for a missing occupancy. Write $\rho=m-1$. We will use only the second-day equations over all original histories.
+
+The final disjointness matrix $R_0$ is invertible on the thirty extendible occupancies. We may therefore isolate any chosen $v=EF^2$ in today's final block. Write $\delta_0$ for the difference on today's occupancies with three ordinary blocks and $\delta_i$ for the part using $q$ in block $i$ today. Separating the ordinary part in Section~\ref{list:inverse} gave
+\[
+                        \delta_0\in H_1\otimes H_2\otimes H_3 ,
+\]
+where $H_i$ is the copy of $H=\ker N$ in block $i$. The key is the relation between the $D_A$ and $G$ entries of a vector in $H$.
+
+In one block fix $b\in B,z\in C$ and a pair $P=\{a,a'\}$ in $A$. Write $G(a)=\{a,b,z,e\}$ and $D(P)=P\cup\{b,e\}$. By Lemma~\ref{list:kernel}, every $\xi\in H$ satisfies
+\[
+             \xi_{D(P)}=-\rho\bigl(\xi_{G(a)}+\xi_{G(a')}\bigr).
+\]
+The double choice is indexed by the omitted name, so the matrix $Q$ adds exactly the two entries for the names taken. The right side is independent of $z$.
+
+Choose such pairs $P_1,P_2$ in the first two blocks, fix their $b_i,z_i$ and fix one occupancy $G_3$ in the third block. Let $a_1,a_2$ vary over the two pairs. This gives four occupancies
+\[
+ \mathcal R=\{G_1(a_1)G_2(a_2)G_3v:
+                       a_1\in P_1,\ a_2\in P_2\}.
+\]
+Juxtaposition denotes the union across blocks. Taking both names of each pair gives $Y=D_1(P_1)D_2(P_2)G_3v$. Apply the identity once in each of the first two factors and use linearity to obtain
+\[
+                  \delta_Y=\rho^2\sum_{X\in\mathcal R}\delta_X .
+\]
+The two minus signs cancel. Any net decrease at the four corners forces a decrease $\rho^2$ times as large at $Y$. Yet $Y$ had weight at most $8u$, while the four corners started with at least $4\cdot2\ell$ in all. Since $x_Y\ge0$,
+\[
+ \sum_{X\in\mathcal R}x_X
+    =\sum_{X\in\mathcal R}w_X+\frac{x_Y-w_Y}{\rho^2}
+    \ \ge\ 8\bigl(\ell-u/\rho^2\bigr)>0 .
+\]
+At least one corner of every such rectangle survives.
+
+\subsection{With the shared name, first sum over one pool}
+
+An opening ban on $e_i$ blocks every combination of three ordinary $G$ choices. Instead use $qabz$ in block $i$, with $a\in A_i,b\in B_i,z\in C_i$. The other two blocks still use $G$. To apply the rectangle identity there we need one more cancellation.
+
+\begin{lemma}\label{unit:sum}
+Fix $i,a,b,v$ and call the other blocks $j,k$. Summing over $z$ in block $i$ gives
+\[
+         y=\sum_{z\in C_i}\delta_i(qabz,\,\cdot\,,\,\cdot\,)
+                       \ \in\ H_j\otimes H_k .
+\]
+\end{lemma}
+\begin{proof}
+Let $B_0$ be the map from $h\in\mathbb R^9$ into $H$ in Lemma~\ref{list:kernel}. Since $N$ is symmetric, $B_0^\top N=0$. For a local vector $\theta$ on occupancies using $q$,
+\[
+       B_0^\top U\theta=-\rho RQ\sum_{z\in C}\theta(qABz).
+\]
+The right side retains both $A,B$ indices. Indeed, after $qABz$ yesterday, the disjoint entries of $B_0h$ sum to $-\rho RQh$ by the proof of Lemma~\ref{list:completion}. After $qABe$ yesterday the only ordinary successors have type $P$, where $B_0h$ vanishes. Transposing gives the identity.
+
+Take three ordinary blocks yesterday and apply $B_0^\top$ to yesterday's indices in block $i$. Use no ban today, or test inclusion in one of $j,k$ by subtracting a single-ban reading from the no-ban reading. Every term ordinary at $i$ today vanishes by $B_0^\top N=0$. In the remaining part invertibility of $RQ$ separates the choices of $a,b$, giving
+\[
+ \begin{aligned}
+            (N_j\otimes N_k)y&=0,\\
+       (\Lambda_j\otimes N_k)y&=0,\qquad
+       (N_j\otimes\Lambda_k)y=0 .
+ \end{aligned}
+\]
+By Lemma~\ref{list:completion}, stacking $N$ and the inclusion operator $\Lambda$ gives an injective map. The first two equations give $(I_j\otimes N_k)y=0$, and the first and third give $(N_j\otimes I_k)y=0$. The intersection of these kernels is $H_j\otimes H_k$.
+\end{proof}
+
+Choose a pair of $A$ names in each of $j,k$ and fix the $B,C$ names there. With $qabz$ in block $i$, call the four corners $\mathcal R_z$ and the occupancy with both double choices $Y_z$. Keep $v$ fixed. Lemma~\ref{unit:sum} lets us apply the rectangle identity in two factors of the summed vector, giving
+\[
+ \sum_{z\in C_i}\delta_{Y_z}
+      =\rho^2\sum_{z\in C_i}\sum_{X\in\mathcal R_z}\delta_X .
+\]
+Each $qabz$ has one local injection, so the multiplicities remain eight and two. Using $\sum_z x_{Y_z}\ge0$ yields
+\[
+          \sum_{z\in C_i}\sum_{X\in\mathcal R_z}x_X
+                  \ \ge\ 8m\bigl(\ell-u/\rho^2\bigr)>0 .
+\]
+This guarantees one surviving entry across the $m$ rectangles together. Any $z$ will do against a ban on $e_i$.
+
+\subsection{Choosing today's row from a positive total}
+
+\begin{proof}[Proof of Theorem~\ref{unit:bound}]
+For no ban, a ban on $q$, a ban in a $C$ pool or one in the final block, choose $z_1,z_2,z_3,v$ avoiding the ban. All four corners of the first rectangle are eligible and at least one has positive weight. For a ban in $A_i,B_i$ or on $e_i$, use the second family of rectangles. Choose $a,b$ avoiding the ban and use $qabz$ in block $i$. Neither other block touches the banned name. The bound on the sum ensures that some eligible corner survives.
+
+Every such corner is safe. Each four-board block leaves at least two names each in $A,B,C$. After one further ban, take two names from one of $A,B$, one from the other and one from $C$, without using $q$. The final block leaves two names each in $E,F$, enough to fill the three boards after another ban. Thus for every second request the actual opening has an original continuation. Positive original weights and correct second-day statistics ensure that an eligible original identifier is stored. Take the first in a fixed order. The total cost is two. Equal costs also make statistical preservation sufficient for cost preservation, so $J_2=Z_2$.
+\end{proof}
+
+\begin{corollary}\label{unit:count}
+With unit weight on each original injection, these fifteen lists satisfy $J_2-Z_2=0$ for every $m\ge3$.
+\end{corollary}
+
+Set $\ell=u=1$. For $m=3$, at least six units of weight remain on the four corners of an ordinary rectangle, and at least eighteen across the three rectangles using $q$. Even if individual injection weights range throughout $[1,3]$, the two guarantees are still two and six respectively. These numbers bound total reassigned weight. They do not count stored identifiers.
+
+\band{On the same fifteen lists the gap is $m^3-1$ for the specially chosen weights and zero when we count injections. This argument does not compute the unit-weight minimum $Z_2$. At a weight ratio of exactly $(m-1)^2$, both lower bounds drop to zero and no longer force a surviving row.}

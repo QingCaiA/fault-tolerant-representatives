@@ -1,0 +1,20 @@
+\clearpage
+\topic{Extra rows and relative cost}
+Each line compares two minima on a single input. The audits are exact and positive reweighting is allowed throughout. The last two families admit all injections allowed by their lists.
+\begin{center}\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+Menu and horizon & $J_d-Z_d$ & $J_d/Z_d$\\
+\midrule
+Seven names per listed row, $d\ge3$ & $r(r-2)$ & $\sim r/5$\\
+15 boards, special weights, $d=2$ & $m^3-1$ & $\to 1+1/1\,167\,858$\\
+Growing lists, unit weights, $d=2$ & $\sim144b^2$ & $\to1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first line $Z_d=5r+12$ and $O_d=16$, so $\max\{Z_d,O_d\}$ gives the same denominator. This ratio grows without bound. The matching worst-case order $\Theta(H)$ uses $\max(Z_d,O_d)\le H$ and a name omitted by at most $n$ occupancies, as in Proposition~\ref{sus:growth}. For fixed $r\ge3$, relaxing statistical accuracy as in Proposition~\ref{sus:sensitive} gives a right limit just one row above the exact $Z_d$ at zero tolerance. We give no threshold uniform in $r$.
+
+In the second row the relative gap tends to $1/1\,167\,858$, small but positive. The denominator and gap are both cubic. On these same lists some weights force a gap, an open dense set of weights has none, and a separate quantitative argument covers unit weights. In the third row $Z_2$ is at least $3^{2+2r}$ and outgrows the quadratic gap. Whether the ratio can be unbounded when every injection counts once remains unresolved here.
+
+\topic{Why an interval can exclude every shortest table}
+On 47 boards the second-day tests alone impose an increment of $1\,008$ rows. Under the full protocol both tables need between $8$ and $112$ isolated occupancies. Even the endpoints most favorable to the joint table leave $1\,008+8-112=904$ extra rows. An exact gap would require understanding which weights on the extendible part can coexist with the cheapest opening completions. Minimizing those two pieces separately need not produce a compatible pair.

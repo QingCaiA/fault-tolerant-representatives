@@ -1,0 +1,39 @@
+\clearpage\phantomsection\addcontentsline{toc}{section}{Three constraints on a table}
+\markboth{Three constraints on a table}{Three constraints on a table}
+\section*{Three constraints on a table}
+A dispatcher has to choose which assignments to store and which one
+to use after a failure. The following examples vary one condition at
+a time.
+
+\topic{1. Which requests can be made?}
+Take three workers and five classes of sizes $2,2,3,3,3$. Allow two
+units in total for demand and preoccupation, plus one failed name.
+The worst minimum length is $25$ for a free menu and $22$ for the
+full set of matchings of an eligibility graph with names confined to
+the first worker's edges. The two maxima range over different input
+classes. Raise the pressure limit to three and a request can specify
+the entire load vector. Both maxima become $66$, as shown in the
+second closing question.
+
+\topic{2. How much can be stored locally?}
+In Section~\ref{sec:anchor}, workers $B$ and $C$ can keep five slots
+each on a common table of $22$ assignments. Also limiting the pair
+$A,B$ to eight ordered pairs of slots rules out every table length.
+In Proposition~\ref{tr:finite}, each of nine matchings must realize
+four totals. Tightening two intermediate budgets to $14$ and $11$
+raises the minimum number of extra local rows from one to three.
+The root still needs $36$ rows.
+
+\topic{3. Which edges can fail together?}
+Allow two edges per worker and assume that each individual failure
+admits a response. When every edge has a private name, a flow test
+finds two perfect matchings if they exist. Give two edges a common
+name. One matching must now avoid both edges. Flow still suffices if
+they meet. With four distinct endpoints the problem is NP-complete
+even at maximum degree three. What matters is whether a \emph{single}
+decomposition can place both edges as required.
+
+\band{In Section~\ref{ex:allocation}, fix a request and trace an original
+record through an exchange. In Section~\ref{ex:reserve}, restore the
+other requests and ask which of the tasks assigned to that record
+the replacement can still perform.}

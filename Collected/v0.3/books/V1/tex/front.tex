@@ -1,0 +1,81 @@
+\pagenumbering{roman}
+\thispagestyle{empty}
+\pdfbookmark[0]{Title page}{titlepage}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\noindent{\color{pine}\sffamily\bfseries VOLUME I\hfill Static representation}\par
+\vspace{2mm}\noindent{\color{pine}\rule{\linewidth}{1.25pt}}\par
+\vspace{9mm}
+{\color{ink}\sffamily\bfseries\fontsize{31}{36}\selectfont Resource Allocation\\[1pt]and Matching\par}
+\vspace{4mm}
+{\color{ink}\sffamily\large Representative Families, Joint Feasibility\\[2pt]and Optimal Compression\par}
+\vspace{4mm}
+{\color{pine}\sffamily Four volumes in discrete mathematics}\par
+\vspace{6mm}
+{\sffamily\large\color{ink}QingCaiA\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,v/.style={circle,minimum size=7mm,inner sep=.1mm,fill=white,draw=pine,text=ink,line width=1pt}]
+\path[fill=mist] (-4,-3) rectangle (121,39);
+\foreach \x/\y/\p in {21/29/a,95/29/b,21/7/c,95/7/d}{\coordinate (\p) at (\x,\y);}
+\draw[ink!52,line width=.55pt] (a)--(c)--(b)--(d)--(a);
+\draw[pine,line width=1.8pt] (a)--(b) (c)--(d);
+\foreach \p in {a,b,c,d}{\node[v] at (\p) {$\p$};}
+\end{tikzpicture}
+\end{center}
+\begingroup\small\renewcommand{\arraystretch}{1.12}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\smallcap{Four suppliers} & Feasibility & Cost & Mass & Joint\\
+\midrule
+Rows with reweighting & 2 & 3 & 2 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\footnotesize\color{ink}Two edges, $ab$ and $cd$, cover all five absence scenarios.\end{center}
+\endgroup
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par
+\vspace{1.5mm}\noindent{\color{pine}\sffamily\small Four-volume revision 0.3\hfill January 2027}\par
+\endgroup
+\clearpage
+\thispagestyle{empty}\pdfbookmark[0]{Synopsis}{synopsis}
+\begingroup\raggedright
+\noindent{\sffamily\bfseries\large\color{ink}Synopsis}\par
+\medskip
+A dispatcher chooses a schedule after learning which failure occurred,
+but must store the list of schedules in advance. How short can it be?
+We distinguish complete solutions from their distinct local choices.
+A tree construction preserves minimum cost and recovers an optimizer.
+
+For one nonempty demand layer, assume zero costs, independent blocks,
+at most one failed label and the circulation and recovery conditions
+given here. Only leaf budgets are imposed, each sufficient for a local
+minimum. Let $k$ be the largest leaf minimum. If the incidence graph
+of leaves and protected labels is a forest, the global minimum is $k$.
+With one cycle it is $k$ or $k+1$. In the scheduling and pairing models given by local records, deciding whether $q$ rows suffice is
+NP-complete for every fixed $q\ge2$, even with two leaves, two shared
+labels and both leaf minima equal to $q$.
+
+For the four suppliers, feasibility, minimum cost and reweighted totals take two, three and two rows, respectively. All three objectives together require six. The general introduction derives these values.
+\vfill
+\noindent{\color{pine}\rule{18mm}{1pt}}\par
+\small
+\topic{The four volumes}
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}I}\parbox[t]{.90\linewidth}{\textbf{Representative Families, Joint Feasibility and Optimal Compression}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}II}\parbox[t]{.90\linewidth}{{Joint Feasibility, Capacity Structure and Optimal Composition}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}III}\parbox[t]{.90\linewidth}{{Statistical Representatives, Online Strategies and Dynamical Systems}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}IV}\parbox[t]{.90\linewidth}{{Infinite Systems, Effective Recovery and Computational Complexity}}\par
+\medskip
+\topic{Edition and references}
+All four volumes belong to revision 0.3. Cite the volume, section and numbered statement, for example, Vol.~III, Theorem~5.1. Main text starts at page 1 in each volume. Pagination varies by language. Earlier versions in the bibliographies document the history of the results.
+
+\medskip
+{\footnotesize\color{ink}AI systems assisted with research, writing, translation and verification. Each volume specifies the scope of its checks. This revision has not undergone human peer review and makes no claim of global priority.\par}
+\endgroup
+\clearpage
+\BookContents
+\input{prologue}
+\input{roadmap}
+\input{notation}

@@ -1,0 +1,76 @@
+% !TEX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,inner=24mm,outer=22mm,top=24mm,bottom=24mm,headheight=17pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{bookmarksdepth=2}
+\definecolor{ink}{HTML}{172C42}
+\definecolor{pine}{HTML}{8F4223}
+\definecolor{rust}{HTML}{116E68}
+\definecolor{mist}{HTML}{FAEFE5}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksnumbered=true,pdfsubject={Four-volume revision 0.3},pdfauthor={QingCaiA},pdftitle={Resource Allocation and Matching II. Joint Feasibility, Capacity Structure and Optimal Composition}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\band}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{pine}#1}}
+\newcommand{\chap}[2]{\clearpage\markboth{#1}{#1}\input{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\sffamily\bfseries\color{pine}Vol. II}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\bfseries\thepage}
+\fancyfoot[LO,RE]{\scriptsize\sffamily\color{pine}RESOURCE ALLOCATION AND MATCHING}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{2}
+\newcommand{\vblock}[1]{\par\smallskip\noindent{\color{rust}\sffamily\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\volpart}[2]{\clearpage\markboth{#1}{#1}\noindent{\color{pine}\bfseries\sffamily\large #2}\par\vspace{3mm}}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+
+\usepackage{tikz}
+
+\hypersetup{bookmarksdepth=2,linktoc=all,pdfdisplaydoctitle=true}
+\newcommand{\BookContents}{%
+\clearpage\phantomsection\pdfbookmark[0]{\contentsname}{voltoc}%
+\markboth{\contentsname}{\contentsname}%
+\begingroup\renewcommand{\baselinestretch}{1.02}\small
+\setlength{\parskip}{0pt}\tableofcontents\clearpage\endgroup}
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.15em}{3em}}
+\makeatother
+\newcommand{\BeginText}{\clearpage\ifodd\value{page}\else
+\input{interlude}\clearpage\fi\pagenumbering{arabic}}
+
+\begin{document}
+\input{front}
+\BeginText
+\volpart{From counts to assignments}{I     /     What the slots allow}
+\input{opening}
+\clearpage\markboth{Capacity and realizability}{Capacity and realizability}\input{capacity}
+\clearpage\markboth{Budgets on one graph}{Budgets on one graph}\input{anchor}
+\volpart{Exchange and joint feasibility}{II     /     Choosing together}
+\input{exchange}
+\clearpage\markboth{Simultaneous budgets}{Simultaneous budgets}\input{tree}
+\volpart{Two plans under one failure}{III     /     Two complete solutions}
+\input{twoplans}
+\clearpage\markboth{One repeated name}{One repeated name}\input{repeat}
+\input{bridge}
+\input{outlook}
+\input{checks}
+\chap{Sources and versions}{sources}
+\input{subject}
+\end{document}

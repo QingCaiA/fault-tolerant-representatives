@@ -1,0 +1,84 @@
+\subsection{Hardness with at most one successful word}\label{sub:hard}
+
+A long witness alone says little about the difficulty of deciding emptiness. We will have the filter visit all leaves of a quantifier tree. Runs of zeros identify the current leaf. Only the next $1$ completes a step.
+
+\begin{theorem}\label{th:fixedhard}
+For the fixed doubling operation on words beginning with $1$ and ending in $10$, given an explicit complete DFA, nonemptiness and emptiness are both $\mathsf{PSPACE}$-complete. The lower bounds hold even with the promise of at most one successful word. Given a positive integer $r$ in binary, deciding whether $A$ accepts $w_r$ is also $\mathsf{PSPACE}$-complete. All reductions are polynomial-time many-one reductions.
+\end{theorem}
+
+\begin{proof}
+Start from the true quantified Boolean formula problem~\cite{tqbf}. Take prenex form, introduce a variable for each gate of the quantifier-free part, impose its relation to its inputs by clauses and require the output gate to be true. Quantify all gate variables existentially at the end of the original prefix. The correct gate values are unique for each original assignment, so truth is preserved. Let $\Phi$ have $n\ge1$ variables and $u$ literal occurrences in the resulting CNF. Empty conjunctions and empty clauses can be handled directly. We construct a filter $A_\Phi$ and a binary integer $r_0$ such that for every $r\ge1$,
+\begin{equation}\label{eq:uniqueqbf}
+       A_\Phi(w_r)=1\quad\Longleftrightarrow\quad
+       r=r_0\ \text{and}\ \Phi\ \text{is true}.
+\end{equation}
+
+\medskip\noindent\textbf{Reading an exponent residue from a run of zeros.}
+We use the small-cycle estimate proved at the end of this section. In polynomial time in $n$ one can obtain pairs of odd primes $(p_i,q_i)$, $1\le i\le m$, with distinct $q_i$ such that $q_i$ divides the period of $2^j$ modulo $p_i$ and
+\[
+                Q_*=\prod_{i=1}^m q_i>2^n .
+\]
+Each cycle length $p_i$ and the bit length of $Q_*$ are polynomially bounded. We need only this construction, with no optimality assertion about periods.
+
+After the first $1$, the word $w_r$ supplies $r-1$ complete steps. Each consumes $2^j-1$ zeros and the next $1$, with $j$ decreasing from $r-1$ to $1$. A single $0$ remains. To read $j\bmod q_i$, enter a zero cycle of length $p_i$ at position zero. At the next $1$ the position is $(2^j-1)\bmod p_i$. Exponents reaching the same position differ by a multiple of the period and hence determine the same residue. Enumerate one period to fill in the transitions on $1$. A dummy step uses a zero self-loop and also ends at $1$.
+
+\medskip\noindent\textbf{Equal time for every assignment.}
+Let $W$ be a polynomially bounded power of two to be specified below. Set $D=W2^n$ and $r_0=m+D+1$. At step $i$ of the first $m$ steps check
+\[
+                 j\equiv D+m+1-i\pmod{q_i} .
+\]
+This gives $r-1\equiv D+m\pmod{Q_*}$. Divide the subsequent steps into slots of width $W$. At offset $a$ of slot $t$, numbering both from zero, $j\equiv D-Wt-a\pmod{Q_*}$. Since $q_i$ is odd, a precomputed transition can recover
+\[
+                t\bmod q_i=(D-a-j)W^{-1}\bmod q_i .
+\]
+Repeated queries for different residues within a slot all describe the same assignment $t$. The machine need keep only the offset.
+
+\medskip\noindent\textbf{Extracting a single bit.}
+Let $B_i(v)$ be the unique integer in $[0,Q_*)$ equal to $v$ modulo $q_i$ and zero modulo every other $q_l$. The Chinese remainder theorem gives this table with only $q_i$ entries for each $i$. Put
+\[
+ S=\sum_i B_i(t\bmod q_i),\qquad
+ M=\lfloor\log_2(mQ_*)\rfloor+1 .
+\]
+We have $0\le S<mQ_*$. For $0\le t<2^n$, the remainder of $S$ upon division by $Q_*$ is $t$. The state need never store $S$. Try $S-kQ_*$ for $k=0,\ldots,m-1$ in order, computing $M$ bits from low to high each time. In each column reread the $m$ residues to look up the relevant bits of the summands, add them to the carry and subtract the corresponding bit of $kQ_*$. Emit the residue modulo two and use the floor of half the total as the next carry.
+
+By induction the carry after $l$ columns is the floor of the sum of the low $l$ bits of the summands, less the low $l$ bits of $kQ_*$, all divided by $2^l$. The final carry is $-1$ or $0$ according as the trial is negative or nonnegative. Retain the requested bit from the last nonnegative trial, corresponding to $k=\lfloor S/Q_*\rfloor$. Temporary sums and carries have absolute value at most $2m+2$. Each bit query takes exactly $m^2M$ steps.
+
+\medskip\noindent\textbf{Remembering just one waiting level.}
+Place the outermost variable in the most significant bit. Increasing $t$ visits the left subtree before the right at every node. Write $e_i$ for the identity of the operation at quantifier level $i$, namely $0$ for existential and $1$ for universal. Once a root value is known, keep it. When waiting for bit $i$ to become $1$, skip leaves while it is zero and resume processing when it becomes $1$.
+
+To process a leaf, read the bits for the literals and use two Booleans for the disjunction in the current clause and the conjunction of completed clauses. This gives a value $v$. Scan from the innermost level out. At a $1$ bit, pass $v$ up unchanged. At a $0$ bit with $v\ne e_i$ the level is already decided, so again pass $v$ up. At a $0$ bit with $v=e_i$, stop and wait for bit $i$ to become $1$. Reaching the top records the root value.
+
+Why can the right subtree dispense with the left value? Fix the path to a subtree and let $\mathcal C(v)$ be the action prescribed by this path once its value $v$ is known. It either returns a root value or waits at a currently zero bit on the path. At a leaf the path scan implements this directly. At an internal node, if the left value is the identity, wait at this level, wake on the first leaf of the right subtree and apply $\mathcal C$ to the right value. Otherwise the left value decides the node, so apply $\mathcal C$ immediately. Even if this calls for waiting, the higher waiting bit stays zero throughout the right subtree, skipping exactly the intended leaves. This proves the rule by induction on subtrees. The action $\mathcal C$ is used only in the proof. The machine recomputes the upward scan from the bits of the leaf.
+
+\medskip\noindent\textbf{Excluding both shorter and longer words.}
+Schedule one wake-up bit query, $u$ literal queries, $n$ upward queries and $n$ queries to test for all ones in every slot. Even when skipping, run the same schedule and ignore unused results. Take $W$ to be the least power of two at least $(1+u+2n)m^2M$ and fill the rest with dummy steps. The first all-ones assignment occurs at $t=2^n-1$, with $t<Q_*$ throughout. At the end of this slot a false root goes to a rejecting sink. For a true root accept only after one more $0$, with any further input going to the sink. No other state accepts.
+
+At $r=r_0$ there are exactly $m+D$ steps and a final $0$. Any other word passing the initial checks also starts at assignment zero. A shorter word runs out of ones early. A longer one still has a $1$ after the all-ones slot. Neither can be accepted. We never needed $Q_*>D$.
+
+The control uses a constant number of flags and counters of polynomial range. Copy a polynomial-length zero cycle for each reading control. Large integers are used only in table construction, with $D,r_0$ taking $O(n+\log W+\log(m+1))$ bits. Thus the complete DFA and $r_0$ can be written in polynomial time. Equation~\eqref{eq:uniqueqbf} proves hardness of nonemptiness and of testing a specified exponent. Deterministic polynomial space is closed under complement, so emptiness is equally hard. The preceding upper bounds finish the proof.
+\end{proof}
+
+\clearpage
+\begin{example}[One truth table, two waiting patterns]
+Use the matrix $(x\lor\neg y)\land(\neg x\lor y)$, or $x=y$.
+Variable $x$ is outermost. Even after obtaining the root value the
+filter consumes the remaining slots so both tests close at the same position.
+\begin{center}\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$xy$ & Matrix & $\forall x\,\exists y$ & $\exists x\,\forall y$\\
+\midrule
+$00$ & true & Left true, wait for $x=1$ & Wait for $y=1$\\
+$01$ & false & Skip & Left false, wait for $x=1$\\
+$10$ & false & Wait for $y=1$ & Right false, root false\\
+$11$ & true & Right true, root true & Keep false\\
+\bottomrule
+\end{tabular}
+\end{center}
+The supplied compiler gives $68\,643$ states for each formula. Among
+the $w_r$ the first filter accepts only $w_{1027}$ and the second
+accepts none. These counts describe one compilation, with no claim
+of minimality. The index $1027$ specifies a word of $2^{1027}$ letters.
+\end{example}
+
+\input{smallcycles}

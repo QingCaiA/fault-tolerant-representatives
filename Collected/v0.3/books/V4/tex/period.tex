@@ -1,0 +1,96 @@
+\subsection{Only the added blocks need to repeat}
+Write $A=(Q,Z,O,q,F)$, where $Z,O$ act on reading $0,1$ respectively,
+$q$ is the start and $F$ the accepting set. Let $s=|Q|\ge1$. Compose
+in reading order, $xUV=(xU)V$. Write $f_j$ for the action of $w_j$.
+Crucially, each new block goes on the left.
+\[
+\begin{aligned}
+ f_1&=OZ, & g_j&=Z^{2^j-1}, & B_j&=Og_j,\\
+ f_{j+1}&=B_jf_j, & g_{j+1}&=g_j Z g_j. &&
+\end{aligned}
+\]
+Following $Z$ from any state leads through a tail to a cycle.
+Let the cycle lengths be $c_1,\ldots,c_l$. For $c=2^e u$ with $u$
+odd, let $o(c)$ be the least positive $i$ with $2^i\equiv1\pmod u$,
+taking $o(c)=1$ for $u=1$. Set
+\[
+      b=\lfloor\log_2s\rfloor+2,\qquad P=\operatorname{lcm}_{i}o(c_i).
+\]
+For $j\ge b$ the run of $2^j-1$ zeros reaches a cycle and $2^{j+P}$
+agrees with $2^j$ modulo each cycle length. Both vanish modulo the
+power-of-two part, and $P$ handles the odd part. Hence $B_{j+P}=B_j$.
+The full transformations $f_j$ need not yet repeat with period $P$.
+
+\begin{theorem}[Cutoff for the first success~\cite{wcost}]\label{th:period}
+If a solution exists, the first index satisfies $1\le r_*<b+sP$.
+Finding it, deciding emptiness and checking membership at a given
+binary index all take polynomial space.
+\end{theorem}
+\begin{proof}
+Test $1\le j<b$ directly. If these tests fail, put
+\[
+ D_0=1_Q,\quad D_{t+1}=B_{b+t}D_t,\quad
+ H=D_P,\quad G=\{x\in Q:xf_b\in F\}.
+\]
+Group new blocks in periods of $P$ from right to left, leaving $t$
+blocks at the far left. For $0\le t<P$ and $k\ge0$ this gives
+\begin{equation}\label{eq:phase}
+                    f_{b+t+kP}=D_t H^k f_b .
+\end{equation}
+Run reverse breadth-first search from $G$ on the graph $x\to xH$.
+Write $\delta(x)$ for distance to $G$, with infinity for failure.
+A finite distance is less than $s$ since a shortest path has no
+repeated vertex. If a finite term exists, the answer is
+\[
+                    b+\min_{0\le t<P}\{t+P\delta(qD_t)\}.
+\]
+Since $o(c_i)\le c_i$, the bit length of $P$ is at most $1+\sum_i c_i$.
+Compute the periods cycle by cycle and use the recurrence for $g_j$
+to form $D_t$ successively. One pass obtains $H$ and a second takes the
+minimum without storing all phases. For a specified $r\ge b$, divide
+$r-b$ by $P$ and apply repeated squaring in~\eqref{eq:phase}. Tables,
+distances and counters take polynomial space.
+\end{proof}
+\topic{A checkable negative answer}
+Once all early words have failed, supply an $s$-bit subset $C\subseteq Q$.
+The verifier reconstructs an entire period and checks
+\[
+              \{qD_t:0\le t<P\}\subseteq C,\qquad
+                CH\subseteq C,\qquad C\cap G=\varnothing .
+\]
+Equation~\eqref{eq:phase} proves sufficiency. On an empty instance,
+take all states reachable under $H$ from the phase starts to obtain
+necessity. A short certificate can still require a long verification.
+
+\subsection{How late can the first success be?}
+Optimize the possible zero-cycle lengths over integer partitions. Put
+\[
+    M(s)=\max_{\sum c_i\le s}\operatorname{lcm}_i o(c_i),\qquad
+    R(s)=\max_{A:\,|Q|\le s,\ \exists r\ A(w_r)=1}r_*(A).
+\]
+\begin{proposition}
+For sufficiently large $s$,
+\[
+        M(s)/s\le M(s-3)\le R(s)< b+sM(s).
+\]
+\end{proposition}
+\begin{proof}
+Replacing each part by its odd part and deleting ones leaves the period
+unchanged. Removing a part of size at least three loses at most a
+factor of $s$ in the least common multiple. For a partition attaining
+$M(s-3)$, build the corresponding zero cycles. The only state from
+which a $1$ may close the run on cycle $i$ is
+\[
+                  \big(2^{(-i)\bmod o(c_i)}\bmod c_i\big)-1 .
+\]
+This requires $r\equiv0\pmod{o(c_i)}$ and more ones than cycles.
+Arbitrarily large common multiples exist and the first success is at
+least $M(s-3)$. Three auxiliary states suffice. The final inequality
+is Theorem~\ref{th:period}.
+\end{proof}
+Consequently $\log R(s)=\log M(s)+O(\log s)$. The longest minimum
+word has length $2^{R(s)}$. In a fully printed safe table the product
+suffixes alone have quadratic total length and the other columns fit
+the same bound, giving $\Theta(4^{R(s)})$ letters. This is an output
+cost. We next ask how difficult the decision remains when we need
+print no letters at all.

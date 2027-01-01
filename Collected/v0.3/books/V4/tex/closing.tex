@@ -1,0 +1,93 @@
+\section{Which assumptions change the answer?}\label{sec:scope}
+Give the opening table to three readers. The first has the original
+word and wants to detect a mistake. The second has only a filter and
+asks if any such table exists. The third has a successful word and
+wants to know where product $011$ comes from.
+
+The first reader checks $x*y=z$, distinctness within columns and
+coverage of all owners of used inputs. Once the eight rows pass,
+Lemma~\ref{lem:safe} gives an infinite completion. The second reader
+needs a procedure that halts even if no candidate works. The third
+reader needs one chosen completion. Section~\ref{sec:access} gives
+$(\epsilon,01,011)$ from all three directions, although a replay
+procedure might choose another perfectly valid matching.
+\subsection{The boundary seen in the intersection graph}
+Each line represents a nonempty interval. Both diagrams have two
+overlapping pairs and depth two. On the left the pairs share no
+interval. On the right the middle interval meets both others.
+The horizontal scale indicates only relative positions.
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(114,22)
+\color{pine}\linethickness{1.1pt}
+\put(2,17){\line(1,0){14}}\put(2,17){\circle*{1.5}}\put(16,17){\circle{1.5}}
+\put(30,17){\line(1,0){14}}\put(30,17){\circle*{1.5}}\put(44,17){\circle{1.5}}
+\put(64,18){\line(1,0){17}}\put(64,18){\circle*{1.5}}\put(81,18){\circle{1.5}}
+\put(93,8){\line(1,0){17}}\put(93,8){\circle*{1.5}}\put(110,8){\circle{1.5}}
+\color{rust}
+\put(10,11){\line(1,0){14}}\put(10,11){\circle*{1.5}}\put(24,11){\circle{1.5}}
+\put(38,11){\line(1,0){14}}\put(38,11){\circle*{1.5}}\put(52,11){\circle{1.5}}
+\put(74,13){\line(1,0){26}}\put(74,13){\circle*{1.5}}\put(100,13){\circle{1.5}}
+\color{ink}
+\put(27,2){\makebox(0,0){\small $2K_2$}}\put(87,2){\makebox(0,0){\small $P_3$}}
+\end{picture}
+\end{center}
+The left diagram permits two separate eliminations. Any given finite
+bound on independent pairs permits processing them group by group.
+The right diagram reuses an interval for two comparisons, the pattern
+needed by the reduction in Section~\ref{sec:twopairs}. Undecidability
+concerns a family of inputs. Counting edges and checking depth in a
+given finite diagram are easy.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.48\linewidth}>{\raggedright\arraybackslash}p{.45\linewidth}@{}}
+\toprule
+Restriction and variable data & Joint emptiness\\
+\midrule
+Fixed doubling, end conditions, explicit filter & $\mathsf{PSPACE}$-complete (Thm.~\ref{th:fixedhard})\\
+Disjoint, explicit variable background & $\mathbf F_\omega$-complete (Thm.~\ref{thm:ackcomplete})\\
+Disjoint, fixed name graph, domain and $d$ & Primitive recursive for each such background\\
+At most or exactly one pair, variable background & $\mathbf F_\omega$-complete (Thm.~\ref{th:onecost})\\
+Independent pairs, table and finite budget as input & $\mathbf F_\omega$-complete (Thm.~\ref{th:onecost})\\
+Depth at most two, given finite overlap length bound & Decidable (Prop.~\ref{prop:shrink})\\
+Depth at most two, up to two pairs, sharing allowed & Co-r.e.-complete (Thm.~\ref{th:twoedges})\\
+Independent pairs, unbounded count and overlap length & Undecidable family (Thm.~\ref{th:pairs})\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every line retains the single-owner, prefix-deletion, unique synchronous
+name, forcing and service promises. Interval restrictions apply only
+to the chosen chain. Testing one word inspects finitely many edges.
+Emptiness must rule out every word accepted by the filter.
+\input{update}
+\subsection{The question shared by the four volumes}
+Volume I asks which original plans to keep before a request arrives.
+Volume II imposes several local budgets on one table. Volume III asks
+one strategy to act consistently on common prefixes. Here all queries
+refer to a single preselected completion. If a right query returns
+$(x,y,z)$, querying $x$ on the left and $z$ in the product column
+must return that very row.
+
+The \hyperref[note:oracle]{oracle of Section~\ref{sec:tables}} links
+these endpoints. Theorem~8.2 of Volume I bounds the number of calls
+needed to construct a table. Here even the empty request can pose
+an undecidable existence problem. Conversely, once a shortest table
+has been chosen, its size still leaves the cost of access undetermined,
+as Section~\ref{sub:bridge} shows.
+
+\topic{Three questions left by these results}
+First, given a fixed synchronous name graph with only the filter allowed
+to vary, can one read the required complexity level from the graph?
+The known level-by-level lower bounds and per-background upper bounds
+do not yet yield that classification.
+
+Second, if every overlap has a common left endpoint and the depth is
+two, the pairs are independent. Can the extra symmetry give a uniform
+algorithm when neither count nor overlap length is bounded? The hard
+examples with strict crossings and strict nestings leave this case open.
+
+Third, which synchronous operations admit compilation of an explicit
+safe table into a reader charged by query and actual output length?
+Section~\ref{sec:access} requires both other points of a proposed edge
+to be longer and each point to have at most one proposer. Relaxing
+these conditions also requires specifying what data the reader retains.

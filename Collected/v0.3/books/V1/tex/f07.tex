@@ -1,0 +1,26 @@
+\figV{routing}{
+\begin{tikzpicture}[vol]
+\path[use as bounding box] (-4,-2) rectangle (116,45);
+\draw[softline] (34,-1)--(34,44) (75,-1)--(75,44);
+\node[tag] at (14,41) {\Bi{A\quad Shared vertex}{A\quad 共用顶点}};
+\node[tag] at (55,41) {\Bi{B\quad Crossed paths}{B\quad 交叉路由}};
+\node[tag] at (96,41) {\Bi{C\quad Right leaf}{C\quad 右叶}};
+\foreach \x/\j in {0/0,41/1,82/2}{
+ \begin{scope}[xshift=\x mm]
+ \node[thing] (sa\j) at (2,31) {$s_1$};
+ \node[thing] (sb\j) at (2,13) {$s_2$};
+ \node[hollow] (ta\j) at (26,31) {$t_1$};
+ \node[hollow] (tb\j) at (26,13) {$t_2$};
+ \end{scope}
+}
+\node[thing,fill=rust,draw=rust] (mid) at (14,22) {$4$};
+\draw[->,rust] (sa0)--(mid);\draw[->,rust] (mid)--(ta0);
+\draw[->,rust] (sb0)--(mid);\draw[->,rust] (mid)--(tb0);
+\draw[flowV] (sa1)--(tb1);
+\draw[flowV,preaction={draw=white,line width=3pt,-}] (sb1)--(ta1);
+\draw[flowV] (sa2)--(ta2);\draw[flowV] (sb2)--(tb2);
+\node[hint,text=rust] at (14,3) {\Bi{Cannot coexist}{两路不能共存}};
+\node[hint] at (55,3) {\Bi{Left forces $X$}{左叶迫使 $X$}};
+\node[hint] at (96,3) {\Bi{Right forces $E$}{右叶迫使 $E$}};
+\end{tikzpicture}
+}{\Bi{The two-position obstruction, with $s_1=0$, $s_2=1$, $t_1=2$, $t_2=3$. Panels A and B show alternatives on the left. Only B is disjoint. The right leaf uses just the arcs in C.}{两个位置时的障碍。取 $s_1=0$、$s_2=1$、$t_1=2$、$t_2=3$。A 与 B 是左叶的两种路由，只有 B 的两路顶点不交。右叶只使用 C 中的直配弧。}}

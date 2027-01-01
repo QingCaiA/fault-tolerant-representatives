@@ -1,0 +1,50 @@
+\topic{Why external states stay outside position types}
+At a cut in an actual path write $(U,q_0)$ for the history and the
+state reached by this run of $A_0$ after $U$. Let $\xi(U)$ denote
+the numerical record just defined and $\lambda(U)$ the internal discrete
+record. Interpret polynomials only on actual histories. The algorithm
+never has to decide whether an arbitrary rational vector is realizable.
+
+Determinize the automata for the local predicates and take the product
+of their unmarked transformations. Retain also an emptiness flag, the
+last letter, the transformation without the last letter and, for each
+entry state, a flag saying whether a nonempty proper prefix hits a
+long point. These data compose. For two nonempty pieces a proper hit
+lies strictly inside the first, at the join, or strictly inside the
+second starting from the exit state of the first. An empty piece
+acts as the identity. Equality of records is therefore a two-sided
+congruence of finite index. Only the effective name relation, the
+fixed alphabets and $d$ enter the inner predicates. Changing a domain
+in a way that changes that relation requires a new count.
+
+For $A_0$ use the following rule. Write $B$ for a continuation test,
+$W$ for the actual piece to append and $G$ for the local tests.
+Acceptance at this step means
+\[
+ \exists W,q_1\quad
+ q_0\xrightarrow[\ A_0\ ]{W}q_1,\qquad G(U,W),\qquad B(UW,q_1).
+\]
+Fix both endpoints and the internal discrete data in every replacement.
+If $W$ is split, adjacent pieces also share the state at each cut.
+In one direction the original run supplies the cuts. In the other,
+concatenate actual paths between those same states from $q_0$, then
+continue from $q_1$. An empty piece requires equal endpoints.
+If the first part reaches only $s$ and the second can begin only at
+$t\ne s$, both independent existence tests pass but no run results.
+Carrying the boundary state excludes precisely this error.
+\topic{Three different sizes}
+\begin{center}\small
+\begin{tabular}{@{}lp{.62\linewidth}@{}}
+\toprule
+Quantity & Dependence on inputs and rounds\\
+\midrule
+$r=1+2|\mathcal T|$ & Fixed for a fixed presentation of the effective name relation, alphabets and $d$.\\
+$C,R,R_f$ & Vary with $A_0$. Fixed inside one closure under single intervals.\\
+$v(e)=\binom{r+e}{r}$ & Grows with degree $e$. Used only to select paths for this step.\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a fixed relation one can choose its implementation once. A larger
+but equivalent presentation need not replace that fixed implementation.
+The coloured sequence below uses $r$ exponents. The $v(e)$ monomials
+do not become $v(e)$ new variables in the next round.

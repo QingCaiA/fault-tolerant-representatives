@@ -1,0 +1,46 @@
+\clearpage\phantomsection\addcontentsline{toc}{section}{Appendix. Replaying the finite checks}
+\markboth{Independent checks}{Independent checks}
+\section*{Appendix. Replaying the finite checks}
+The proofs of Lemma~\ref{ex:six} and Proposition~\ref{tr:finite}
+are complete in the main text. Here we check them independently by
+enumerating graphs and local allocations.
+
+\topic{Allowed graphs on six labelled slots}
+The generator fixes the defect $01$ and the two good pairs $23,45$.
+On four and six vertices, respectively, 34 and 924 allowed graphs
+satisfy the forbidden-chain test. The number of six-slot triples
+before repair tests is $194\cdot681^2=89\,969\,634$. Keeping one of
+the good pairs fixed eliminates all but $18\,256$ candidates. Test
+the survivors against the 90 assignments of pairs to three distinct
+groups. The 17 failures and their four-slot counterparts are recorded
+with graph masks and parity witnesses. The independent verifier starts
+at the other end. It builds forbidden components from cliques and
+complete bipartite graphs and checks the entire set of survivors.
+The second enumeration prevents a list with missing witnesses from
+passing merely because every listed witness is sound.
+
+\topic{A second check of the four-slot budgets}
+An active role at a slot can use one fixed positive value as well as
+zero. Count all choices costing at most two. For each assignment
+passing with loose upper pools, impose the left bound of 14. The last
+three columns partition the loose survivors according to the minimum
+right size or the impossibility of the left bound.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Cost & Assignments & Loose & Right 12 & Right 14 & No left solution\\
+\midrule
+0 & 7000 & 0 & 0 & 0 & 0\\
+1 & 21900 & 4 & 2 & 2 & 0\\
+2 & 31410 & 30 & 18 & 8 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the $34$ loose survivors, four fail the left cap. On the right,
+$20$ need at least $12$ rows and $10$ need at least $14$, all above
+the cap of $11$. A cost-three witness covers all $36$ combinations
+of nine matchings and four totals with $14$ rows on the left and
+$10$ on the right.
+
+\topic{Checking two marked edges}
+Run \texttt{python -B checks/verify\_marks.py} for the three-cycle example and the promised marked graphs with two to four vertices per side. The program compares the two-row criterion with the nested graphs on $363\,404$ marked inputs and checks two-factors on the $124\,506$ with a shared endpoint.

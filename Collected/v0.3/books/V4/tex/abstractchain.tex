@@ -1,0 +1,41 @@
+\subsection{What survives without the spelling of names?}\label{sub:intrinsic}
+Hide all the letters. Keep the three columns, the edge relation and
+the services of Section~\ref{sec:tables}, with no exceptional targets
+and all right inputs free. We restate Proposition~\ref{prop:force}
+to separate the conditions used in the reductions from their coding.
+\topic{Forced-chain criterion}
+Take distinct targets $z_1,\ldots,z_n$ and distinct left inputs
+$x_1,\ldots,x_n$, with $x_i$ owned by $z_i$. Prescribe the genuine
+edge $(x_n,y_*,z_1)$. For each $i\ge2$ suppose the only edge producing
+$z_i$ without $x_i$ is
+\[
+                         (x_{i-1},y_i,z_i).
+\]
+The displayed edge must exist in the original relation. Compatibility
+with the other edges is still to be tested. The booking extends exactly
+when $y_*,y_2,\ldots,y_n$ are distinct. On success, all perfect
+extensions agree on these left inputs.
+
+Descend from $x_n$. Each step consumes the input of the next target, so
+every extension contains all displayed edges. Conversely, check the
+three columns of these $n$ edges. The left and product columns are
+distinct by hypothesis, the right column is the list being tested,
+and all owners occur among the products. Lemma~\ref{lem:safe} applies.
+For $n=1$ the booking alone discharges the obligation.
+
+\topic{What the presentation does}
+The doubling table uses $x_i=0z_i$, $y_*=\epsilon$ and $y_i=K(z_i)$.
+The words $R(z,j)=1z10^j$ supply arbitrarily fresh partners to owners
+and free redraws for noncritical targets. A replacement code must
+preserve functionality, the forced genuine edges and the three services.
+For instance, a code that could also be a borrowed name would require
+a new check of branch uniqueness. Even relabelling points can destroy
+synchronous automaticity.
+
+This is why Sections~\ref{sec:ack} and~\ref{sec:twopairs} reconstruct
+the total operation. An upper bound can read finite tests from the
+forced chain. A lower bound must realize the tests in a genuine
+three-column operation and rule out additional producers that would
+bypass a collision. The choice of $K$, the length differences and the
+synchronous presentation matter to complexity. The classification
+does not extend to arbitrary infinite matchings.

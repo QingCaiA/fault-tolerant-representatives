@@ -1,0 +1,98 @@
+\clearpage\phantomsection\addcontentsline{toc}{section}{Comparison with classical frameworks}
+\markboth{Classical frameworks}{Classical frameworks}
+\section*{Comparison with classical frameworks}
+What is stored before a failure, what is revealed later, and what may
+be constructed after the revelation? These three questions put several
+similar-looking optimization problems on a common footing.
+
+\topic{Matrix representativity and a fixed menu}
+For any finite table instance, form the zero--one matrix $M$ with
+$M_{xu}=1$ when row $x$ answers request $u$. In the terminology
+of Groenland et al.\ \cite[Section 3]{matrix}, the retained rows
+represent the original set of rows with respect to $M$. An
+inclusion-minimal representative set has a private column for each
+row. Their submatrix is a permuted identity. If arbitrary subsets
+of a fixed row set are allowed as input, the largest such identity
+submatrix gives the worst minimum size. Conversely its rows form a
+menu forcing all of them. The restriction to all matchings of a
+single graph in Section~3 prevents this converse from being used
+without checking which other rows the graph generates.
+
+\topic{Extension in a matroid}
+In a matroid on ground set $E$, let $\mathcal A$ consist of independent
+$p$-sets. A $q$-representative subfamily must retain an extension
+for each $Y\subseteq E$ of size at most $q$ that can be extended.
+Here an eligible $X\in\mathcal A$ satisfies
+\[
+             X\cap Y=\varnothing,\qquad X\cup Y\text{ independent}.
+\]
+This is a particular choice of columns in the preceding matrix.
+Marx developed the algorithmic use of representative families for
+represented matroids \cite{marx}. Fomin, Lokshtanov, Panolan and
+Saurabh give constructions, including weighted variants, and also
+study products of families \cite{flps,product}.
+
+For example, for a uniform matroid of rank at least $p+q$ the second
+condition is automatic for disjoint sets of the indicated sizes.
+One may read $Y$ as a failure set and $X$ as the names used by a row.
+For that test alone, identical supports are interchangeable. To lift a
+retained support to one actual solution, save a witness with it.
+Once we charge for who uses which slot this step is no longer neutral.
+The lists in Sections 1 and 3 have corresponding counts and names.
+Yet worker $C$ uses four slot numbers in one and eight in the other.
+The extra task in Theorem~\ref{an:main} is to choose all witnesses
+subject to simultaneous projection constraints. We do not assume that
+these constrained choices form the independent sets of a matroid.
+
+\topic{Buying edges and storing matchings}
+In the robust assignment model of Adjiashvili, Bindewald and
+Michaels \cite{robust}, the initial decision buys edges. After a
+vulnerable edge fails, the surviving purchased subgraph must admit
+an assignment. Under a single fixed service requirement, write $E'$
+for the purchased edges, $F$ for the failed edges and $\mathcal M$
+for the full matchings. Compare the two tests
+\[
+\begin{array}{rll}
+\text{edge purchase} & \forall F\ \exists M\in\mathcal M&
+                                   M\subseteq E'\setminus F,\\
+\text{stored rows} & \forall F\ \exists M\in T&
+                                   M\cap F=\varnothing .
+\end{array}
+\]
+The displayed quantifiers range over the same feasible scenarios.
+For a table, $E'=\bigcup_{M\in T}M$ works in the first test. In the
+other direction a purchased graph may offer a different matching
+for every failure. Edge cost alone does not tell us the minimum
+number of complete answers to keep.
+
+\topic{Four workers illustrate the difference}
+There are three ordinary workers $1,2,3$ and a fourth worker $a$.
+Worker $i$ can use its own slot $i$ or a common slot $s$.
+Worker $a$ can take any ordinary slot and cannot use $s$.
+Every edge can fail individually. A full matching is determined by
+which worker $i$ takes $s$. Worker $a$ then takes $i$ and the others
+stay home. Every edge can be avoided, so the full graph suffices
+under the edge-purchase rule. Failure of $ii$ forces the matching
+indexed by $i$. A table therefore needs all three rows. This is a
+difference in the object being minimized, even with private names.
+
+\topic{How much may two answers share?}
+Recoverable robust assignment as studied by Fischer et al.\
+\cite{recover} minimizes the sum of two costs subject to a lower
+bound on the number of common edges. Section~9 fixes the identities
+of the workers who must agree. It also forbids sharing an avoidable
+name, even via different edges. Kaibel, Onn and Sarrabezolles
+\cite{unimodular} treat common intersections in unimodular systems.
+A ban on one name occurring twice distinguishes Section~10 from a
+ban on each edge separately. In the seven-edge example, disjointness
+of edges does not guarantee disjointness of names.
+Section~\ref{sec:repeat} recasts the restriction as a perfect matching
+problem on two nested graphs and compares it with the models of
+Frieze and Puleo \cite{frieze,puleo}.
+
+There is also a close precedent for selecting complete alternatives.
+Parandehgheibi, Lee and Modiano \cite{paths} minimize the number of
+logical paths surviving single physical link failures collectively.
+With a fixed demand and one failure, their path family has the same
+coverage quantifier. This volume asks which full rows a single eligibility graph generates,
+what their projections cost, and how to recover the original matchings.

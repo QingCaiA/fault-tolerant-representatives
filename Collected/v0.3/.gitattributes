@@ -1,0 +1,3 @@
+# Preserve the deposited byte sequences for checksum verification.
+books/** -text
+*.zip -text

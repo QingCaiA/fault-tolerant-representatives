@@ -1,0 +1,220 @@
+\section{Representative tables and safe tables}\label{sec:tables}
+In the extraction problem of Volume I each row is a plan we can deliver.
+Here a row may specify only an irrevocable commitment. Before admitting
+it to the representative table we need to know that we can honour it.
+
+Two rows in a representative table can answer different requests,
+each using the same slot. Two edges in a safe table must coexist in a
+single execution, so they cannot use the same slot in one column.
+All eight edges of the opening example together certify just one candidate
+for a representative table.
+\subsection{Counting positive and negative calls together}
+A candidate $x$ misses a set $H_x$ of labels and occupies a set $P_x$
+of resources, of sizes at most $h,p$. A request $q=(D,F)$ demands
+labels $D$ and forbids resources $F$, of sizes at most $r,d$.
+The two name spaces are disjoint. A candidate $x$ passes $q$ if
+$H_x\cap D=P_x\cap F=\varnothing$. Only feasible candidates enter the
+menu. A joint oracle returns an original passing candidate with both
+lists, or reliably reports that none exists. It must halt in either case.
+
+We use the query protocol of Volume I, Theorem~8.2. In the notation of that theorem, the four lists $(H,A;P,F)$ now read
+$(H_x,P_x;D,F)$ here and the resource bound $b$ becomes $p$.
+Both statements charge for the same calls, including negative answers.
+The product bound follows from Alon's multipartite set-pair theorem
+\cite[Theorem~1.1]{alon} by reversing the order of the records below.
+Discard a pool if either of its budgets is zero. We include the query
+rule and the rank proof to make the oracle's obligations explicit.
+
+\begin{theorem}[Finite extraction with two budgets~\cite{extract}]\label{th:extract}
+Every menu has a subtable of at most $K_0$ original candidates preserving
+feasibility for every allowed request, where
+\[
+                  K_0=\binom{h+r}{h}\binom{p+d}{p}.
+\]
+With decidable equality of names and the stated oracle, at most $K_0$
+calls in total suffice. Both worst-case bounds are sharp with only
+this interface and arbitrarily large name spaces.
+\end{theorem}
+\begin{proof}
+Write $U(x)=(H_x,P_x)$. A list pair conflicts with a request if either
+coordinate collides. Keep positive records $(U(x),q)$ and negative
+records $(g,q)$, where $g$ is a hypothetical list pair within the row
+budgets. Search for $(g,q)$ satisfying three tests
+\begin{enumerate}
+\item $g$ does not conflict with $q$.
+\item $q$ uses only names of positive rows and blocks every such row.
+\item $g$ uses only names of negative requests and conflicts with all of them.
+\end{enumerate}
+Ask $q$ and add a record, keeping the actual witness for a positive
+answer. Initially both pairs can be empty. Stop when the search fails.
+If a missing request $q_*$ had a witness $x_*$, restrict $q_*$ to names
+of positive rows and $U(x_*)$ to names of negative requests. All
+necessary collisions survive and the two restrictions still pass each
+other. They would have been found.
+
+Order negative records chronologically, followed by positive records in
+reverse chronological order. For the resulting pairs $(u_i,q_i)$ the
+diagonal passes, while $u_j$ conflicts with $q_i$ for $j>i$.
+For two negatives use the third test. For two positives use the second.
+Across the boundary use the truth of the negative answer.
+
+Consider any finite log. Give its labels distinct nonnegative integer
+codes. For the label part of a request put
+\[
+            f_i(T)=\prod_{\lambda\in D_i}(T-\lambda),\qquad
+            M_{ji}=\prod_{\lambda\in\overline H_j} f_i(\lambda).
+\]
+Here $\overline H_j$ pads the label list of $u_j$ to $h$ entries
+with repeated copies of $-1$. The entry $M_{ji}$ is homogeneous of
+degree $h$ in the $r+1$ coefficients of $f_i$, including leading zeros.
+There are at most $\binom{h+r}h$ monomials. Make the analogous matrix
+for resources and multiply the two matrices entrywise. Expansion in
+products of the two sets of monomials bounds the rank by $K_0$.
+Yet this is an upper triangular matrix with nonzero diagonal. The log
+has at most $K_0$ entries. For abstract existence one may simply select a
+witness whenever the passing set is nonempty.
+
+Finally take pools of sizes $h+r,p+d$ and pair every $h$-subset of the
+first with every $p$-subset of the second. Taking both complements gives
+a private request for each row. Deleting a row never returned preserves
+the transcript and changes the answer to its private request. Even
+recovering just the feasibility answers requires this many calls.
+\end{proof}
+For $h=1,r=2,p=2,d=1$ the bound is nine. Set all four budgets to zero.
+A single call remains, asking whether the menu itself is nonempty.
+Whether this one call can be implemented is the central question of the volume.
+\subsection{Keeping the original booking in an infinite completion}
+Take countably infinite sets $X,Y,Z$, each numbered from zero. An edge
+is genuine if it belongs to the given $E\subseteq X\times Y\times Z$.
+A legal table consists of genuine edges with no repetitions within a
+column. A perfect matching covers each point of each column exactly once.
+For the graph of an operation, reading $y=f(x)$ from the left shows that
+both $f$ and $x\mapsto x*f(x)$ must be bijections, which also suffices.
+
+Each input on either side has at most one owner, a product point.
+An input without an owner is free. Let $D_0$ be a set of $k$ exceptional
+targets. Fresh points can avoid any prescribed finite lists, jointly
+when several points have to be fresh. Assume three services.
+\begin{enumerate}
+\item Each owned input can produce its owner with a fresh free partner.
+\item Each input can take a fresh free partner and produce a fresh target at the same time.
+\item Every nonexceptional target owns an input or can be produced by two fresh free inputs.
+\end{enumerate}
+
+\begin{definition}
+A finite legal table is safe if it covers all exceptional targets and
+the owner of every used input occurs in the product column. A different
+edge may cover that owner.
+\end{definition}
+\begin{lemma}[Pointwise extension]\label{lem:safe}
+Every safe table is contained in a perfect matching. If edges, ownership
+and freedom can be checked effectively with the owner retrievable, the
+same extension can be computed pointwise from all three columns.
+\end{lemma}
+\begin{proof}
+In round $i$ visit point $i$ of the left, right and product columns in
+order, skipping covered points. For an uncovered input with an uncovered
+owner use the first service. Otherwise use the second. A missing target
+is nonexceptional. If it owns an input then safety leaves that input
+unused, so the first service applies. Otherwise use two free inputs by
+the third service. Every step avoids used points and preserves safety.
+Take the increasing union.
+
+In the effective construction order triples by the sum of their numbers
+and then lexicographically. For a target search both allowed types of
+production together, taking the first suitable witness in the fixed order.
+Replay through round $i$ to answer a query about point $i$. All three
+interfaces now read one matching. Counting rounds leaves out the time
+spent finding each edge.
+\end{proof}
+\subsection{Bounding the certificate in advance}
+Call a finite target set $C$ closed if for every edge $(x,y,z)$ with
+$z\in C$ and every threshold $N$ there is a genuine edge $(x',y',z)$
+satisfying
+\[
+             (x'=x\ \lor\ x'>N)\ \land\ (y'=y\ \lor\ y'>N),
+\]
+with each input of the replacement edge free or owned in $C$.
+The two replacement inputs must work together. For a legal booking
+$P$ of $s$ edges, let $R(P)$ consist of $D_0$ and all owners used by $P$.
+
+\begin{theorem}[Bounded safety certificates~\cite{reserve}]\label{th:reserve}
+For closed $C$ containing $R(P)$ the following are equivalent.
+\begin{enumerate}
+\item Some perfect matching contains $P$.
+\item A finite legal table contains $P$ and covers $C$.
+\item A safe table contains $P$ and has at most $s+|C|$ edges.
+\end{enumerate}
+If every target belongs to a closed set of size at most $b$, the
+certificate bound can be taken to be $s+b(k+2s)$.
+\end{theorem}
+\begin{proof}
+Restrict a perfect matching to $P$ and the edges covering $C$ to get
+the second assertion. Conversely fix its witness $Q$. Begin with $P$.
+For each still missing $z$ in $C$, redraw the edge of $Q$ producing
+$z$ by closure, choosing the threshold above all numbers in $Q$ and in
+the current table.
+
+Maintain the invariant that if an edge of the current table shares an
+input in its own column with an edge of $Q$, their products agree.
+It holds initially by $P\subseteq Q$. Changed inputs avoid both tables.
+A retained input belongs only to the edge for $z$ in $Q$. Were it
+already in use, the invariant would say that $z$ was covered. Thus we
+can add the edge and preserve the invariant. Every owner introduced
+lies in $C$, so the resulting table is safe. No edge of $P$ has moved.
+Lemma~\ref{lem:safe} closes the cycle.
+
+Finite unions of closed sets are closed, since redrawing may take
+place in any one constituent containing the current target. Cover the
+at most $k+2s$ elements of $R(P)$ separately and take the union.
+\end{proof}
+With synchronous data and bounds on $s,b,k$, try each certificate
+size. Use one track per entry, checking edges, distinctness and
+safety. Project out the added rows, trim trailing blank columns and
+intersect with the booking filter. Reachability finds an accepting
+path or excludes all paths. Only row counts are bounded here.
+
+\clearpage
+\topic{Three objects to keep apart}
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.32\linewidth}p{.33\linewidth}@{}}
+\toprule
+Object & What to preserve & Test\\
+\midrule
+Representative table & A passing original row for each feasible request & Answers on all admissible requests\\
+Booking & Three entries of each prescribed edge & A common extension\\
+Safe table & All selected edges & Distinctness, genuine edges, exceptions and owner coverage\\
+\bottomrule
+\end{tabular}
+\end{center}
+A representative table can hold alternative bookings. Once we choose
+one, the additional edges serve that booking. If several alternatives
+must instead coexist in one matching, combine their edges into a new
+booking and check it from the start.
+
+\topic{Turning an emptiness test into one reliable call}
+\phantomsection\label{note:oracle}
+Suppose a word $w$ encodes an original booking. In the notation of
+Section~\ref{sub:literature}, $A$ filters candidates and $S_{\mathcal B}$
+contains the extendible words meeting the background restrictions.
+Suppose we can construct an automaton $B_q$ for the two avoidance tests
+of each request $q$. The positive answer condition is
+\[
+              L(A)\cap L(B_q)\cap S_{\mathcal B}\ne\varnothing .
+\]
+Take the product of the first two automata and apply the joint
+emptiness algorithm, provided this input still lies in its domain.
+On a positive answer, enumerate words by length and apply the
+individual test until a witness appears. Recover the original
+booking and both lists to complete one call of Theorem~\ref{th:extract}.
+This requires effective testing and decoding. Arbitrary external
+attributes need not admit such regular tests.
+
+Even empty lists leave the third language to contend with. Set
+$h=p=r=d=0$. The empty request is the only one. An effective extraction
+algorithm would decide whether the menu is empty by inspecting its
+output. Theorem~\ref{th:twoedges} gives a fixed operation for which
+that problem is undecidable under the stated interval restrictions
+even when only the filter varies. The ban budget $d$ here and the
+interval threshold later in the volume have separate meanings.

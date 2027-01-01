@@ -1,0 +1,24 @@
+\figV{cut}{
+\begin{tikzpicture}[vol]
+\path[use as bounding box] (-3,-1) rectangle (115,48);
+\fill[mist,rounded corners=3pt] (-1,0) rectangle (36,46);
+\draw[rust,dashed,line width=.9pt] (36,-.5)--(36,47);
+\node[tag] at (16,41) {\Bi{Inside $S$}{$S$ 内部}};
+\node[boxV,minimum height=28mm,minimum width=20mm,fill=white,draw=pine,align=center] (p) at (15,23)
+  {\Bi{Primary\\positions}{主任务\\位置}\\[3pt]$h=3$};
+\node[boxV,minimum height=28mm,minimum width=20mm,align=center] (r) at (62,23)
+  {\Bi{Resource\\exits}{资源\\出口}\\[3pt]$n=5$};
+\foreach \i in {0,1,2,3,4}{
+ \draw[flowV] (25,33-5*\i)--(52,33-5*\i);
+ \node[fine,fill=white] at (44,33-5*\i) {$g_{\i}$};
+}
+\draw[draw=rust,line width=.85pt,-{Stealth[length=2mm]}] (62,9)--(62,4)--(15,4)--(15,9);
+\node[fine,fill=white,text=rust] at (44,4) {$3$};
+\node[tag] at (61,41) {\Bi{Outside $S$}{$S$ 外部}};
+\draw[softline] (78,2)--(78,44);
+\node[tag] at (96.5,40) {\Bi{Cut bound}{割给出的下界}};
+\node at (96.5,30) {$c_D(S)=5$};
+\node at (96.5,21) {$s(S)=5-3=2$};
+\node[text=pine] at (96.5,9) {$\lceil 5/2\rceil=\mathbf{3}$};
+\end{tikzpicture}
+}{\Bi{The scheduling cut, with internal arcs suppressed. Five marked unit arcs leave $S$. The return arc brings three units back, leaving room to avoid at most two names per row.}{排班网络的一条割，图中省去两侧内部的弧。五条有标记的单位弧离开 $S$，回弧带回三个单位。每份安排至多避开两个名字。}}

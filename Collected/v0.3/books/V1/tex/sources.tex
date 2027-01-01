@@ -1,0 +1,25 @@
+\phantomsection\addcontentsline{toc}{section}{Sources and related work}
+\section*{Sources and related work}
+The set-pair bound, representative families, covering, circulation
+and signed-graph arguments used here have substantial precedents.
+In particular, the task of avoiding a common intersection in a single
+network belongs to a broader line of work on unimodular systems
+\cite[Lemmas 2.1 and 2.2, Corollary 3.1]{uos}. The cap of $q-1$
+on a protected unit arc excludes exactly the last unit that would
+make that arc common to all $q$ solutions. For this reason the cut formula is accompanied by explicit
+conditions for passing from a schedule to a flow and back. The
+interactions of several networks require their own alignment argument.
+
+Sections~1, 4 and~7 draw on the author's earlier collection
+\cite{notes}, especially the examples concerning shared failures,
+two levels of coloring, budgets in a matching tree and ladder graphs.
+Sections~5 and~6 develop the author's separate circulation report
+\cite{gate}. The complexity argument at the end of Section~6 goes
+beyond the version cited. Quantitative conclusions concern the models
+as defined here. Comparisons with a fixed choice rule do not give a
+lower bound against all coordinated algorithms.
+
+\topic{Reproducing the examples}
+In the accompanying V1 directory run \texttt{python -B -X utf8 checks/run.py}. Three programs check menus, joint budgets and totals, and routing. Seven more reconstruct finite instances from other descriptions. Some examples overlap. The fixed-$q$ reductions of Section 6 and the chromatic bounds of Section 7 rely on the proofs in the text.
+
+\input{refs}

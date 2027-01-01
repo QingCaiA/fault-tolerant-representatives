@@ -1,0 +1,69 @@
+--- verify_exchange.py ---
+PASS. Independent forbidden component enumeration and simultaneous Z elimination.
+Four slots: 7 Six slots: 17 Orbit sizes: 1 2 2 4 8
+All parity, implication and anchor balance checks passed.
+--- exchange_certificate.py ---
+Four-slot failures: 7
+Six-slot failures: 17
+Orbit sizes: [1, 2, 2, 4, 8]
+Rebuilt byte-for-byte: exchange.json 8eba460bd3632bb12b1ca5b872843008ab57b9fffaa844f5fdebaf68080aa6da
+Rejected: omitted triple
+Rejected: altered vertex bit
+Rejected: wrong orbit size
+--- verify_tree.py ---
+PASS. Costs 0, 1, 2 (all, loose, both caps): [[7000, 0, 0], [21900, 4, 0], [31410, 30, 0]]
+Counts by independent (left, right) size floors: {(9, 12): 2, (9, 14): 2, (10, 12): 4, (11, 12): 4, (11, 14): 8, (12, 12): 10, (16, 9): 4}
+Counts by (cost, minimum right at left <= 14): {(1, 14): 2, (2, 14): 8, (2, 12): 18, (1, 12): 2, (2, None): 4}
+Cost 3: all 36 matching/target pairs recovered. Pools 14 and 10.
+--- tree_certificate.py ---
+Counts by cost (all, loose, both caps): [[7000, 0, 0], [21900, 4, 0], [31410, 30, 0]]
+Minimum right size under left cap 14; None means impossible: {12: 20, None: 4, 14: 10}
+Wrote tree.json
+Rebuilt byte-for-byte: tree.json 9a671a3eff7010f5a4b43c534771b3211fbdae585d84404dd04378ed37ee4f52
+Rejected: omitted loose assignment
+Rejected: understated right minimum
+Rejected: invalid zero witness
+--- anchor.py ---
+13 slots: 264 matchings, 198 columns, 195 feasible, 22 disjoint forced groups.
+All minimal profiles in A B C AB AC BC ABC order: [(2, 4, 6, 8, 10, 12, 22), (2, 5, 5, 9, 9, 12, 22), (2, 6, 4, 10, 8, 12, 22)]
+Exceptional-row enumeration with fixed exterior choices: 336 pairs of eligibility sets
+--- capacity.py ---
+private families 5 (12, 25)
+private families 6 (17, 36)
+private families 7 (23, 49)
+private families 8 (30, 64)
+private families 9 (38, 81)
+private families 10 (47, 100)
+private families 11 (57, 121)
+private families 12 (68, 144)
+graph: 264 rows, 22 disjoint tests, 195/198 feasible, C uses 4 or 8 slots
+--- exchange.py ---
+Four vertices. Closed graphs and locked pairs: 34 7
+Six vertices. All triples, after pruning, locked: 89969634 18256 17
+Seven slots. All genuine assignments change three pairs: 6
+Words. r, matched statistics, minimum A, minimum B: 2 37 3 2
+Words. r, matched statistics, minimum A, minimum B: 3 137 4 2
+Words. r, matched statistics, minimum A, minimum B: 4 529 5 2
+--- check_lemma53_orbits.py ---
+Candidate triples: 89969634
+After pair tests: 18256  Labelled survivors: 17
+Masks: (510, 32257, 32257) size: 1 bits and modes: ('001111', '100')
+Masks: (5872, 5872, 26895) size: 8 bits and modes: ('011110', '001')
+Masks: (6354, 26413, 26413) size: 4 bits and modes: ('010110', '011')
+Masks: (17016, 17016, 17016) size: 2 bits and modes: ('011100', '000')
+Masks: (32286, 32286, 32286) size: 2 bits and modes: ('010000', '000')
+Orbit sizes: [1, 2, 2, 4, 8]  All labelled XOR tests passed.
+--- tree.py ---
+All slot rows forced for r=3..10. At r=3, n=4: 315 rows, 36 classes.
+Four-slot counts (assignments, loose, tight), costs 0..2: [[7000, 0, 0], [21900, 4, 0], [31410, 30, 0]]
+Repaired table: unit pools 5,5,5,3; halves 14,10; root 36.
+Widths at d=2..9: [3, 4, 6, 9, 13, 19, 28, 41] Recovered rows: 93766
+--- two_plans.py ---
+Single clause: 6 occurrence permutations x 8 locked words verified in both gadgets.
+Two marked-edge examples and a common-endpoint control verified.
+Four-vertex degree reduction: all local patterns and disjoint two-row lifts checked.
+--- boundaries.py ---
+Buying edges: 3 perfect matchings. Each is forced by its own failure.
+Pressure 3: full graph with 13 distinct names, original rows 1716 vectors 33 stored 66
+Admissible tests including failures: 3892 feasible: 3892
+PASS. Both certificate files and all finite controls agree.

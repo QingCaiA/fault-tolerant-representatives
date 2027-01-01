@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>资源分配与匹配 IV · Resource Allocation and Matching IV</title>
+<style>
+*{box-sizing:border-box}html{--navy:#102e43;--blue:#315b85;--rust:#a54023;--line:#ccd7e1;--mist:#eaf1f7;--page:#fbfcfe;--teal:#136454;color:var(--navy);background:var(--page);font:16px/1.67 system-ui,"Microsoft YaHei",sans-serif}body{margin:0 auto;width:min(1020px,92%);padding:26px 0 54px}header,footer,.flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between;color:var(--blue);font-size:.88rem}header{border-bottom:2px solid var(--blue);padding-bottom:12px;letter-spacing:.05em}a{color:var(--blue)}h1,h2{font-family:Georgia,"Microsoft YaHei",serif;line-height:1.3;text-wrap:balance}h1{font-size:clamp(1.85rem,4vw,2.7rem);margin:34px 0 16px}h2{font-size:1.45rem;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}h2 small{font:600 .92rem system-ui;color:var(--blue);padding-right:15px}p{margin:10px 0 16px;max-width:78ch}input,button,select{font:inherit;border:1px solid #bacbd9;border-radius:5px;color:inherit;background:white;max-width:100%;padding:5px 10px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--blue);background:var(--mist)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.mark,.bad{color:var(--rust)}.banner{margin:18px 0;padding:14px 18px;background:var(--mist);border-left:4px solid var(--blue)}.banner.bad{border-color:var(--rust);background:#fff0e9}code,input[type=text],.bin{font:1rem/1.65 Consolas,monospace}.sc{overflow:auto;border-block:1px solid var(--line)}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 10px;white-space:nowrap;font-weight:400}th{font-weight:600;color:var(--blue);font-size:.9rem}tr{border-bottom:1px solid #e1e8ef}tr:last-child{border-bottom:0}td button{padding:2px 7px;border:1px solid transparent;background:transparent}tr.hit{background:#e3f1e9;color:var(--teal)}tr.conflict{background:#ffede8;color:var(--rust)}.foot{color:#4d6373;font-size:.92rem}.answer{color:var(--teal);padding:9px 0 0;min-height:2.5em;overflow-wrap:anywhere}#view{margin:8px 0}#count{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;background:var(--mist);padding:18px;margin:14px 0}#count span{display:block;font-size:.87rem}#count b{font:500 2rem/1.4 Georgia,serif}#count div:last-child b{color:var(--rust)}#bar{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0}#bar span{flex:1 1 24px;min-width:24px;text-align:center;padding:5px 2px;font-family:Consolas,monospace;background:var(--mist)}#bar small{display:block;color:var(--blue);font-size:.72rem}#bar .one{background:#f8e8dc;color:var(--rust);font-weight:bold}footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--line)}#jump{display:inline-block}#query{width:14em}#msg{font-weight:500}input[type=number]{width:7em}#seed{width:18em}input[type=range]{accent-color:var(--blue)}#right{background:var(--blue);color:white;border-color:var(--blue)}@media(max-width:620px){#count{grid-template-columns:repeat(2,1fr)}.flex{gap:7px}header{letter-spacing:0}td,th{padding:4px 3px;font-size:13px}td button{font-size:13px!important;padding:2px 3px}#seed{width:100%}}
+</style></head>
+<body>
+<header><strong data-z="资源分配与匹配　第四卷" data-e="Resource Allocation and Matching IV"></strong><button id="lang">English</button></header>
+<h1 data-z="沿着一条预排，找回同一份匹配" data-e="Follow one booking through a perfect matching"></h1>
+<p data-z="每列的每个二进制词都要恰好用一次。先把指定边写入第 0 行，观察它怎样强迫其余各行。这里使用第 3 节的固定二倍运算，d = 0。" data-e="Every binary word must occur once in each column. Write the prescribed edge in row 0 and see which other edges it forces. This guide uses the fixed doubling operation of Section 3 with d = 0."></p>
+<h2><small>01 / §1–3</small><span data-z="借用会在哪里停下？" data-e="Where does borrowing stop?"></span></h2>
+<div class="flex"><label for="seed" data-z="原词" data-e="Word"></label><input id="seed" type="text" value="10001010" maxlength="32" autocapitalize="off" autocomplete="off" spellcheck="false">
+<button data-w="10001010" data-z="开篇八行" data-e="Opening example"></button><button data-w="1100" data-z="右名冲突" data-e="Collision"></button><button data-w="0100100" data-z="前导零" data-e="Leading zero"></button><button data-w="0000" data-z="全零" data-e="All zeros"></button></div>
+<p class="foot" data-z="输入 1 至 32 位，末位为 0。下方小号数字是从右数的位置。取 1 的位置用橙色标出。" data-e="Enter 1 to 32 bits ending in 0. Small numbers count positions from the right. Orange marks the ones."></p>
+<div id="bar"></div><div class="banner" id="msg" aria-live="polite"></div>
+<div class="sc"><table><thead><tr><th>#</th><th data-z="左输入" data-e="Left"></th><th data-z="右输入" data-e="Right"></th><th data-z="积" data-e="Product"></th><th data-z="区间" data-e="Interval"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2><small>02 / §9</small><span data-z="从任一列反查" data-e="Look up an edge from any column"></span></h2>
+<p data-z="点击上表的任意词，或在下面指定一列和一个词。输入留空表示空词 ε。点击“链外示例”，可以查一条不在原表里的边。" data-e="Click a word in the table or choose a column and enter a word below. Leave the input blank for ε. Try an off-chain query to find an edge outside the table."></p>
+<div class="flex"><select id="col" aria-label="列 Column"><option value="0" data-z="左" data-e="Left"></option><option value="1" data-z="右" data-e="Right"></option><option value="2" data-z="积" data-e="Product"></option></select>
+<input type="text" id="query" maxlength="64" spellcheck="false" placeholder="ε" aria-label="查询词 Query word"><button id="right" data-z="右列 0000" data-e="Right 0000"></button><button id="extra" data-z="链外示例" data-e="Off-chain query"></button></div>
+<div id="view" class="answer" aria-live="polite"></div>
+<div class="flex" id="again"></div>
+<h2><small>03 / §10</small><span data-z="少看一位，要多存多少？" data-e="How much does one fewer probe cost?"></span></h2>
+<p data-z="这次取遍长度 n 的全部末零成功词。每次查询重启，最多查看 t 个原位。这里的位数只计额外索引，原词另存。" data-e="Now range over all successful words of length n ending in zero. Each query restarts and probes at most t original bits. Only additional index bits are counted. The original word is retained separately."></p>
+<div class="flex"><label for="len">n</label><input type="number" min="1" max="65536" step="1" id="len" value="256"><label for="probe">t</label><input id="probe" type="range" min="0" max="8" value="3"><output for="probe" id="t"></output><button id="reset" data-z="回到 256 位、三次回读" data-e="Reset to 256 bits and 3 probes"></button></div>
+<div id="count" aria-live="polite"></div><p id="why"></p>
+
+<h2><small>04 / §10.7</small><span data-z="同样四行，为什么差一位？" data-e="Four rows in either case. Why an extra bit?"></span></h2>
+<p data-z="前三行固定。更换最后一行，九个请求的可行性保持不变。试着在看不到行号和请求时，只靠两次回读找出原词。点击位号，看看两次都回答零时还有几份候选。" data-e="Keep the first three rows and replace the fourth. The nine feasibility answers stay the same. Without a row number or a request, try to identify the word in two probes. Select positions below to follow the branch on which both replies are zero."></p>
+<div class="flex"><button id="pair24" data-z="同时标记第 2、4 位" data-e="Use marks 2 and 4"></button><button id="pair3" data-z="只标记第 3 位" data-e="Use only mark 3"></button></div>
+<div class="sc" style="margin:16px 0"><table><thead><tr><th data-z="原词" data-e="Word"></th><th data-z="漏标" data-e="Missed"></th><th data-z="占用" data-e="Used"></th><th data-z="仍可能" data-e="Possible"></th></tr></thead><tbody id="probeRows"></tbody></table></div>
+<div class="flex"><span data-z="从右数" data-e="From the right"></span><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button id="clearProbe" data-z="清空试读" data-e="Clear probes"></button></div>
+<div class="banner" id="probeResult" aria-live="polite"></div><p id="codeNote" class="foot"></p>
+<footer><span>QingCaiA · IV · 0.3</span><a id="jump" href="volume-iv-zh.pdf" data-z="打开第四卷中文版" data-e="Read Volume IV in English"></a></footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+let en=location.hash==='#en',tab=[],valid=false;
+const tr=(z,e)=>en?e:z,show=w=>w||'ε';
+function chain(w){
+ const rows=[['0'+w,'','0']];
+ for(let i=0;i<w.length-1;i++){
+   let z=w.slice(i),len=z[0]==='0'?z.length:Math.max(1,z.indexOf('1',1));
+   rows.push(['0'+z.slice(1),'0'.repeat(len),z])
+ }
+ return rows
+}
+function proposal(c,x){return c===0?[x,'01'+x,'01'+x+'1']:c===1?['11'+x,x,'11'+x+'1']:['0'+x,'1'+x+'1',x]}
+function parent(c,w){
+ if(c===0&&w.startsWith('0'))return [2,w.slice(1)];
+ if(c===0&&w.startsWith('11'))return [1,w.slice(2)];
+ if(c===1&&w.startsWith('01'))return [0,w.slice(2)];
+ if(c===1&&w.length>=2&&w.startsWith('1')&&w.endsWith('1'))return [2,w.slice(1,-1)];
+ if(c===2&&w.length>=3&&w.endsWith('1')){
+   if(w.startsWith('01'))return [0,w.slice(2,-1)];
+   if(w.startsWith('11'))return [1,w.slice(2,-1)]
+ }
+}
+function read(rows,c,w){
+ const old=(i,x)=>rows.find(row=>row[i]===x);
+ const hit=old(c,w);if(hit)return hit;
+ const p=parent(c,w);
+ if(!p||old(...p))return proposal(c,w);
+ let a=p,even=false;
+ while(true){
+   let u=parent(...a);
+   if(!u||old(...u))break;
+   a=u;even=!even
+ }
+ return even?proposal(c,w):proposal(...p)
+}
+function number(n,t){
+ let H=Math.floor(Math.log2(n)),W=2*n-n.toString(2).replaceAll('0','').length-H;
+ let slots=1;const A=j=>j>H?0:Math.floor(n/2**(j-1))-Math.floor(n/2**j);
+ for(let l=1;l<=H;l++)slots+=(A(l)-A(l+1))*Math.max(l,Math.ceil(l*(l+1)/2**t));
+ let D=t===0?W:t===1?Math.ceil(W/2):t===2?Math.max(Math.ceil(n/3),Math.ceil(W/4)):Math.ceil(slots/(t+1));
+ return [W,Math.ceil(n/(t+1)),D,Math.ceil(Math.log2(D))]
+}
+function choose(c,w){$('col').value=String(c);$('query').value=w;lookup()}
+function lookup(){
+ const c=+$('col').value,w=$('query').value;
+ $('again').replaceChildren();$('view').replaceChildren();document.querySelectorAll('#rows tr.hit').forEach(r=>r.classList.remove('hit'));
+ if(!valid||!/^[01]*$/.test(w)){$('view').textContent=valid?tr('查询词只允许 0 和 1。','Use only 0 and 1 in the query.'):tr('请先给出能延拓的原词。','Choose an extendible word first.');return}
+ let e=read(tab,c,w),i=tab.indexOf(e);
+ if(i>=0)$('rows').children[i].classList.add('hit');
+ let label=document.createElement('span');label.textContent=i<0?tr('新增边　','Added edge  '):tr('原表第 '+i+' 行　','Row '+i+'  ');
+ let line=document.createElement('code');line.textContent='('+e.map(show).join(', ')+')';$('view').append(label,line);
+ for(let j=0;j<3;j++){let b=document.createElement('button');b.textContent=tr(['从左列查','从右列查','从积列查'][j],['From left','From right','From product'][j]);b.onclick=()=>choose(j,e[j]);$('again').append(b)}
+}
+function render(){
+ const w=$('seed').value,bar=$('bar'),tb=$('rows'),msg=$('msg');
+ bar.replaceChildren();tb.replaceChildren();tab=[];valid=false;
+ msg.className='banner bad';
+ if(!/^[01]{0,31}0$/.test(w)){msg.textContent=tr('请输入 1 至 32 位末尾为 0 的二进制词。','Enter 1 to 32 binary digits ending in 0.');lookup();return}
+ for(let i=0;i<w.length;i++){let box=document.createElement('span'),id=document.createElement('small');box.className=w[i]==='1'?'one':'';box.textContent=w[i];id.textContent=w.length-i;box.append(id);bar.append(box)}
+ tab=chain(w);
+ const counts=new Map();tab.forEach(e=>counts.set(e[1],1+(counts.get(e[1])||0)));valid=counts.size===w.length;
+ if(valid){msg.className='banner';msg.textContent=tr('可以延拓。指定行与 '+(w.length-1)+' 条必须补上的边，恰好构成最小安全表。','Extendible. The booking and '+(w.length-1)+' forced additions form a minimum safe table.')}
+ else{let y=tab.find(e=>counts.get(e[1])>1)[1];msg.textContent=tr('无法延拓。右名 '+y+' 被多次占用，红色行标出所有冲突。','No extension. Right name '+y+' is used more than once. Red rows mark all conflicts.')}
+ tab.forEach((e,i)=>{let row=tb.insertRow();if(counts.get(e[1])>1)row.className='conflict';row.insertCell().textContent=i;
+ e.forEach((v,c)=>{let b=document.createElement('button');b.textContent=show(v);b.className='bin';b.disabled=!valid;b.onclick=()=>choose(c,v);row.insertCell().append(b)});
+ row.insertCell().textContent=i?(e[1].length<e[2].length?'['+e[1].length+', '+e[2].length+')':'∅'):'—'
+ });lookup()
+}
+function stats(){
+ let n=+$('len').value,t=+$('probe').value;$('t').value=t;
+ $('count').replaceChildren();$('why').textContent='';
+ if(!Number.isInteger(n)||n<1||n>65536){$('count').textContent=tr('取 1 到 65,536 的整数。','Use an integer between 1 and 65,536.');return}
+ let v=number(n,t),labels=tr(['成功词数','单点下界','精确状态数','定宽索引位数'],['Words','Singleton bound','Exact states','Fixed-width bits']);
+ v.forEach((x,i)=>{let d=document.createElement('div'),s=document.createElement('span'),b=document.createElement('b');s.textContent=labels[i];b.textContent=x.toLocaleString('en-US');d.append(s,b);$('count').append(d)});
+ $('why').textContent=n===256&&t===3?tr('链 2、4、8、…、256 有 8 个点和 36 个非空连续段。首次命中后最多还读两位，只能辨认 4 种，所以这条链至少占 9 个位置。全体共需 257 个位置，64 棵树只有 256 个。第 10 节证明 65 态足够。','The chain 2, 4, 8, …, 256 has 8 points and 36 nonempty segments. At most two probes remain after the first hit, distinguishing at most 4 possibilities. This chain needs 9 slots. The total is 257 and 64 trees have only 256 slots. Section 10 shows that 65 states suffice.'):tr('单点下界只计全零词和恰有一个标记的词。精确数使用第 10 节的分段公式。','The singleton bound uses only the all-zero word and words with one mark. The exact count uses the piecewise formula in Section 10.')
+}
+
+let fourth=10, probes=[];
+function compare(){
+ const tb=$('probeRows'); tb.replaceChildren();
+ let left=0;
+ for(const x of [0,2,8,fourth]){
+   const r=tb.insertRow(),keep=probes.every(k=>!(x&(1<<(k-1))));
+   if(keep){r.className='hit';left++}
+   const word=r.insertCell();word.className='bin';word.textContent=x.toString(2).padStart(8,'0');
+   r.insertCell().textContent='L'+Number(!!(x&6));r.insertCell().textContent='R'+Number(!!(x&12));
+   r.insertCell().textContent=keep?tr('是','Yes'):tr('排除','No')
+ }
+ for(const b of document.querySelectorAll('[data-k]')){let k=+b.dataset.k;b.disabled=probes.length>=2||probes.includes(k);b.style.opacity=b.disabled?0.5:1}
+ for(const [id,k] of [['pair24',10],['pair3',4]]){$(id).style.background=fourth===k?'#315b85':'white';$(id).style.color=fourth===k?'white':'#102e43';$(id).setAttribute('aria-pressed',fourth===k?'true':'false')}
+ $('probeResult').textContent=tr('已问 '+probes.length+' 次，回答均为零，剩 '+left+' 份候选。','Probes used: '+probes.length+'. Candidates left on the all-zero branch: '+left+'.')+
+    (probes.length<2?'':(left===1?tr(' 这一分支已唯一确定。',' This branch identifies the word.'):tr(' 这条路径仍有歧义。',' This path is still ambiguous.')));
+ $('codeNote').textContent=fourth===10?tr('读第 2、4 位，四行分别给出 00、10、01、11。全表共用一个索引状态。','Positions 2 and 4 give 00, 10, 01 and 11. One index state suffices.'):tr('每次读到零至多排除一个单点词。给第四行独立的一态，另三行仍可读第 2、4 位来区分。两态恰好够用。','Each zero eliminates at most one singleton. Give the last row its own state, then distinguish the other three by positions 2 and 4. Exactly two states suffice.');
+}
+$('pair24').onclick=()=>{fourth=10;probes=[];compare()};
+$('pair3').onclick=()=>{fourth=4;probes=[];compare()};
+$('clearProbe').onclick=()=>{probes=[];compare()};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(probes.length<2)probes.push(+b.dataset.k);compare()});
+
+function translate(){
+ compare();
+ document.documentElement.lang=en?'en':'zh-CN';
+ document.querySelectorAll('[data-z]').forEach(e=>e.textContent=en?e.dataset.e:e.dataset.z);
+ $('lang').textContent=en?'中文':'English';$('jump').href=en?'volume-iv.pdf':'volume-iv-zh.pdf';render();stats()
+}
+$('lang').onclick=()=>{en=!en;translate()};$('seed').oninput=render;
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('seed').value=b.dataset.w;render()});
+$('col').onchange=lookup;$('query').oninput=lookup;$('right').onclick=()=>choose(1,'0000');$('extra').onclick=()=>choose(0,'');
+$('len').oninput=stats;$('probe').oninput=stats;$('reset').onclick=()=>{$('len').value=256;$('probe').value=3;stats()};
+$('col').value=1;$('query').value='0000';translate();
+</script></body></html>

@@ -1,0 +1,22 @@
+\figV{eligibility}{
+\begin{tikzpicture}[vol]
+\path[use as bounding box] (-4,-3) rectangle (114,38);
+\foreach \x/\y/\name in {0/30/1,0/4/2,52/30/3,52/4/4}
+  \coordinate (v\name) at (\x,\y);
+\draw[branch] (v1)--(v2) (v3)--(v4);
+\draw[strongV] (v1)--(v3) (v2)--(v4);
+\draw[branch] (v1)--(v4);
+\draw[white,line width=3.6pt] (v2)--(v3);
+\draw[branch] (v2)--(v3);
+\foreach \i in {1,2,3,4}{\node[thing] at (v\i) {$\i$};}
+\foreach \x/\y/\n in {26/30/13,26/4/24,13/23.5/14,13/10.5/23}
+  \node[hollow,minimum size=7.7mm] at (\x,\y) {\footnotesize$[\n]$};
+\draw[softline] (61,0)--(61,34);
+\node[tag,anchor=west] at (67,32) {\Bi{In a shortest table at $F_1$}{取等时最短表内各类行数}};
+\node[thing] at (70,22) {$1$};
+\node[hint,anchor=west] at (76,22) {\Bi{Original vertex}{原顶点}\enspace $\times\,1$};
+\node[hollow,minimum size=7.7mm] at (70,12) {\footnotesize$[13]$};
+\node[hint,anchor=west] at (76,12) {\Bi{New vertex}{细分点}\enspace $\times\,2$};
+\node[anchor=west] at (67,2) {$4\cdot 1+4\cdot 2=12$};
+\end{tikzpicture}
+}{\Bi{Each edge is a demand. The marked vertices $[13]$ and $[24]$ have disjoint closed neighborhoods. The crossing in the middle is not a vertex.}{每条边代表一个需求。细分点 $[13]$ 与 $[24]$ 的闭邻域不交。中央两线相交处没有顶点。}}

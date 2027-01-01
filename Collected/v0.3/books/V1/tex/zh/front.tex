@@ -1,0 +1,71 @@
+\pagenumbering{roman}
+\thispagestyle{empty}
+\pdfbookmark[0]{书名页}{titlepage}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\noindent{\color{pine}\sffamily\bfseries 第一卷\hfill 静态代表}\par
+\vspace{2mm}\noindent{\color{pine}\rule{\linewidth}{1.25pt}}\par
+\vspace{9mm}
+{\color{ink}\sffamily\bfseries\fontsize{33}{36}\selectfont 资源分配与匹配\par}
+\vspace{4mm}
+{\color{ink}\sffamily\large 代表族、联合可行性与最优压缩\par}
+\vspace{4mm}
+{\color{pine}\sffamily Resource Allocation and Matching I}\par
+\vspace{6mm}
+{\sffamily\large\color{ink}QingCaiA\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,v/.style={circle,minimum size=7mm,inner sep=.1mm,fill=white,draw=pine,text=ink,line width=1pt}]
+\path[fill=mist] (-4,-3) rectangle (121,39);
+\foreach \x/\y/\p in {21/29/a,95/29/b,21/7/c,95/7/d}{\coordinate (\p) at (\x,\y);}
+\draw[ink!52,line width=.55pt] (a)--(c)--(b)--(d)--(a);
+\draw[pine,line width=1.8pt] (a)--(b) (c)--(d);
+\foreach \p in {a,b,c,d}{\node[v] at (\p) {$\p$};}
+\end{tikzpicture}
+\end{center}
+\begingroup\small\renewcommand{\arraystretch}{1.12}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\smallcap{四名供货商} & 可行性 & 最低价 & 总票数 & 三者兼顾\\
+\midrule
+最少原单数（允许重赋权） & 2 & 3 & 2 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\footnotesize\color{ink}原单 $ab,cd$ 覆盖五种缺席情形。四个点、六条边，见四卷总论。\end{center}
+\endgroup
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par
+\vspace{1.5mm}\noindent{\color{pine}\sffamily\small 四卷修订本 0.3\hfill 2027 年 1 月}\par
+\endgroup
+\clearpage
+\thispagestyle{empty}\pdfbookmark[0]{本卷提要}{synopsis}
+\begingroup\raggedright
+\noindent{\sffamily\bfseries\large\color{ink}本卷提要}\par
+\medskip
+故障公布以后，调度员才能决定采用哪份排班方案，可供挑选的方案却要事先存好。这张表最短能有多短？本卷研究如何用真实方案应对联合需求，分别计量完整方案和不同局部选择的数量。我们给出一种沿树构造代表表的方法，保留最低费用并能还原最优解。
+
+固定一个非空需求层，假定费用为零，各块的基础选择彼此独立，每次至多一个故障名失效，且满足文中的环流表示和还原条件。仅限制叶节点预算，且各叶都存得下自己的最短表。设局部最短表长的最大值为 $k$。若叶节点与故障名的关联图是森林，总表最短为 $k$。若恰有一个圈，则为 $k$ 或 $k+1$。即使只给两个叶、两个共同名，且每叶的最短表长固定为同一个整数 $q\ge2$，在按局部记录给出的排班或配对模型中，判定 $q$ 行是否足够仍是 NP 完全问题。
+
+在四名供货商的例子中，保留可行性、最低价、重赋权后的总票数，分别只需两张、三张、两张。三项一起保留却要六张。四卷总论给出逐步推导。
+\vfill
+\noindent{\color{pine}\rule{18mm}{1pt}}\par
+\small
+\topic{全套卷目}
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}I}\parbox[t]{.90\linewidth}{\textbf{代表族、联合可行性与最优压缩}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}II}\parbox[t]{.90\linewidth}{{联合可行性、容量结构与最优组合}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}III}\parbox[t]{.90\linewidth}{{统计代表、在线策略与动态系统}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}IV}\parbox[t]{.90\linewidth}{{无限系统、有效恢复与计算复杂度}}\par
+\medskip
+\topic{版本与引文}
+本套均为 0.3 版。跨卷按卷次、节号和命题号引用，如“卷三，定理 5.1”。各卷正文从第 1 页起算。中英文的分页分别编排。各卷书目保留早期版本的出处，引用本版结论以本版正文为准。
+
+\medskip
+{\footnotesize\color{ink}人工智能系统参与研究、编写、翻译和核验。复算与形式化的范围以各卷说明为准。本修订本未经人类同行评审，未认定全球优先权。\par}
+\endgroup
+\clearpage
+\BookContents
+\input{prologue}
+\input{roadmap}
+\input{notation}

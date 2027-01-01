@@ -1,0 +1,65 @@
+\phantomsection\addcontentsline{toc}{section}{Reproduction and proof scope}
+\section*{Reproduction and proof scope}
+In the Volume IV directory of the companion materials, run
+\texttt{python -B replay.py} with Python 3.11 or later and assertions enabled. It uses the standard
+library and compares output with \texttt{evidence/replay.txt}.
+The two finite ranges of Section 10 are part of the proof. Other
+programs test examples, intermediate calculations and malformed inputs.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lp{.68\linewidth}@{}}
+\toprule
+Test file & What is checked\\
+\midrule
+\texttt{book.py} & Eight rows, all 16,383 zero-ending words through length 14 and all 503 successful words of length 256.\\
+\texttt{filters.py} & Three zero-cycle filters and two quantifier orders.\\
+\texttt{paths.py} & 33,024 two-state cut tests and 45,696 cut geometries.\\
+\texttt{fibre.py} & 729 column triples, 59,983 endpoint choices and 4,947 minors of absolute determinant two.\\
+\texttt{onepair.py} & The 114-bit example, three initial tags, 4,092 sibling pairs and malformed paths.\\
+\texttt{machines.py} & Three cell widths, flips, truncations, collisions and products. See Appendix~\ref{app:machines}.\\
+\texttt{finite.py} & Two probes at $1\le n<64$, three at $32\le n<16384$ and the exact three-probe constant.\\
+\texttt{bridge.py} & All 32 subtables of the five-row menu, nine requests and adaptive read trees.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{A deliberately unsound control}
+Choose any transition relation per letter on two states, starting at
+zero and accepting at one. Test every binary word through length four
+at every cut. Sharing the boundary state agrees with direct execution
+in every case. Asking about the two halves separately produces $4,750$
+false positives. This locates a necessary check but does not prove
+correctness for arbitrary state counts.
+\clearpage
+\phantomsection\label{note:formal}
+\topic{What the Lean modules establish}
+With Lean 4.36.0 run \texttt{python -B verify\_lean.py}. This builds
+eleven modules in a fresh directory and inspects the axiom dependencies
+of 87 public theorem declarations. See \texttt{evidence/lean.txt}.
+The type of each declaration gives its hypotheses.
+\begin{itemize}
+\item \texttt{Saturation} checks shared cut states, reduction on integer evaluations, window indices and the round invariant. Proposition~\ref{prop:singleclosure} constructs the single-interval predecessor from the original graph.
+\item \texttt{Controlled}, \texttt{Bad} and \texttt{Rate} bound the rounds and the control quantity given a coloured bad sequence. Producing that sequence from the actual leading terms and bounding their degrees remain written arguments.
+\item \texttt{Fibre} checks the small-coordinate, length and degree estimates under the sign and right-hand-side assumptions. \texttt{Height}, \texttt{Growth} and \texttt{Joint} treat finite levels and phase composition. Appendix~\ref{app:upper} justifies the budgets for the control sizes.
+\item \texttt{Registers}, \texttt{Anchor} and \texttt{Machines} check updates, the initial pair, coordinates and inverses. Appendices B and C derive the abstract premises from the bit layouts.
+\end{itemize}
+\topic{From one step to the round invariant}
+In \texttt{Saturation.lean}, lines 44--50, \texttt{rounds\_exact} takes
+two hypotheses, \texttt{init} and \texttt{localStep}. Write $H_j$ for
+the history and control pairs hit at round $j$, and $T$ for the pairs
+that can finish directly. The hypotheses say
+\[
+        H_0=T,\qquad H_{j+1}=H_j\cup\operatorname{pre}(H_j).
+\]
+The conclusion identifies $H_j$ with the pairs that can finish
+in at most $j$ steps. Here $\operatorname{pre}$ uses the supplied
+step relation. In a single-interval closure of Appendix~\ref{app:upper}
+one step appends an isolated interval. A later phase may supply the
+terminal condition. Justifying the two premises for the automata
+requires shared cuts, joint nonvanishing and path recovery on a
+single word. See Sections~\ref{part:single}, \ref{part:scan}
+and~\ref{part:closure}.
+
+These modules formalize parts of the abstract argument. The full
+compilation of the input automata, the encoding details of the
+hardness reductions and the combined bit bounds still rely on
+the written proofs. The external theorems cited remain premises.

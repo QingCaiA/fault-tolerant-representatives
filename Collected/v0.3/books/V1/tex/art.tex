@@ -1,0 +1,33 @@
+% Diagrams have one set of coordinates for both language editions.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,backgrounds}
+\definecolor{linegrey}{HTML}{758693}
+\definecolor{softline}{HTML}{B1C2C7}
+\definecolor{sand}{HTML}{FCF1E8}
+\definecolor{cloud}{HTML}{F1F4F6}
+\newcommand{\Bi}[2]{\ifVolZH #2\else #1\fi}
+% Figure styles.
+\tikzset{
+ vol/.style={x=1mm,y=1mm,draw=ink,text=ink,font=\small,inner sep=1pt,
+             line width=.54pt,line join=round,line cap=round,>=Stealth},
+ tag/.style={font=\sffamily\footnotesize\bfseries,text=pine},
+ fine/.style={font=\footnotesize,text=ink},
+ hint/.style={font=\sffamily\footnotesize,text=ink},
+ thing/.style={circle,fill=ink,draw=ink,text=white,minimum size=5.7mm,inner sep=.5pt},
+ hollow/.style={circle,fill=white,draw=pine,line width=.75pt,minimum size=5.8mm,inner sep=.3pt},
+ branch/.style={line width=.9pt,draw=ink},
+ boxV/.style={rectangle,draw=ink,fill=white,minimum height=6.4mm,minimum width=10mm},
+ strongV/.style={line width=1.1pt,draw=pine},
+ flowV/.style={draw=pine,line width=.8pt,-{Stealth[length=2mm,width=1.6mm]}}}
+\newcommand{\figV}[3]{%
+ \begin{figure}[htbp]\centering
+ \refstepcounter{figure}\label{fig:#1}%
+ {\color{softline}\hrule height .45pt}\vspace{7pt}
+ #2\par\vspace{4pt}
+ \begin{minipage}{.97\linewidth}
+ \raggedright\small\setlength{\parskip}{0pt}
+ {\sffamily\bfseries\color{pine}\Bi{Figure}{图}~\thefigure}\quad #3
+ \end{minipage}\par\vspace{6pt}
+ {\color{softline}\hrule height .45pt}
+ \end{figure}}
+% End of diagram definitions.

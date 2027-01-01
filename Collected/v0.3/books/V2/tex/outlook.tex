@@ -1,0 +1,64 @@
+\clearpage\phantomsection\addcontentsline{toc}{section}{Four questions beyond the present bounds}
+\markboth{Questions beyond the present bounds}{Questions beyond the present bounds}
+\section*{Four questions beyond the present bounds}
+
+\topic{1. More workers, the same pressure}
+Keep pressure two and a single possible failure on the first
+worker's edges. What is the worst minimum table length when the
+full matching menu has $w$ workers? Even the step from three to
+four changes the packing argument. With $A$ fixed in class zero,
+three remaining workers can occupy three distinct outside classes
+$i,j,k$. One row then answers three double demands for distinct
+classes, $\{i,j\},\{i,k\},\{j,k\}$. The disjoint groups used in
+Section~4 cease to be disjoint. A first target is a sharp bound
+for four workers when each outside class has at least three slots.
+
+\topic{2. More pressure, the same workers}
+Keep three workers, allow pressure three and include every legal
+demand and reservation. There is an instructive boundary we can
+settle immediately. Only $A$ may carry names and at most one fails.
+Write
+\[
+        N_3=[z^3]\prod_i(1+z+\cdots+z^{c_i}).
+\]
+The worst minimum is now $2N_3$ in both models. A request $r=x$
+with no preoccupation isolates the whole load vector $x$. For any
+realized vector, keep one unnamed row if available. If all rows have
+the same name, keep one, since no row of that vector can answer the
+failure of that name. Otherwise keep two differently named rows.
+For every feasible request, even with reservations, use the load
+vector of an original answer.
+
+Conversely allow all three workers every slot and give the edges of
+$A$ distinct names. Every legal vector uses three distinct slots,
+and moving $A$ to another one of the three avoids any one failed name.
+Thus no vector can be represented by a single row. This graph menu
+is also a possible free input. The five capacities of Section~1 give
+$N_3=35-2=33$, so the two worst minima are both 66. When does a gap
+return if only some exact requests are available, or if four workers
+face pressure three?
+
+\newpage
+\topic{3. Missing outside pairs}
+Keep the anchor model but allow a class in which $B,C$ cannot
+occupy different eligible slots. Its repeated outside pair is no
+longer forced. If only $B$ can work in that class, a request using
+it constrains the orientation of every accompanying pair. If both
+workers can use just one common slot there, the repeated pair is
+still missing, yet either orientation can occur with a fully
+available second class. Which additional data beyond the list of
+missing pairs yield an exact projection test?
+
+\topic{4. Several repeated names}
+Assume every edge is named and every single failure has a
+response. Allow several names to occur twice, all others once.
+For a fixed 2-factor, alternate colors on each cycle. A pair of
+present edges carrying one name must have the same final color.
+The two reference colors give a parity equation on the two cycle
+flips. A pair on one cycle gives either a contradiction or no
+restriction. Propagation solves all the equations for that factor.
+Which classes of graphs permit the factor itself to be found in
+polynomial time? A degree bound of three alone cannot suffice
+unless $\mathrm P=\mathrm{NP}$, by Theorem~\ref{rep:hard}.
+This question concerns two rows. The reassembly result for longer
+tables assumes just one possibly repeated name.

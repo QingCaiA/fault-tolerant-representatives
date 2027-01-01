@@ -1,0 +1,336 @@
+\section{One repeated name}\label{sec:repeat}
+
+\subsection{A seven-edge example}
+Number the edges of a bipartite graph on two sets of three vertices
+from zero, in this order.
+\[
+ (0,0),\ (0,1),\ (1,0),\ (1,2),\ (2,0),\ (2,1),\ (2,2).
+\]
+\input{cycle}
+Here $L_i$ denotes a worker and $R_j$ a slot. The numbers along the edges are their indices.
+Try to build a list of two perfect matchings surviving any single
+failure. Edges 0 and 6 carry the same name $z$. Each other edge has
+its own private name. Here are all the choices.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Matching & First edge & Second edge & Third edge\\
+\midrule
+$M$ & \textbf{0} & 3 & 5\\
+$N$ & 1 & 2 & \textbf{6}\\
+$P$ & 1 & 3 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pair $M,N$ shares no edge but loses both answers when $z$ fails.
+The only matching avoiding $z$ is $P$. Pairing it with $M$ repeats
+edge 3, while pairing it with $N$ repeats edge 1. All three matchings
+together answer every failure, but the third worker then has to keep
+three different choices. What if no worker may keep more than two?
+
+\subsection{Turning a long table into two rows}
+Let $G$ be a finite simple balanced bipartite graph with at least one
+worker. A row is any perfect matching. All edges have a name. Only
+one name $z$ may occur on several edges. Each worker is a separate
+block with a budget of two original edges. Assume a perfect matching
+exists, and deletion of all edges of any single name still permits one.
+There are no further service requirements.
+
+\begin{proposition}\label{rep:collapse}
+If a table of any length works under these budgets, then a table of
+two rows works using only edges already present in the original table.
+No single row suffices. No degree bound is needed.
+\end{proposition}
+\begin{proof}
+Take a stored matching $M$ avoiding $z$. At every worker $x$ there
+must be another stored edge, since the failure of the name on its
+$M$-edge must be answered. By the budget the other slot $B(x)$ is
+unique. To see that these alternatives form a matching, fix a slot
+$y$ and put $a=M^{-1}(y)$. Some row avoids the name on $ay$. That
+row assigns $y$ to a worker $x\ne a$. Since $M(x)\ne y$, we have
+$B(x)=y$. Hence $B$ is onto, and the two sides have equal size.
+The matching $B$ is edge-disjoint from $M$. Each name used by $M$
+is private, so the two rows have no common name. A single matching
+uses at least one name and fails on its deletion.
+\end{proof}
+
+\topic{Reassembly versus deletion}
+Take three disjoint four-cycles. Label the two alternating matchings
+of each cycle $0,1$, so a complete matching is a three-bit word.
+Give both edges of option $1$ on the first cycle the name $z$.
+Give every other edge a private name. Store
+\[
+                             000,\quad 011,\quad 101 .
+\]
+Both options occur on each cycle, so every private failure has a
+response. The row $000$ also avoids $z$. Yet any two words agree on
+some cycle. Failure of a name on a shared edge disables both rows.
+Deletion alone cannot reduce this list to two. The edges already
+present permit the new row $111$, which works with $000$.
+
+Reassembly takes place before the failure. Each new row must be a
+legal perfect matching of the original graph. The dispatcher still
+selects a stored row after a failure. If the input allowed only
+the three listed rows, this reassembly would be illegal.
+
+\subsection{Where the two marked edges sit}
+From now on exactly two distinct edges $e,f$ have name $z$. A
+\emph{2-factor} is a spanning subgraph of degree two at every vertex.
+It consists of disjoint even cycles. Alternating colors on each cycle
+decomposes it into two perfect matchings.
+
+\begin{lemma}\label{rep:factor}
+Two rows suffice exactly when there is a 2-factor that omits at least
+one of $e,f$, places them on distinct cycles, or places them at
+positions of the same parity on a single cycle.
+\end{lemma}
+\begin{proof}
+Two valid rows are edge-disjoint since every edge has a name. Their
+union is a 2-factor. If both marked edges appear, they must be in
+the same row, freeing the other from $z$. On different cycles the two
+colorings can be flipped independently. On one cycle equality of
+colors means equality of parity. Conversely choose the flips just
+described. Every private name occurs at most once and some row avoids
+$z$.
+\end{proof}
+
+\topic{Two graphs differing by just two edges}
+Write $\mathcal M(H)$ for the perfect matchings of $H$. Put the
+matching avoiding $z$ first. The condition of the lemma becomes
+\[
+ M\in\mathcal M(G-\{e,f\}),\qquad N\in\mathcal M(G),\qquad
+ M\cap N=\varnothing .
+\]
+Indeed, failure of the name on a shared edge would destroy both
+rows. Conversely, edge-disjointness protects against every private
+failure, and $M$ avoids $z$. If the two graphs differ by a single
+edge, it suffices to find a 2-factor in the larger graph. At least
+one of its two alternating matchings avoids the deleted edge and
+can be assigned to the smaller graph.
+
+Frieze \cite{frieze} proved NP-completeness for edge-disjoint perfect
+matchings chosen respectively from two arbitrary bipartite graphs
+on a common vertex set. In the single-graph problem of Puleo
+\cite{puleo}, one matching saturates the left side and the other
+saturates a prescribed subset of it. His reduction to two graphs
+allows adding edges at an entire subset of vertices. Here both
+matchings must be perfect, and the graphs are nested with only two
+edges separating them. Hardness for arbitrary pairs of graphs
+leaves this restriction open.
+
+\topic{When the edges meet}
+If $e,f$ meet, any 2-factor containing both places them next to
+each other on one cycle and hence in different rows. Test $G-e$
+and $G-f$ for a 2-factor. One success suffices. This works at
+arbitrary degree. For $n$ vertices per side, give arcs from the
+source to the left and from the right to the sink capacity two.
+Direct each remaining edge from left to right with capacity one.
+A 2-factor yields a flow of value $2n$, and an integral flow of
+that value selects two distinct edges at every vertex. Alternating
+on each even cycle recovers the two matchings.
+
+At maximum degree at most three, ordinary matching tests suffice.
+The promise implies minimum degree two, since an edge at a
+degree-one vertex would be indispensable.
+Let $G_3$ be induced by all degree-three vertices on both sides.
+A 2-factor omits exactly one incident edge at each of those vertices
+and none at the degree-two vertices. Its complement is therefore a
+perfect matching of $G_3$, and conversely. The numbers of degree-three
+vertices on the two sides agree by summing degrees.
+
+To omit $g\in\{e,f\}$ from the factor, both endpoints of $g$ must
+have degree three. Remove them from $G_3$, test
+for a perfect matching and add $g$ back to that matching. This requires
+at most two matching computations. Either a degree-two endpoint or a
+deficient set in Hall's theorem certifies each failed test
+\cite{matching}.
+
+\begin{example}[One unsuccessful factor is inconclusive]
+On a second graph take edges in the order
+\[
+ (0,0),(0,1),(1,0),(1,1),(1,2),(2,0),(2,1),(2,2).
+\]
+Mark edges 0 and 4. The cycle in edge order $0,5,7,4,3,1$ puts
+the marks in opposite colors. The cycle $0,2,4,7,6,1$ instead gives
+matchings $\{0,4,6\}$ and $\{1,2,7\}$. Both marked edges are forced
+into every factor by their degree-two endpoints.
+\end{example}
+
+\subsection{Why disjoint marks are harder}
+\begin{theorem}\label{rep:hard}
+Let $e,f$ have four distinct endpoints in a simple balanced bipartite
+graph $G$. Deciding whether $G-\{e,f\}$ and $G$ admit edge-disjoint
+perfect matchings, equivalently deciding two-row feasibility, is
+NP-complete even for connected graphs of maximum degree three in
+which every edge belongs to a perfect matching and all four marked
+endpoints have degree two. One may supply two edge-disjoint perfect
+matchings and, separately, a perfect matching avoiding $z$.
+\end{theorem}
+
+\begin{proof}
+We reduce from the directed two vertex-disjoint paths problem with
+two specified pairs of distinct terminals, without planarity
+\cite{fhw,schrijver}. At each vertex we will choose one of two rows,
+keeping the choice constant along selected arcs. The repeated name
+will force the two sources to have different choices.
+
+\emph{1. Close the paths into cycles.}
+In the input digraph remove loops, duplicate arcs, arcs into the
+sources $s_1,s_2$ and arcs out of the sinks $t_1,t_2$. Add both
+crossed arcs $s_1\to t_2,s_2\to t_1$ if missing. These operations
+preserve the answer, because a crossed arc finishes at the wrong
+sink and cannot be used internally. If $t_1$ cannot be reached from
+$s_1$, replace this known negative instance by the four terminals
+with only the crossed arcs and $s_1\to t_1$. Otherwise keep just the
+vertices reachable from some source and able to reach some sink.
+
+Add return arcs $t_i\to s_i$ and a loop at every nonterminal.
+Call the resulting digraph $D$. It is strongly connected. Indeed the
+crossed and return arcs link all terminals cyclically, and every
+remaining vertex can be reached from and can reach a terminal.
+A cycle cover of $D$ selects one incoming and one outgoing arc at
+each vertex. It must use both return arcs. They lie on distinct
+cycles for some cover if and only if the requested disjoint paths
+exist. Close each path by its own return arc and use loops elsewhere.
+In the reverse direction remove the two returns from their distinct
+cycles. If we used the replacement instance both answers are negative.
+
+\emph{2. Make exactly one row active at each vertex.}
+Replace vertex $v$ by the three-edge path
+\[
+       L_v\ \xrightarrow{\alpha_v}\ A_v\
+         \xrightarrow{\beta_v}\ B_v\
+         \xrightarrow{\gamma_v}\ R_v.
+\]
+The arrows indicate reading order. The graph is undirected,
+with $L_v,B_v$ on the left and $A_v,R_v$ on the right. For each
+arc $v\to w$ give the roots $L_v,R_w$ a candidate edge. This also
+works for a loop. In a perfect matching either both end edges of
+the path are used, or only the middle one is used and both roots
+use candidate edges. Call the latter state active.
+
+In two edge-disjoint perfect matchings the two internal vertices of
+degree two force every path edge to appear. Thus exactly one row
+is active at $v$. Write its number as $\chi(v)\in\{0,1\}$. The
+chosen candidate edges make a cycle cover, and a chosen arc
+$v\to w$ must have $\chi(v)=\chi(w)$.
+
+\emph{3. Enforce the degree bound.}
+If a root $x$ has more than two candidate edges, merge two candidates
+into a single choice. For a left root, move the two left endpoints
+to new vertices $u,u'$ on the left. Add two right vertices $h,b$,
+the parent edge $xh$, and the four-cycle $h,u,b,u',h$. Refer to
+the two moved edges as children. Reflect the construction at a right
+root. A matching within the four new vertices consumes equal numbers
+from both sides. Therefore the number of selected children equals
+the indicator of the parent edge.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+External edges used & Internal completion\\
+\midrule
+None & Either matching of the four-cycle\\
+Parent and child at $u$ & $bu'$\\
+Parent and child at $u'$ & $bu$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For two disjoint rows the parent can be used only once between them.
+If unused, choose complementary cycle matchings. If one row uses the
+parent, the other can take a cycle matching avoiding the single
+internal edge already used. Thus a selected child carries the same
+row number as the parent, in both directions of the construction.
+
+Repeat until each root has at most two choices. Induction over
+these trees gives the same one-arc rule at the roots. The original
+arc identities stay on the final edges between the two sides.
+With $N$ vertices and $M$ arcs in $D$, the number of four-vertex
+pieces is
+\[
+   k=\sum_v\bigl((d^+(v)-2)_+ +(d^-(v)-2)_+\bigr)\le2M,
+   \qquad a_+=\max(a,0).
+\]
+The graph has $2N+2k$ vertices per side and $3N+M+5k$ edges.
+New vertices are private to their piece, so the graph stays simple
+and connected. All degrees are two or three.
+
+\emph{4. Place the marks.}
+Give $\gamma_{s_1}$ and $\beta_{s_2}$ name $z$. Give every other
+edge its own private name. The four endpoints of these two edges
+have degree two, since the only incoming arc at $s_1$ is the return
+arc. In any pair of edge-disjoint matchings the marked edges occur
+in rows $1-\chi(s_1)$ and $\chi(s_2)$, respectively. The marks must
+be together, which forces $\chi(s_1)\ne\chi(s_2)$. Hence the returns
+are on distinct cycles. Conversely, from the two disjoint paths build
+a cover, assign the two return cycles opposite colors, and color every
+other cycle arbitrarily. Use the indicated active and inactive states
+and the completions in Step 3. The rows are edge-disjoint, the marks
+are together, and one row avoids each failed name.
+
+\emph{5. Check the promises independently of the answer.}
+A negative instance must still survive each individual failure.
+The crossed arcs, the returns and all nonterminal loops form a cycle
+cover. Set every vertex active in row zero and extend as before. We
+get disjoint matchings that cover every private failure. Both touch
+$z$. To avoid $z$ separately, take a path from $s_1$ to $t_1$ in the preprocessed
+graph before the return arcs are added. Such a path exists and
+misses $s_2$, which has no incoming arc there. Close it by the return arc.
+In a single matching make precisely this cycle active. Then $s_1$
+is active and $s_2$ is inactive, avoiding both marks.
+
+To use either end edge of a path, take every vertex inactive.
+The same construction allows either perfect matching in each
+four-cycle and hence uses any desired internal edge. Every arc is on a
+directed cycle by strong connectivity. Activating only that cycle
+uses the corresponding candidate edge, its ancestral parent edges,
+and each middle edge on the cycle. Every parent has a descendant
+candidate, and every vertex has an outgoing arc. Thus every edge
+is in some perfect matching.
+
+All constructions are polynomial. The restrictions can be checked
+by ordinary matching tests. Two proposed rows are a polynomial
+certificate, proving membership in NP.
+\end{proof}
+
+\newpage
+\topic{The link with Theorem 6.5 of Volume I}
+Temporarily give the marks private names $a,b$. When all names are
+avoidable, two valid matchings must then be edge-disjoint, and that
+alone suffices. Merging $a,b$ into $z$ adds the requirement that
+one row avoid both edges. This is the meaning, for two matchings,
+of the common witness position $E$ from Volume I, Section~6.
+
+Both reductions use crossed arcs to supply alternative paths in
+advance. In Volume I a minimum leaf table is supplied and the
+question is whether witnesses can be reselected and aligned across
+leaves. Here we have a single eligibility graph. The three-edge
+paths force each vertex to be active in just one row. The four-cycle
+pieces preserve that row number while reducing degrees. The marks
+force the return arcs onto different directed cycles. Together these
+steps also secure the degree bounds and witnesses for each individual
+failure.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.34\linewidth}p{.58\linewidth}@{}}
+\toprule
+Information supplied & Remaining question\\
+\midrule
+One matching avoiding $z$ & Can it be paired with a disjoint perfect matching?\\
+One disjoint pair & Can either row avoid both marked edges, possibly after changing the pair?\\
+One 2-factor & Can alternating colors place the marks as required, or must the factor change?\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first question tests a particular witness. Deleting all its edges
+and testing for a perfect matching settles it. A negative result leaves
+open the possibility of another witness. Compare the extension of a
+prescribed row to a shortest table in Volume I, Example~6.6.
+
+\topic{From stored alternatives to successive assignments}
+The two rows in this section are alternatives. Each failure calls
+for a single row, and today's choice has no effect on future slots.
+If resources used yesterday must rest today, successive choices must
+also be compatible. Section~2 of Volume III preserves minimum cost
+at every original history and asks which first moves can withstand
+a second request that has yet to be revealed.

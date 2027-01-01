@@ -1,0 +1,122 @@
+Running check_joint.py
+Rectangle, 2 / 3 / 4 left slots: [None, 7, 4]
+Four centers, sign on first group 0 minimum through five rows: [4, 4, 4, 4]
+Four centers, sign on first group 1 minimum through five rows: [None, None, 5, 4]
+Ladder, matchings / feasible / lex / minimum / exact totals: (144, 2816, 143, 10, 143)
+Running check_menus.py
+transversals 3 5
+transversals 4 8
+transversals 5 12
+transversals 6 17
+transversals 7 23
+transversals 8 30
+transversals 9 38
+transversals 10 47
+transversals 11 57
+transversals 12 68
+m,s,t,bad,columns,winners 3 1 2 False 37 4
+m,s,t,bad,columns,winners 3 1 2 True 37 5
+m,s,t,bad,columns,winners 7 4 4 False 36457 136
+domination (0, 2) 3.0
+domination (0, 1, 2) 2.0
+coordinated rows, feasible columns 98 17196
+Running check_routing.py
+q2 cases, permutation instances 128 512
+ladder N, feasible, lex, forced, service classes 144 2816 143 9 143
+Running boundary_examples.py
+qualification ban vs supplier withdrawal 2 1
+two-position alignment, straight-only vs inadvertently augmented right (False, True)
+n=4, omission of demand {2}, number of one-name sets with rank 7 or 8: [7696, 496]
+Running budgets_and_totals.py
+tree: integer budget/sign instances 90000 row/side comparisons 290816 examples [[4, 4, 4, 4, 4], [inf, inf, 5, 4, inf]]
+ladder: all one-name deletion sets for n=2..5 74880 n=10: rows, scenarios, feasible, minimum, lex, GF(2) rank 144 5120 2816 10 143 143
+two-bit families passing recognition 647 projection checks 8411
+downsets with all singletons n=1..4 126 signed prescriptions (five densities) 17750
+Running cells_oracle_bits.py
+all 512 labeled 3-by-3 matrices passed
+graph F0=5, F1=12, tau0 on any max F1 menu=4
+oracle total menus 2120
+all depth 1 inputs recovered 4
+all depth 2 inputs recovered 64
+Running composition.py
+ordered 3-point labeled posets + budgets 98
+shared supports instances 40000
+250 tree instances passed (child table products, no split optimization)
+Running eligibility_and_cycles.py
+{
+  "1.2": {
+    "matrices": 512,
+    "canonical_candidate_sequences": 325,
+    "F1": {
+      "0": 1,
+      "2": 229,
+      "4": 276,
+      "6": 6
+    }
+  },
+  "6.3": {
+    "local_menus_with_budget": 94,
+    "ordered_products": 8836,
+    "k_to_opt": {
+      "1->1": 2401,
+      "2->2": 5926,
+      "2->3": 322,
+      "3->3": 187
+    }
+  },
+  "5.4 wording": {
+    "legal_schedules": [
+      [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ]
+    ],
+    "primary_survives_nonperfect_filter": [
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "demand_satisfied_by_complete_schedule": false
+  }
+}
+Running flows_and_routing.py
+budget sensitivity  unrestricted=(3, ((12, 48), (10, 35), (5, 19)))  minimum budget=(4, ((10, 35), (10, 19), (10, 48), (5, 48)))
+circulation networks=1500  feasible protection sets=33672
+four-cycle budgeted products=2062  requiring k+1=204
+q=2  interior=2  directed inputs=4096  yes=2172  supported permutations=27648
+q=3  interior=1  directed inputs=64  yes=24  supported permutations=9216
+Running games_and_covering.py
+mex words m=3..20 passed
+boards 3 1 0 valid tuples 5 distinct optimal sets 1 minhit 1 fixed 1
+boards 3 2 1 valid tuples 20 distinct optimal sets 5 minhit 3 fixed 3
+boards 3 3 2 valid tuples 68 distinct optimal sets 34 minhit 13 fixed 13
+boards 4 1 3 valid tuples 8 distinct optimal sets 20 minhit 6 fixed 6
+boards 4 2 3 valid tuples 48 distinct optimal sets 59 minhit 16 fixed 16
+boards 5 2 4 valid tuples 106 distinct optimal sets 178 minhit 26 fixed 28
+boards 6 1 5 valid tuples 17 distinct optimal sets 140 minhit 10 fixed 10
+boards 7 4 4 valid tuples 53632 distinct optimal sets 1663 minhit 98 fixed 136
+rainbow 5 1 minhit 8
+rainbow 6 1 minhit 6
+rainbow 7 1 minhit 5
+rainbow 6 2 minhit 20
+rainbow 7 2 minhit 13
+rainbow 8 2 minhit 10
+rainbow 9 2 minhit 9
+rainbow 10 2 minhit 8
+rainbow 7 3 minhit 40
+rainbow 8 3 minhit 24
+all passed
+All ten checks completed.

@@ -1,0 +1,96 @@
+\pagenumbering{roman}
+\thispagestyle{empty}
+\pdfbookmark[0]{Title page}{titlepage}
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\noindent{\color{pine}\sffamily\bfseries VOLUME III\hfill Causal strategies}\par
+\vspace{2mm}\noindent{\color{pine}\rule{\linewidth}{1.25pt}}\par
+\vspace{9mm}
+{\color{ink}\sffamily\bfseries\fontsize{31}{36}\selectfont Resource Allocation\\[1pt]and Matching\par}
+\vspace{4mm}
+{\color{ink}\sffamily\large Statistical Representatives, Online Strategies\\[2pt]and Dynamical Systems\par}
+\vspace{4mm}
+{\color{pine}\sffamily Four volumes in discrete mathematics}\par
+\vspace{6mm}
+{\sffamily\large\color{ink}QingCaiA\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,v/.style={circle,minimum size=7mm,inner sep=.1mm,fill=white,draw=pine,text=ink,line width=1pt}]
+\path[fill=mist] (-4,-3) rectangle (121,39);
+\foreach \i in {0,...,9}{
+\foreach \j in {0,...,9}{\fill[pine!74] (47+2.6*\i,6.5+2.6*\j) circle (.72mm);}}
+\draw[pine] (18,18.2)--(43,18.2) (74,18.2)--(99,18.2);
+\node[v] at (16,18.2) {$L$};\node[v] at (101,18.2) {$R$};
+\node[ink] at (29,23) {$\theta=0$};\node[ink] at (87,23) {$\theta=1$};
+\node[ink] at (29,12) {$62$};\node[ink] at (87,12) {$142$};
+\end{tikzpicture}
+\end{center}
+\begingroup\small\renewcommand{\arraystretch}{1.12}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\smallcap{One menu of 184 rows} & Two days & Three or more\\
+\midrule
+Exact total weights & 62 & 62\\
+Minimum costs and a winning strategy & 16 & 16\\
+Both on one table & \statcell{62} & \gamecell{142}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\footnotesize\color{ink}Seven names per row, $r=10$. With all original histories audited, the gap opens on day three.\end{center}
+\endgroup
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.65pt}}\par
+\vspace{1.5mm}\noindent{\color{pine}\sffamily\small Four-volume revision 0.3\hfill January 2027}\par
+\endgroup
+\clearpage
+\thispagestyle{empty}\pdfbookmark[0]{Synopsis}{synopsis}
+\begingroup\raggedright
+\noindent{\sffamily\bfseries\large\color{ink}Synopsis}\par
+\medskip
+Which choices will today's assignment rule out tomorrow? Before any requests arrive we store complete assignments and give them fixed weights. A table can return the exact surviving mass and minimum cost after every original history, yet fail on day three. We derive a two-day test, exhibit a gap that first appears on day three, and quantify trade-offs between storage, communication and memory. Even when every legal injection is admitted and counted once, a shortest statistical table can lose every safe opening.
+
+Exactness matters. Keep the total mass fixed but allow an arbitrarily small positive relative error in each reading. Then 63 rows suffice to win indefinitely in the cover example. In another family, every legal injection has unit original weight. The two-day additive gap grows quadratically in the number of names while the ratio tends to one.
+\vfill
+\noindent{\color{pine}\rule{18mm}{1pt}}\par
+\small
+\topic{The four volumes}
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}I}\parbox[t]{.90\linewidth}{{Representative Families, Joint Feasibility and Optimal Compression}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}II}\parbox[t]{.90\linewidth}{{Joint Feasibility, Capacity Structure and Optimal Composition}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}III}\parbox[t]{.90\linewidth}{\textbf{Statistical Representatives, Online Strategies and Dynamical Systems}}\par
+\noindent\makebox[10mm][l]{\sffamily\bfseries\color{pine}IV}\parbox[t]{.90\linewidth}{{Infinite Systems, Effective Recovery and Computational Complexity}}\par
+\medskip
+\topic{Edition and references}
+All four volumes belong to revision 0.3. Cite the volume, section and numbered statement, for example, Vol.~III, Theorem~5.1. Main text starts at page 1 in each volume. Pagination varies by language. Earlier versions in the bibliographies document the history of the results.
+
+\medskip
+{\footnotesize\color{ink}AI systems assisted with research, writing, translation and verification. Each volume specifies the scope of its checks. This revision has not undergone human peer review and makes no claim of global priority.\par}
+\endgroup
+\clearpage
+\BookContents
+\markboth{Reading routes}{Reading routes}\phantomsection\pdfbookmark[1]{Reading routes}{reading}
+\topic{Reading routes}
+Start with the five workers, then compare the three contracts in Section~\ref{domain:three}. Use the test of Section 2 to solve the twelve-row example in Section 3. For the extra 80 rows on the cover, go to Sections 4 and 5. Section 6 separates reporting an outcome from executing an action. Sections 7 and 8 admit all legal injections. In Sections 9 and 10 two stations hold yesterday's records. What must they tell the controller?
+\input{route}
+\clearpage
+\markboth{Notation and conventions}{Notation and conventions}
+\section*{Before reading a table}
+Volume I asked when one assignment could stand in for another under an external test. Volume II asked whether several storage budgets could be met by the same original assignments. Now take that roster one day further. A worker on duty today must rest tomorrow. Replacing a shift by one of the same cost can leave today's accounts untouched and change who can report for work tomorrow.
+\topic{Three lengths for one menu}
+\begin{center}\small
+\begin{tabular}{@{}l p{.74\linewidth}@{}}
+\toprule
+$M,\ S$ & Original menu and preselected subtable. Each row is a complete executable assignment.\\
+$R_i,\ c_i$ & Public names used by row $i$ and its original cost. A name identifies a resource subject to a ban.\\
+$w_i,\ x_i$ & Strictly positive original weight and reassigned weight. A zero $x_i$ deletes the row.\\
+$Z_d$ & Minimum size preserving total eligible weight in every original context.\\
+$O_d$ & Minimum size preserving minimum cost and one minimizer in each original context, as well as the ability to win online within budget.\\
+$J_d$ & Minimum size meeting both requirements on one table with fixed positive weights.\\
+\bottomrule
+\end{tabular}\end{center}
+\topic{A one-day cooldown}
+Unless specified otherwise, names used successfully yesterday are unavailable today and return tomorrow. A request bans at most one additional name. Write $[n]=\{1,\ldots,n\}$ and identify a singleton ban with its element. Group indices and local parameters are defined afresh in each section.
+\band{We optimize each length separately. An optimal table may omit rows of a shorter one. A difference of 80 in size need not mean that appending 80 rows to the shorter table will suffice.}
+\topic{Winning}
+Read the current request before choosing today's row. Every day must succeed. Indefinite play requires a single strategy that can continue forever subject to the stated daily costs. All examples of indefinite play here use finite menus.

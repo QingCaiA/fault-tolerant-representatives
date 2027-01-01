@@ -1,0 +1,113 @@
+\section{Five people, three days}\label{open:roster}
+
+Five people share a duty roster. Two work each day, and anyone who worked yesterday must rest today. Each morning one more person may ask for leave. All ten pairs are eligible at the same cost. The scheduler may call only pairs registered before the first shift. A pair used twice in three days still takes just one row on the roster.
+
+Arrange the five people in a circle and register only the five adjacent pairs
+\[
+                        12,\quad23,\quad34,\quad45,\quad51 .
+\]
+Suppose the requests for leave come from $1,2,3$ in that order. Who should work first? Try scheduling the middle day first. Person $2$ is away, leaving just three candidates.
+
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Day two & Pairs for either adjacent day & Shared member\\
+\midrule
+$34$ & $51,\ 12$ & $1$\\
+$45$ & $12,\ 23$ & $2$\\
+$51$ & $23,\ 34$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If $34$ works on day two, both options on day one require the absent person $1$. If $51$ works on day two, person $3$ cannot take leave on day three. That forces $45$ on the middle day and settles both outer shifts as well.
+\[
+ \underbrace{23}_{\text{ban }1}\qquad
+ \underbrace{45}_{\text{ban }2}\qquad
+ \underbrace{12}_{\text{ban }3}
+\]
+Person $2$ works on days one and three with a full day off in between. In choosing the very first pair we have already read the leave request for day three.
+
+\subsection{All requests at once or one morning at a time?}
+
+For now we ask only to cover all three shifts. Under either rule we register the pairs \emph{before} seeing any requests. With advance knowledge we then read the entire request word before scheduling the three days. Online we can use only the public past and today's request. On any day there may be no request for leave.
+
+\begin{proposition}\label{open:three}
+To win for three days, five registered pairs are necessary and sufficient with advance knowledge. Online play requires all ten.
+\end{proposition}
+
+\begin{proof}
+\emph{Five pairs with advance knowledge.}
+Use the cycle above. Exactly two other cycle edges are disjoint from any given edge. Those two share a person. As the middle edge runs through $12,23,34,45,51$, the shared member runs through $4,5,1,2,3$. The middle request rules out at most two edges, leaving at least three choices with distinct shared members. The two outer requests together can exclude at most two of those members. Pick a remaining middle edge. Each outer day has an available alternative, and the two outer choices need not be disjoint.
+
+\emph{Four pairs fail even for two days.}
+Extend any smaller set to four edges. If a vertex has degree at least three, give it leave on day one. At most one edge remains. If exactly one remains, day two must use two of the other three people. These three include the person on leave. The other two cannot form a registered pair, or we would have had two choices on day one. Repeat the same ban on day two to force this missing pair.
+
+With maximum degree at most two the only possibilities are a four-cycle and an isolated vertex, a triangle and a separate edge, or a path on five vertices. Indeed, a cycle has length three or four, while an acyclic graph on five vertices with four edges is connected. Choose a vertex of the four-cycle, an endpoint of the separate edge or the second vertex of the path, respectively. Give that person leave on both days. In each case the remaining graph has no two disjoint edges. These two requests can be fixed in advance and followed by an empty ban.
+
+\emph{The online lower bound.}
+Start with no ban. Relabel the fixed strategy's first pair as $12$. Tomorrow only $3,4,5$ are left, so banning one of them forces any specified pair of the other two. Repeat on day three.
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Day two ban & Forced pair & Pairs we can force on day three\\
+\midrule
+$5$ & $34$ & $12,\ 15,\ 25$\\
+$4$ & $35$ & $12,\ 14,\ 24$\\
+$3$ & $45$ & $12,\ 13,\ 23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together these branches use all ten pairs. Given the strategy's response to the empty opening ban, we can write down the request words in advance. Conversely, with all ten pairs registered, at most three people are unavailable each day. Any two of the rest can take the shift.
+\end{proof}
+
+\subsection{Give the auditor yesterday's original roster}
+
+Now give each pair original weight 1 and ask how many pairs are eligible today. Even if we can reweight retained rows, we need all ten by the second day. Suppose $12$ worked yesterday and $4$ takes leave today. Exactly one original pair qualifies, and only $35$ can supply that unit of weight. Drop $35$ and the answer becomes zero, however much weight the other rows carry.
+
+To test any particular pair, designate two of the other three people as yesterday's crew and give the third leave today. The original menu permits yesterday's choice with no opening ban. An auditor may present this original record even if the new roster would never produce it.
+
+\band{Advance knowledge and online play differ in what we know when choosing today's pair. An audit must also specify which pasts can be queried. The five-cycle can schedule three days with advance knowledge, yet fails the audit of all original records on day two.}
+
+\subsection{Three minimum sizes for one original menu}
+
+Let $M$ be a finite original menu. Each identifier $i\in M$ specifies one complete executable assignment. It occupies a set $R_i\subseteq U$ of names from a finite public pool $U$, has original cost $c_i\ge0$ and original weight $w_i>0$. Distinct identifiers may occupy the same set. Reweighting changes the statistical contribution of a row. Executing it still costs $c_i$. The request set is
+\[
+              \mathcal Q=\{\varnothing\}\cup\{\{u\}:u\in U\}.
+\]
+
+\topic{Original contexts}
+Fix a horizon $d$. A history $h=((q_1,i_1),\ldots,(q_t,i_t))$ records $t<d$ successful days. The identifiers determine the costs. Write $\epsilon$ for the empty history, set $D(\epsilon)=\varnothing$ and take $D(h)=R_{i_t}$ otherwise. The eligible set at a context $s=(h,q)$ is
+\[
+               A_s=\{i\in M:R_i\cap(D(h)\cup q)=\varnothing\}.
+\]
+Starting from the empty history, extend by any $q\in\mathcal Q$ and any $i\in A_s$ to generate all originally reachable successful histories. In listing the contexts we impose no restriction from a particular strategy, a running budget or row deletions. Even a context with empty $A_s$ is recorded, although it admits no successful extension.
+
+\topic{Statistics and original cost}
+Index rows of a matrix by contexts and columns by original identifiers. Put
+\[
+ A_{si}=\mathbf 1_{\{i\in A_s\}},\qquad b=Aw,\qquad
+ m_s=\min_{i\in A_s}c_i,\qquad W_s=\{i\in A_s:c_i=m_s\}.
+\]
+When $A_s$ is empty, take $m_s=+\infty$ and $W_s=\varnothing$. Choose $x\ge0$ once before play and store the subtable $S=\{i:x_i>0\}$. Use this same $x$ for every audit. Even when every $w_i=1$, the reassigned weights $x_i$ on retained rows may be arbitrary positive real numbers.
+
+\begin{itemize}
+\item Preserving statistics requires $Ax=b$. Every originally nonempty context has positive total weight, so at least one eligible row remains.
+\item Preserving cost requires $S\cap W_s\ne\varnothing$ in every originally nonempty context. An originally empty one stays empty in any subtable.
+\end{itemize}
+
+\topic{Strategy and budget}
+Fix a total budget $B$. A strategy reads $(h,q)$ and submits an eligible stored row. It must succeed for every continuation of the requests and spend at most $B$ over $d$ days. If $M$ can do this, we require $S$ to admit such a causal strategy too, free to change the choices. If $M$ cannot do it, the implication holds vacuously. The audits of original contexts still apply. A minimum-cost witness kept for an audit need not be the move the strategy plays.
+
+For the same menu, horizon and budget define
+\begin{align*}
+ Z_d&=\min\{|S|:\text{preserve statistics}\},\\
+ O_d&=\min\{|S|:\text{preserve costs and online winning within budget}\},\\
+ J_d&=\min\{|S|:\text{meet all requirements on one table}\}.
+\end{align*}
+Each minimum is taken independently over $x\ge0$. Since the original menu meets all requirements,
+\[
+                   \max\{Z_d,O_d\}\le J_d\le |M|.
+\]
+At equal costs, preserving statistics already preserves cost. In our five-person example $Z_d=O_d=J_d=10$ from day two on, because each pair is the sole eligible row in some original context.
+\input{domains}

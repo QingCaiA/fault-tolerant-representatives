@@ -1,0 +1,16 @@
+\topic{How input weights are counted}
+Each position, or board, has a list. Assigning distinct names to the boards gives an injection. Permuting the same names can give a different injection. Sections 11--15 compare these lists. Section 16 returns to a five-color graph and reconstructs each matching edge by edge.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Two-day lists & Original weights & Extra rows $J_2-Z_2$\\
+\midrule
+Three boards, any lists & Any positive & 0\\
+Fifteen boards, $m=3$ & Special positive & 26\\
+Same fifteen boards & 1 & 0\\
+47 boards, 113 names & 1 & $904$ to $1\,112$\\
+52 boards, 123 names & 1 & $894$ to $1\,122$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\band{Counting each injection once means unit input weights. If eight assignments use the same set of names, that set has aggregate weight eight. The retained identifiers can still receive new positive weights.}

@@ -1,0 +1,22 @@
+\clearpage
+\subsection{Adding statistics to a winning table}\label{crit:transfer}
+
+The two-day test identifies safe openings on the original menu before we select any columns to protect. Over longer horizons several successive choices may need coordination. Suppose we already have a table that preserves costs and the ability to win. How much space will it take to add the statistical guarantee?
+
+\begin{corollary}[A support bound for every finite horizon]\label{crit:finite}
+Fix a nonempty menu $M$, a positive integer horizon $d$, a budget $B$ and all original contexts of Section~\ref{open:roster}. Charge distinct original identifiers, with no separate caps on local projections. Write $r_d=\operatorname{rank}A$ for the rank of the statistical matrix on these contexts. Then
+\[
+  \max\{Z_d,O_d\}\ \le\ J_d\ \le\
+                \min\{|M|,\ O_d+r_d-1\}.
+\]
+\end{corollary}
+\begin{proof}
+Take a table $D$ attaining $O_d$. It contains at least one row since the opening without a ban is feasible. Protect all its identifiers by the elimination method of Volume~I, Proposition~7.1. To see why the horizon plays no role in this step, form the temporary column $v=\sum_{i\in D}A_{\cdot i}$. Take the same positive amount, at most $\min_{i\in D}w_i$, from each of their original weights and assign that amount to $v$. This preserves $Aw$.
+
+As in the proof of Proposition~\ref{crit:eliminate}, keep the coefficient of $v$ nondecreasing throughout elimination. The unbanned opening is positive on every column, so any dependence lets us eliminate an ordinary column. At most $r_d-1$ ordinary columns survive. Expanding $v$ restores a positive weight to every identifier in $D$.
+
+The new support $S$ satisfies $D\subseteq S\subseteq M$. Every minimum cost attained on $D$ is still attained, and no lower cost is possible. If the original menu wins, play the policy from $D$ on $S$ with the same daily occupancies and expenses. Otherwise there is no policy obligation. The entire menu gives the other upper bound. Each separate minimum gives a lower bound.
+\end{proof}
+
+\topic{When the bound saves no space}
+In Example~\ref{sus:ten}, $d\ge3$ gives $O_d=16$ and $r_d=183$. Their sum less one is 198, exceeding the 184 original rows. To reach 142 we need to know which columns can vanish together. The projection caps of Volume~II introduce another issue. A new row may add a slot or a pair of slots, so inclusion of $D$ alone would no longer suffice.

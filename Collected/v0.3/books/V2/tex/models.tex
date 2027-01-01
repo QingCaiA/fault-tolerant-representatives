@@ -1,0 +1,91 @@
+\clearpage\phantomsection\addcontentsline{toc}{section}{Reading across the models}
+\markboth{Reading across the models}{Reading across the models}
+\section*{Reading across the models}
+Imagine two moments. Before a request arrives, we store a set $T$
+of complete answers. After it arrives, we may choose a surviving
+member of $T$. Which answers can ever be stored, and what else do
+they cost locally? Those are the two questions that change from part
+to part.
+
+\topic{One convention throughout}
+Let $W$ be the original rows and $W_u$ the rows passing test $u$.
+For a representative table we require
+\[
+ T\subseteq W,\qquad
+ W_u\ne\varnothing\ \Longrightarrow\ T\cap W_u\ne\varnothing
+ \quad\text{for every allowed }u .
+\]
+A projection $\pi_S T$ counts a local choice once, regardless of
+how often the full list uses it. A failed column of the original menu
+requires no answer. A valid table cannot create one.
+
+\par\noindent\begingroup\small\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{.15\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}@{}}
+\toprule
+Where & One complete row & What must be checked\\
+\midrule
+I, \S\S1--4 & Three units of class counts, then three actual worker--slot
+edges & Total pressure at most two. An edge of $A$ alone may carry a
+name in the graph model. Section 4 also charges projections.\\
+II, \S\S5--6 & A choice from every base block and one genuine pair
+per pair group & Slots compete. A single demand is repaired first.
+A list for all tests needs enough alternative identities.\\
+II, \S\S7--8 & A two-worker matching plus one edge per star &
+Every prescribed sum is tested. The pressure bound from Part I
+has been dropped. Subtrees share stored records.\\
+III, \S\S9--10 & A joint choice for a fixed demand, specialized
+to perfect matchings & At most one name fails. A lock fixes a local
+identity across rows. Section 10 instead limits every worker to two
+choices.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\band{A two-unit pressure, two stored choices for a worker and two
+whole solutions are three different restrictions. Check which object
+is being counted before transferring a bound.}
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Local notation}{vii-notation}
+\section*{When a letter changes meaning}
+The symbols below are local. The bold section numbers identify the
+point at which each convention begins.
+\par\noindent\begingroup\small\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{.09\linewidth}p{.855\linewidth}@{}}
+\toprule
+Letter & Meaning in context\\
+\midrule
+$n$ & \textbf{1--4} number of job classes.
+\textbf{7--8} number of required totals $0,\ldots,n-1$.
+In particular $n=4$ in Section 8 is a statement about sums.\\
+$d$ & \textbf{2} total missing multiplicity of pair columns.
+\textbf{5} number of pair groups, occupying $2d$ slots.
+\textbf{8} number of idle slots in the interval construction.\\
+$r$ & \textbf{1--4} vector of required counts.
+\textbf{6} dimension of a binary vector space in the balanced example.
+\textbf{7} number of ordinary slots, excluding the reserve.\\
+$D$ & \textbf{2} the test bounding both small classes.
+\textbf{4} the slots of class zero.
+\textbf{5} common domain of the pair groups.
+\textbf{7} $D_v(p)$ is a set of attainable subtotals.
+\textbf{10} digraph after adding return arcs.\\
+$H$ & \textbf{4} anchors admitting a second worker in class zero.
+\textbf{9} a particular worker in the private-name reduction.\\
+$S$ & \textbf{1, 4} workers whose choices are projected.
+\textbf{5} slots held by the pair groups.
+\textbf{6} a subset of successful requests in the recurrence.\\
+$F$ & \textbf{1--4} a set of failed names. $F_k$ instead denotes a
+worst-case length for free menus, compared with $J_k$ for graphs.
+\textbf{6} $F(x)$ is the set of names used by a realization.\\
+$b$ & \textbf{4, 7--8} a subscripted budget.
+\textbf{5} $b_v$ is a bit at a slot.
+\textbf{6} $b=2^r$ in the balanced construction.\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\topic{A useful change of viewpoint}
+The dispatcher in Section~4 stores 22 complete assignments and
+their slot lists. In Section~8 each of 36 assignments must be
+recoverable from stored subtotals. In both cases adding storage at one node can leave
+the root length unchanged. What changes is whether a single table
+can meet all local limits at once.

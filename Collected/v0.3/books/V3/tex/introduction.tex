@@ -1,0 +1,75 @@
+\clearpage
+\phantomsection
+\markboth{Introduction and related work}{Introduction and related work}
+\addcontentsline{toc}{section}{Introduction and related work}
+\section*{One table for old records and new shifts}
+
+An old system assigned last night's crew. This morning a shorter roster takes over. Given last night's record and today's leave slip, the auditor asks for the total weight and minimum cost of eligible crews under the old rules. The dispatcher must send a crew now and still be able to open tomorrow, whoever asks for leave.
+
+The auditor may bring a record that has disappeared from the new roster. The dispatcher can send only a crew still on it. How many more rows does a shared table require than the larger of the two separate minima?
+
+\topic{Decide who can ask}
+List the eligible rows for every original history and current request. Test each proposed table against the same list. Withdrawing the right to audit a deleted crew would change both the questions and the answers.
+
+Section~\ref{domain:three} uses nine crews of equal cost and unit weight. Auditing just the histories reached by the chosen policy needs five rows. Allowing supervisors to dispatch any crew on the new roster and auditing all such histories takes seven. Accepting every old record requires all nine.
+
+\band{We audit all original histories unless specified otherwise. A deleted crew can still appear on a record from yesterday. Our choice of crew today determines who is free tomorrow.}
+
+\topic{Two orders of choice}
+An audit may use a separate minimizer in each context. A winning move must allow for every request tomorrow. For daily choices $i,j$, foresight and online play have the following quantifier orders, respectively.
+\[
+ \forall q_1\,\forall q_2\,\exists i\,\exists j
+ \qquad\big|\qquad
+ \forall q_1\,\exists i\,\forall q_2\,\exists j .
+\]
+
+\topic{Weights and assignments}
+An original assignment can count once or carry a specified positive weight. The new roster gives each retained row a weight that applies to every audit. Dispatching that row incurs its original cost. The weight is never used up and has no effect on the next cooldown.
+\clearpage
+\topic{From query vectors to executable rows}
+View the menu as a discrete measure. For every original context $s$ let $\phi_s(i)$ be one if row $i$ qualifies and zero otherwise. The statistical objective alone requires
+\[
+       \sum_{i\in M}x_i\phi_s(i)=\sum_{i\in M}w_i\phi_s(i)
+       \quad\text{for all }s,\qquad x\ge0 .
+\]
+This is an exact weighted subset for a fixed family of simultaneous queries. Approximation is common in the broader coreset literature \cite{survey}. Here the unbanned opening fixes total mass. Normalization converts the problem on vectors $(\phi_s(i))_s$ to preservation of a weighted mean \cite{core}. More directly, the discrete Carathéodory--Tchakaloff theorem \cite[Theorem 1]{catch} on $\operatorname{span}\{\phi_s\}$ gives a statistical table of at most $r=\operatorname{rank} A$ original identifiers. This is our classical baseline.
+
+If the dispatcher needs $t>0$ specified identifiers, the rank bound alone gives no assurance that the resulting table will contain them. Proposition~\ref{crit:eliminate} uses the method of Volume~I, Proposition~7.1. We add the specified columns, protect a common positive coefficient and unpack the sum at the end. This gives an upper bound of $r+t-1$. In a related problem, representative families for uniform matroids \cite{rep} retain a member extending each external set $Y$ that admitted a disjoint extension. Here $Y$ combines yesterday’s occupancy with today’s ban, so we must check which sets $Y$ can arise. Keeping one extension, preserving the mass of all extensions and leaving another move possible are three distinct tasks.
+
+\topic{Moving at fixed statistics}
+Write $x=w+z$. The allowable changes satisfy $Az=0$ and $w+z\ge0$. Moves preserving prescribed margins in integer contingency tables play a central role in conditional sampling \cite{ds}. We seek a minimum support over the nonnegative reals, allowing a coordinate to reach zero. On the three-bit cube in Section~\ref{cube:intro}, changes at opposite ends of each edge cancel, preserving every two-bit marginal. Winning depends on which safe card vanishes when we reach an endpoint.
+
+\clearpage
+\topic{A menu chosen before uncertainty}
+Finite adaptability limits the alternatives available in response to uncertainty \cite{finite}. Two-stage $K$-adaptability preselects $K$ candidate recourse decisions and chooses among them once the uncertain parameters are observed \cite{kad}. A one-day feasibility version of our problem has the same order of decisions,
+\[
+   \exists S\subseteq M,\quad |S|\le K,\quad
+   \forall q\in\mathcal Q\ \exists i\in S\cap A_{(\epsilon,q)} .
+\]
+Counting a complete contingent plan as one candidate on two days can hide the many cards it needs. Conversely, several plans may share a card. Theorem~\ref{crit:test} charges each distinct original row once. Preservation of minimum cost in every original context eliminates the second day's decisions, leaving sets that the first day's moves must hit. It is the cost test that licenses use of the original last-day prices.
+
+\topic{What do we optimize when resources return?}
+Classical online bipartite matching \cite{online} studies decisions on arrival. Udwani \cite{rerank} allows a unit of a resource to return after a fixed duration. Goyal, Iyengar and Udwani \cite{reusable} study stochastic durations and competitive guarantees at large capacities. A crew in this volume consumes several names in one move. Even with a single day of rest per name, a complete assignment today changes the entire collection of assignments available tomorrow.
+
+These distinctions change the denominator. Competitive analysis often compares the value obtained online with the value under foresight. Our ratio $J_d/Z_d$ compares two minimum storage requirements before play. The numerator additionally preserves winning within budget and minimum costs in every context. The denominator preserves statistics alone. The lengths can differ greatly even with identical costs and rewards per successful action.
+
+\band{For the original weights in Example~\ref{sus:ten}, if the entire request word is fixed in advance, one day of lookahead lets 62 rows win indefinitely and pass every exact audit. Seeing only the current request takes 142 rows from day three. An adversary choosing tomorrow's request after today's action would require a separate definition of preview.}
+
+\clearpage
+\topic{Counting a strategy and counting its environment}
+Fix a table and require success every day, with eligibility determined by yesterday's row and today's request. Recording these two items gives positions of a finite safety game. A finite horizon and a total budget also require the time and money left. The deletion recurrence in the conclusion finds moves from which play can stay safe forever. Sparse positional strategies as studied by Ehlers and Moldovan \cite{sparse} charge for positions at which an action must be prescribed. One card can answer many positions, and a card never dispatched by the winning policy may be indispensable for an audit. The number of instructions and the number of distinct cards at the controller's disposal need separate counts.
+
+Moore \cite{moore} compares states by whether future inputs can distinguish their output behavior. Here we must first specify the permitted inputs and required outputs. The same 30-row table for three groups in Section~\ref{act:chapter} gives three counts.
+\begin{center}\small
+\begin{tabular}{@{}p{.74\linewidth}r@{}}
+\toprule
+Machine specification & States\\
+\midrule
+Win two days with no rereading of yesterday's record & 3\\
+Report the environment after stored moves or a blank & 31\\
+Also accept deleted identifiers as yesterday's input & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Distributed records and zero error}
+Witsenhausen \cite{side} asks which inputs must receive different messages to permit zero-error decoding with side information. Feizi and M\'edard \cite{network} study functional compression of distributed sources. In Section~\ref{trade:storage} each station sees just one local record and sends a message before the second ban arrives. The receiver retains private state. For a particular second ban, several histories may share a code if a common legal reply remains. Pairwise compatibility alone need not give a reply for the whole class. Hence Lemma~\ref{trade:keys} tests the full intersection. In Section~\ref{trade:environment} the same channel must also report statistics, changing which records can be merged.

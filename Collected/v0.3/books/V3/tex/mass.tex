@@ -1,0 +1,213 @@
+\section{The extra rows among extendible occupancies}\label{mass:section}
+
+Use the lists of Section~\ref{large:section}. Temporarily drop the opening statistical equations, keeping the equations for every original first day and every second ban. An isolated occupancy has no disjoint neighbor and contributes zero throughout. Write $L$ for the shortest table on extendible occupancies satisfying these equations. How much longer must it be to handle all opening bans as well?
+
+\begin{theorem}\label{mass:increment}
+If the retained safe openings must form a nonempty family with empty intersection, the minimum length on the extendible part is exactly
+\[
+                              L+48rb .
+\]
+Keeping even one safe opening requires at least $L+16rb$ rows. Both statements impose only second-day statistics. For $b=3,r=7$ the two increments are $1\,008$ and $336$ respectively.
+\end{theorem}
+
+The key is to isolate $\mathcal A$ using original histories. Its first three blocks have ordinary types $G,D,P$ and its final block belongs to an extendible layer. The remaining extendible occupancies form $\mathcal R$. All safe openings lie in $\mathcal A$. We will show that no change of weights on $\mathcal R$ can offset the cost of making room for a safe opening.
+
+Every such combination of ordinary types really is extendible. After $G$ use $P$ with any doubled pool. After $D_i$ use $P_j$ and after $P_i$ use $D_j$, taking $j\ne i$ in both cases. Match a double choice with the omitted name, take distinct names for two singles, and choose complementary sets of one and two names from $E$. If both days use $C$, choose a different name on the second day. The blocks can do this independently without using $q$.
+
+\topic{When can we count the supports separately?}
+Let $\Phi$ be the matrix of all second-day tests. Its rows are indexed by an original occupancy yesterday and a ban today, and its columns by extendible occupancies today. With stored weights $\lambda$ and original aggregate weights $w$, we need
+\[
+              \delta=\lambda-w,\qquad \Phi\delta=0,\qquad w+\delta\ge0 .
+\]
+Write $\delta_{\mathcal A},\delta_{\mathcal R}$ for the two restrictions of $\delta$, each extended by zero. We will prove
+\[
+  \Phi\delta=0\ \Longrightarrow\
+        \Phi\delta_{\mathcal A}=0=\Phi\delta_{\mathcal R}.
+\]
+Before adding the two minimum lengths we must rule out cancellation between the parts. We separate them in the linear equations first, then impose nonnegativity coordinate by coordinate. Occupancies of the same type may receive entirely different new weights.
+
+\subsection{Separating the two final layers}
+
+Write $K(n,d)$ for the disjointness matrix on the $d$-subsets of $n$ names. It is invertible for $n\ge2d$. Indeed, suppose the weights of the $d$-subsets in every $(n-d)$-set sum to zero. The claim is clear for $d=0$. Fix distinct names $u,v$. Take any $(n-d-1)$-set avoiding both, adjoin $u$ and $v$ in turn and subtract the resulting equations. On the remaining $n-2$ names assign each $(d-1)$-set $D$ the weight
+\[
+                w(D\cup\{u\})-w(D\cup\{v\}).
+\]
+These differences satisfy the same form of equations since $(n-2)-(d-1)=n-d-1$. Induction shows that exchanging one name preserves weight. Any two $d$-sets are connected by single exchanges, so the original weights are constant and hence zero.
+
+The final block takes $a+j$ names from $H$ and $s-j$ from $F$. With $j\ge2$ too few names remain in $H$ to fill the first $a$ boards on another day. Record the chosen $H$ names for $j=0$ and the omitted ones for $j=1$, both $a$-sets. Let $K=K(2a+1,a)$, let $P$ complement the $s$-sets in $F$, and let $B$ be the disjointness matrix between $s$-sets and $(s-1)$-sets of $F$. The two layers have disjointness matrix
+\begin{equation}\label{mass:disjoint}
+ \begin{pmatrix}
+     K\otimes P&I\otimes B\\
+     I\otimes B^\top&0
+ \end{pmatrix}.
+\end{equation}
+Eliminating the top left block leaves $-K^{-1}\otimes B^\top PB$ at bottom right. Two $(s-1)$-sets must be disjoint, with a choice of either of the two remaining names. Thus $B^\top PB=2K(2s,s-1)$ is invertible.
+
+Call the matrix in~\eqref{mass:disjoint} $D_*$. Fix yesterday's occupancy $Y$ in the first three blocks. Let today's ban $B$ be empty or name one resource in those blocks, including $q$. For a given final occupancy $v$ today, let $z_v$ sum the weight differences over columns whose first three blocks avoid $Y\cup B$. Testing all original final occupancies $u$ yesterday gives
+\[
+              \sum_v (D_*)_{uv}\,z_v=0\qquad\text{for every }u .
+\]
+The names available to $Y$ and $u$ are disjoint. An empty opening ban permits every such combination, so all the histories used here are genuine. Invertibility gives $z_v=0$ for each $v$. Conversely, for a ban in the final block, sum the no-ban readings of the first three blocks over the choices of $v$ avoiding both the ban and yesterday's final block. An isolated final occupancy yesterday yields only zero readings. Different $v$ can thus be treated independently.
+
+\subsection{Changes within one ordinary block}
+
+Temporarily write $(R,M)=(r_i,m_i)$ for the parameters of one block. In each pool $A_j$ record the chosen name for a single choice and the omitted one for a double choice. In $E$ record the omitted name for $G,D$ and the chosen one for $P$. Each fixed type and choice from $C$ has $3^{R+1}$ indices. Let $S_j$ act on the $j$th $A$ coordinate by the all-ones matrix of order three minus the identity. Let $T$ do the same on the $E$ coordinate and put $S=\prod_j S_j$. These matrices commute and are invertible.
+
+Let $N$ be the disjointness matrix on ordinary $G,D,P$ occupancies. Write the components of a vector as $g(z),d_j,p_j(z)$ with $z\in C$. A bar denotes summation over $z$. Set $p'_j=S_j^{-1}p_j$ and $d'_j=S_j^{-1}d_j$.
+
+\begin{lemma}\label{mass:kernel}
+The kernel $\mathcal H=\ker N$ consists of the following vectors, with $h$ arbitrary in dimension $3^{R+1}$.
+\[
+ g(z)=h,\qquad p_j(z)=0,\qquad
+ d_j=-\alpha S_jh,\qquad \alpha=\frac{M-1}{R-1}.
+\]
+\end{lemma}
+\begin{proof}
+In a pool of three, two single choices require distinct indices, a double and a single choice require equal indices, and two double choices are incompatible. The array gives the blocks before cancellation, with yesterday on the rows and today on the columns. An entry involving two doubled pools is zero when their indices $i,j$ coincide. Put $S_{-i}=\prod_{\ell\ne i}S_\ell$, $S_{-ij}=\prod_{\ell\notin\{i,j\}}S_\ell$ and $\chi=\mathbf1_{\{z\ne z'\}}$.
+\[
+\begin{array}{c|ccc}
+    & G(z') & D_j & P_j(z')\\ \hline
+ D_i    & 0 & 0 & S_{-ij}\\
+ G(z)   & 0 & 0 & \chi S_{-j}\\
+ P_i(z) & \chi S_{-i} & S_{-ij} & \chi T S_{-ij}
+\end{array}
+\]
+For example, after $P_i(z)$ the choice $D_j$ forces equality of the two days' indices in both $A_i$ and $A_j$. In $E$ the singleton must be the omitted name, leaving just $S_{-ij}$. Only the bottom right entry uses a singleton in $E$ on both days and therefore involves $T$. Cancel the invertible factors $SS_i^{-1},S,SS_i^{-1}$ on the three rows respectively to obtain the kernel equations
+\[
+ \begin{aligned}
+  0&=\sum_{j\ne i}\bar p'_j,\\
+  0&=\sum_j(\bar p'_j-p'_j(z)),\\
+  0&=\bar g-g(z)+\sum_{j\ne i}d'_j
+                   +T\sum_{j\ne i}(\bar p'_j-p'_j(z)).
+ \end{aligned}
+\]
+Subtract the first equations for distinct $i$. All $\bar p'_j$ are equal and hence zero since $R\ge2$. The second equation gives $\sum_jp'_j(z)=0$, so the last term of the third is $Tp'_i(z)$. Summing the third equation over $i$ gives
+\[
+           R(\bar g-g(z))+(R-1)\sum_jd'_j=0.
+\]
+Thus $g(z)$ is independent of $z$. Substitution in the third equation and invertibility of $T$ make $p'_i(z)$ constant too. Its sum $\bar p'_i$ is zero, so it vanishes. This leaves $\sum_{j\ne i}d'_j=-(M-1)h$. Subtracting again for distinct $i$ gives the formula. Substitution verifies the converse.
+\end{proof}
+
+Two tests recover the directions that $N$ misses.
+\begin{itemize}
+\item Use $q$ yesterday, taking one name per $A$ pool, one from $C$ and one from $E$. Stack the corresponding tests on ordinary occupancies today into $U$. Fixing yesterday's $C$ name, the reading on the vector in the lemma is
+\[
+               S\bigl((M-1)h+\textstyle\sum_jd'_j\bigr)
+                           =-\alpha Sh .
+\]
+Thus $U$ is injective on $\mathcal H$.
+\item Take $P_i(z)$ yesterday. Today subtract the reading for a ban on $z'\in C$, $z'\ne z$, from the no-ban reading. On the kernel only $G$ contributes to the weight containing $z'$, giving $SS_i^{-1}h$. Stack these tests into $L_C$, also injective on $\mathcal H$.
+\end{itemize}
+
+\subsection{Only a product of three kernels escapes detection}
+
+Fix today's final occupancy $v$. Let $x$ be the difference of candidate and original aggregate weights restricted to $\mathcal A$. Use ordinary $G,D,P$ types throughout yesterday and ban $q$ today. Each block used at least one $E$ name yesterday, ruling out every ordinary $I$ today. Hence the test reads only $x$, giving
+\[
+                   (N_1\otimes N_2\otimes N_3)x=0 .
+\]
+Now change yesterday's block $i$ to an assignment used in $U_i$. The shared name is on cooldown, and all three blocks still used $E$ names. With no ban today or an inclusion test in another block $j$, we still read only $x$. For distinct $i,j,k$, placing factors by subscript, we obtain
+\[
+ \begin{aligned}
+     (U_i\otimes N_j\otimes N_k)x&=0,\\
+     (U_i\otimes L_{C_j}\otimes N_k)x&=0 .
+ \end{aligned}
+\]
+The second equation uses just one ban. Yesterday block $i$ used $q$, block $j$ had type $P$, and block $k$ had any ordinary type $G,D,P$. For this same history subtract the reading with one name of $C_j$ banned from the reading with no ban. Yesterday's cooldown already rules out all uses of $q$ today.
+
+Let $I_i$ be the identity on space $i$. Since $\ker N_i\cap\ker U_i=\{0\}$, the two sets of rows together span the full dual space. The first equation together with the zero reading for $N_1\otimes N_2\otimes N_3$ gives
+\[
+            (I_i\otimes N_j\otimes N_k)x=0
+            \quad\text{for every permutation }(i,j,k).
+\]
+Fix $k$. To replace both other factors by identities, expand using $N_i,U_i$ at $i$ and $N_j,L_{C_j}$ at $j$. The latter two also have full column rank when stacked. This gives four types of terms,
+\[
+  (N_i,N_j),\quad(U_i,N_j),\quad(N_i,L_{C_j}),\quad(U_i,L_{C_j}),
+\]
+each with third factor $N_k$. The first two vanish by the last display. The third vanishes by the same display with $i,j$ exchanged, and the fourth by the difference of tests on a common history. This linear combination never requires two blocks to use $q$ yesterday. Hence $(I_i\otimes I_j\otimes N_k)x=0$. Intersect over the three choices of $k$ by extending each kernel basis to a full basis and comparing coefficients. This yields
+\[
+                   x\in\mathcal H_1\otimes\mathcal H_2
+                                      \otimes\mathcal H_3 .
+\]
+
+The converse holds as well. On $\mathcal A$ the three ordinary blocks combine freely. At a fixed history and ban the reading on a pure tensor is therefore a product of three local readings. At most one block used $q$ yesterday, and today's ban touches at most one further block. A remaining block faces either the ordinary no-ban test $N$ or type $I$ yesterday, which exhausts $E$ and hence blocks all ordinary choices today. The product has a zero factor. By linearity $\Phi\delta_{\mathcal A}=0$, and subtraction gives $\Phi\delta_{\mathcal R}=0$. Conversely, any two solutions satisfying the separate zero equations and nonnegativity constraints can be combined since the two parts have disjoint coordinates.
+
+\subsection{Normalizing by each occupancy's own multiplicity}
+
+Fix the three $E$ indices as well. If any block has type $P$, the aggregate weight is fixed. The remaining types $G,D$ both index $E$ by the omitted name. Label the three names on each $A$ coordinate by $0,1,2$, giving the point set
+\[
+                       V=\{0,1,2\}^{2+2r}.
+\]
+At each point, $GGG$ allows $4b^2$ choices from the $C$ pools, each with original aggregate weight $2^3w_v$, where $w_v$ is the final multiplicity. Let $f:V\to\mathbb R$ be the weight difference for $GGG$ divided by $2^3w_v$. The kernel formula makes it independent of all three $C$ choices.
+
+For a double choice in block $i$, substitute the two names taken in turn in the corresponding coordinate and average. Write $P_i^*$ for this operation and $P_D^*$ for the product over the set $D$ of blocks with double choices. Each switch from $G$ to $D_j$ doubles the multiplicity, while $S_j$ adds two entries. Division gives exactly the average. Thus the stored weight divided by the original weight of that occupancy is
+\[
+             1+\left(\prod_{i\in D}(-\alpha_i)\right)P_D^* f,
+        \qquad (\alpha_1,\alpha_2,\alpha_3)=(3,1/3,1/3).
+\]
+Here $r-1=3(b-1)$. Conversely every $f$ gives a second-day zero difference by the kernel formula, leaving only nonnegativity to check. We can choose $f$ independently for each $v$ and triple of $E$ indices.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+First blocks & Normalized weight, $z=P_D^*f$ & At $f\equiv-1$\\
+\midrule
+$GGG$ & $1+f$ & 0\\
+$DGG$ & $1-3z$ & 4\\
+$GDG,GGD,DDD$ & $1-z/3$ & $4/3$\\
+$GDD$ & $1+z/9$ & $8/9$\\
+$DDG,DGD$ & $1+z$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The cost of retaining one point}
+
+The $GGG$ condition gives $f\ge-1$. Join two points by an edge if they differ in just one coordinate of the first block. Nonnegativity of $DGG$ bounds the sum at the endpoints by $2/3$. Every point has such a neighbor, so $f\le5/3$. The weights $1-z/3$ and $1+z/9$ in the table are always strictly positive.
+
+Take $f\equiv-1$ as the baseline and put $S_+=\{x\in V:f(x)>-1\}$. Type $GGG$ gains $4b^2|S_+|$ rows. Only $DGG$ can save rows, and each deleted edge must meet $S_+$. Each point has two first-block coordinates with two neighbors each, and the other blocks each have $b$ choices from $C$. Hence at most $4b^2|S_+|$ rows can be saved.
+
+For nonempty $S_+$ fix one of its points. Choose an edge through it in the first block and another in the second, giving a rectangle. Each corner has $f\ge-1$, with at least one strict inequality. The corresponding $DDG$ weight is positive. There are $4$ and $2r$ choices of the two edges respectively and $b$ choices from the third $C$ pool. Distinct choices differ in a doubled pool, a selected pair or a $C$ name. This adds $8rb$ rows. Type $DGD$ adds another $8rb$ by the same count.
+
+We can attain this increase of $16rb$. Give the chosen point value $5/3$ and all others $-1$. Every first-block edge through that point has average $1/3$, so precisely enough $DGG$ entries disappear to offset the new $GGG$ entries. Only rectangles containing the point acquire positive $DDG,DGD$ weights. All other entries remain nonnegative. Thus for each fixed $v$ and triple of $E$ indices the shortest aggregate weighting is uniquely $f\equiv-1$. Different identifiers may still represent one occupancy.
+
+\topic{The four changes together}
+Take $b=3,r=7$. Count an occupancy only once even if several identifiers realize it. The average on a rectangle through the chosen point is $(5/3-3)/4=-1/3$.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Type & Affected occupancies & Normalized weight & Support change\\
+\midrule
+$GGG$ & $4\cdot3^2$ & $0\to8/3$ & $+36$\\
+$DGG$ & $4\cdot3^2$ & $4\to0$ & $-36$\\
+$DDG$ & $4\cdot14\cdot3$ & $0\to2/3$ & $+168$\\
+$DGD$ & $4\cdot14\cdot3$ & $0\to2/3$ & $+168$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The other four types change weights without changing support. The net increase is $336$. For the lower bound we counted rectangles through just one point of $S_+$. Several points can lie on the same rectangle, so this argument does not allow multiplication by $|S_+|$.
+
+\begin{proof}[Proof of Theorem~\ref{mass:increment}]
+Use the baseline on each part of $\mathcal A$ and any shortest feasible choice on $\mathcal R$ independently to attain $L$. A safe opening requires $GGG$ and a final block with $j=0$, so it costs at least $16rb$ extra in one part.
+
+Ban each of the three $E$ names of the first block in turn. Each safe row omits only one, so winning requires three different $E$ indices and costs at least $3\cdot16rb$ extra. Conversely take the three openings in Section~\ref{large:section}. For each corresponding $v$ and triple of $E$ indices, apply the one-point change at the prescribed $A$ point. All three openings survive and have empty intersection, so they cover every opening ban. Second-day statistics guarantee a stored continuation whenever needed. The increase is exactly $48rb$.
+\end{proof}
+
+\topic{Checking the baseline count}
+For each fixed $v$ and triple of $E$ indices, the baseline occupancy count is
+\[
+          3^{2+2r}\bigl[14(b+r+rb)^2-4b^2-4rb\bigr].
+\]
+In each block the types $G,D,P$ give $m_i,r_i,r_im_i$ choices of type index and $C$ name respectively, totaling $4+2+8=14$ in the first block. Subtract $GGG,DDG,DGD$. Each $v$ allows $27$ triples of indices. This count covers only $\mathcal A$. The next section restores the isolated occupancies visible at the opening.
+
+\topic{An independent check of the local matrices}
+The companion program \texttt{checks/check14.py} generates the disjointness matrix directly from the five lists of the first block. A second calculation uses the basis $(1,1,1),(1,-1,0),(1,0,-1)$ on each three-name coordinate. For two single choices the eigenvalues are $2,-1,-1$. The other local operators are identity or zero. Changing basis coordinate by coordinate gives blocks indexed by the choice of constant or difference vector on each coordinate. A block with $h$ difference coordinates has multiplicity $2^h$. Elimination modulo 5 gives rank lower bounds. Integer null vectors obtained by clearing denominators give the upper bounds.
+\[
+\begin{array}{c|rrr}
+ (R,M)&\operatorname{rank}N&
+ \operatorname{rank}\left[\begin{smallmatrix}N\\U\end{smallmatrix}\right]&
+ \operatorname{rank}\left[\begin{smallmatrix}N\\L_C\end{smallmatrix}\right]\\ \hline
+ (2,4)&351&378&378\\
+ (7,3)&196\,830&203\,391&203\,391
+\end{array}
+\]
+The last two columns already reach full rank using a subset of the tests. For $U$ fix yesterday's $C$ name. For $L_C$ fix a doubled pool and a pair of distinct $C$ names. Other checks cover a small final-block matrix at $(a,s)=(2,2)$ and all $2\,312$ affected $G,D$ occupancies through the chosen point in either finite example. These tests cover local linear algebra and the specified reweighting. The separation of three kernels across blocks and the lower bound for arbitrary tables follow from the proofs in this section.

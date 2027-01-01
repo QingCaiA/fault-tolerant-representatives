@@ -1,0 +1,72 @@
+\subsection{Related problems and input models}\label{sub:literature}
+In Volume III each action changes the next day's choices in a finite
+menu. Here a booking constrains one infinite matching. Given a finite
+automaton describing the candidate bookings, does it accept any
+booking that extends? Once the matching is chosen, the order of
+subsequent queries cannot change it.
+\topic{Existence, computation and access}
+In countable bipartite graphs, Manaster and Rosenstein showed that
+effective adjacency and the existence of a matching covering one side
+can coexist with the absence of any computable such matching~\cite{manaster}.
+For highly recursive bipartite graphs Kierstead gave a strengthened
+effective Hall condition with a computable growth modulus that suffices
+for a computable matching~\cite{kierstead}. Those problems ask for an
+injection covering one side. Here every product in a third column must
+also occur once. The services in Section~\ref{sec:tables} let us extend
+a specified booking one point at a time. Later we ask when the input
+presentation lets us start the procedure, and what a query costs once
+we have started.
+\topic{What automatic structures decide directly}
+First-order definable relations in a word-automatic structure admit
+effective automata~\cite{autolectures,automatic}. For example, for
+given $m$ we can use $m$ tuples of variables to ask whether a booking
+can be kept while covering $m$ specified targets. The presentation
+supports the edge, equality and column distinctness tests. A uniform
+certificate bound lets finitely many such formulas settle the question
+in Section~\ref{sec:tables}.
+
+The direct assertion that a table covers every point quantifies over
+a set of edges. First-order closure does not immediately apply.
+Deleting one leading letter at a time separates two issues. Given a
+word, we need at most as many rows as it has letters. Given an
+automaton, we have no advance bound on this length. Section~\ref{sec:disjoint}
+derives a sufficient search limit from the finite description itself.
+\topic{Regular realizability at a fixed background}
+Write $\mathcal B$ for the operation graph, ownership, right-name
+function and domain, threshold and interval condition. Fix these data
+and put
+\[
+ \begin{aligned}
+ S_{\mathcal B}=\{\,w\in\Sigma^*0:\;&p(w)\in E,\quad
+                    \mathcal P_{\mathcal B}(w),\\[-2pt]
+            &\exists M\in\mathcal M(E)\quad p(w)\in M\,\}.
+ \end{aligned}
+\]
+Here $\mathcal M(E)$ is the set of perfect matchings and
+$\mathcal P_{\mathcal B}$ includes chain validity and the interval
+condition. Convert the input automaton on prescribed edges to an
+automaton $A$ on words. The question becomes exactly
+\[
+                      L(A)\cap S_{\mathcal B}\ne\varnothing .
+\]
+This is regular realizability~\cite{rr,rrprefix}. In that literature
+the fixed language $S_{\mathcal B}$ is often called the filter.
+Our matching terminology calls the input automaton $A$ the filter.
+The roles are unambiguous in the displayed intersection.
+Section~\ref{sec:filter} varies only $A$ and imposes fixed end conditions
+on $S_{\mathcal B}$. The uniform lower bound in Section~\ref{sec:ack}
+also varies the synchronous rules generating $S_{\mathcal B}$.
+A result about a single fixed language does not imply that uniform
+classification.
+\topic{Query order and arrival order}
+Classical online bipartite matching makes irrevocable decisions on
+vertex arrival and compares the matching size with an offline
+optimum~\cite{kvv}. Here a caller may query the right column, then
+the product column, then check the result from the left. All answers
+must come from one preselected solution. Reordering queries changes
+neither the available resources nor the answers. Section~\ref{sec:indexing}
+therefore poses a static indexing problem. Like rank and select
+indexes on explicit bit vectors~\cite{golynski}, it keeps the original
+data and charges for probes. Our empty-right query forces recovery
+of the entire word, and the admissible words form a particular sparse
+family.

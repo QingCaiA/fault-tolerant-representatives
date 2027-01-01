@@ -1,0 +1,345 @@
+\section{Why three probes take sixty-five states}\label{sec:indexing}
+Keep the original word for the doubling operation. Its length \(256\)
+is public, it ends in zero, and the prescribed edge extends. A query
+may inspect up to three individual bits of the word. How much extra
+information must be kept for this instance?
+
+Start with the all-zero word and all words with a single mark,
+\(256\) possibilities in total. Along the path of three zero replies,
+a decision tree can separate at most three possible singleton hits
+and one default answer. So at least \(64\) trees are needed. The
+complication is that the chain
+\[
+                2,\ 4,\ 8,\ 16,\ 32,\ 64,\ 128,\ 256
+\]
+also admits an entire nonempty consecutive segment of ones. There are
+\(36\) segments. After the first hit at most four possibilities can
+still be distinguished. Thus this chain needs at least nine slots,
+one more than its eight singletons. Total demand rises to \(257\)
+slots, while \(64\) trees have only \(256\). We show that \(65\) trees
+suffice and give the formula for every length and budget \cite{ivindex}.
+
+\subsection{One query forces recovery of the entire word}
+Fix public parameters \(n\ge1,t\ge0\). The original data consist of
+exactly \(n\) bits, ranging over all successful words ending in zero.
+Preprocessing chooses an extension and a static state. Each query
+starts afresh and returns a full triple deterministically using at
+most \(t\) adaptive probes to individual original bits. All code,
+table entries and constants that depend on the instance count towards
+the state. A public decoder depending only on \(n,t\) is charged
+separately. Write \(D_t(n)\) for the minimum number of states.
+The controller in Sections 9 and 10 of Volume III receives information
+about a previous action. Here we fix the state before the first query.
+Each query can probe the same original data and carries no new
+information forward to the next query.
+
+The answer to \(Y(\epsilon)\) contains all of \(0w\). Words assigned
+to one state must therefore be distinguishable by a bit decision tree
+of depth at most \(t\). Conversely, given such a tree, label each leaf
+with the first and last mark positions, using \((0,0)\) for no marks.
+The public length \(n\) completes the description needed for any query
+in Section~\ref{sec:access}. Thus the state problem for the infinite
+matching reduces exactly to finite identification.
+
+Join \(i\) to \(2i\) within \(2,\ldots,n\) to form chains. By
+Proposition~\ref{access:shape}, the marks of a nonzero word form
+precisely a nonempty segment of one chain. Put \(H=\lfloor\log_2 n\rfloor\).
+In this section \(A_j\) counts chains of length at least \(j\).
+Each has exactly one position from which \(j\) points remain,
+including that position. Hence
+\[
+ A_j=\lfloor n/2^{j-1}\rfloor-\lfloor n/2^j\rfloor
+ \quad(1\le j\le H),\qquad A_{H+1}=0.
+\]
+There are \(c_\ell=A_\ell-A_{\ell+1}\) chains of length \(\ell\),
+each contributing \(T_\ell=\ell(\ell+1)/2\) segments. Counting
+again by segment length gives the total number of candidates
+\begin{align*}
+ W&=1+\sum_{\ell=1}^H c_\ell T_\ell
+   =1+\sum_{i=0}^{H-1}(\lfloor n/2^i\rfloor-1)\\
+  &=2n-\operatorname{popcount}(n)-H .
+\end{align*}
+The last equality sums the contribution of each set bit of \(n\).
+For \(n=1\) there are no chains and \(W=1\).
+
+\begin{theorem}\label{index:all}
+With zero, one and two probes the answers are
+\[
+ D_0=W,\quad D_1=\lceil W/2\rceil,\quad
+ D_2=\max\{\lceil n/3\rceil,\lceil W/4\rceil\}.
+\]
+For \(t\ge3\), set \(C=2^{t-1}\). Then
+\[
+ D_t(n)=\left\lceil
+ \frac{1+\sum_{\ell=1}^H c_\ell
+ \max\{\ell,\lceil T_\ell/C\rceil\}}{t+1}
+ \right\rceil .
+\]
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(n\)&\(D_0\)&\(D_1\)&\(D_2\)&\(D_3\)&\(D_4\)&\(D_5\)\\
+\midrule
+8&12&6&3&2&2&2\\
+32&58&29&15&8&7&6\\
+256&503&252&126&65&52&43\\
+1024&2037&1019&510&259&205&171\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lower bounds.}
+Each tree has at most \(2^t\) leaves. Along its all-zero path, split
+words into \(t\) slots by the step of the first hit, plus a default
+slot. Slot \(j\) has capacity at most \(2^{t-j}\). The default holds
+at most one word. Each nondefault slot tests one fixed position, so
+all its segments belong to one chain and at most one is a singleton.
+A default occupied by the all-zero word cannot serve a chain as well.
+Thus each chain needs at least
+\(\max\{\ell,\lceil T_\ell/C\rceil\}\) slots for \(t\ge1\), and
+the all-zero word needs one more. Even counting just the singletons
+and the all-zero word gives \(D_t(t+1)\ge n\). These are all the
+required lower bounds. With no probes use one state per word. With
+one probe pair words arbitrarily and test a bit where they differ.
+
+\subsection{Grouping segments and assigning groups to trees}
+A group of segments must share a probe point. After a hit, the remaining
+depth must suffice to distinguish its members. A convenient choice is
+a common endpoint \(i\). Sort the other endpoints, taking \(i\) itself
+for a singleton. Probing \(j<i\) tests whether the other endpoint is
+at most \(j\). Probing \(j>i\) tests whether it is at least \(j\).
+Every cut is testable, so an endpoint group of size \(u\) needs at
+most \(\lceil\log_2 u\rceil\) further probes.
+
+\begin{lemma}\label{index:layers}
+Suppose there are \(D\) states and each group can be identified after
+a hit within the depth needed for binary search. Reserve a separate
+group for the all-zero word in the default layer. Suppose each chain
+has at most \(D\) groups, each group has size at most \(C=2^{t-1}\),
+and the total number of groups is at most \((t+1)D\). If for every
+\(k=2^j\le C/2\) at most \((t-1-j)D\) groups have size exceeding \(k\),
+then \(D\) trees of depth at most \(t\) suffice.
+\end{lemma}
+\begin{proof}
+Each layer has \(D\) slots. Capacities are \(C,C/2,\ldots,1\),
+followed by \(1\) at the default layer. Assign groups in decreasing
+order of size. The hypotheses guarantee a fit. Form a bipartite
+multigraph on chains and layers with one edge per group and a dummy
+chain for the all-zero word. Its maximum degree is at most \(D\).
+
+Color edges one at a time with \(D\) colors. If there is no common
+missing color, let \(a\) be missing on the left and \(b\) on the
+right. Swap colors on the alternating \(b,a\) path from the left
+endpoint. It cannot reach the right endpoint, since every edge into
+the right side has color \(b\) on this walk. Now use \(b\).
+Each color gives one tree, using each chain and layer at most once.
+Probes of other chains return zero. The appropriate group then yields
+a hit and its internal search begins. Skip empty slots. The default
+slot directly identifies its unique word.
+\end{proof}
+
+\begin{lemma}\label{index:balance}
+If \(\ell\ge C\), all segments of one chain can be partitioned into
+\(\max\{\ell,\lceil T_\ell/C\rceil\}\) endpoint groups of size at
+most \(C\).
+\end{lemma}
+\begin{proof}
+For \(\ell<2C\) divide the total as evenly as possible among the
+\(\ell\) endpoints. Otherwise split it into full quotas of \(C\)
+and a possible remainder and assign them cyclically. Each point in
+the latter case gets at least one full quota. Give each point its
+singleton. The residual demands \(d_i\) sum to \(\binom{\ell}{2}\).
+Their spread \(b\) is at most \(1\) or \(C\), respectively. Either
+way \(b\le\ell/2\), treating \(\ell=1\) directly. The average demand
+of any \(r\) points is at least
+\[
+ \frac{\ell-1}{2}-\frac{b(\ell-r)}{\ell}\ \ge\ \frac{r-1}{2}.
+\]
+Make \(d_i\) seats at point \(i\). Each nonsingleton segment may take
+a seat at either endpoint. Any family using \(r\) endpoints has at
+most \(\binom r2\) segments and at least \(\binom r2\) available seats.
+Hall's theorem supplies the assignment. Split according to the
+original quotas.
+\end{proof}
+
+\subsection{Two probes and the case of short chains}
+First take \(t=2\) and \(D\) as in the theorem. Process chains in
+decreasing length. Pair segments sharing a starting point as far as
+possible, stopping after \(D\) pairs in total. Leave the rest as
+single-word groups. For the three-point chain at \(n=8\), orient
+the three pairs of points cyclically and match each singleton with
+the segment determined by its outgoing pair.
+
+For \(n\ge64\), every start \(2\le i\le\lfloor n/2\rfloor\) gives
+at least one pair. Since \(H\ge6\), the formula for \(W\) gives
+\(\lfloor n/2\rfloor-1\ge D\). Thus \(D\) pairs are available and
+there are \(W-D\le3D\) groups. Each chain contributes at most
+\(H(H+1)/2\le2^H/3\le D\) groups, by induction from \(H=6\).
+Apply Lemma~\ref{index:layers}.
+
+For \(1\le n<64\), a chain offers
+\(\sum_{i=1}^{\ell}\lfloor i/2\rfloor\) pairs, with three in the
+exceptional case. Take the minimum \(p\) of this offer and the
+remaining quota in order. Check \(T_\ell-p\le D\) per chain and
+\(W-\sum p\le3D\) at the end. These \(63\) cases form a finite
+computation in the proof, implemented by \texttt{two} in
+\texttt{checks/finite.py} in the companion archive.
+
+Next suppose \(t\ge3,\ H\le C\). Here \(D=\lceil n/(t+1)\rceil\).
+Make one group for each starting position \(i=2,\ldots,n\), filling
+layers in increasing order of \(i\), with state number
+\((i-2)\bmod D\). Place the all-zero word in the last tree's default
+slot. Even if a state probes the same chain twice, the earlier point
+lies strictly before the start of the current group and cannot give
+a false hit. There are \(\max(0,\lfloor n/2^k\rfloor-1)\) groups
+larger than \(k=2^j\le C/2\). The layer capacities suffice since
+\[
+             2^{-k}\le\frac{t-1-j}{t+1}.
+\]
+For \(j=0\) use \(t\ge3\). For \(j\ge1\) it suffices to check
+\(2^{2^j}\ge j+3\) at \(t=j+2\). After a hit use binary search on
+the final position.
+
+\begin{example}
+For \(n=8,t=3\) the two trees have the following all-zero paths.
+Probe positions count from the right.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+State & Probe 1 & Probe 2 & Probe 3 & Marks after three zeros\\
+\midrule
+0 & 2 & 4 & 6 & \(\{8\}\)\\
+1 & 3 & 5 & 7 & \(\varnothing\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Our running word \(10001010\) has state \(0\). The first probe hits,
+entering the group starting at \(2\). Test position \(4\). A zero
+would leave only mark \(2\), otherwise test \(8\). Three hits recover
+\(\{2,4,8\}\). Notice that the third probe has departed from the
+all-zero path shown in the table.
+\end{example}
+
+\subsection{The tight constraints with three probes}
+It remains to treat \(n\ge32\). Write
+\[
+ e_\ell=\max(0,\lceil T_\ell/4\rceil-\ell),\quad
+ \delta=\sum_\ell c_\ell e_\ell,\quad D=\lceil(n+\delta)/4\rceil .
+\]
+Groups of three or four must go in the first layer. Begin with the
+following partition. Reserve a first-layer slot even for a smaller
+final group on a long chain.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Length & Group sizes & Construction\\
+\midrule
+1 to 3 & \(1,\ldots,\ell\) & By starting point\\
+4 & \(1,1,4,4\) & See below\\
+5 & \(1,2,4,4,4\) & Last three cycle and beat \(1,2\). Also \(2\) beats \(1\).\\
+6 & \(1,4,4,4,4,4\) & Last five beat next two cyclically and \(1\).\\
+\(\ge7\) & \(\lceil T_\ell/4\rceil\) groups & Lemma~\ref{index:balance}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The winner receives the segment determined by the pair. For four
+points \(a<b<c<d\), let \(ij\) denote the inclusive segment.
+Isolate \(aa,dd\). Probe \(b\) for \(\{bb,ab,ac,ad\}\), then \(c\)
+to split evenly. Probe \(c\) for \(\{cc,bc,cd,bd\}\), then \(d\)
+to split evenly. One more bit separates either remaining pair.
+
+Let \(B\) count all first-layer reservations. Count a two-word group
+in \(M\) only if it has no such reservation. Thus
+\begin{align*}
+ M&=c_2+c_3+c_5,\\
+ B&=c_3+2c_4+3c_5+5c_6+\sum_{\ell\ge7}\ell c_\ell+\delta .
+\end{align*}
+Set \(y=(B-D)_+\), \(x=(B+M+y-2D)_+\).
+Change \(y\) three-point chains to \(2,2,2\) using cyclic wins.
+Change another \(x\) to \(1,1,4\), isolating the two end singletons
+and probing the middle for the other four segments, then the two ends.
+Demand in layer one is now \(B-y\le D\), and in the first two
+combined it is \(B+M+y-x\le2D\). The total is \(n+\delta\) groups
+including the all-zero word. Each chain contributes at most \(D\)
+groups. For \(H=5\) it contributes at most five, and for \(H\ge6\)
+we have \(\max(H,\lceil H(H+1)/8\rceil)\le2^{H-2}\).
+
+It remains to find enough three-point chains. The estimate
+\(|A_j-n/2^j|\le1\) and telescoping give
+\begin{align*}
+ M&\le13n/64+4,\qquad c_3\ge n/16-2,\\
+ B&\le35n/128+9+\delta,\\
+ \delta&=\sum_{j=1}^H A_j(e_j-e_{j-1})
+ \le n\sum_{j\ge8}e_j/2^{j+1}+e_H
+ \le 7n/512+H^2/8+1 .
+\end{align*}
+Here \(e_0=0\), and the last step uses \(e_j\le j(j-7)/8+1\)
+for \(j\ge8\). Substitution gives \(x+y\le26n/512+33+H^2/4\).
+From \(H=14\) onwards \(35+H^2/4\le6\cdot2^H/512\), hence
+\(x+y\le c_3\). For \(32\le n<16384\), function \texttt{three} in
+\texttt{finite.py} counts odd roots and the root \(2\) in each
+interval \((\lfloor n/2^\ell\rfloor,\lfloor n/2^{\ell-1}\rfloor]\)
+and checks the capacity and chain inequalities. Over \(16\,352\)
+cases the minimum of \(c_3-x-y\) is \(2\). This is the second finite
+computation in the proof.
+
+In particular, at \(n=256\),
+\[
+ (c_1,\ldots,c_8)=(64,32,16,8,4,2,1,1),\qquad \delta=1.
+\]
+Here \(B=70,M=52,D=65\). Changing just five three-point chains to
+\(2,2,2\) allows Lemma~\ref{index:layers} to fit all groups into
+\(65\) trees.
+
+\subsection{Long chains with at least four probes}
+Let \(t\ge4,\ H>C\). Group chains of length at most \(C\) by start
+and use Lemma~\ref{index:balance} for the others. Write
+\(\delta=\sum_{\ell\ge2C}c_\ell(\lceil T_\ell/C\rceil-\ell)\), so
+\(D=\lceil(n+\delta)/(t+1)\rceil\).
+Each chain contributes at most \(H(H+1)/2\le2^H/(H+1)\le D\)
+groups by induction from \(H=9\).
+
+Grouping entirely by start gives at most \(n/2^k\) groups larger
+than \(k\). Regrouping a chain adds at most \(k\) such groups plus
+its excess. At most \(n/2^C\) chains change. The excess increases
+by at most \(j/C+1\) per step starting at \(j=2C\), and
+\(A_j\le n2^{1-j}\). Thus
+\[
+ \delta\le n\sum_{j\ge2C}(j/C+1)2^{1-j}
+ =n(3+1/C)2^{2-2C}\le n/2^C .
+\]
+For \(k=2^j\le C/2\), the number of required groups divided by \(n\)
+is bounded by
+\[
+ 2^{-k}+(k+1)2^{-C}\le (t-1-j)/(t+1).
+\]
+For fixed \(k\) the left side decreases and the right increases.
+For \(k=1,2,4\) substitute \(t=4\). For \(k\ge8\) take the smallest
+\(t=j+2\), giving \(C=2k\). The left side is at most
+\(2^{1-k}\le1/(j+3)\). Lemma~\ref{index:layers} completes the proof.
+
+\subsection{Does the extra state disappear?}
+Fix \(t\ge3\), put \(p=2^t\) and
+\(e_j=\max(0,\lceil j(j+1)/p\rceil-j)\). The same summation gives
+\[
+ D_t(n)=\frac{1+\rho_t}{t+1}n+O_t(\log^2(n+1)),\qquad
+ \rho_t=\sum_{j\ge p}e_j/2^{j+1}>0 .
+\]
+Replacing \(A_j\) by \(n/2^j\) costs at most \(e_H\) in total,
+and completing the tail adds \(O_t(H+1)\). For \(p\le j<2p\),
+\(e_{j+kp}=e_j+(2j+1-p)k+pk^2\). Summing the geometric series
+and its first two moments by residue class gives \(\rho_3=59/5440\).
+The leading term for three probes is \(5499n/21760\).
+Counting singletons alone misses a linear term.
+
+A fixed-width index needs \(\lceil\log_2 D_t(n)\rceil\) bits.
+For a \(256\)-bit word three probes require seven bits and four
+probes require six, in addition to the retained word. Discarding
+the original entirely takes nine bits to encode \(503\) inputs.
+With public trees, pruning empty branches leaves \(O(W)\) internal
+search nodes and group probes in all. The shared table can use
+\(O(n\log(n+2))\) bits. The public bits, the retained word and the
+extra instance bits are charged separately.
+
+\input{bridge}

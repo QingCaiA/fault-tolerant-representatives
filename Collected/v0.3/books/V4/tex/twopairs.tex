@@ -1,0 +1,193 @@
+\section{How two overlaps test equality}\label{sec:twopairs}
+
+Place three intervals on a line. The first and third are disjoint and the middle one meets both. In a successful word of length $1792$ with $d=0$, the last three intervals are exactly
+\[
+       [899,1344),\qquad [900,1791),\qquad [1349,1792).
+\]
+The preceding nine end at or before $896$ and are pairwise disjoint. The two intersections have lengths $444$ and $442$. Keep the word and all names fixed and change $d$ to $441,442,443,444$ in turn. The counts become $2,1,1,0$. The prescribed edge always extends. What changes is whether it meets the overlap budget.
+
+\begin{theorem}[Two pairs sharing an interval~\cite{budget}]\label{th:twoedges}
+There exists a fixed total single-valued synchronous automatic operation on binary words, with fixed ownership and unique right-name function, having the following property. For any fixed $d\ge0$ and $b\ge2$, varying only the regular filter and requiring $D\le2$ and $C\le b$ on the selected chain, nonemptiness is recursively enumerable complete and emptiness is co-recursively enumerable complete. One may require $C=b$. One may also require all intersections to be strict crossings, or all to be strict nestings.
+\end{theorem}
+
+In the reduction every candidate is a genuine edge. At most one extends. It then obeys the interval restrictions and admits a synchronous automatic perfect matching. Failed candidates may violate the interval restrictions.
+
+\subsection{From a computation to two binary words}
+Actions $X0,X1,Y0,Y1$ append one bit to the indicated output. Why can a single equality $X=Y$ in a regular action language encode halting? Take a deterministic one-tape machine with given input. A configuration records the finite tape segment opened so far between two delimiters, with the state immediately before the scanned symbol. Open exactly one cell when moving beyond a boundary. Add a fresh separator $\#$ and encode symbols in fixed-width binary. The action automaton writes the following pairs, with first entries going to $X$.
+\[
+ (C_0\#,\epsilon),\qquad
+ (D\#,C\#)\quad(C\longrightarrow D),\qquad
+ (\epsilon,H\#).
+\]
+Here $C_0$ is initial and $H$ is halting. Repeat the middle item any number of times, independently choosing a transition each time. Each step is one of finitely many local rewrites. For instance a right move replaces $qac$ by $brc$ in the interior and $qa\rangle$ by $br\sqcup\rangle$ at the right boundary. For each copied symbol of the common prefix and suffix write the new track first, then the old. In the replacement write the whole new code first, then the old. Fix the order for separators too. The unique state symbol and move direction determine the site. Finite control can check configurations and these actions.
+
+If the outputs agree, the separators align. The first old configuration must be $C_0$, each new one must be the next old one, and the last must be $H$. With zero steps we require $C_0=H$. Conversely a halting computation supplies an equal-output action word. Determinism, canonical tape extension, fixed writing order and absence of a successor at a halt give uniqueness. Any recursively enumerable set has a deterministic recognizer that can be made to loop on rejection.
+
+\subsection{Storing a number in three positions}
+First measure time in cells. From a current cell boundary $s$ choose an old mark $V$ and $\delta\in\{0,1\}$, requiring the next boundary to be
+\begin{equation}\label{eq:tick}
+                      e=s+V+\delta .
+\end{equation}
+A single isolated shortening will force this equation. Marks need only be selected, retained or overwritten.
+
+Write $\operatorname{code}(X)$ for the integer with binary expansion $1X$. The empty word has code $1$. Appending $c$ doubles the code and adds $c$. Use three old boundaries $(i,j,k)$ to represent $i+k-2j$. Put $H=d+4$, initialize both tracks to $(H,H+1,H+3)$ and start at time $H+3$. Update just one track per action. From time $T$ at the start of that action use
+\[
+                          j,j,j,j,\ i,i,k,k
+\]
+as the eight successive old marks, taking $\delta=c$ on the last step and zero elsewhere. Keep the starting time and the ends of steps four and eight to obtain
+\[
+       i'=T,\quad j'=T+4j,\quad k'=T+4j+2i+2k+c .
+\]
+Then $i'+k'-2j'=2(i+k-2j)+c$. The other track keeps all three marks.
+
+At the end of the actions let $T$ be the current time and $x,y$ the triples, indexed from zero. Perform nine more additions without appending bits, first four and then five, adding terms in the order displayed, twice for a coefficient of two.
+\[
+ \begin{aligned}
+ A&=T+2x_1+y_0+y_2,\\
+ B&=A+T+x_0+x_2+2y_1 .
+ \end{aligned}
+\]
+Subtracting gives $B-2A=\operatorname{code}(X)-\operatorname{code}(Y)$. We need only test three equations simultaneously using two new boundaries $t,v$.
+\begin{equation}\label{eq:threeasks}
+          t-B=A,\qquad v-B=B,\qquad v-t=A .
+\end{equation}
+The outer equations give $v=B+2A$, the middle one gives $v=2B$. This puts a test for doubling an old position at the end of the word. With two rows the preceding section needed only fixed-distance comparisons between old positions after elimination. Here the old position $A$ grows with the computation.
+
+\subsection{Forcing every equation by distinctness}
+Divide $u=w^{\mathrm{rev}}$ into sixteen-bit cells. Cell $s$ occupies positions $16s+1$ through $16s+16$. Write $H$ zero cells, one cell with opcode $1$, then two zero cells. Each segment occupies cells $s$ through $e-1$ with $e>s$. In the first cell only, write a four-bit opcode at offsets $6$ through $9$ and ones in the hole positions below. In the last cell only, write ones at the triggers. All other bits are zero. Combine the rules for a one-cell segment. Put $\eta=0$ for crossing and $1$ for nesting.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Part & Opcode & Segments & Holes & Triggers\\
+\midrule
+Each action & one of $2,3,4,5$ & $8$ & $2$ & $16$\\
+Final additions & $6$ & $9$ & $2$ & $16$\\
+$[B,t)$ & $7+\eta$ & $1$ & $3,4$ & $16$\\
+$[t,v)$ & $9$ & $1$ & $5$ & $15,16$\\
+Each extra pair & $10+\eta$ & $1$ & $3,4$ & $15,16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Number actions in the order $X0,X1,Y0,Y1$, repeating the opcode in all eight segments. The filter fixes padding, shape and extra pair count and runs the action automaton. It checks syntax alone. The interior of each segment may contain arbitrarily many zero cells. Reverse the single-track recognizer and check the fixed parts of $p(w)$ to obtain the original three-track filter. All boundaries below are those actually read, even for incorrect lengths.
+
+For each critical $z$ parse $z^{\mathrm{rev}}$ independently. If it ends at a legal trigger take $K(z)=0^k$. With a double trigger, offset $15$ takes effect on the prefix read so far. Parsing never restarts after a syntax error. Otherwise use $0^m$ or $01\,0^{m-2}$ according as $z$ starts with $0$ or $1$, with $m=|z|$. At a trigger use
+\[
+          m=16e-\rho,\qquad k=16(e-V-\delta)+r .
+\]
+The intended hole is $16s_*+r$. Its origin $s_*$ can precede this segment. Only ordinary additions use the specified bit $\delta$, with zero elsewhere.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Item & $e$ & $\rho$ & $V$ & $s_*$ & $r$\\
+\midrule
+Addition & end & $0$ & chosen mark & $s$ & $2$\\
+$I$ & $t$ & $0$ & $A$ & $B$ & $3+\eta$\\
+$J$ & $v$ & $1-\eta$ & $B$ & $B$ & $4-\eta$\\
+$K_*$ & $v$ & $\eta$ & $A$ & $t$ & $5$\\
+Extra, first & end & $1$ & $s$ & $s$ & $3+\eta$\\
+Extra, second & end & $0$ & $s$ & $s$ & $4-\eta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Require the parser to see at least four padding cells. Then $4\le V\le s<e$, so $2\le k<m$. Every trigger starts its forward target with $1$, hence critical targets with the same tail have distinct names. To check synchronicity, mark the first blank of the right track in the forward convolution, project and reverse the marked word. The mark must be at
+\[
+                 m-k=16V+16\delta-r-\rho .
+\]
+At each old boundary available for later reference keep only the mark information at offsets $-6$ through $14$. A fixed number of slots suffices, copied or overwritten in turn. Guessing and checking implements bounded lookahead and lookback. Reverse the single-track marked language and restore the first-blank condition. Check ordinary cases on the complement of the trigger language. This name graph is independent of the program, $d,b$ and the filter.
+
+\begin{lemma}\label{lem:holes}
+On a word of complete syntax, the names are distinct exactly when each request hits its own hole, $k=16s_*+r$.
+\end{lemma}
+\begin{proof}
+Induct in increasing trigger order. In every residue $r\in\{2,3,4,5\}$ each position $i$ other than a hole carries zero and already uses $0^i$. Earlier holes in this residue have been taken by earlier triggers. The next hole of the same residue lies beyond the current trigger, out of reach of $k<m$. The three comparison residues differ, so swapping the last two triggers does not affect the argument. Only the intended hole remains. Conversely, each hole uses an equal-length name containing a one. Ordinary positions have distinct lengths and the pure-zero names taken by triggers are distinct.
+\end{proof}
+
+The lemma gives~\eqref{eq:tick} for additions and~\eqref{eq:threeasks} for comparisons. Both requests in an extra segment give $e=2s$. Hence an equal-output action word determines one sequence of lengths, and no unequal outputs or incorrect lengths can pass.
+In a success every addition interval is $[16s+2+d,16e)$ and the last ends at $16B$. Since $t-B=v-t=A\ge H$,
+\[
+ \begin{aligned}
+ 16B&<16B+3+d<16B+4+d<16t\\
+    &<16t+5+d<16v-1<16v .
+ \end{aligned}
+\]
+Thus $I$ and $K_*$ are disjoint. The interval $J$ crosses each for $\eta=0$ and strictly contains both for $\eta=1$. Each extra segment gives a separate pair, so $b-2$ such segments realize exactly $b$ pairs. The opening example uses the empty action word and $H=4$, giving $A=28,B=56,t=84,v=112$. The final position is $16v=1792$.
+
+\subsection{Realizing the test in a total operation}
+To obtain an automatic perfect matching as well, modify the earlier $R(z,j)=1z10^j$ rule by requiring $j\ge1$ for production with two free inputs and add one branch. We require only that $K$ be synchronous, nonempty, start with $0$ and separate critical targets sharing a tail but differing in their first letter. All three domains are $\Sigma^*$ with $\Sigma=\{0,1\}$. Put $F_0=\Sigma^*0$, $G=\Sigma^*\setminus F_0$, $T(z)=R(z,0)$. Partition each input domain as follows.
+\[
+\begin{array}{c|cc}
+ &\text{Left}&\text{Right}\\ \hline
+ C & X_C=0F_0 & Y_C=1F_0 1\\
+ B & X_B=11Y_B & Y_B=1\Sigma^*\setminus Y_C\\
+ L & X_L=\Sigma^*\setminus(X_C\cup X_B)&Y_L=\{\epsilon\}\cup0\Sigma^*
+\end{array}
+\]
+The following prefix and suffix replacements give bijections $f:X_B\cup X_L\to G$ and $\beta:X_L\to Y_L$, with $u$ any word.
+\[
+\begin{array}{c|cccc}
+x&\epsilon&0&1u&0u1\\ \hline
+f(x)&\epsilon&1&0u1&1u1
+\end{array}
+\qquad
+\begin{array}{c|cccc}
+x&\epsilon&0&1&11\\ \hline
+\beta(x)&\epsilon&0&00&01
+\end{array}
+\]
+\[
+\begin{array}{c|cccc}
+x&0u1&10u&110u&111u01\\ \hline
+\beta(x)&000u&001u&010u&011u
+\end{array}
+\]
+Among words beginning with $11$, exactly three forms lie outside $X_B$. They are $11,110u,111u01$. The other classes follow by checking prefixes and suffixes. Apply the first applicable rule.
+\begin{enumerate}
+\item If $x$ starts with $0$ and $y=\epsilon$, return $0$.
+\item For $y=R(z,j)$, return $z$ if $x=0z$ or if $x$ starts with $10$, $z$ is noncritical and $j\ge1$.
+\item For critical $z=cu$, if $x=0u$ and $y=K(z)$, return $z$.
+\item If $x\in X_B$ and $x=11y$, or $x\in X_L$ and $y\notin Y_B$, return $f(x)$.
+\item Otherwise append $1$ to the longer input, taking the left on ties.
+\end{enumerate}
+The last $1$ delimits rule two. At most one first letter works in rule three. Each test is synchronous. Pairing $0z$ with arbitrarily long $R(z,j)$ serves its owner. For a fixed left input choose sufficiently long $10^m\in Y_B$. For a fixed right input use sufficiently long $11(10^m)\in X_B$. Avoiding at most one dedicated partner reaches the last rule with both partner and product fresh. Every product has a reserved left input. Rule two allows noncritical products to be remade from two free inputs. Only $0z$ or $0u$ can produce critical $z=cu$, the latter uniquely with $K(z)$, preserving the forced deletion and actual dependency.
+
+The following three families form a synchronous automatic perfect matching. The partitions and bijections cover each column exactly once.
+\[
+\begin{array}{ll}
+ (0z,T(z),z)& z\in F_0,\\
+ (11y,y,f(11y))&y\in Y_B,\\
+ (x,\beta(x),f(x))&x\in X_L .
+\end{array}
+\]
+For a successful word put $\sigma_n=\epsilon$ and $\sigma_i=K(z_{i+1})$ for $i<n$. Swap the right entries of left rows $0z_i$ and $\beta^{-1}(\sigma_i)$ for each $i$. In the former rows cycle the products from $z_i$ to $z_{i+1}$, with $z_{n+1}=0$. The swaps are disjoint. The latter rows now receive $T(z_i)$. They are outside $X_C$, and $j=0$ excludes two-free-input production, so rule four preserves their products. The former rows are exactly the prescribed and forced edges. Finite changes preserve automaticity. Changing $2n$ rows is optimal relative to this base matching, since the $n$ forced recipients and all original holders must change.
+
+Thus halting gives an admissible word and a perfect matching. Any extendible candidate forces the outputs to agree and hence the machine to halt. Enumerating words and testing each semidecides nonemptiness. Taking complements proves the emptiness assertion of Theorem~\ref{th:twoedges}.
+
+\subsection{When each interval has just one neighbour}
+\begin{theorem}[Unboundedly many independent pairs~\cite{pair}]\label{th:pairs}
+For another fixed operation the reduction filters ensure that every successful chain has its nonempty intervals in mutually separated pairs. Even if all pairs must cross strictly or all must nest strictly, nonemptiness without a pair bound is recursively enumerable complete.
+\end{theorem}
+\begin{proof}
+Each pair now updates one counter. Record three counters in cyclic order, starting with three zeros. Put $h=\lceil d/8\rceil$. Begin the reversed word with one zero and $h$ zero cells of eight bits each. A block occupies cells $s$ through $t-1$, at least two cells. A marked cell $v$ represents the value $v-s$. Let $S,V$ be the start and mark three blocks back, using $S=V=h$ if absent. The command is $\delta\in\{-1,0,1\}$, initially zero.
+
+In cell $j$ use positions $8j+2$ and $8j+4$ to indicate block start and mark. In the first cell write $\delta+1$ in two bits at $8j+5,8j+6$ and the mode $\eta$ at $8j+7$. Write $11$ at the end of the final cell and zeros elsewhere. For the holes $A=8s+2,\ W=8v+4$ use the following triggers and pure-zero name lengths.
+\[
+\begin{aligned}
+ m_A&=8t+\eta, & k_A&=8(t-V-2-\delta)+2,\\
+ m_W&=8t+1-\eta, & k_W&=8(t-S-2)+4 .
+\end{aligned}
+\]
+Trigger on each prefix separately and use the ordinary names as before. An actual old block has $V<s$, and the virtual case has $\delta=0$, so both lengths are positive and strictly shorter. The reversed first-blank marks occur at $8V+14+8\delta+\eta$ and $8S+13-\eta$. Only fixed neighbourhoods from the last three blocks are needed. Repeating Lemma~\ref{lem:holes} in two residues modulo eight, distinctness forces exactly $k_A=A,\ k_W=W$, or
+\[
+             t=s+V+2+\delta,\qquad v-s=V-S+\delta .
+\]
+A legal update fixes the block uniquely and $t-v=S+2\ge2$. Since $8t-(W+d)=8(S+2)-4-d\ge12$, the mode $\eta$ determines crossing or nesting and different blocks are disjoint.
+
+The filter stores only a program label and the three previous zero flags. A mark in the first cell indicates zero. In each round the program increments one counter or tests it for zero and decrements it if positive. The others stay fixed. End only at a halt. Three counters simulate a one-tape machine. Keep the scanned symbol in finite control and the two sides as stacks with nonzero digits, top at the least significant end. A third scratch counter permits multiplication by a fixed base and addition of a digit for pushing, and division with remainder for popping, by unit transfers. Store the remainder in finite control and clear the scratch counter each time. Thus accepted extendible words record exactly halting computations. Apply the operation and swaps above and enumerate words to conclude.
+\end{proof}
+
+Theorem~\ref{th:independent} accepts any finite independent-pair budget as input. Theorem~\ref{th:pairs} shows why trying successive budgets cannot guarantee termination on empty instances when no bound is known. Both halting reductions also rule out a uniform computable witness-length bound from the filter and any sound, complete, effectively checkable system of finite negative certificates. Once a successful word is supplied, the same solution remains accessible from all three columns.
+
+
+Appendix~\ref{app:machines} checks the bit positions, truncated prefixes and malformed branches and specifies what the tests cover.

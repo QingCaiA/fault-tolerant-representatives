@@ -1,0 +1,31 @@
+\topic{Substituting the estimates}
+Write $S,T_0,L_0$ for the number of cells, the tail-graph size and the
+bit cost of the preprocessing just described. We may take
+\[
+ K_0=64+N+D+r+b+C+P+R+R_f+S+T_0+L_0.
+\]
+Compute the finite types before the period. Fix $C$, take $P\le C!$,
+then add residues and capped small values for each singleton and
+the total length. At most $1+P(C+1)$ such records suffice per
+position, in addition to its three-valued count. Recomputing a period
+on the graph already augmented by residues would be circular.
+For fixed offsets form the union of bad cases before complementing
+once. Transformation tables, capped counts, residues and reachability
+then need only a fixed height of exponential iteration. Including the
+external state in graph vertices leaves the exponent dimension unchanged.
+
+For $x\ge K_0$ bounding the old degree we have $e\le12x$.
+Using $\binom{r+u}{r}\le(r+u)^r$ and $x\ge64$ gives
+\[
+\begin{aligned}
+ v(e)&\le(13x)^x\le2^{x^2},\\
+ N_0&\le4x^3 2^{3x^2}+x\le2^{4x^2},\\
+ a'&\le 24x+2(2x+2^{4x^2})\le2^{5x^2},\\
+ M&\le2x(x+2^{5x^2})^x\le2^{7x^3}\le g(x).
+\end{aligned}
+\]
+For the second line use $P,R\le x$ and $v^2P\le x2^{2x^2}$.
+The binary logarithm in the last line is at most
+$1+\log_2 x+x(1+5x^2)$. The first new vector and its $M$ are
+bounded by $X=g(K_0)$, and vector $i$ by $g^i(X)$, starting at zero.
+Preimages in a round use only the lists frozen at its start.

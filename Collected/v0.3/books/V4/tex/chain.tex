@@ -1,0 +1,213 @@
+\section{Each loan deletes the first letter}\label{sec:chain}
+The opening booking consists of just one edge, yet it requires seven
+more. We now give the operation behind the example and see how seven
+can grow arbitrarily large. The left input borrowed to cover one target
+belongs to the next target. The left column determines how far the
+chain must run. The right column determines whether it can run that
+far \cite{disjoint,wcost,ivindex}.
+
+\subsection{A synchronous multiplication table}
+Each column consists of all finite binary words, including the empty
+word \(\epsilon\). Each left word \(0z\) belongs only to the product
+point \(z\). All other left words and all right words are free. There
+are no exceptional targets. Call a target \emph{critical} if it has
+length at least two and ends in \(0\). For any word \(z\) and \(j\ge0\)
+define
+\[
+                       R(z,j)=1z10^j .
+\]
+For a critical target \(z\) define the borrowed right name
+\(K(z)=0^{k(z)}\) by
+\[
+ k(z)=
+ \begin{cases}
+ |z|,&z\text{ starts with }0,\\
+ g,&z\text{ starts with }1\text{ and the next }1\text{ is }g\text{ places away},\\
+ 1,&z\text{ starts with }1\text{ and has no further }1 .
+ \end{cases}
+\]
+For instance \(k(1010)=2\), with just one zero between the two ones.
+Compute \(x*y\) by the first applicable rule in the following list.
+
+\begin{enumerate}
+\item If \(x\) starts with \(0\) and \(y=\epsilon\), return the
+single letter \(0\).
+\item If \(y=R(z,j)\) and \(x=0z\), return \(z\). Also return \(z\)
+when \(y=R(z,j)\), \(x\) starts with \(10\) and \(z\) is noncritical.
+\item If \(x=0u\) and a critical target \(z=cu\) satisfies \(y=K(z)\),
+return \(z\).
+\item Otherwise append \(1\) to the longer input, choosing the left
+input in a tie.
+\end{enumerate}
+
+In the second rule the last \(1\) of the right word delimits \(z\).
+In the third rule \(c=0\) requires equal input lengths and \(c=1\)
+requires a strictly shorter right word. Thus every input pair has
+exactly one product. We impose no associativity assumption.
+
+A relation on words is \emph{synchronously automatic} if aligning
+the words on the left, padding on the right and reading one column
+at a time gives a regular language. The padding symbol is distinct
+from both letters. The empty word has no letters at all. A tape
+cannot resume after padding begins, and there are no trailing columns
+of all padding. A three-tape graph checks \(x*y=z\). A two-tape graph
+checks \(K(z)=y\). In either test all the words are supplied as input.
+
+Both graphs above admit these checks. Comparing \(0z\) or \(1z10^j\)
+with \(z\) takes a one-letter delay. For the distance to the next
+\(1\), the first padding symbol on the right tape must align with the
+second \(1\) on the target tape. Test absence of a second \(1\)
+separately. In rule three, \(x\) and \(z\) coincide beyond their
+first letters. The last rule compares lengths, copies the chosen
+input and checks the final letter. Projection and Boolean operations
+on regular languages exclude all earlier rules where needed.
+The entire infinite table thus has a fixed finite description.
+
+\begin{lemma}[Services and forcing]\label{lem:service}
+The table satisfies the three services of Section~\ref{sec:tables}.
+A critical target \(z=cu\) deprived of left input \(0z\) can only use
+the original edge \((0u,K(z),z)\).
+\end{lemma}
+\begin{proof}
+Pair \(0z\) with an arbitrarily long \(R(z,j)\) to produce its owner
+\(z\). For a fixed left word take a sufficiently long all-zero right
+word. The last rule gives a fresh free partner and a fresh product
+together. For a fixed right word use a sufficiently long left word
+starting with \(11\). Every target has a reserved input. A noncritical
+target can also be made with an arbitrarily long left word beginning
+with \(10\) and an arbitrarily long \(R(z,j)\).
+
+A critical target is neither the single letter \(0\) nor a word ending
+in \(1\), ruling out the first and last rules. The second rule leaves
+only the left word \(0z\). The third determines both remaining inputs
+letter for letter and indeed produces the stated edge.
+\end{proof}
+
+\subsection{A minimum safe table}
+Take a nonempty word \(w\) ending in zero. Write \(n=|w|\), with
+\(z_m\) its suffix of length \(m\). Thus \(z_1=0,\ z_n=w\). Define
+\[
+ p(w)=(0w,\epsilon,0),\quad
+ a_m=K(z_m),\qquad e_m=(0z_{m-1},a_m,z_m)\quad(2\le m\le n).
+\]
+The prescribed edge is \(p(w)\). An extension must preserve all
+three coordinates.
+
+\begin{proposition}[Comparing whole names]\label{prop:force}
+The edge \(p(w)\) extends to a perfect matching if and only if
+\(a_2,\ldots,a_n\) are pairwise distinct. In that case the minimum
+safe table containing it has \(n\) rows and is exactly
+\(\{p(w)\}\cup\{e_m:2\le m\le n\}\).
+\end{proposition}
+\begin{proof}
+The prescribed edge uses \(0w\). When \(n\ge2\), the only way to
+cover \(w\) is now \(e_n\). This uses \(0z_{n-1}\), forcing
+\(e_{n-1},\ldots,e_2\) in turn. At \(z_1=0\) the prescribed edge
+has already covered the target. A perfect matching covers every
+target, and a safe table covers every owner of a used input, so both
+must include the whole chain. Equal borrowed names would use the
+same right point twice.
+
+Conversely, the left column consists exactly of the \(0z_m\), and
+the product column of the \(z_m\), for \(1\le m\le n\). Lengths alone
+separate entries within each of these columns. All borrowed names
+are nonempty and avoid the empty right word of the prescribed edge.
+If they are distinct the table is legal and safe.
+Lemma~\ref{lem:safe} gives a perfect matching containing the original
+edge. When \(w=0\) there are no loans and the single row is safe.
+\end{proof}
+
+Printed in full, the product column alone takes \(n(n+1)/2\) letters.
+For this operation each right name is at most as long as its target,
+so the table takes \(\Theta(n^2)\) letters in all. The prescribed
+edge takes only \(\Theta(n)\).
+
+\subsection{Why the positions must double}
+Count from the right, placing the final letter at position \(1\).
+Call positions carrying a \(1\) marks and list them in increasing
+order \(m_1,\ldots,m_r\). The letter at position \(i\) is the first
+letter of \(z_i\).
+
+\begin{theorem}[All successful words for doubling]\label{th:double}
+The all-zero word \(0^n\) succeeds for every \(n\ge1\). Every other
+word ending in zero succeeds exactly when
+\[
+       m_1=a\ge2,\qquad m_{j+1}=2m_j\quad(1\le j<r).
+\]
+Arbitrarily many leading zeros are allowed beyond the last mark.
+For every successful word the nonempty intervals \([|a_i|+d,i)\)
+are pairwise disjoint for every \(d\ge0\).
+\end{theorem}
+\begin{proof}
+Compute names in order of increasing suffix length. An ordinary
+position \(i\ge2\) takes length \(i\), and the first mark takes
+length \(1\). Just after mark \(p=m_1\), all lengths \(1,\ldots,p-1\)
+are occupied and \(p\) is vacant. Suppose this holds just after a
+mark \(p\). The next mark \(m\) requires length \(m-p\), strictly
+below \(m\). Intervening ordinary positions have already taken
+\(p+1,\ldots,m-1\). The only way to avoid all previous names is
+\(m-p=p\), or \(m=2p\). This fills the old gap and leaves \(m\)
+vacant, continuing the induction.
+
+Conversely each step fills an unused length. Ordinary positions
+beyond the last mark do not repeat a name either. The all-zero word
+has only ordinary positions. At \(d=0\) the nonempty intervals for
+a marked word are \([1,a),[a,2a),[2a,4a),\ldots\), stopping at the
+last mark. Increasing \(d\) can only shrink or remove them.
+\end{proof}
+
+Now require an initial \(1\) and a final \(10\). This fixes \(a=2\)
+and \(m_r=n\). For each \(r\ge1\) there is exactly one successful
+word, of length \(2^r\), with
+\[
+          w_1=10,\qquad w_{r+1}=1\,0^{\,2^r-1}w_r .
+\]
+The first three are \(10,1010,10001010\). Each new block has exactly
+the length of the old word. Section~\ref{sec:filter} exploits this
+to compute the effect on a filter without unfolding the word.
+
+\subsection{Changing the name graph while keeping the chain}
+Later we also allow the synchronous background to vary with the
+input. The columns have regular domains of canonical words. Explicit
+automata present the operation graph, ownership, the graph of the
+right-name function and the filter. The following promises remain
+in force. The unique owner of \(0z\) is \(z\), all other inputs are
+free, there are no exceptions and the three services hold. All
+critical suffixes of a candidate are legal. For a critical target
+\(z=cu\) there is a unique nonempty borrowed name \(K(z)\).
+After losing \(0z\) the target can only use \((0u,K(z),z)\), and
+this edge is genuine. Check the prescribed edge separately.
+These promises allow the proof of Proposition~\ref{prop:force}
+to apply again. General right names may contain other letters, so
+we must compare entire words.
+
+Given a regular filter \(F\) and a nonnegative integer \(d\), form
+the intervals
+\[
+ I_m=[|a_m|+d,m),\qquad 2\le m\le n,
+\]
+taking an interval to be empty if its left endpoint is at least
+its right endpoint. Let \(\mathcal P\) be a specified restriction,
+for instance pairwise disjointness of all nonempty intervals.
+\emph{Joint nonemptiness} asks whether some nonempty word \(w\)
+ending in zero satisfies
+\[
+\begin{gathered}
+ E(p(w)),\qquad F(p(w)),\qquad \mathcal P(I_2,\ldots,I_n),\\
+ \text{and some perfect matching contains }p(w).
+\end{gathered}
+\]
+Joint emptiness asks whether this set is empty. The filter may
+equivalently read \(w\), since the prescribed edge adds only a fixed
+initial letter and two fixed tapes. The restriction applies only
+to the selected chain. Failed candidates need not obey it. On the
+fixed doubling table distinctness already implies disjointness.
+Once the graph varies, we must check distinctness and the interval
+restriction separately on the same witness.
+
+\topic{Avoidance and noninterference}
+We retain two more conditions of the original protocol. Say $z$ can avoid $v$ if every edge producing $z$ can, at every threshold, be redrawn with the same product, retaining each input or replacing it by a free input above the threshold, while avoiding all inputs owned by $v$ simultaneously. Otherwise write $z\to v$. The only nonloop dependency of a critical target deletes its first letter. Noncritical targets admit two simultaneously fresh free inputs. In the doubling table the two possible left factors of a critical target are owned by the target itself and by its suffix. Neither can be replaced by a free left factor. For a noncritical target take a long left word starting with $10$ and a long $R(z,j)$.
+
+\input{notation}
+
+\input{abstractchain}

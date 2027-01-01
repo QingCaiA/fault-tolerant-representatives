@@ -1,0 +1,24 @@
+\figV{incidence}{
+\begin{tikzpicture}[vol]
+\path[use as bounding box] (-4,-5) rectangle (115,44);
+\draw[softline] (53,-4)--(53,43);
+\node[tag] at (23,40) {\Bi{One shared name}{一个共同名}};
+\node[tag] at (86,40) {\Bi{One cycle}{一个圈}};
+\node[boxV,fill=cloud] (ll) at (4,22) {$L$};
+\node[boxV,fill=cloud] (lr) at (42,22) {$R$};
+\node[hollow] (la) at (23,22) {$0$};
+\draw[strongV] (ll)--(la)--(lr);
+\node[fine] at (23,8) {$k=\max(2,3)=3$};
+\node[hint] at (23,0) {\Bi{Align one witness}{对齐一个见证位置}};
+\node[boxV,fill=cloud] (rl) at (67,22) {$L$};
+\node[boxV,fill=cloud] (rr) at (104,22) {$R$};
+\node[hollow] (ra) at (85.5,31) {$a$};
+\node[hollow] (rb) at (85.5,13) {$b$};
+\draw[strongV] (rl)--(ra)--(rr);
+\draw[draw=rust,line width=1pt] (rl)--(rb)--(rr);
+\node[fine] at (76,22) {$X$};
+\node[fine] at (95,22) {$E$};
+\node[fine] at (85.5,5) {$t_L=t_R=2,\quad\tau=3$};
+\node[hint] at (85.5,-2) {\Bi{Separate on $L$, together on $R$}{$L$ 要分开，$R$ 要重合}};
+\end{tikzpicture}
+}{\Bi{Boxes are leaves, circles are shared names. The left panel uses the opening example of Section~6. In the two-position test on the right, $L$ needs distinct positions for $a,b$ and $R$ needs the same one. Private names are omitted.}{方框代表叶节点，圆圈代表共同名。左图取第 6 节开头的例子。右图只给两个位置时，$a,b$ 在左叶必须分别避开，在右叶必须同时避开。图中省略了私名。}}

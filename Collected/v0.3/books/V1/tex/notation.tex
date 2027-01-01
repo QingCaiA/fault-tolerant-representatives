@@ -1,0 +1,37 @@
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Notation at a glance}
+\markboth{Notation}{Notation}
+\section*{Notation at a glance}
+A row is an actual solution, a column a test. A table is chosen before
+the column is known. The section numbers indicate where each convention
+is introduced or changes meaning.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.26}
+\noindent\begin{tabular}{@{}p{.245\linewidth}p{.597\linewidth}r@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Sec.}\\
+\midrule
+$W,\ x,\ T$ & Menu, a row of the menu, and a table $T\subseteq W$. & 1\\
+$e=(p,F)$ & Scenario with demand $p$ and failed labels $F$. & 1--4\\
+$C(x,e),\ R_e$ & Pass indicator and set of rows passing $e$. & 1, 4\\
+$F_0,F_1$ & Worst minimum lengths over menus, with no failure or at most one. & 1\\
+$P,\ D(x),\ A(x)$ & Demand poset, demands met by $x$, failure support of $x$. & 2\\
+$b,\ d(p),\ c(x)$ & Support bound, failure budget and row cost. & 2\\
+$B_j,\ \operatorname{wd}$ & $\binom{b+j}{b}$ and maximum antichain size. & 2\\
+$u(x),\ \mathcal K$ & Resource loads and allowed root capacities. & 3\\
+$S_{vi}, O_{vi}$ & Possible sums inside and outside $v$ in coordinate $i$. & 3\\
+$P_v,\ K_v$ & Rounded local capacities and their number. & 3\\
+$R(v,a,d)$ & Fewest $a$-sets on $v$ points with a survivor against every $d$ failures. & 3\\
+$\pi_v T,\ b_v$ & Distinct restrictions at $v$ and their budget. In Section~3, $b_v$ bounds support size. & 4, 6\\
+$G,\ G_L$ & Graphs on successful scenarios, testing conflicts in all groups or only in $L$. & 4\\
+$z,\ \bot,\ D_p$ & One failed name, no failure, and symbols making $p$ maximal feasible. & 5\\
+$s(S),\ c_D(S)$ & Cut slack and number of protected marked arcs leaving $S$. & 5\\
+$t_i(D),\ k$ & Leaf minimum for a layer and the largest such minimum. & 5--6\\
+$E,\ X$ & Two avoidances witnessed at one position or at distinct positions. & 6\\
+$\tau,\ \tau_E,\ \tau_Z,\ \tau_J$ & Minimum lengths for feasibility, cost, total mass and the joint objective. & 1, 7\\
+$\mu(x),\ w_x,\ \Delta$ & Original mass, retained mass and extra joint support. & 7\\
+$H,A,\ P,F$ & Missing services and occupied resources of a row, then the requested and forbidden sets. & 8\\
+\bottomrule
+\end{tabular}\par
+\endgroup

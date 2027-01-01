@@ -1,0 +1,151 @@
+== book ==
+{
+  "seed": "10001010",
+  "edges": [
+    [
+      "010001010",
+      "",
+      "0"
+    ],
+    [
+      "00001010",
+      "0000",
+      "10001010"
+    ],
+    [
+      "0001010",
+      "0000000",
+      "0001010"
+    ],
+    [
+      "001010",
+      "000000",
+      "001010"
+    ],
+    [
+      "01010",
+      "00000",
+      "01010"
+    ],
+    [
+      "0010",
+      "00",
+      "1010"
+    ],
+    [
+      "010",
+      "000",
+      "010"
+    ],
+    [
+      "00",
+      "0",
+      "10"
+    ]
+  ],
+  "success_by_length": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    12,
+    13,
+    15,
+    16,
+    19,
+    20,
+    22
+  ],
+  "ending_in_zero_tested": 16383,
+  "first_r": 12,
+  "states_in_use": 65,
+  "n_256_words": 503,
+  "chain_counts": {
+    "1": 64,
+    "2": 32,
+    "3": 16,
+    "4": 8,
+    "5": 4,
+    "6": 2,
+    "7": 1,
+    "8": 1
+  },
+  "slots": 257,
+  "worst_probes": 3
+}
+== filters ==
+18 states, first success 12
+56 states, first success 120
+158 states, first success 212520
+AE 68643 states, first success 1027
+EA 68643 states, first success None
+== paths ==
+NFA cut tests: 33024 false positives if the state is forgotten: 4750
+Cut geometries checked: 45696 boundary ties: 1552
+Singular-loop negative control: all length-5 templates with prefix <4 and tail <=1 use the zero loop.
+== fibre ==
+{
+  "circuits": 729,
+  "shrunk": 729,
+  "infinite": [
+    2,
+    2,
+    2
+  ],
+  "geometries": 59983,
+  "minors_two": 4947,
+  "sign_tests": 16000,
+  "yes": 85,
+  "no": 887,
+  "example": [
+    [
+      [
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ]
+}
+== onepair ==
+Old control path at zero: 114 bits, 1 overlapping pair, 0 repeated names.
+Tagged words: {'good': 60, 'over': 12, 'dup': 24, 'both': 12}
+Short sibling pairs checked: 4092
+Numbered reset words: 3. Rejected bit flips and proper truncations: 1728
+All finite checks passed.
+== machines ==
+{"16_length": 564, "16_offset": 564, "8_offset": 686, "B_528": 1, "B_bad_command": 3, "B_bad_header": 23, "B_different_columns": 1, "B_guard_padding": 9, "B_no_fallback": 1, "B_short_or_long_copy": 11, "B_zero_guard": 1, "B_zero_step": 1, "action_hole": 128, "bad_second_bit": 8, "base_edge": 2046, "base_product_inverse": 2046, "base_right_inverse": 2046, "changed": 12, "comparison": 2, "early_trigger": 8, "eight_bit_readback": 6, "endpoints": 1, "extra_pair": 2, "first_claim": 8, "insufficient_pad": 2, "inverse": 5794, "mismatch_collision": 4, "projection": 36, "same_tail": 11855, "second_claim": 8, "second_trigger": 8, "seven_pairs": 6, "short_siblings": 3069, "siblings_mutated": 5758, "signed_difference": 8, "single_flip_range": 5758, "small_beta": 672, "small_inverse": 512, "tail_hole": 72, "third_claim": 8, "threshold": 1, "true_edge": 23176, "wrong_length_16": 4, "wrong_length_8": 12}
+== finite ==
+Two probes: 63 cases passed (n = 1 to 63).
+Three probes: 16352 cases passed (n = 32 to 16383).
+Minimum spare chains: 2
+D_3(256) = 65
+Leading coefficient for three probes: 5499/21760
+== bridge ==
+5 bookings, 9 requests, 32 subtables. Minimum tables: 2
+00000000 00000010 00001000 00001010 states = 1
+00000000 00000010 00001000 00000100 states = 2

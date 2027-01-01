@@ -1,0 +1,46 @@
+\phantomsection
+\addcontentsline{toc}{section}{计算附录}
+\section*{计算附录}
+解压随书包，在第三卷的 \texttt{checks} 目录的上一级用 Python 3.11 或更高版本运行下列命令。只用标准库，须开启断言。程序不联网。预期结果在 \texttt{evidence/replay.txt}。
+\begin{center}\texttt{python -B checks/replay.py}\end{center}
+\topic{如何读复算结果}
+\begin{itemize}
+\item 第 1 至 3 节。遍历五人例全部 $1\,024$ 个支撑。十二行例直接生成 $195$ 个情境，用有理数消元得秩 11，检查奇偶方向与端点，并遍历全部 $4\,096$ 个支撑检验保价制胜条件。
+\item 第 4 至 6 节。取 $r=2,3,5,10$，从每份原占用和每个禁名重建资格，比较两端总权，逐轮删除不能续接的行。\texttt{days/obstruction.py} 按共同前缀合并具有相同失败动作集的后缀，计数最小失败集合。三组与四组例还逐一比较动作的原邻居集。
+\item 第 7、8 节。\texttt{lists/verify.py} 重建四个参数下的局部矩阵和计数。另以 \texttt{lists/audit.py} 对照 $m=3$ 的重数、分组观测、指数与 $1\,521$ 条原策略分支。六千余万种占用以分组计算，未逐行展开整个矩阵。
+\item 第 9、10 节。\texttt{trade/check.py} 核对五组实例共 $160\,742$ 个原情境。\texttt{trade/channels.py} 另查局部编码与位数。\texttt{trade/example.json} 中的权乘了二，未列出的行视为已删。
+\item 第 11 至 16 节。\texttt{three8.py} 复算三盘八名。\texttt{large} 中两份名单和程序供后文复算。最后遍历五色图的原匹配，合并后查 $736$ 个情境。第 12 节的权比结论由矩形论证给出。
+\end{itemize}
+\topic{单独检验正容差}
+\begin{center}\texttt{python -B checks/sensitivity.py}\end{center}
+对 $r=2,3,10$ 重建原菜单。$r=10$ 时的 $16\,095$ 个情境给出模 $1009$ 的秩 183。与非零核向量 $R-L$ 合用，得到实秩 183。取千分之一分别改变原权、放宽误差，逐项核对命题~\ref{sus:sensitive} 的构造与制胜条件。$r=2$ 仅作同长对照。右极限由紧性证明。
+\input{reviewtests}
+\clearpage
+\subsection*{两张可直接查询的单位权表}
+在 \texttt{checks/large} 下可以单独检查第 13 节的首选和答复。名字从零编号，$0$ 是共享名，$-1$ 表示空禁。把 47 改为 52 可换用另一张名单。
+\begin{verbatim}
+from variants import Table
+table = Table(47)
+x = table.move(0)
+y = table.move(11, x)
+assert set(x).isdisjoint(y)
+assert table.lookup(x)[2] > 0
+assert Table(47, False).lookup(x)[2] == 0
+\end{verbatim}
+\texttt{lookup} 返回同一占用的规范编号、原合权和输入编号本身的表权。这里给出一张统计表与一张联合表的显式构造，两者相差 $1\,008$ 行，都保留了许多孤立占用。下面说明怎样给出这些权。
+
+固定末组取 $a+j$ 个 $H$ 名的一层。每个占用原重 $w_j=(a+j)!\,s!/j!$，全层总权正比于 $W_j=\binom{a+1}j\binom{2s}{s-j}$。对前三组的普通 $G,D$ 组合，按第~\ref{mass:section}~节的归一公式，在每个点使用以下同一个参数，未列出者取零。其余组合沿用原合权。
+\[
+ f_0=f_1=-1,\qquad f_2=\frac{6W_0+5W_1}{4W_2},\qquad
+ f_6=-\frac{2W_0+W_1}{4W_6}.
+\]
+因 $\sum_j W_j f_j=\sum_j jW_j f_j=0$，总量和各名开局边际均不变。末组两池内各名出现比例分别为 $(a+j)/(2a+1)$ 与 $(s-j)/(2s)$，都对 $j$ 线性。层 $j\ge2$ 的各行孤立，不影响次日。此表删光安全首选。
+
+保留三个首选时，对每个首选对应的 $E$ 下标与 $A$ 点，取末组占用 $v$，以四个未用 $H$ 名分别替换四个已用 $F$ 名。按不换、换前两名、换后两名、全换的次序，在该点分别加
+\[
+ \frac83,\qquad-\frac{8w_0}{3w_2},\qquad
+ -\frac{8w_0}{3w_2},\qquad\frac{8w_0}{3w_4}.
+\]
+乘回各层重数，四项等幅且逐名抵消。$v$ 处得到 $5/3$，孤立层的参数仍严格介于 $-1$ 与 $1/3$，可直接代入两组阶乘核对。每次改动净增 336 行。程序以有理数检查这些条件，并沿三条首选的规则核对两例全部 $28\,372$ 对请求。全协议最短差额的界仍须用第 13 至 15 节的证明。
+
+\band{上述复算覆盖给定实例与构造。一般性结论依赖正文证明。本卷没有经过端到端 Lean 形式化核验。}

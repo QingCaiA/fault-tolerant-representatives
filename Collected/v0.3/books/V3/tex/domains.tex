@@ -1,0 +1,56 @@
+\clearpage\markboth{Three audit domains}{Three audit domains}
+\subsection{Whose records can the auditor bring?}\label{domain:three}
+Return to the shift change. How many rows could the scheduler save if the new system could decline an old card it no longer issues? How many more if only crews actually dispatched by the chosen policy could be queried? Compare the three contracts on one menu.
+
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Audit domain & Admissible records from yesterday & Rows\\
+\midrule
+Policy & Moves made on any request sequence & 5\\
+Deployment & Any legal row of the stored table & 7\\
+Original menu & Any legal original row, even if deleted & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All three contracts test the opening and every current request after each admitted history. The reference answers always come from the original menu. The policy may be chosen together with the table. Each contract requires exact totals, minimum costs and a winning online policy. Only the history domain varies. Fix any horizon $d\ge2$, cost one per day and budget $d$. Use a one-day cooldown and at most one additional ban. Each of nine crews starts with unit weight. Three disjoint crews are
+\[
+ A=\{7,8,9\},\quad B=\{10,11,12\},\quad C=\{13,14,15\}.
+\]
+The other six use only names 1 through 6. Writing $123$ for $\{1,2,3\}$, they are
+\[
+ \underbrace{123,\quad456}_{\alpha,\,\beta}
+ \qquad
+ \underbrace{124,\quad135,\quad256,\quad346}_{u_1,\,u_2,\,u_3,\,u_4}.
+\]
+The symbols underneath are the unknown table weights. A name private to each of $A,B,C$ fixes its weight at one. Always take the first available crew among these three. Yesterday can block at most one of them and today's ban at most one more.
+
+\topic{The opening leaves a line segment}
+Subtracting a single-ban total from the unbanned total recovers the mass using that name. Each of the first six names carries three votes. In name order the opening equations are
+\[
+ \begin{aligned}
+ u_1+u_2=u_1+u_3=u_2+u_4&=3-\alpha,\\
+ u_1+u_4=u_2+u_3=u_3+u_4&=3-\beta .
+ \end{aligned}
+\]
+The first line gives $u_2=u_3$ and $u_1=u_4$. The second gives $u_1=u_3$. All nonnegative solutions are therefore
+\[
+ u_1=u_2=u_3=u_4=t,\qquad \alpha=\beta=3-2t,
+ \qquad 0\le t\le 3/2.
+\]
+They also give the right total without a ban. The table has five rows at $t=0$, seven at $t=3/2$ and nine in the interior. Day two suffices to distinguish the contracts.
+
+\topic{Three rulings on the same old card}
+\emph{Policy only.} Under the policy above, yesterday's crew was one of $A,B,C$. Subtract its contribution under today's ban from the already correct opening total. Five rows suffice and the opening equations rule out fewer.
+
+\emph{Deployment.} The five-row table lets a supervisor select $123$ yesterday. With no ban today, only $456$ survives among the six old crews. Its original weight was one, but the table gives it three. Five rows fail. On the seven-row table the only additional histories beyond $A,B,C$ are the four $u$ cards. Each meets all six old crews, leaving only $A,B,C$ to check. Seven suffice.
+
+\emph{Original menu.} Yesterday's $123$ remains admissible even if both old cards were dropped. Today's empty ban forces $\beta=1$, hence $t=1$. All nine rows must remain. Earlier history has no effect on today's eligibility, so all three arguments extend to any longer horizon.
+
+\band{Give the seven-row table the old card $123$. It reports three units of mass instead of four with no ban. It can take over dispatch but cannot answer every legacy query. Unless explicitly comparing domains, we use the third contract throughout.}
+
+\topic{What must survive the handover?}
+Cover the old card $123$ and try a singleton ban. A ban on 4 also disables $456$, so both the seven-row table and the original menu report three. A ban on 1 names somebody already resting. The original menu still reports four while the seven-row table reports three. A single well-chosen leave slip can hide the missing history.
+
+Now fix the audit domain. If every old card and every leave slip check out, is there necessarily a way to keep dispatching crews? The next section reduces this question to a test on first moves.

@@ -1,0 +1,325 @@
+\section{Spending the unique overlap in the header}\label{app:lower}
+
+The false path in Section~\ref{sub:rate} suggests a repair. If an
+illegal instruction can succeed by spending one overlapping pair,
+make every candidate spend that pair before its first instruction.
+This includes the empty computation. We prove the lower bound of
+Theorem~\ref{th:onecost} by specifying a name graph on its whole domain,
+realizing it in the three columns, then checking both directions of
+the simulation. The interval constraint applies only to the selected
+word.
+\subsection{Candidates and a deterministic filter}
+Take a reset machine with $a\ge1$ counters and $M$ control edges.
+Counters start at zero. The terminal control is specified and terminal
+values are unrestricted. The empty run is allowed. An edge increments,
+decrements a positive counter, or resets unconditionally. This
+reachability problem is $\mathbf F_\omega$-complete
+\cite[Theorem~2]{jancarRCM}. First set $d=0$. Number bits of
+$u=w^{\rm rev}$ from $1$ and let $z_m$ be the length-$m$ suffix of
+$w$. Put
+\[
+ B=2+\lceil\log_2(9a+2)\rceil,\qquad h=B-1,\qquad
+ U_t=0000\,t\,0^{4B-7}1 .
+\]
+Choose $t\in\{10,00,01\}$. Header $U_t$ has length $4B$ and just one
+parsing endpoint, at $4B$. Bit $5$ produces an interval but never enters
+the instruction history.
+
+Give each counter nine commands in the order below, consecutively
+numbered from $1$ in counter order. The shared command $X$ has
+number $9a+1$.
+\[
+            Z_J,\ Z_I,\ A,\ B_+,\ B_-,\ C,\ D_+,\ D_-,\ G .
+\]
+A cell consists of the command number in $B-2$ big-endian bits, a
+zero and an end bit. A block repeats a command for a positive number of
+cells. Only the last cell has end bit $1$, giving a parsing endpoint.
+After the header expand each control edge as follows, using its
+counter throughout.
+\[
+\begin{array}{c|c|c}
+ c\gets 0 & c\gets c+1 & c>0,\ c\gets c-1\\ \hline
+ Z_J\,Z_I & A\,B_+\,C\,D_+ & G\,A\,B_-\,C\,D_-
+\end{array}
+\]
+\begin{lemma}\label{lower:code}
+Number the edges $1,\ldots,M$. Follow the expansion of edge $j$ by $j$
+blocks of $X$. A polynomial-size deterministic filter reading $w$
+recognizes precisely these encodings of the chosen header and control
+paths from the initial to the terminal control, leaving counter values
+and block length equations unchecked.
+\end{lemma}
+\begin{proof}
+Read backwards from the terminal control. The first bit of a reversed
+cell is its end bit. A $1$ starts a block and a $0$ must continue the
+same command. The next start closes the previous block. Count complete
+$X$ blocks and reject overflow beyond $M$. The first non-$X$ command
+fixes the edge number through that count. Check its destination, the
+reversed commands and their counter, then move to its source. The
+first reversed header cell has end bit $1$ and unused code zero.
+It may occur only at the initial control with no instruction or edge
+number outstanding. Match the remaining header bits and require end
+of word. This admits the header alone when the controls coincide.
+Missing bits, illegal codes, unfinished blocks and trailing input
+are rejected. Store one control, an edge number or block count, a
+constant number of commands, progress within a block and $O(B)$ bits
+of buffering. Reading $p(w)$ instead adds only a fixed delay for the
+left prefix and the two fixed tracks.
+\end{proof}
+\subsection{A unique name on every critical target}
+Apply these rules separately to each $z$ of length $m\ge2$ ending in
+zero, inspecting $z^{\rm rev}$. The ordinary value is $0^m$ when $z$
+starts with $0$, and $01\,0^{m-2}$ when it starts with $1$. Override
+it only in the following cases.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$t$ & $K(z_5)$ & $K(z_{4B})$ & $I_5$ & $I_{4B}$\\
+\midrule
+$10$ & $010$ & $0100$ & $[3,5)$ & $[4,4B)$\\
+$00$ & $0100$ & $010$ & $[4,5)$ & $[3,4B)$\\
+$01$ & $0100$ & $0010$ & $[4,5)$ & $[4,4B)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second column requires only $m=5$ and four initial zeros in reverse
+order. Its value depends on bit five alone, so $K(10000)=010$ and
+$K(00000)=0100$. The third column requires exactly a header $U_t$.
+One graph handles all three tags. Positions $2,3,4$ use only pure
+zeros and all other ordinary header names have length at least six.
+Thus the header names are distinct. The two intervals intersect in
+length one, respectively by strict crossing, strict nesting or a common
+left endpoint.
+
+Beyond the header require one $U_t$, complete legal cells and optionally
+the first $h$ bits of one more cell. This partial cell must have a legal
+code and the padding zero. Ignore the control path and equality of
+commands in a block here. Count as parsing endpoints only complete cells
+whose end bit is $1$, in addition to the header endpoint. Look up the
+following entries strictly before the current cell.
+\begin{itemize}
+\item $p,p_3$ are the first and third previous endpoints including $4B$.
+The third can be undefined.
+\item $J$ is the last $Z_J,B_+,B_-$ endpoint for the current counter,
+default $2B$. Independently, $I$ is its last $Z_I,D_+,D_-$ endpoint,
+default $4B$.
+\end{itemize}
+For the following complete commands with end bit $1$, use $K(z)=0^{m-\ell}$
+if the required entries exist and $0<\ell<m$.
+\[
+\begin{array}{c|ccccccc}
+ & Z_J,Z_I,X & A & B_+ & B_- & C & D_+ & D_-\\ \hline
+ \ell & p & J & J+B & J & p_3 & I & I+B
+\end{array}
+\]
+For $G$ require $2B\le J<I\le p$. At end bit $1$ put $q=m-J+h$ and use
+the length-$q$ word with its only $1$ at position $m-I+1$ from the left.
+At the end of a partial cell with $m\ge J+h+2$ use a length-$m$ word
+with its only $1$ at position $J+h$ from the right. All branch decisions
+depend only on the target. Ill-formed inputs and failed side conditions
+take the ordinary value. A wrong output on an active special branch
+rejects the pair.
+
+\begin{lemma}\label{lower:names}
+This defines a total function on critical targets. Its values start in
+$0$, contain at most one $1$, have length at most $m$, and satisfy
+$K(0v)\ne K(1v)$ for critical siblings. Its deterministic synchronous
+graph can be listed in time polynomial in $a+1$.
+\end{lemma}
+\begin{proof}
+The full guard has $2\le m-I+1\le q$ by $I\le p<m$ and $I>J$.
+The partial guard puts its $1$ no earlier than the third bit. Apart
+from the length-five exceptions, $K(0v)$ has full length and starts
+in $00$, while $K(1v)$ is shorter or starts in $01$. At the length-five
+exception both siblings are specified and have different output lengths.
+
+Read $z$ forwards, padding short tracks only at the right. For
+shortening $\ell$ the first output blank faces the $\ell$th input
+position from the right. The full guard's output $1$ faces input
+position $I$ from the right and the partial guard's faces $J+h$.
+We must compare those events against offsets $0,B,h,-h$ from earlier
+endpoints, also checking the remaining output pattern.
+
+Parse the two possible reverse cell alignments in parallel, starting
+with a full or partial cell. Decode the current command first. Moving
+towards the header, find the first occurrence of each required kind
+of marker for that counter. Count at most three preceding endpoints
+and remember the order of hits. The zero-code header cell starts at
+position $4B$ from the right, and the default $2B$ is two cells later
+in the scan. Match the entire header and require end of input. The
+two alignments have distinct length residues $0,h$ modulo $B$.
+Their results can be computed separately and selected at the end.
+Check the pure header and length-five cases in parallel.
+
+For an explicit implementation, mark each column indicating whether
+it carries the first blank or an output $1$. Whether the first bit of
+a cell is a required endpoint is known after decoding that cell.
+Delay comparisons by $2B$ columns. Cell decoding and all offsets up
+to $B$ on either side are then available. A circular buffer of $4B+2$
+columns suffices. Use absent events beyond the ends and incorporate
+the last $2B$ internal shifts in the accepting-state test. Existence,
+order and distance tests need flags and distances clipped at $4B+2$.
+Keep a separate validity flag for each candidate output pattern so that
+a mismatch cannot change the selected branch. Both parsers, offsets
+and thresholds require only constantly many buffers and counters,
+plus a constant number of command codes. There are at most
+$(a+1)^{O(1)}2^{O(B)}$ states. Enumerating these records and the fixed
+column alphabet and applying the finite updates constructs the explicit
+table within the stated polynomial bound.
+\end{proof}
+
+
+\subsection{Checking promises in one operation}
+Use the five rules and the partitions $X_C,X_B,X_L$ and
+$Y_C,Y_B,Y_L$ of Section~\ref{sec:twopairs}, replacing only the function
+$K$ in rule three. To identify the operation used in this reduction,
+put $R(z,j)=1z10^j$ and $T(z)=R(z,0)$. All three columns consist of all
+binary words. In priority order,
+\begin{enumerate}
+\item If $x$ starts in $0$ and $y=\epsilon$, return the letter $0$.
+\item For $y=R(z,j)$ return $z$ when $x=0z$ or when $x$ starts in
+$10$, $z$ is noncritical and $j\ge1$.
+\item Return critical $z=cv$ when $x=0v$ and $y=K(z)$.
+\item If $x\in X_B$ and $x=11y$, or $x\in X_L$ and $y\notin Y_B$,
+return $f(x)$ of Section~\ref{sec:twopairs}.
+\item Otherwise append $1$ to the longer input, taking the left on ties.
+\end{enumerate}
+The last $1$ in the right word delimits rule two. In rule three try
+both first bits on the left track. Lemma~\ref{lower:names} permits
+at most one success. The first three right-input formats are disjoint.
+Fixed shifts, suffix and length tests and the partitions are synchronous.
+Determine each branch from the two inputs alone by deterministic tests,
+then check its output. A constant product of these machines still has
+polynomial size. The last rule guarantees totality.
+
+Only $0z$ has owner $z$. The other inputs are free. Rule one gives
+the prescribed edge. Rule two can serve the owner at arbitrarily large
+$j$. For a fixed left input use long $y=10^m\in Y_B$, and for a fixed
+right input use long $x=11(10^m)\in X_B$. Avoiding at most one
+dedicated partner reaches the last rule with both a free partner and
+a product simultaneously fresh. Every target has a reserve. Noncritical
+targets can also be produced by two arbitrarily fresh free inputs in
+rule two with $j\ge1$. Rules four and five produce only the empty word
+or words ending in one. Thus the only left inputs for critical $z=cv$
+are $0z$ and $0v$, with rule three forced upon loss of the former.
+Neither can be replaced by a free left input. Retaining an edge avoids
+every other owner, so the actual dependencies are precisely self and
+prefix deletion. There are no exceptions. Proposition~\ref{prop:force}
+applies.
+
+The finite exchanges of Section~\ref{sec:twopairs} apply directly.
+All borrowed names start in $0$, so they and $\epsilon$ lie in $Y_L$.
+On success they are distinct and the swaps are disjoint. When $T(z_i)$
+moves to an $X_L$ row, rule two cannot use two free inputs since $j=0$,
+nor can that row be $0z_i\in X_C$. Rule four preserves its product.
+This supplies a single perfect matching accessible in all three
+columns. Existence suffices for the decision problem.
+\subsection{Reading a run back from every successful word}
+\begin{lemma}\label{lower:exact}
+Among the candidates of Lemma~\ref{lower:code}, some word extends
+unchanged with at most one overlapping pair exactly when the terminal
+control is reachable. This remains true for exactly one pair of any
+one prescribed shape in the table, with overlap length exactly one.
+\end{lemma}
+\begin{proof}
+Use syntax first. Each instruction writes $J$ before $I$ and leaves
+the other counters' markers intact. Hence $2B\le J<I\le p$ at each
+instruction boundary, even for a path with an illegal decrement.
+The $A$ block before $B_+$ gives $J+B\le p$. Three blocks before
+$D_-$ give $I+B\le p$. The third endpoint preceding $C$ is the one
+immediately before $A$. Each partial guard ends at or after
+$p+h\ge J+B+h$. Thus all special cases apply as intended and the long
+points beyond the header are precisely block endpoints. This uses no
+interval assumption.
+
+The header has already spent one pair. Every subsequent long point
+$m$ must have left end $q\ge p$, since $q<p$ would create a pair with
+the preceding long point. Conversely these inequalities leave no
+further pair, with equality giving contact only. Earlier long names
+are shorter than $p$ and all other names have their own position as
+length. Thus only position $q$ can compete for this new long name.
+Each newly introduced full-length name automatically differs from
+all earlier names, whose lengths do not exceed their positions.
+
+In a copy block $q$ is a cell boundary. If $q>p$ that position is an
+internal cell end with end bit zero, already occupying $0^q$. If $q=p$
+its name was short and the resource is free. This forces exactly
+$m=p+\ell$.
+
+For $G$ we have $q=m-J+h$, so $q\ge p$ is equivalent to $m\ge p+J$
+since $m,p,J$ are multiples of $B$. Then $p+h\le q<m$ and position
+$q$ immediately precedes an end bit in this same block with unchanged
+$J,I$. The two length-$q$ names have their unique ones at left positions
+\[
+                 m-I+1,\qquad q-J-h+1=m-2J+1 .
+\]
+The permitted ends are therefore exactly $m=p+J+b'B$ for integers
+$b'\ge0$ with $I\ne2J$. Padding translates the two ones together and
+cannot rescue a decrement at zero.
+
+Induct on instructions with $Bc_i=2J-I$. The defaults give zero.
+A reset starting at $t_0$ gives $J'=2t_0,I'=4t_0$. For a signed
+update take $t_0$ immediately before $A$, after any guard.
+Use $(e,f)=(B,0)$ for an increment and $(0,B)$ for a decrement.
+The four copy equalities give successive endpoints
+\[
+ t_0+J,\quad J'=t_0+2J+e,\quad
+ J'+t_0,\quad I'=J'+t_0+I+f .
+\]
+Thus $2J'-I'=2J-I+e-f$. By inductive nonnegativity the test
+$I\ne2J$ on a decrement means exactly that the old value is positive.
+Each $X$ doubles the endpoint and preserves the registers. This
+recovers a legal run from every successful word. Conversely, given
+a run, use the shortest guards and the forced copy lengths. Each
+block occupies a positive integral number of cells. All comparisons
+pass, all names are distinct and the preceding subsection extends the
+prescribed edge. A zero-step run uses just the header.
+\end{proof}
+
+\subsection{Fixed thresholds and complexity}
+\begin{lemma}\label{lower:shift}
+For each prescribed $d\ge0$ the original nonempty intervals can
+all be translated by $d$, preserving overlap lengths, shapes and
+collisions among the original names.
+\end{lemma}
+\begin{proof}
+Keep the original construction for $d=0$. For $d>0$ the filter reads
+$w'=w0^d$, buffering and checking the last $d$ zeros. On critical $z'$
+use the following priority order.
+\[
+ K_d(z')=
+ \begin{cases}
+ K(z) & z'=z0^d,\quad |z|\ge2,\ z\in\Sigma^*0,\\
+ 0^{m'-1}1 & z'=0^{m'},\quad 2\le m'\le d+1,\\
+ 00 & z'=10,\\
+ \text{ordinary value} & \text{otherwise.}
+ \end{cases}
+\]
+The first case applies simultaneously to both siblings or to neither.
+For a padded target of length at least three, its sibling's ordinary
+name ends in zero. At length two the third case separates the siblings.
+Other siblings use the ordinary rule. A fixed buffer checks the old graph
+in the first case with output blanks required in the added columns.
+Names remain nonempty, zero-initial and no longer than the target, so
+the five-rule verification still applies.
+
+On filtered words all original names end in zero. The old target of
+length two is $00$. The other ordinary names and special header names
+have the property. The ones of full and partial guards have right positions
+$I-J+h$ and $J+h$, both greater than one. Added names end in one
+and have distinct lengths, so introduce no collision. The added intervals
+are empty and an original $[q,m)$ becomes $[q+d,m+d)$.
+\end{proof}
+For variable dimension renumber the counters that occur, supplying a
+dummy counter if needed. The two deterministic constructions give a
+polynomial-time reduction at $d=0$, with every output satisfying the
+promises. For each fixed $a\ge3$ and $d\ge0$, keep all $a$ slots.
+The operation and name graph depend only on $a,d$. The conversion from
+lossy to reset machines in the proof of Corollary~\ref{cor:fixedhardness}
+uses \cite[Theorem~1]{schmitzLCM} and yields $\mathbf F_a$-hardness
+with only the filter varying. All three tags share that background.
+For the uniform independent-pair budget problem take $b=1$. Deterministic
+time classes are closed under complement. Reducing the complement
+language to nonemptiness reduces the original language to emptiness.
+Together with Appendix~\ref{app:upper} this proves
+Theorem~\ref{th:onecost}.

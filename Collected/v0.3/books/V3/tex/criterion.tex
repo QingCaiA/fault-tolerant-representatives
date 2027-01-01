@@ -1,0 +1,147 @@
+\section{Testing today's choice against tomorrow}\label{crit:section}
+
+Four people are available, each on a row of their own, at costs $1,2,4,9$. At most one name can be banned each day. Suppose the person charging one unit works today. The worst news tomorrow is that the person charging two units is also unavailable. The two days then cost five units in all. Try each row in turn as the opening move.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+First cost & Costs left tomorrow & Worst minimum & Total\\
+\midrule
+1 & $2,4,9$ & 4 & 5\\
+2 & $1,4,9$ & 4 & 6\\
+4 & $1,2,9$ & 2 & 6\\
+9 & $1,2,4$ & 2 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A budget of five allows only the first opening move. A ban on that name today defeats us. Six units allow any of the first three moves, enough to meet every opening ban. We first price the consequences of each opening move, then check whether the table offers such a move for each opening ban.
+
+\subsection{How many days remain?}
+
+For a given table $S$, let $V_t^S(h)$ be the least additional budget that guarantees success for the next $t$ days after history $h$. We can start this calculation at any original history, even one the table could never produce. Write $h(q,i)$ for the extension by request $q$ and actual delivery $i$.
+
+\begin{proposition}\label{crit:dp}
+Take $V_0^S(h)=0$ and the minimum over an empty set to be $+\infty$. For $t\ge1$,
+\[
+ V_t^S(h)=\max_{q\in\mathcal Q}
+    \min_{i\in S\cap A_{(h,q)}}\bigl(c_i+V_{t-1}^S(h(q,i))\bigr).
+\]
+The table admits a causal win within budget $B$ exactly when $V_d^S(\epsilon)\le B$.
+\end{proposition}
+
+\begin{proof}
+We see today's request before choosing a row. Choosing $i$ costs $c_i$ and commits us to the resulting history. By induction the continuation value is the least budget guaranteeing all remaining days. Each request therefore needs at least the inner minimum, and a common budget must cover the maximum. Conversely, when the value is finite, fix a minimizing row at each relevant visible prefix and follow its continuation strategy. This attains the stated value. With zero days left there is nothing to deliver.
+\end{proof}
+
+Under the cooldown rule of Section~\ref{open:roster}, for a fixed number of remaining days the value depends on $h$ only through $D(h)$. This follows by induction since choosing $i$ always makes $R_i$ the next cooldown set. Calculations can therefore merge identical cooldown sets. The audit must still cover every set arising from an original history.
+
+\subsection{Two days require just one more family of tests}
+
+Abbreviate the first eligible set to $A_q=A_{(\epsilon,q)}$. Suppose we see $q$, deliver $i\in A_q$ and see $r$ the next day. Write $m_{qir},W_{qir}$ for the original minimum cost and its achievers in that final context. Compute on the original menu
+\[
+     p(q,i)=c_i+\max_{r\in\mathcal Q}m_{qir},\qquad
+     B_*=\max_{q\in\mathcal Q}\min_{i\in A_q}p(q,i).
+\]
+One impossible second request makes $p(q,i)$ infinite. Given a finite budget $B$, put
+\[
+                G_q(B)=\{i\in A_q:p(q,i)\le B\}.
+\]
+These are the safe replies to the opening request $q$. A table hits a set if it stores at least one original identifier in it.
+
+\begin{theorem}\label{crit:test}
+The least winning two-day budget for the original menu is $B_*$. Form $\mathcal H$ from the $W_s$ for all nonempty original contexts, adding all $G_q(B)$ only when $B_*\le B$. For $x\ge0$ with $S=\{i:x_i>0\}$ the joint requirements are equivalent to
+\[
+             Ax=b,\qquad S\cap H\ne\varnothing
+                          \quad(H\in\mathcal H).
+\]
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{crit:dp} applied to the original menu gives $B_*$. A subtable introduces no cheaper row, so preserving cost means hitting every nonempty $W_s$. Once this holds, for each retained opening $i$ the least cost tomorrow remains $m_{qir}$ for every $r$, including the value for an impossible request. The worst total cost starting from $i$ is still $p(q,i)$. If the original menu wins, the table needs an affordable opening for each $q$, and this suffices. Otherwise only the statistical and cost requirements remain.
+\end{proof}
+
+Order the identifiers. On day one take the first row in $S\cap G_q(B)$ and on day two the first in $S\cap W_{qir}$. The second lookup uses the row $i$ \emph{actually} delivered. The calculation already covers an adversary who sees $i$ before choosing $r$.
+
+To preserve the outcome at every budget with one table, test only $B_*$ when it is finite. A strategy winning there works for every larger budget, and even the original menu loses below it. If $B_*=\infty$, no finite budget calls for a strategy test.
+
+\subsection{Which names do all successors share?}
+
+Here eligibility tomorrow depends only on $R_i$ and the second ban. Thus $p(q,i)$ is independent of $q$ whenever $i$ is eligible. Write $G$ for all safe rows within budget. If the original menu wins and the table preserves costs, we can check that it hits all $G_q(B)$ by hand.
+\[
+       S\cap G\ne\varnothing,\qquad
+                    \bigcap_{i\in S\cap G}R_i=\varnothing .
+\]
+The first condition handles the empty ban. The second says that no one name can disable all retained safe rows.
+
+If every row costs $c$ and $B\ge2c$, a similar test decides whether $i$ itself is safe. Write $N(i)=\{j\in M:R_j\cap R_i=\varnothing\}$. Then
+\[
+       i\in G\quad\Longleftrightarrow\quad
+       N(i)\ne\varnothing\ \text{and}\ 
+                  \bigcap_{j\in N(i)}R_j=\varnothing .
+\]
+Check successors in the original menu, then safe openings in the table. Both tests concern the intersection of the entire family. Three successors occupying $\{a,b\},\{b,c\},\{c,a\}$ intersect pairwise, yet no single ban stops all three.
+
+\begin{proposition}\label{crit:preview}
+With both requests known in advance, a cost-preserving table can replace any feasible original schedule by a stored one without increasing either day's cost. At equal costs, preserving statistics suffices.
+\end{proposition}
+\begin{proof}
+Let $(i,j)$ answer requests $(q,r)$. Temporarily treat $j$ as yesterday's row and apply ban $q$ today. Original row $i$ qualifies, so the table has a row $i'$ avoiding $R_j\cup q$ with $c_{i'}\le c_i$. Now treat $i'$ as yesterday's row and apply $r$. Original row $j$ still qualifies, so take a stored $j'$ costing at most $c_j$. Both hypothetical histories are reachable in the original menu with no opening ban. At equal costs, positive original weights make statistical preservation sufficient to keep an eligible row in each originally nonempty context and hence to preserve cost.
+\end{proof}
+
+The very first lookup borrowed the second row of the original schedule. If tomorrow's request is still unknown, we may have no way to tell which row to borrow.
+
+\subsection{When does the strategy test follow automatically?}
+
+Suppose all we know about a table is that it preserves statistics and costs. Must it also win? Consider only the sets $G_q(B)$ to be added in Theorem~\ref{crit:test}. Fix one at a time and call it $K$.
+
+\topic{Fixed original weights}
+Maximize $\eta$ subject to
+\[
+ \begin{aligned}
+ Ax&=b,\quad x\ge0,\quad x_i=0\ (i\in K),\quad 0\le\eta\le1,\\
+ \sum_{i\in W_s}x_i&\ge\eta\qquad(A_s\ne\varnothing).
+ \end{aligned}
+\]
+If feasible with positive optimum, the resulting table hits every set of minimum-cost witnesses and misses $K$. Conversely any such table gives a positive $\eta$ by taking the least of those positive sums, capped at one. The empty opening ban fixes $\sum_i x_i$, so a feasible maximum is attained. The strategy test follows for all tables preserving statistics and costs exactly when each such problem is infeasible or has optimum zero.
+
+\begin{theorem}\label{crit:automatic}
+Fix the menu, costs and budget. For every strictly positive original weight vector, every table preserving statistics and costs preserves causal winning capability if and only if each such $K$ satisfies at least one of the following conditions.
+\begin{enumerate}
+\item Some nonempty $W_s$ is contained in $K$.
+\item The row space of $A$ contains a nonzero vector $v\ge0$ vanishing outside $K$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first condition forces a hit directly. The second gives $v\cdot x=v\cdot w>0$, again forcing a hit. The coefficients used to combine rows into $v$ may have either sign.
+
+Conversely suppose both conditions fail. Project the coordinate vectors $\mathbf e_i$ orthogonally onto $\ker A$, obtaining $p_i$. If zero lies in the convex hull of $\{p_i:i\in K\}$, applying the same convex coefficients to the $\mathbf e_i$ gives the second condition. Thus the point $z$ nearest zero in this compact convex hull is nonzero. For each $i\in K$ the squared norm has nonnegative right derivative at the start of the segment from $z$ to $p_i$. Consequently
+\[
+             z_i=\langle z,p_i\rangle\ge\|z\|^2>0 .
+\]
+Set $x$ to zero on $K$ and sufficiently large positive values elsewhere. With $w=x+z$ we have $w>0$ and $Ax=Aw$. Failure of the first condition leaves a member of every nonempty $W_s$ outside $K$. This table preserves statistics and costs but misses $K$.
+\end{proof}
+
+The counterexample chooses the original weights too. If those weights are prescribed, use the fixed-weight test above.
+
+\subsection{Elimination with required rows}
+
+\begin{proposition}\label{crit:eliminate}
+Let $r=\operatorname{rank}A$ and take a set $D$ of original identifiers hitting every member of $\mathcal H$. Write $t=|D|$. There exists a joint table containing $D$ of length at most
+\[
+                  \min\{|M|,\ r+\max(0,t-1)\}.
+\]
+\end{proposition}
+\begin{proof}
+Start from $w$. If $t>0$, set $\alpha=\min_{i\in D}w_i$. Deduct $\alpha$ from each required identifier and assign that common coefficient to the temporary column $\sum_{i\in D}A_{\cdot i}$. The readings remain $b$. Delete zero coefficients.
+
+Whenever the positive columns are dependent, take a nonzero relation and choose its sign so the temporary coefficient cannot decrease. Every column is strictly positive at the empty opening ban, so some term of the relation is negative. Move in that direction until an individual coefficient vanishes. Delete zeros and repeat until at most $r$ independent columns remain. The temporary coefficient stays positive. Restore it to each identifier in $D$, combining duplicate entries, at a cost of at most $t-1$ additional rows. If $t=0$, eliminate directly. Only original rows are stored, and Theorem~\ref{crit:test} gives the joint guarantee.
+\end{proof}
+
+There is no need to find a smallest $D$ first. Order rows by $(c_i,i)$ and take the first eligible row in each nonempty context. At most $r$ distinct identifiers are chosen. Each has a witnessing context with a one in its own column and zeros in all earlier columns, forming a triangular submatrix with unit diagonal.
+
+If the original menu wins, pick a safe row occupying as few names as possible, say $k$. For each of these $k$ names take one further safe row avoiding it. This covers all opening requests, giving $J_2\le 2r+k$. If statistics and cost already imply the strategy condition, we need protect only the minimum-cost witnesses above. For a nonempty menu this gives $J_2\le 2r-1$.
+
+\band{Testing a given table, proving that every table preserving statistics and costs wins, and finding a shortest joint table are three different tasks. After finding one shortest statistical table that loses, we still have to ask whether another of the same length can win.}
+
+\input{horizon}

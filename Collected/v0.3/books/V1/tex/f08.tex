@@ -1,0 +1,28 @@
+\figV{ladder}{
+\begin{tikzpicture}[vol]
+\path[use as bounding box] (-3,-3) rectangle (116,42);
+\foreach \dx/\lab in {0/0100,40/0010,80/0101}{
+ \begin{scope}[xshift=\dx mm]
+ \node[tag] at (16,38) {\lab};
+ \foreach \i in {0,...,4}{\draw[softline,densely dotted] (8*\i,17)--(8*\i,29);}
+ \foreach \y in {17,29}{\draw[softline,densely dotted] (0,\y)--(32,\y);}
+ \end{scope}
+}
+\foreach \x in {0,24,32,40,48,72,80} \draw[pine,line width=1.6pt] (\x,17)--(\x,29);
+\foreach \x in {8,56,88,104}{
+ \foreach \y in {17,29}{\draw[pine,line width=1.6pt] (\x,\y)--++(8,0);}
+}
+\foreach \dx in {0,40,80}{
+ \foreach \i in {0,...,4}{
+   \foreach \y in {17,29}{\fill[ink] (\dx+8*\i,\y) circle[radius=1.05pt];}
+ }
+}
+\draw[softline] (36,-1)--(36,41) (76,-1)--(76,41);
+\foreach \x/\services in {16/{1,2},56/{2,3},96/{1,2,3}}{
+ \node at (\x,9) {$\{\services\}$};
+}
+\node[hint,text=rust] at (16,1) {\Bi{Gap at 3}{缺口在 3}};
+\node[hint,text=rust] at (56,1) {\Bi{Gap at 1}{缺口在 1}};
+\node[hint] at (96,1) {\Bi{No gaps}{没有缺口}};
+\end{tikzpicture}
+}{\Bi{Three perfect matchings on five columns. Solid edges form the matching. A bit records a horizontal pair. The set below each ladder lists the services supplied by changes of bit.}{五列梯图的三份完美匹配。实线为选中的边，每一位表示是否选取相应的一对横边。各图下方列出相邻位变化所提供的服务。}}
