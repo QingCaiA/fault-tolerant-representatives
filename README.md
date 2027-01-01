@@ -2,6 +2,8 @@
 
 **QingCaiA　·　Volumes I–IV　·　Version 0.4.2　·　January 2027**
 
+[Zenodo · 0.4.2](https://zenodo.org/records/25872577)　·　[DOI 10.5281/zenodo.25872577](https://doi.org/10.5281/zenodo.25872577)　·　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 [中文合订本 · 438 页](Collected/v0.4.2/books/RAM-zh.pdf)　·　[English edition · 470 pages](Collected/v0.4.2/books/RAM-en.pdf)　·　[完整双语包 / Download ZIP](Collected/v0.4.2/Resource-Allocation-and-Matching-I-IV-v0.4.2.zip?raw=true)
 
 哪些方案需要事先存下，才能在故障发生后仍保住最低费用、核对全部原始记录，并在明天的请求尚未揭晓时作出可持续的选择？本版从共同的代表表出发，在跨卷终章把核账、受限观察、长期执行与同一份无限匹配联系起来。
