@@ -1,0 +1,172 @@
+\section{One graph, six local budgets}\label{sec:anchor}
+
+Suppose the dispatcher gives $B$ and $C$ five slots of storage each.
+The list printed in Section~1 uses six different slots for $B$ and four
+for $C$. We can repair it by changing just the row $(1,0,3)$ to
+$(1,2,0)$. The new row still puts two workers in class 0, but its
+external slot has changed. Why is this safe for \emph{every} request?
+
+We identify the requests that force the table and use them to count
+projections. In addition to the budgets for $A,B,C$, we charge the
+number of different ordered slot pairs used by $AB,AC,BC$. All six
+charges refer to a single table.
+
+\subsection{Which requests do all the work?}
+Keep $n\ge5$ classes and write $s=n-1$ and
+$e=\binom n2=s(s+1)/2$. The $m\ge2$ slots of class 0 form a set $D$.
+Worker $A$ can take any one of them and no other slot. These $m$ edges
+carry distinct names. We identify a name with its slot and allow up to
+$m-1$ failed names. The other two workers have unmarked edges. In class 0
+their available sets are $Z_B,Z_C\subseteq D$. In each outside class
+$i$ assume there exist two distinct slots $b_i\ne c_i^\ast$
+eligible for $B$ and $C$, respectively. Here $c_i^\ast$ denotes a slot,
+while $c_i$ is a capacity. Additional eligible slots are allowed.
+Every matching covering all three workers is available.
+Pressure is still at most two.
+
+Call $a\in D$ an \emph{anchor} when assigned to $A$. Define
+\[
+ H=\{a\in D:(Z_B\cup Z_C)\setminus\{a\}\ne\varnothing\},
+ \qquad h=|H|.
+\]
+For $a\in H$ a second worker can join $A$ in class 0. For every $a$
+there are $e$ possible unordered pairs of outside classes, including
+repetitions. These are the classes used by $B,C$ whenever neither of them
+joins $A$ in class 0.
+
+\begin{lemma}[Forced groups of rows]\label{an:groups}
+A table is representative precisely when it includes, for each anchor
+$a$, at least one row for each outside pair, and for every $a\in H$
+at least one row using class 0 at least twice. Every representative
+table contains a representative subtable of size $me+h$.
+\end{lemma}
+\begin{proof}
+Ban every name other than $a$ and request the two members of an outside
+pair. This forces the anchor and that pair, including multiplicity.
+With the same ban a double demand in class 0 forces the extra group
+when $a\in H$. All these groups are nonempty and disjoint.
+
+For sufficiency take a row of the full menu answering some column. Keep
+its anchor. If the demand in class 0 is two, there is no other pressure
+and the extra group suffices. Otherwise the row uses at least one unit
+in class 0, so it is safe to reduce its use there to exactly one.
+For the outside classes keep exactly the required units, at most two.
+If fewer than two are required, add units in distinct outside classes
+having neither a positive requirement nor a positive preoccupation.
+There are enough such classes since $s\ge4$ and the total pressure is
+at most two. Each count respects its upper bound. The chosen
+outside pair has a representative at this anchor, with precisely the
+same name. This works even if the initial row used three slots in
+class 0. Select one row from each group to get the subtable.
+\end{proof}
+
+\subsection{Counting the slots needed on the inside}
+For $X=B,C$ and $Y\subseteq H$ put
+\[
+ d_X(Y)=\min\{|R|: R\subseteq Z_X,\ 
+                  R\setminus\{a\}\ne\varnothing\text{ for every } a\in Y\}.
+\]
+Use $+\infty$ for an impossible minimum. Think of $Y$ as the anchors
+at which worker $X$ supplies the second slot in class 0.
+For $Y=\varnothing$ the answer is zero. Otherwise one slot suffices
+exactly when some eligible slot lies outside $Y$. If none does, two
+different eligible slots suffice, provided they exist. Indeed, an
+anchor rules out only itself. This gives the entire function $d_X$.
+
+\begin{theorem}[All six projection bounds]\label{an:main}
+For any partition $H=Y_B\mathbin{\dot\cup}Y_C$, write
+$d_B=d_B(Y_B)$, $d_C=d_C(Y_C)$ and $y=|Y_B|$. Form the vector
+\[
+\begin{array}{c|ccccccc}
+ S&A&B&C&AB&AC&BC&ABC\\ \hline
+ v_S&m&s+d_B&s+d_C&ms+y&ms+h-y&e+d_B+d_C&me+h .
+\end{array}
+\]
+A collection of upper budgets is feasible if and only if it dominates
+one such finite vector, coordinate by coordinate. Each finite vector
+is attained simultaneously. Omitted budgets may be treated as infinite.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{an:groups} shrink a feasible table to one row per group.
+No projection increases. For each extra row assign its anchor to $Y_B$
+if $B$ is in class 0, and to $Y_C$ otherwise. In particular, when
+both workers join $A$, assign the anchor to $Y_B$.
+
+For a fixed $a$, the repeated outside pairs require at least one $B$
+slot and one $C$ slot in each outside class. This costs $s$ at each
+worker and $ms$ for each of $AB,AC$ over the anchors. The rows assigned
+to $X$ use at least $d_X$ further slots for $X$ and create at least
+$|Y_X|$ new pairs for $AX$. The outside pairs alone require $e$
+different ordered pairs for $BC$. In the extra rows assigned to $B$
+the first component of the pair lies in class 0. In those assigned to
+$C$ the first component lies outside. The two sets are disjoint, even
+if a row uses three slots in class 0. Their sizes are at least $d_B$
+and $d_C$. This proves all lower bounds for one partition.
+
+Conversely, choose a minimum set $R_X$ for each side. For each outside
+pair $i\le j$ use $(a,b_i,c_j^\ast)$ at every anchor $a$. For
+$a\in Y_B$ use $(a,z,c_1^\ast)$ for a choice $z\in R_B\setminus\{a\}$.
+For $a\in Y_C$ use $(a,b_1,z)$ with $z\in R_C\setminus\{a\}$.
+These are genuine matchings. Every slot of $R_X$ is used, since dropping
+an unused slot would contradict minimality. The outside slots were
+already used in the repeated pairs. Counting projections gives
+exactly the displayed vector, and the lemma proves coverage.
+\end{proof}
+
+\topic{A test without enumerating partitions}
+Try sets $R_B\subseteq Z_B$ and $R_C\subseteq Z_C$ of size at most two.
+Use their sizes to check the $B,C,BC$ budgets and check the fixed
+$A,ABC$ entries. For each $a\in H$ list the sides $X$ with a member
+of $R_X$ different from $a$. Reject this trial if any list is empty.
+Let $l$ count anchors forced to $B$, and let $u$ count those allowing
+$B$. If the budgets on $AB,AC$ are $b_{AB},b_{AC}$, we need an integer
+in the intersection
+\[
+   [l,u]\ \cap\
+   [ms+h-b_{AC},\, b_{AB}-ms].
+\]
+Any such integer can be attained by assigning enough flexible anchors
+to $B$. The construction uses at most the sizes charged in this trial.
+Conversely the minimum sets in any feasible partition are among the
+trials. Thus $O(m^4)$ trials of $O(m)$ elementary operations suffice
+after the eligibility lists have been read and the outside representatives
+selected. Writing the table takes $me+h$ rows of output.
+
+\newpage
+\subsection{Back to thirteen slots}
+For $m=2$ with both workers eligible for both anchor slots, $H=D$ and
+$d_X(Y)=|Y|$. With $n=5$ the only vectors needed for the test are
+
+\begin{center}
+\begin{tabular}{@{}c|ccc|ccc|c@{}}
+\toprule
+$y$ & $A$ & $B$ & $C$ & $AB$ & $AC$ & $BC$ & full rows\\
+\midrule
+0 & 2 & 4 & 6 & 8 & 10 & 12 & 22\\
+1 & 2 & 5 & 5 & 9 & 9 & 12 & 22\\
+2 & 2 & 6 & 4 & 10 & 8 & 12 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first and last vectors have different beneficiaries. Taking the
+best entry of each column separately would give $B=C=4$, a vector
+dominating none of the three rows. A second obstruction is subtler.
+The individual bounds $B=C=5$ and the pair bound $AB=8$ are each
+possible, but the first two force the middle row and the third forces
+the top row. There is no way to satisfy all three by buying more full
+rows.
+
+\topic{Following the one-row repair}
+Section~1 uses the last vector. Look just at $B,C$ when $A$ takes
+slot 1. Replacing $(0,3)$ by $(2,0)$ drops slot 0 from the list at
+$B$ and adds it at $C$. Slot 2 is already available at $B$ and slot 3
+remains in use at $C$. The counts change from $(6,4)$ to $(5,5)$.
+The modified row still belongs to the double-zero group at anchor 1,
+so no required column was lost.
+
+The assertion depends on the outside pairs being realizable, on the
+complete matching menu and on being able to isolate an anchor by
+failures. It says nothing about arbitrary eligibility graphs with missing
+outside pairs. The next part studies how to recognize joint feasibility
+when even constructing a single row requires an exchange.

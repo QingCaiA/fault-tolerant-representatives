@@ -1,3 +1,13 @@
+# [Resource Allocation and Matching II](Volume-II/README.md)
+
+**联合可行性、容量结构与最优组合 · 工作稿 v0.1**
+
+[中文全稿](Volume-II/volume-ii-zh.pdf) · [English manuscript](Volume-II/volume-ii.pdf) · [互动导读与离线包](Volume-II/Resource-Allocation-and-Matching-II-v0.1.zip?raw=true) · [Sources and checks](Volume-II/README.md)
+
+Joint feasibility, capacity structure and optimal composition. The second volume studies how eligibility graphs and shared choices affect the shortest list of assignments that can survive a failure.
+
+---
+
 # Resource Allocation and Matching I
 
 [English manuscript](Volume-I/volume.pdf) · [中文全译本](Volume-I/volume-zh.pdf) · [五页导读](Volume-I/guide-zh.pdf) · [Sources and checks](Volume-I/README.md)

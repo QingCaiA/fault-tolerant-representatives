@@ -1,0 +1,627 @@
+\section{Can one exchange repair an allocation?}\label{ex:allocation}
+
+A scheduling block reserves one of the slots $0,2$. Three other groups must
+each take two distinct slots, with no slot used twice anywhere. On
+$1,\ldots,6$ every group must take a pair on the same side of
+\[
+                   \{1,2,3\}\ \big|\ \{4,5,6\}.
+\]
+Slot $0$ belongs to the left side for the first two groups and the
+right side for the third. Write $14$ for the pair $\{1,4\}$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Schedule & Group 1 & Group 2 & Group 3\\
+\midrule
+Tentative & $0$ & $14$ & $23$ & $56$\\
+Repaired & $2$ & $13$ & $45$ & $06$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tentative assignment has just one bad pair. Keeping the schedule
+fixed leaves three slots on each side, so it is impossible to repair
+the pairs. Giving up $0$ and taking $2$ instead solves the problem.
+All three groups have to change. The first has a forbidden pair, the
+second loses $2$, and the third must take $0$. Otherwise the six slots would be counted with $0$ on the left,
+leaving three slots on each side again.
+
+There are two distances here. The set of slots occupied by the groups
+changed by one exchange. At the same time, three groups were reassigned.
+We prove that these two bounds suffice under local conditions on the
+menus. We also give a way to certify that even a large rearrangement
+would fail. The argument develops the exchange result of
+\cite[Note A11]{notes}. Its four- and six-vertex lemma uses a finite
+exhaustion, reproduced below and in \texttt{exchange.py}.
+
+\subsection{From original records to slots}\label{ex:reduce}
+
+We first answer a \emph{single} request. Every block must fill its
+prescribed positions. A local realization $x$ is a choice of one
+record per position meeting the internal constraints. Records have
+identifiers. A realization occupies a set $U(x)$ of shared unit
+resources, supplies a set $C(x)$ of services and uses a set $F(x)$
+of failure names. These are unions over its records, after testing
+all internal capacity constraints. Each record may bear at most
+one name. There is no such restriction on a realization.
+Across blocks the only conditions are resource exclusion, coverage
+of a specified set $Q$ of services and avoidance of the failed names.
+Prices are zero throughout this section and the next.
+
+Filter out the failed records. For $m$ blocks use the load
+\[
+          L_Q(x)=U(x)\ \dot\cup\
+                    \{\bar s:s\in Q\setminus C(x)\}.
+\]
+Physical coordinates have capacity one. The coordinate $\bar s$ has
+capacity $m-1$, because at most $m-1$ blocks may miss a required
+service. Thus staying within the capacities is equivalent to meeting
+the request. Covering the same service twice inside one block gives
+no extra credit.
+
+\topic{Three operations that preserve this answer}
+\begin{enumerate}
+\item In each block subtract the intersection of all its surviving
+loads from every load and debit these compulsory uses against the
+capacities. A negative residual capacity certifies failure. If a block
+is empty at any point, it too certifies failure.
+\item Delete choices touching a coordinate of residual capacity zero.
+Keep only inclusion-minimal residual loads and one surviving
+realization for each. Replacing a load by a contained load cannot
+hurt another block.
+\item Make $c$ distinct unit slots for a coordinate of residual capacity
+$c$. Allow every choice of a copy at each occurrence. A feasible
+assignment admits an injection of its occurrences into the copies,
+and forgetting the copies gives the reverse map.
+\end{enumerate}
+Write $V$ for the resulting set of slots. Keep pointers from allowed
+sets back to original realizations. The deletions in this paragraph
+take place \emph{after} seeing the request. Section~\ref{ex:reserve}
+examines how much can safely be deleted beforehand.
+
+The following two kinds of block compete for the same slots.
+\begin{itemize}
+\item A \emph{base block} takes the empty set, one slot from a list,
+or two slots from distinct classes of a partition of its own list.
+Its rank is fixed at zero, one or two, respectively. In the last
+case all pairs from distinct classes must be available.
+\item There are $d$ \emph{pair groups}. Group $i$ must take an edge
+of a graph $G_i$ on the same domain $D\subseteq V$ for every group.
+The forbidden pairs, the complement on all of $D$, must form a
+vertex-disjoint union of cliques and complete bipartite graphs.
+Count isolated vertices and isolated edges as cliques.
+\end{itemize}
+These are tests on the expanded menus. A representation failing the
+tests is outside the scope of the method. Its original request might
+still be feasible.
+
+Temporarily allow all pairs except those within forbidden cliques.
+Call these \emph{weak} pairs. A weak pair that is forbidden in the
+original graph is a \emph{defect}. Its endpoints belong to opposite
+parts of a forbidden complete bipartite component. Consequently, any
+third slot in $D$ can be weakly paired with either endpoint and
+genuinely paired with at least one of them. Keep the original
+definition of weak pairs when restricting the domain. We also use a
+rule valid for each $G_i$ on four distinct vertices.
+\begin{equation}\label{ex:closure}
+   ab,bc,ce\notin G_i\quad\Longrightarrow\quad ae\notin G_i .
+\end{equation}
+Indeed the three forbidden pairs lie in one component, and in a
+bipartite component the ends of this path lie on opposite sides.
+We use $ab\in G_i$ as shorthand for membership in the edge set.
+
+\subsection{The two distances and a failure certificate}
+
+Start with a weak assignment. Write $S$ for the $2d$ slots of the
+pair groups, reserving $T$ for a table of complete solutions.
+An exchange $(x,z)$ with $x\in S$, $z\in D\setminus S$ is
+\emph{available} if the base blocks can leave
+$S-x+z=(S\setminus\{x\})\cup\{z\}$ free, with no condition yet on
+the pairing of these slots.
+
+\begin{theorem}[One exchange]\label{ex:main}
+For the tested menus, a genuine solution, if one exists, can be
+obtained with pair slots $S$ or $S-x+z$ for one available exchange.
+First consolidate the defects on $S$ until at most one remains.
+From that point at most three pair groups need change, including any
+change that brings in $z$.
+
+If $S$ cannot be genuinely paired, the entire request is infeasible
+exactly when every available $(x,z)$ satisfies
+\begin{equation}\label{ex:test}
+     xy\notin G_i\ \Longrightarrow\ zy\notin G_i
+     \qquad (1\le i\le d,\ y\in S\setminus\{x\}).
+\end{equation}
+All these tests, including finding a weak assignment, take polynomial
+time in the explicit unit-slot input.
+\end{theorem}
+
+No constant bounds the number of base blocks that may need to move.
+In the opening example replace the schedule by one rank-one block per
+edge of a path from $0$ to $2$, with new internal slots outside $D$.
+Each block chooses either endpoint. Initially each takes the endpoint
+nearer $0$. Freeing $0$ forces every choice along the path to reverse.
+
+\topic{Finding the weak assignment}
+Build a flow network. The source supplies each block or group up to its
+rank, using rank two for a pair group. Each sends at most one unit
+to each of its own classes. For rank one use one class. For a pair
+group take the forbidden cliques as classes and all other vertices
+as singleton classes. A class can send flow to its slots, and each
+slot sends at most one unit to the sink.
+
+Let $R$ be the sum of ranks. If $R<|V|$, add a dummy block of supply
+$|V|-R$ with arcs to all slots, so that all unused slots are accounted
+for. The target is $K=\max(R,|V|)$. Unspecified arc capacities may be
+set to $K+1$. An integral flow of value $K$ fills the prescribed ranks
+and gives exactly a weak assignment, including the dummy choices.
+Conversely any weak assignment extends to such a flow. Starting at zero
+we may augment by one unit at a time. If no path remains, the cut
+given by the vertices reachable from the source has all outgoing
+arcs full and incoming arcs empty. A cut value below $K$ proves
+infeasibility even for the relaxation.
+
+\begin{lemma}[Matching up the exchanges]\label{ex:align}
+In the residual graph on base blocks, the dummy block, their classes
+and all slots, $(x,z)$ is available exactly when $z$ reaches $x$.
+For any other $2d$-set $S'\subseteq D$ that the base blocks can
+leave free there is a bijection $S'\to S$, fixing $S'\cap S$ and
+sending each new $z$ to an $x$ with $(x,z)$ available.
+\end{lemma}
+\begin{proof}
+Omit the source, sink and pair groups. Sending one unit along
+a residual path from $z$ to $x$ releases $z$ and occupies $x$.
+All intervening slots keep their occupancies and block totals remain
+unchanged. Conversely fill the complement of $S'$ with the base
+and dummy blocks. Subtract the old flow from this one, orienting
+negative differences backwards. The difference fits in the old
+residual graph. Each $z\in S'\setminus S$ emits one unit and each
+$x\in S\setminus S'$ receives one. Removing cycles leaves paths
+pairing the sources to the sinks. This also proves necessity for a
+single exchange.
+\end{proof}
+
+\topic{What would certify failure?}
+Suppose that on $S$ we have bits $b_v,h_i$ satisfying
+\begin{equation}\label{ex:cert}
+ uv\in G_i\ \Longrightarrow\ b_u\oplus b_v=h_i,\qquad
+ \bigoplus_{v\in S} b_v\ne\bigoplus_{i=1}^d h_i .
+\end{equation}
+Here $\oplus$ means addition modulo two. A genuine pairing of $S$
+would sum to equality. This rules out the current slots but leaves
+open the possibility of using others.
+
+Assume that \eqref{ex:test} also holds. Map any hypothetical genuine
+solution on $S'$ back to $S$ by Lemma~\ref{ex:align}. A pair with
+one endpoint changed remains genuine by the contrapositive of
+\eqref{ex:test}. If $z,w$ map to $x,y$ and $xy$ is forbidden, the
+three pairs $zy,yx,xw$ are forbidden. The four vertices are distinct.
+Rule \eqref{ex:closure} makes $zw$ forbidden too, a contradiction.
+So the mapped pairs would be genuine on $S$, contrary to
+\eqref{ex:cert}. This proves the soundness of the global certificate.
+
+
+\subsection{Why three groups suffice on fixed slots}\label{ex:local}
+
+Two defects can be reduced to at most one. Take an endpoint of the
+second defect and pair it genuinely with a suitable endpoint of the
+first, in the first group. The remaining two endpoints are a weak
+pair for the second group. Iterating leaves at most one defect,
+say $01$ in group $\ell$. Try all reassignments of up to three groups
+including $\ell$. Three groups have $6!/2^3=90$ ordered assignments
+of unordered pairs. We now describe what failure of all these trials
+implies.
+
+\begin{lemma}[The local obstruction]\label{ex:six}
+If the trials fail, bits satisfying \eqref{ex:cert} exist. When $d\ge3$
+the implication in that certificate is an equivalence for every pair
+of distinct slots in $S$.
+\end{lemma}
+\begin{proof}
+For one group give the two slots different bits and set $h_1=0$.
+For two groups label the defective pair $01$ and the good pair $23$.
+Represent the two allowed graphs $X,Y$ by masks in edge order
+$01,02,03,12,13,23$, least significant bit first. The following
+table lists all failed trials, with one certificate each.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$X$ & $Y$ & $b_0b_1b_2b_3$ & $h_Xh_Y$\\
+\midrule
+12 & 33 & 0011 & 10\\
+12 & 51 & 0110 & 01\\
+18 & 33 & 0011 & 10\\
+18 & 45 & 0101 & 01\\
+30 & 33 & 0011 & 10\\
+38 & 38 & 0100 & 00\\
+56 & 56 & 0111 & 00\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Finite part of the proof.}
+For $n=4,6$ generate all $2^{\binom n2}$ allowed graphs. Reject an
+allowed graph if on some ordered quadruple the three consecutive
+edges are absent and the ends are adjacent. This leaves 34 and 924
+graphs, respectively. Require $01$ absent in $X$, with every remaining
+vertex adjacent in $X$ to at least one of $0,1$. Require $23$ present
+in $Y$ and, on six vertices, $45$ present in the third graph $Z$.
+On four vertices reject every pair of graphs having complementary
+allowed edges. This gives exactly the seven lines above.
+
+On six vertices the lists have sizes $194,681,681$. Of their
+$89\,969\,634$ triples, discard any for which one can repair the first
+two groups keeping $45$ fixed or repair the first and third keeping
+$23$ fixed. This leaves $18\,256$ triples. Reject every triple admitting
+any of the 90 assignments. Exactly 17 remain. For each of these put
+$e_{uv}=\mathbf 1_{\{uv\in X\}}$ and compute
+\[
+ h_X=1\oplus e_{01}\oplus e_{02}\oplus e_{12},\qquad
+ b_0=0,\qquad b_j=1\oplus h_X\oplus e_{0j}\quad(j>0).
+\]
+Set $h_Y=b_2\oplus b_3$ and $h_Z=b_4\oplus b_5$. Check all 15 pairs
+in each of the three graphs. In all 17 cases the membership test
+is exactly $b_u\oplus b_v=h_i$. Also the four anchors $0,1,2,3$
+contain both bits, with two of each if $h_X=1$ or $h_Y=1$.
+The same holds with $4,5,Z$ in place of $2,3,Y$.
+The functions \texttt{check\_four} and \texttt{check\_six} in
+\texttt{exchange.py} implement the entire exhaustion. These are
+finite proof steps, distinct from the illustrative checks later on.
+
+\emph{Passing from six slots to all slots.}
+Fix one good group with slots $2,3$. Use these and the defective
+slots $0,1$ as anchors, and bring in any other good group to obtain
+a six-slot test. All fail by hypothesis. The displayed formulas show
+that the graphs on three anchors determine $h_X$ and then each edge
+from $0$ determines its other endpoint's bit. Thus the cuts oriented
+by $b_0=0$ agree on overlaps. In $X$ and $Y$ we now know the exact
+membership rule for every pair touching an anchor.
+
+Here is why this also determines a pair $p,q$ of nonanchors. For
+$h=0$ assume first that $p,q$ are on the same side. If $pq$ were
+forbidden, the forbidden chain $p,q,b,a$, with $b$ an opposite anchor
+and $a$ a same-side anchor, would forbid $pa$. If $p,q$ are on
+opposite sides, take $b$ on the side of $q$ and $a$ on the side of
+$p$. The forbidden chain $p,b,a,q$ forbids $pq$, as required.
+For $h=1$ choose two distinct anchors $a,b$ on the side of $p$.
+If $q$ is there too, apply \eqref{ex:closure} to $p,a,b,q$.
+If $q$ is across and $pq$ were forbidden, the chain $q,p,a,b$
+would forbid $qb$, a contradiction.
+
+Vary the good group. The graph $X$ is unchanged, so the same bits
+work for all groups. Exactly one of the originally assigned pairs
+violates its bit equation. Adding the equations modulo two yields
+the inequality in \eqref{ex:cert}.
+\end{proof}
+
+\subsection{Turning a failed implication into a solution}
+
+\begin{proof}[Proof of Theorem~\ref{ex:main}]
+If the weak assignment is genuine after consolidation or the local
+trials succeed, we are done. Otherwise Lemma~\ref{ex:six} applies.
+We already proved infeasibility if all implications
+\eqref{ex:test} hold. Suppose instead that $(x,z)$ is available
+and a group $i$ forbids $xy$ but allows $zy$.
+
+\emph{At least three groups.}
+Call a group cross if $h_i=1$. Take the set $J$ consisting of $\ell$,
+$i$ and the group holding $x$, adding any other group if this gives
+just one. Let $c$ be the number of cross groups in $J$. On the slots
+held by $J$ each side has size $c$ plus a positive odd number.
+In fact, if $\ell$ asks for a same-side pair, its defect contributes
+one on each side, every cross group contributes one on each side,
+and the remaining contributions are even. If $\ell$ is cross,
+its defect lies on a single side. That side has only these two slots
+in $S$. A third would form a forbidden triangle with the defect, which
+cannot lie in a forbidden bipartite component. Every good pair is
+therefore on the other side and $c=1$. The sizes are $2$ and
+$2|J|-2$, proving the assertion in this case too.
+
+Choose a slot $y'\ne x$ held by $J$ on the same side as $y$. If this
+is also the side of $x$, group $i$ is cross and that side has at least
+two slots. The exact bit rule forbids $xy'$. Yet $zy'$ is allowed. Indeed, when $y'\ne y$ its absence would make $z,y',x,y$ a forbidden chain
+with allowed ends. Give $zy'$ to $i$. If $i$ needs a same-side pair,
+we have removed $x,y'$ from opposite sides of the old slots. This
+leaves at least $c$ on each side, with even surplus. If $i$ is
+cross, we have removed two on the same side. This leaves at least
+$c-1$ on each side, again with even surplus. Serve the remaining
+cross groups first, then pair the surplus within sides. Only the
+groups in $J$ have changed.
+
+\emph{At most two groups.}
+For one group use $zy$. For two groups use it whenever the complement
+of $xy$ in $S$ is allowed for the other group. In the four-slot table
+the only exceptions occur in lines one and three. Here each allowed
+graph is a perfect matching, and the two matchings differ. In the
+forbidden four-cycle of group $i$ write the vertices in order
+$x,a,u,y$. Since the complement of $xy$ is unavailable, the other
+group allows $uy$ and $xa$. The pair $za$ must be allowed for $i$,
+since otherwise the forbidden chain $z,a,u,y$ would forbid $zy$.
+Use $za$ and $uy$.
+
+\newpage
+Finally send one unit along the path of Lemma~\ref{ex:align}.
+Forget the capacity copies, restore compulsory loads and follow the
+saved pointers in every block. The result consists entirely of
+original records. No defect is returned.
+
+The flow takes at most $K$ augmentations. Reachability takes one
+search per outside slot. The implications require at most
+$|D|(2d)^2d$ edge tests, and the local trials require $O(d^2)$
+constant-size searches. All parity equations can be verified directly.
+These bounds concern explicit expanded menus. Large local blocks may
+already require substantial enumeration to produce those menus.
+\end{proof}
+
+\begin{example}[Where alignment fails]
+With four slots, let an exceptional base block have exactly the options
+$01,23$. A pair group forbids just $02,23$, a two-edge star. The base
+choice $01$ leaves $23$, a defect. The base block cannot release one
+slot at a time, yet changing it to $23$ leaves a genuine pair $01$.
+The exceptional base menu fails the partition test. Indeed slot $0$
+would have to be in the same class as both $2$ and $3$, which would
+forbid $23$.
+\end{example}
+
+
+\clearpage
+\section{Which alternatives must survive?}\label{ex:reserve}
+
+Imagine three records for the same worker, time and provider. One
+offers services $A,B$ together, one offers only $A$, and one offers
+only $B$. They carry distinct failure names $f,g,h$, respectively.
+If all records are present, the first dominates the others. Once
+$f$ fails, the two smaller requests force the other two records,
+while the joint request becomes impossible. All three records must
+be kept if we prepare for every request before a single failure.
+
+Section~\ref{ex:allocation} supplied a way to find one solution when
+the failed name was known. We now ask three different questions.
+Which local realizations suffice under every residual capacity?
+How do we minimize the number of complete rows? Can simple counts of
+surviving rows predict that minimum?
+
+\subsection{Every residual capacity, one failure}
+
+Use the original binary loads $L_{\mathcal S}(x)$ of one block, keeping the missed
+service coordinates for the full service universe $\mathcal S$. In this subsection
+test \emph{every} set of permitted coordinates $U$. A realization
+passes if $L_{\mathcal S}(x)\subseteq U$ and it avoids the failed name, if any.
+This tests all local residual capacities since each load coordinate
+is zero or one. In a particular larger instance only some of these
+tests may arise.
+
+Let $X_u$ be the realizations of an occurring load $u$. For the
+finite universe of names $N$ set
+\[
+ I_u=\bigcap_{x\in X_u}F(x),\qquad
+ J_u=\bigcap_{\substack{v\subsetneq u\\X_v\ne\varnothing}} I_v ,
+ \qquad\bigcap\varnothing=N.
+\]
+A name in $I_u$ kills the entire type $u$. A name in $J_u$ kills every
+strictly smaller type. Call $u$ minimal if no strictly smaller type
+occurs before failure.
+
+\begin{theorem}[Minimum local reserve]\label{ex:reserve-thm}
+The minimum number of realizations to retain is $\sum_u t_u$, where
+$t_u$ is the smallest size of a subset $Y_u\subseteq X_u$ meeting
+the following requirements.
+\begin{itemize}
+\item For a minimal $u$, require $Y_u\ne\varnothing$ and
+$\bigcap_{x\in Y_u}F(x)=I_u$.
+\item For any other $u$, require that every $f\in J_u\setminus I_u$
+be avoided by at least one realization in $Y_u$. The empty set of
+realizations is allowed when there is no such $f$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+After failure $f$, type $u$ is minimal among the surviving types
+exactly when $f\in J_u\setminus I_u$. Taking $U=u$ then forces a
+survivor of this very type. Without failure, the same test forces
+one realization of every originally minimal type. For a minimal
+type, keeping a surviving realization for every avoidable failure
+is exactly the intersection condition.
+
+Conversely, given any successful test, choose a minimal surviving
+load contained in the permitted coordinates. The prescribed reserves
+contain a survivor of this type. The choices for distinct types use
+disjoint sets of identities, so their minimum sizes add.
+\end{proof}
+
+Consider the rule of keeping at most two choices per minimal type
+and discarding the rest. Every original minimal type must realize
+its full intersection using at most two realizations. Every nonminimal
+type must have $J_u\subseteq I_u$. Together these conditions suffice.
+A single failure label per realization guarantees the first
+requirement. The opening example violates the second.
+
+Suppose each local realization uses at most $b$ failure names. For
+a minimal type choose one realization and add a witness avoiding
+each of its avoidable names. This uses at most $b+1$ realizations.
+For a nonminimal type, $J_u$ is contained in the name set of
+any realization of a smaller type, so $b$ witnesses suffice.
+
+\begin{corollary}\label{ex:chain}
+Along any chain of load types ordered by inclusion, the sum of
+the $t_u$ is at most $b+1$.
+\end{corollary}
+\begin{proof}
+Choose minimum reserves. Suppose the sum is positive. In the first
+type contributing a row, distinguish one retained realization $x$.
+Every other retained realization on the chain has a private test
+among the tests forcing its own type in the theorem. The test must
+involve a failure. In $x$'s type this is because $x$ already answers
+the no-failure test. In a larger type there is a smaller type. In
+either case the failed name belongs to $F(x)$. Two such witnesses at
+the same type cannot use the same private failure. At different types
+the earlier witness survives that failure, so the later type could
+not have become minimal. This leaves at most $b$ other realizations.
+\end{proof}
+Equality holds for one type with all $b$-subsets of $b+1$ names as
+its sets of used names. A failure of the omitted name isolates each
+realization.
+
+\subsection{From local reserves to one common table}
+
+For each demand admitting a solution, choose one complete row $x$ in
+the retained pools without a failure. Every failure outside $F(x)$
+already has an answer. For each name in $F(x)$ add a row avoiding it
+if one exists. Local feasibility is preserved by replacing blocks
+one at a time under the residual capacities left by the other blocks.
+Hence a feasible original request always has an answer in the pools.
+When the filtered menus pass the structural tests we may use
+Theorem~\ref{ex:main}. Otherwise we may search the finite menus directly.
+
+For $s$ demands and at most $B$ names in any complete row, this gives
+at most $s(B+1)$ complete rows. If block $j$ retained $P_j$
+realizations, the number of distinct projections on a set $A$ of
+blocks is at most
+\[
+           \min\left\{|T|,\prod_{j\in A}P_j\right\}.
+\]
+This counts projections of the one table we constructed. It need
+not give the minimum for those projections.
+
+\begin{example}[A sufficient pool can lose all shortest tables]
+For a single load let the sets of used names be $ab,ac,bc,de$,
+where $ab$ now denotes $\{a,b\}$. The first three answer every
+single failure, but any two of the three share a name. The full
+menu needs only $ab,de$. Even a minimum pool need not replace a
+prescribed row in place. With $ab,ac,de$, the pool $ab,de$ is
+shortest, but no single member can take over both of the duties
+of $ac$ for failures $b$ and $d$.
+\end{example}
+
+For one replacement $y$ to answer every test answered by $x$ in
+the full local test model, the exact condition is
+\[
+                    L_{\mathcal S}(y)\subseteq L_{\mathcal S}(x),\qquad F(y)\subseteq F(x).
+\]
+Use $U=L_{\mathcal S}(x)$ first without failure and then with each name outside
+$F(x)$ to see necessity. Sufficiency follows by containment.
+
+\topic{An exact but exponential calculation}
+Let $R$ be the set of successful requests. A subfamily $S\subseteq R$
+can use a single row exactly when the union of its service demands can
+be met while avoiding the union of its failed names. This follows
+from the positive service requirements and the absence of costs.
+With $e$ any fixed member of the current nonempty $R$, the minimum
+complete table length satisfies
+\[
+ H(\varnothing)=0,\qquad
+ H(R)=1+\min_{\substack{e\in S\subseteq R\\S\text{ has a common answer}}}
+                      H(R\setminus S),\qquad \tau=H(R).
+\]
+Assign each request to a row that answers it. This partitions the
+requests into subfamilies with common answers. Conversely, choosing
+one witness per part and suppressing duplicates gives a table. This
+proves the recurrence, which takes at most $2^{|R|}$ common-answer
+tests and $O(3^{|R|})$ subset transitions. Use the full menus or
+the simultaneous containment rule above. Merging requests can
+introduce multiple failures. The structural tests of Section~\ref{ex:allocation}
+must be checked anew before using the exchange algorithm.
+
+
+\subsection{The same survival counts, unboundedly different minima}
+
+For one fixed demand, a table of solutions answers every avoidable
+single failure if and only if the intersection of its used-name sets
+equals the intersection over all solutions. If no solution exists
+we take the table to be empty. Otherwise the table must also answer
+the no-failure request.
+
+\begin{proposition}\label{ex:half}
+If each name occurs in at most half the solutions, and each solution
+uses at most $b$ names, a table of at most
+$1+\lfloor\log_2(b+1)\rfloor$ rows suffices.
+\end{proposition}
+\begin{proof}
+Suppose a solution exists and start with one row. If $m>0$ names
+remain in the intersection, a uniformly chosen solution uses at most
+$m/2$ of them on average. Rows already chosen use all $m$, so some
+solution uses strictly fewer than $m/2$ of these names. Adding it leaves $m'$ with
+$2(m'+1)\le m+1$. After $k$ such additions we have
+$1\le m_{\rm final}+1\le (b+1)/2^k$, so at most
+$\lfloor\log_2(b+1)\rfloor$ additions can occur. This proof averages
+over all solutions and gives no efficient sampling algorithm.
+\end{proof}
+
+\begin{theorem}[Balanced names]\label{ex:words}
+For every integer $r\ge2$, put $b=2^r$. Two scheduling instances
+can have the same personnel, times, providers, record counts, load
+types, multiplicities and survival counts after deleting any one
+or any two names, even within each load type, yet have respective
+minimum table lengths $r+1$ and $2$ for single failures. Every
+complete solution uses $b$ names, and each name is used by exactly
+half the solutions. The longer table attains Proposition~\ref{ex:half}.
+\end{theorem}
+\begin{proof}
+First design the names. A binary word has positions $j\in\mathbb F_2^r$.
+Its bit at $j$ selects the name $(j,0)$ or $(j,1)$. Use all parameters
+$(a,u)\in\mathbb F_2^r\times\mathbb F_2$ in both families.
+\[
+ A_{a,u}(j)=
+ \begin{cases}u&j=0,\\ a\cdot j&j\ne0,\end{cases}
+ \qquad
+ B_{a,u}(j)=u+a\cdot j .
+\]
+Each family consists of $2b$ distinct words. In either family each
+position is a nonzero linear form of the parameters. Any two distinct
+positions give two distinct nonzero forms, hence independent forms
+over $\mathbb F_2$. One deletion leaves half of the words. Two
+different names at the same position leave none, and two names
+at distinct positions leave one quarter.
+
+In family $B$ the two constant words suffice. No single word suffices.
+In family $A$ take any $1\le k\le r$ words. Subtract the first $a$
+from all the others. Their differences span a space of dimension at
+most $r-1$. Some nonzero $j$ is orthogonal to all of them, so the
+chosen words agree at $j$. Failing their common name there defeats
+the entire list. Conversely, take $a=0,e_1,\ldots,e_r$ with $u=1$
+only for $e_1$. Both values occur at every position. For $r=2$, in
+position order $00,01,10,11$, the three words may be written
+$0000,1011,0101$.
+
+\newpage
+\emph{Implementing the words by schedules.}
+Give each person a distinct home time. The first block has one
+central person and, for each word, its own chain of $b-1$ people.
+The center must move to the first time in one chain. Each chain
+member may stay home or move to the next time, the last one moving
+to the center's home time. Choosing the first time forces every person
+in that chain to move. Working back from the occupied central time
+forces every other chain to stay home. Thus a time assignment selects
+exactly one word.
+
+Each chain member uses a private provider in either action. The
+center and a second block containing one person at a fixed time
+choose between two shared providers, which must be different for
+the two people. The center's move supplies both required services.
+Assign the word's names, in position order, to the $b$ moves in
+its rotation. The provider alternatives of a central move bear
+the same name. Stays and the second block bear none.
+
+Every word contributes two center records and $2(b-1)$ chain
+records. With the two records of the second block this is $4b^2+2$
+records. The personnel, times and providers have equal cardinality
+and are each used exactly once. Every word gives two original
+schedules, one per provider order. Hence there are $4b$ solutions,
+and the survival counts simply double. In the first block each
+provider choice gives one load type with every word available.
+The two second-block choices do not depend on the word. This proves
+the claimed agreement by type as well.
+
+Fixing one provider order for every retained word attains both
+word minima with genuine schedules. Projecting any table back to
+words proves the reverse bounds.
+\end{proof}
+
+The same construction makes the earlier two-letter examples into
+schedules by labeling the two moves of a rotation by the indicated
+pair of names. Fix the provider order when realizing a single load.\par
+The construction also separates two kinds of local budget.
+In Theorem~\ref{ex:words} a shortest global table can use just one
+choice in the second block. A first-block reserve that must withstand
+\emph{every} residual capacity must work for either shared provider
+separately. The two first-block minima in that stronger model are
+$2(r+1)$ and $4$. How much local information we need depends on
+which alternatives the rest of the system is allowed to impose.

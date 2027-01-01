@@ -1,0 +1,94 @@
+% !TEX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,left=22mm,right=22mm,top=24mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{fancyhdr,fontspec,xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=Microsoft YaHei Bold,ItalicFont=KaiTi]{SimSun}\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}\setCJKmonofont{FangSong}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172C42}\definecolor{pine}{HTML}{8F4223}\definecolor{rust}{HTML}{116E68}\definecolor{mist}{HTML}{FAEFE5}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksdepth=2,bookmarksnumbered=true,pdfauthor={QingCaiA},pdftitle={资源分配与匹配 第二卷 联合可行性、容量结构与最优组合}}
+\urlstyle{same}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\band}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{pine}#1}}
+\newcommand{\chap}[2]{\clearpage\markboth{#1}{#1}\input{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\sffamily\color{pine}QingCaiA\quad/\quad II}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\bfseries\thepage}
+\fancyfoot[LO,RE]{\scriptsize\sffamily\color{pine}资源分配与匹配\quad 第二卷}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\baselinestretch}{1.16}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{1}
+\newcommand{\vblock}[1]{\par\smallskip\noindent{\color{rust}\sffamily\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\volpart}[2]{\clearpage\markboth{#1}{#1}\noindent{\color{pine}\bfseries\sffamily\large #2}\par\vspace{3mm}}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+
+\begin{document}
+\pagenumbering{roman}
+\thispagestyle{empty}
+
+\noindent{\sffamily\bfseries\color{pine} 第二卷\hfill 有限系统}\par
+\noindent{\color{pine}\rule{\linewidth}{1.1pt}}
+\vspace{11mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{31}{35}\selectfont 资源分配与匹配\par}
+\vspace{5mm}
+\noindent{\Large\color{ink}联合可行性、容量结构与最优组合\par}
+\vspace{4mm}
+\noindent{\color{pine}\sffamily Resource Allocation and Matching II\par}
+\vspace{9mm}
+\noindent{\sffamily\large QingCaiA\par}
+\vfill
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\smallcap{三个人，五类岗位} & 不允许故障 & 至多一次故障\\
+\midrule
+自由菜单的最坏值 & 12 & 25\\
+全匹配菜单的最坏值 & 11 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{摘要}
+岗位容量相同，需要预存的方案数却可能不同。我们先比较两种菜单，一种允许自由指定用量向量，另一种收录同一张资格图产生的全部合法分配。在一族达到匹配上界的图上，我们刻画了哪些个人预算和双人预算能够由同一张表同时满足。接着考察两种组合问题。交换论证可以判定单个请求是否可行，协调多个请求的答案却会对同一批记录提出更多约束。最后一部分研究一次故障下的两份完美匹配。锁定局部选择，或者让一个故障名重复出现，都可能使判定问题成为 NP 完全问题。
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.5pt}}
+\noindent{\sffamily\small 中文工作稿\quad 0.1\hfill 2027 年 1 月}\par
+\clearpage\markboth{阅读路线}{阅读路线}
+\tableofcontents
+\topic{怎样读这一卷}
+先看封面上的表。第 1 至 4 节解释这四个数，并把一份具体方案一直追到每个人的原槽号。第 5 至 8 节讨论怎样让各部分的选择彼此一致。若关心匹配算法何时够用、何时会遇到计算困难，可以单独阅读第 9、10 节。
+\topic{本稿的范围}
+本卷承接第一卷 \cite{volone}。除引用的背景定理外，主要论证在本卷中展开。配套计算核查有限实例。人工智能系统参与了研究、写作、翻译与核验。工作稿未经人类同行评审，未认定全球优先权。
+
+\clearpage
+\pagenumbering{arabic}
+\volpart{从计数到实际分配}{第一部分　从岗位数到实际分配}
+\input{opening}
+\clearpage\markboth{容量与可实现性}{容量与可实现性}\input{capacity}
+\clearpage\markboth{同一张图上的预算}{同一张图上的预算}\input{anchor}
+\volpart{交换与联合可行性}{第二部分　让各部分同时成立}
+\input{exchange}
+\clearpage\markboth{多处预算同时生效}{多处预算同时生效}\input{tree}
+\volpart{一次故障下的两份方案}{第三部分　两份完整方案}
+\input{twoplans}
+\clearpage\markboth{一个重复故障名}{一个重复故障名}\input{repeat}
+\chap{文献与范围}{sources}
+\end{document}

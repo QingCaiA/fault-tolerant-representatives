@@ -1,0 +1,117 @@
+\section{Where did three rows go?}\label{start}
+Three workers need three different slots. There are thirteen slots in
+five classes of sizes $2,2,3,3,3$. The dispatcher knows which slots
+each worker can take. Tomorrow a request may insist on two slots of one
+class, ask for one in each of two classes, or say that some capacity
+is already in use. The dispatcher may also lose access to one named
+supplier. A complete assignment must be chosen from tonight's list.
+
+Which detail would you ask about before estimating how long that list
+must be? One is how the list of \emph{candidates} arose. A planner
+allowed to specify counts and identities freely can create a menu for
+which 25 rows are indispensable. If every candidate must be a matching,
+every matching of the same eligibility graph is available, and only
+the first worker's edge carries a possible failure name, then 22 rows
+always suffice. Some graphs really need all 22.
+
+\subsection{A graph small enough to draw by hand}
+Label the classes $0,1,2,3,4$ and the workers $A,B,C$. The slots are
+distinct even within one class. In the following graph a filled entry
+allows every indicated slot. Only the first worker is restricted.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Class & 0 & 1 & 2 & 3 & 4\\
+\midrule
+Slot numbers & $0,1$ & $2,3$ & $4,5,6$ & $7,8,9$ & $10,11,12$\\
+$A$ & $f_0,f_1$ & --- & --- & --- & ---\\
+$B$ & all & all & all & all & all\\
+$C$ & all & all & all & all & all\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two edges at $A$ carry separate names. If $f_1$ fails, $A$ must
+take slot 0. Ask additionally for two slots of class 2. The assignment
+$(0,4,5)$ works, as does $(0,6,4)$. The two have exactly the same
+counts. They are different entries in the dispatcher's records.
+
+Now ask for one slot each of classes 1 and 4, keeping the same failure.
+The answer has to change. Even without knowing a single slot number,
+we can see why. Once $A$ is fixed there are only two places left, so
+the unordered pair of outside classes is forced. With four outside
+classes there are four equal pairs and six unequal ones. There is
+also a request for two members of class 0. None of the ten pairs can
+serve it.
+
+\band{Ten outside pairs plus one extra request give eleven mutually
+exclusive cases for each surviving choice at $A$. The two failures force
+different choices there. Thus $2(10+1)=22$ rows are necessary.}
+
+Here is a list that fits the bound. Each entry gives the ordered pair of
+slots used by $B,C$. Repeat the list with $A$ in slot $a=0$ and $a=1$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Use & Slots for $B,C$\\
+\midrule
+Equal outside classes & $(2,3),(4,5),(7,8),(10,11)$\\
+Unequal outside classes & $(2,5),(2,8),(2,11)$\\
+ & $(4,8),(4,11),(7,11)$\\
+Second slot of class 0 & $(1-a,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The hard part of using such a list is checking the questions absent
+from the argument for the lower bound. In particular, what if some
+capacity has already been used? Section~\ref{sec:anchor} verifies all
+those questions. It also shows what happens if $B$ may keep only four
+different slot numbers. There is a table of length 22 respecting that
+limit, but $C$ then needs six numbers. Giving both workers five numbers
+also works. Giving both four fails for \emph{every} table length.
+
+\subsection{The order of the choices}
+Let $W$ denote the full set of legal rows. Each row $w$ has a permanent
+identity, a load $x(w)$ and a set $L(w)$ of names it uses. In the first
+part it uses at most one name. A column $(p,r,F)$ gives preoccupied
+capacity, required counts and failed names. In this part the load has
+three units, the capacities form a vector $c$, and
+\[
+ \sum_i(p_i+r_i)\le 2,\qquad p_i+r_i\le c_i,\qquad
+ r_i\le x_i(w)\le c_i-p_i,\qquad L(w)\cap F=\varnothing .
+\]
+In the opening example $|F|\le1$. All counts are nonnegative integers. The first two conditions define
+legal pressure, the last two specify a successful answer. Preoccupation
+is a count. It does not identify a particular occupied slot.
+
+For each allowed column $u$ let $W_u$ be its answer set. A representative
+table $T\subseteq W$ must have $T\cap W_u\ne\varnothing$ whenever
+$W_u\ne\varnothing$. Denote its least size by $\tau$. An impossible
+column stays impossible automatically. In the graph above there are 66
+pressures and three failure choices, including no failure. Of 198 columns
+exactly three fail, those that preoccupy both slots in class 0. The list
+above covers the other 195. The accompanying check examines all 264
+original rows.
+
+The following distinctions will matter repeatedly.
+\begin{enumerate}
+\item \emph{One instance or the worst instance.} We first fix a menu and
+minimize the size of its table. Only afterwards do we maximize that
+minimum over menus in a specified class. The four numbers on the cover
+are maxima. They need not occur together on one menu.
+\item \emph{A table or its projection.} For a group $S$ of workers,
+$\pi_ST$ is the set of their actual tuples of choices occurring in the
+same table. A projection budget bounds $|\pi_ST|$. It counts a choice
+once, however many times the full table uses it.
+\item \emph{Feasibility or simultaneous storage.} To answer each question
+separately we may choose unrelated rows. A bound on the number of
+stored choices couples those rows before any question is asked.
+\end{enumerate}
+
+\topic{Relation to Volume I}
+The first volume \cite{volone} gave the general language of representative
+tables, including cost preservation and a single-failure circulation
+formula when blocks are independent. Here the rows compete for the
+same slots. We keep the objective explicit in each part. A successful
+exchange in one row, a small set of projections, and a short list of
+joint rows are separate conclusions. The final two sections show how
+the distinction persists even when the list is allowed just two rows.

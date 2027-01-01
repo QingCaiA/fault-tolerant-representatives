@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三个工人，五类岗位 · 第二卷随读</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e3e;background:#f7f4ee;font:16px/1.82 "Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(950px,93%);margin:0 auto;padding:34px 0 80px}
+a{color:#8b411f;text-underline-offset:4px}header{border-top:3px solid #964719;border-bottom:1px solid #bcac99;padding:14px 0 24px}h1,h2,h3{line-height:1.42;margin:0 0 .6em}
+h1{font-size:clamp(29px,5vw,45px);font-family:SimSun,serif;margin-top:18px}h2{font-size:23px}h3{font-size:18px}p{margin:8px 0 14px}
+section{margin:32px 0}small,.muted{color:#5a6264;font-size:14px}.k{color:#864323;font-size:14px;font-weight:bold;letter-spacing:.08em}
+.panel{background:white;border:1px solid #ddd6ca;padding:clamp(14px,3vw,27px);border-radius:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+button,select{color:inherit;background:#fff;border:1px solid #aeaa9c;border-radius:6px;padding:.5em .8em;font:inherit;line-height:1.4;cursor:pointer}
+button:hover,button:focus-visible{background:#f8e9db}button.on{background:#8b411f;color:white;border-color:#8b411f}
+.buttons{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}label{display:flex;align-items:center;gap:10px;justify-content:space-between}input{accent-color:#914423;width:min(70%,190px)}output{font-weight:700;min-width:45px}
+table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+td,th{padding:7px 6px;border-bottom:1px solid #dbd5cc}
+th{font-size:14px;color:#5b5347}
+tr.good{background:#e2f1eb}td.bad{background:#ffe5dc;color:#953216;font-weight:bold;text-decoration:underline}
+.ok{color:#126550}.no{color:#9b3513}.alert{padding:12px 15px;border-left:4px solid currentColor;background:#f8f6f1;margin:18px 0}
+#choices td{padding:3px 9px}#choices tr.hit{background:#dcf1e8;font-weight:bold}#choices tr.lost{color:#897d72;text-decoration:line-through}
+.scroll{overflow:auto}.slot{display:inline-block;color:#006450;border:1px solid #aecbc4;border-radius:6px;padding:1px 9px;margin:4px 2px 0 0}
+details{margin:14px 0}summary{cursor:pointer;color:#834122;font-weight:bold}.end{border-top:1px solid #cdbfad;padding-top:12px}
+@media(max-width:690px){.grid{grid-template-columns:1fr;gap:7px}table{font-size:14px}th,td{padding:5px 4px}.buttons{gap:5px}}
+</style>
+<main><header>
+<div class="k">资源分配与匹配　/　第二卷　·　互动导读</div>
+<h1>总表能放 22 行，为什么还会排不出来？</h1>
+<p>三个人要去三个不同的槽。A 只能选第 0 类的两个槽，B 和 C 可以去任何槽。A 的两条边分别依赖供应商 f₀ 和 f₁，明天可能有一家无法供货。今晚要把可用的安排存好。</p>
+<div><a href="volume-ii-zh.pdf">中文全稿</a>　 <a href="volume-ii.pdf">English manuscript</a>　 <a href="volume-ii-zh.pdf#page=23">中文第 4.3 节</a></div>
+</header>
+<section>
+<h2>先把“哪一类”和“哪一个”分开</h2>
+<div class="scroll"><table><thead><tr><th>类别</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><th>槽号</th><td>0、1</td><td>2、3</td><td>4、5、6</td><td>7、8、9</td><td>10、11、12</td></tr></tbody></table></div>
+<p>若 f₁ 失效，A 必须选 0 号槽。B 和 C 可以去四个外类。算上两人去同一类，共有 10 种无序类别对，每一种都可以单独成为请求。再加一项“第 0 类需要两个人”，一共 11 种互相不能代替的请求。f₀ 失效时再来一遍，至少要存 22 行。</p>
+<p>但 B 和 C 存的是实际槽号。即使每行的类别数完全不变，换一个槽号也可能节约一个人的存储，增加另一个人的存储。</p>
+</section>
+<section class="panel"><h2>试着给同一张表分配预算</h2>
+<p>每个滑块是一项上限。A 允许存两种选择，总表允许存 22 行。AB 表示 A 和 B 搭配出现的有序槽号对，重复的只计一次。先看默认值，再试“每人五个，AB 只给八个”。</p>
+<div class="buttons"><button data-preset="0">各存五个</button><button data-preset="1">每人五个，AB 只给八个</button><button data-preset="2">B 存四个，C 存六个</button><button data-preset="3">各存四个</button><button data-preset="4">放宽全部预算</button></div>
+<div class="grid"><div id="single"></div><div id="pair"></div></div>
+<div class="scroll"><table><thead><tr><th>分工</th><th>B</th><th>C</th><th>AB</th><th>AC</th><th>BC</th><th>总行数</th></tr></thead><tbody id="front"></tbody></table></div>
+<p class="muted">分工指两份“第 0 类需要两人”的安排中，由 B 负责补位的次数。浅绿行满足全部预算，加下划线的数字超过上限。</p>
+<div id="status" class="alert" role="status"></div>
+<p id="tip"></p></section>
+<section id="answer" class="panel"><h2>故障和需求现在才揭晓</h2>
+<p>先存一张表。接着改变请求，观察绿色的可用行。每个条件占用一份压力，两项条件可以重复。预占只减少某一类的可用名额。</p>
+<div class="buttons"><label>分工<select id="which" aria-label="B 补位次数"></select></label><label>故障<select id="fail"><option value="1">f₁ 失效</option><option value="0">f₀ 失效</option><option value="-1">无故障</option></select></label></div>
+<div class="buttons"><label>条件一<select id="p1"></select></label><label>条件二<select id="p2"></select></label></div>
+<p id="outcome" class="alert" role="status"></p><div id="slots"></div>
+<details open><summary>查看这张 22 行表</summary><div class="scroll"><table><thead><tr><th>行</th><th>A</th><th>B</th><th>C</th><th>各类用量</th><th>能否用</th></tr></thead><tbody id="choices"></tbody></table></div></details>
+<p class="muted">可以把两个条件都设为“预占第 0 类”。此时原菜单本身就无解。上方预算面板的无解则表示没有一张表能在预算内保住所有原本可答的请求。</p>
+</section>
+<section><h2>沿着这个例子读下去</h2>
+<p><b>从第 2、3 节看 25 与 22。</b> 若让出题者自由指定每一行的计数和故障名，最坏要保留 25 行。若要求输入来自同一张三人资格图，补进一条边常常也会补进可供混搭的其他安排，最坏只需 22 行。这两个数是分别对两类输入取的最大值。</p>
+<p><b>从第 5、6 节看一份方案。</b> 先让每组拿到两个槽，再看有没有拿到禁止的组合。换入一个槽有时还得重新安排三组。即使两套系统在每次删去一个或两个名字后，幸存的方案数都相同，最短备用清单也可能相差任意多行。</p>
+<p><b>从第 7、8 节看总和。</b> 两边各有两种取值，虽然能凑出四个组合，它们的和值却可能只有三个。把可达到的数写出来，才能知道能不能同时满足各处预算。书中给出一般反例和一个可以逐项核查的四槽实例。</p>
+<p><b>从第 9、10 节看两份完整方案。</b> 哪些人必须在两份排班里使用相同的槽？两条边若共用一个故障名，能不能让它们同时出现在同一行？从<a href="volume-ii-zh.pdf#page=55">七条边的小图</a>开始，拿纸笔就能试遍三份匹配。</p>
+</section>
+<div class="end muted">工作稿 0.1　·　计算全部在本机浏览器内完成。图和条件固定于第 1、4 节的例子。更一般的资格图请查阅正文的前提。</div></main>
+
+<script>
+'use strict';
+const C=[0,0,1,1,2,2,2,3,3,3,4,4,4],cap=[2,2,3,3,3],B=[-1,2,4,7,10],D=[-1,3,5,8,11];
+function make(y){
+ const rows=[];
+ for(let a=0;a<2;a++){
+   for(let i=1;i<=4;i++)for(let j=i;j<=4;j++)rows.push([a,B[i],D[j]]);
+   rows.push(a<y?[a,1-a,3]:[a,2,1-a]);
+ }
+ return rows;
+}
+const all=[];
+for(let a=0;a<2;a++)for(let b=0;b<13;b++)for(let c=0;c<13;c++)if(new Set([a,b,c]).size===3)all.push([a,b,c]);
+function counts(row){return cap.map((_,i)=>row.filter(z=>C[z]===i).length)}
+function pass(row,f,t,u){
+ if(row[0]===f)return false;
+ const x=counts(row);
+ return cap.every((a,i)=>x[i]>=Number(t===i)+Number(u===i)&&x[i]<=a-Number(t===i+5)-Number(u===i+5))
+}
+const fmt=[ [1],[2],[0,1],[0,2],[1,2] ];
+function profile(rows){return fmt.map(g=>new Set(rows.map(r=>g.map(i=>r[i]).join(','))).size)}
+const tables=[0,1,2].map(make),vv=tables.map(profile);
+const presets=[[5,5,9,9,12],[5,5,8,10,12],[4,6,8,10,12],[4,4,10,10,12],[6,6,10,10,12]];
+function usable(b){return [0,1,2].filter(y=>vv[y].every((q,i)=>q<=b[i]))}
+function selfTest(){
+ if(all.length!==264||String(vv)!=='4,6,8,10,12,5,5,9,9,12,6,4,10,8,12')throw Error('profile');
+ let a=0,r=0;
+ for(let f=-1;f<2;f++)for(let p=-1;p<10;p++)for(let t=p;t<10;t++){
+  const ok=all.some(x=>pass(x,f,p,t));a++;r+=Number(ok);
+  if(!tables.every(rows=>rows.some(x=>pass(x,f,p,t))===ok))throw Error('coverage')
+ }
+ if(a!==198||r!==195||JSON.stringify(presets.map(usable))!=='[[1],[],[0],[],[0,1,2]]')throw Error('decision');
+ return [a,r];
+}
+if(typeof document==='undefined'){console.log(selfTest())}else{
+const $=x=>document.getElementById(x);
+const names=['B','C','AB','AC','BC'],mins=[3,3,7,7,11],maxs=[6,6,10,10,12];
+for(let j=0;j<5;j++){
+ $(j<2?'single':'pair').insertAdjacentHTML('beforeend','<label><output id="o'+j+'"></output><input aria-label="'+names[j]+' 上限" id="b'+j+'" min="'+mins[j]+'" max="'+maxs[j]+'" type="range"></label>');
+ $('b'+j).oninput=refresh;
+}
+for(let id of ['p1','p2']){
+ $(id).innerHTML='<option value="-1">不加条件</option>'+Array.from({length:10},(_,i)=>'<option value="'+i+'">'+(i<5?'需求':'预占')+'第 '+i%5+' 类一份</option>').join('')
+}
+$('p1').value='0';$('p2').value='0';
+function answer(){
+ const f=+$('fail').value,t=+$('p1').value,u=+$('p2').value,T=tables[+$('which').value];
+ if(!T)return;
+ const valid=x=>pass(x,f,t,u),n=all.filter(valid).length,k=T.filter(valid).length;
+ $('outcome').className='alert '+(n?'ok':'no');
+ $('outcome').textContent=n?'264 份原始匹配中有 '+n+' 份可用。预存的 22 行中有 '+k+' 行能回答当前请求。':'原图无解。没有任何完整匹配满足当前条件。';
+ $('slots').innerHTML=[0,1,2].map(j=>'<span class="slot">'+'ABC'[j]+' 用过的槽号　'+[...new Set(T.map(x=>x[j]))].sort((a,b)=>a-b).join('、')+'</span>').join('');
+ $('choices').innerHTML=T.map((x,i)=>'<tr class="'+(valid(x)?'hit':x[0]===f?'lost':'')+'"><td>'+(i+1)+'</td><td>'+x.join('</td><td>')+'</td><td>'+counts(x).join(' · ')+'</td><td>'+(valid(x)?'可用':x[0]===f?'故障':'用量不符')+'</td></tr>').join('')
+}
+function refresh(){
+ const b=names.map((_,i)=>+$('b'+i).value),ys=usable(b);
+ b.forEach((v,i)=>$('o'+i).textContent=names[i]+' ≤ '+v);
+ document.querySelectorAll('[data-preset]').forEach(a=>{a.classList.toggle('on',String(presets[+a.dataset.preset])===String(b))});
+ $('front').innerHTML=vv.map((v,y)=>'<tr class="'+(ys.includes(y)?'good':'')+'"><th>'+y+' 次</th>'+v.map((q,i)=>'<td class="'+(q>b[i]?'bad':'')+'">'+q+'</td>').join('')+'<td>22</td></tr>').join('');
+ $('status').className='alert '+(ys.length?'ok':'no');
+ $('status').textContent=ys.length?'满足预算的分工有 '+ys.length+' 种，最短总表恰好 22 行。':'三种分工都超出预算。增加完整方案的数量也无法修复。';
+ const errs=vv.map((v,j)=>'补位 '+j+' 次时，'+v.map((n,i)=>n>b[i]?names[i]+' 至少要 '+n:'').filter(Boolean).join('、'));
+ $('tip').textContent=ys.length?'每个合格表都能从 22 个互斥的行组中各取一行。删去其他行不会让任何投影变大。下面可以试验其中一张最短表。':errs.join('。')+'。';
+ $('answer').hidden=!ys.length;
+ const old=+$('which').value;
+ $('which').innerHTML=ys.map(y=>'<option value="'+y+'">B 补位 '+y+' 次</option>').join('');
+ if(ys.includes(old))$('which').value=String(old);
+ if(ys.length)answer();
+}
+function preset(k){presets[k].forEach((v,i)=>$('b'+i).value=String(v));refresh()}
+for(let id of ['which','fail','p1','p2'])$(id).onchange=answer;
+document.querySelectorAll('[data-preset]').forEach(x=>x.onclick=()=>preset(+x.dataset.preset));
+preset(0)
+}
+
+</script>
+</html>

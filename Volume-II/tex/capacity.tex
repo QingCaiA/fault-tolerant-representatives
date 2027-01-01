@@ -1,0 +1,705 @@
+\section{What a free menu can force}\label{cap:free}
+
+Three people are to be assigned to five classes of jobs. Two classes
+have two slots each and three have three slots each. Suppose the
+dispatcher is given just a list of triples of class labels. The
+triples $002$ and $002$ might stand for different assignments, the
+first lost when a particular machine fails, the second still usable.
+How many entries could the dispatcher be forced to keep?
+
+We start by allowing the input list to be designed freely. In the
+next section a single graph will have to generate every entry. The
+distinction matters even though every test apart from a failure
+reads only the counts of the class labels.
+
+\subsection{The order of choices}
+
+Number the classes $0,\ldots,n-1$, with $n\ge5$. Put
+\[
+ c_0=c_1=2,\qquad c_i=3\quad(2\le i<n),\qquad e=\binom n2 .
+\]
+Call $0,1$ the small classes. A row is an original identity with
+counts $0\le x_i\le c_i$, $\sum_i x_i=3$, and at most one failure
+name. Counts are integers throughout. A string such as $iij$ lists
+the three units, without specifying an order. It assigns two units to
+$i$ and one to $j$ when $i\ne j$.
+
+A test specifies nonnegative integer vectors $p,r$ of advance
+occupancies and requirements, with
+\[
+ p+r\le c,\qquad \sum_i(p_i+r_i)\le2 .
+\]
+It may also ban a set $F$ of at most $k$ names. The same row must
+avoid $F$ and satisfy $r_i\le x_i\le c_i-p_i$ for every $i$.
+The word \emph{pressure} will mean the sum in this display.
+Thus a request for one unit of class 0 and one advance occupancy
+of that class ask for exactly one unit there.
+
+For a fixed finite menu $W$, minimize $|T|$ over $T\subseteq W$
+answering every test answerable in $W$. Denote this minimum by
+$\tau_k(W)$, or simply $\tau$ when $k,W$ are understood. A query
+may return any passing identity from $T$. There are no costs.
+Let $F_k$ be the maximum of $\tau_k(W)$ over all free menus,
+including all assignments of names, with no fixed upper bound on
+the number of distinct names.
+
+\begin{theorem}[Two small classes]\label{cap:freevalue}
+For every $n\ge5$,
+\[
+               F_0=e+2,\qquad F_1=2e+n=n^2.
+\]
+In particular the two values at five classes are $12$ and $25$.
+\end{theorem}
+
+The excess over doubling is $n-4$. To understand why it occurs,
+we first build the two extremal lists. The more difficult direction
+is to rule out any longer list, even one using an entirely different
+set of names.
+
+\subsection{Rows that cannot be deleted}
+
+In an inclusion-minimal representative table, each row is the
+only answer in the table to some test. Choose one such \emph{private
+test} for each row. Conversely, any family of rows with private tests
+can be used as the free menu itself. Its shortest table is then the
+entire family. Thus we can maximize the size of a private family.
+This converse will cease to be automatic for matching graphs.
+
+We use the following basic columns before imposing the ban.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Column & Condition & Indices\\
+\midrule
+$E_{ij}$ & $x_i,x_j\ge1$ & $i\ne j$, unordered\\
+$U_i$ & $x_i\ge2$ & all $i$\\
+$Q_i$ & $x_i=1$ & $i=0,1$\\
+$V_i$ & $x_i=0$ & $i=0,1$\\
+$D$ & $x_0,x_1\le1$ & both small classes\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every basic column is allowed by the pressure bound.
+Conversely, for a row passing any test, one can strengthen the
+count condition to a basic column still passed by this row. Keep
+the ban unchanged. Here are the details.
+
+With no occupancy, extend the requirements to two of the three
+units of the row. An occupancy of one at a large class $i$ says
+that at least one unit lies outside $i$. Require such a unit, using
+an existing outside requirement if possible. Two occupancies at
+that class require two outside units. For two distinct large classes
+with one occupancy each, pick one unit outside each, permitting reuse.
+In all these cases complete the positive requirements to two units.
+
+Two occupancies at a small class give $V_i$, and one at each small
+class gives $D$. Suppose now that just one occupancy falls on the
+small classes, at $i$. If $x_i=1$ and there is no requirement
+outside $i$, take $Q_i$. This also forces every large class to
+have count at most two, so a simultaneous occupancy there is
+respected. In particular, for the row $ijj$ with one occupancy
+at each of small $i$ and large $j$, use $Q_i$ rather than $U_j$,
+which would admit $jjj$.
+
+In the remaining cases choose two units outside $i$, including
+any required unit. If a large class $j$ also has an occupancy, we
+are now in the case $x_i=0$. Include a unit outside $j$, which
+exists because $x_j\le2$. The resulting positive column forces
+$x_i\le1$ and respects every remaining constraint. All these
+strengthenings preserve privacy.
+
+\topic{Twelve rows without failures}
+Use $001$ for $Q_1$ and $110$ for $Q_0$. For every unordered pair
+except $01$ take one row using exactly that pair of classes, assigned
+to its $E$ column. Make the small class heavy (used twice) whenever
+present. Among large classes choose a fixed class $z$ and never make
+it heavy. The remaining choices of heavy end are arbitrary.
+Finally use $zzz$ for $U_z$. These $2+(e-1)+1$ tests are private.
+
+\topic{Twenty-five rows with a single failure}
+Use class indices as names and an additional name $\zeta$.
+The following construction works for every $n\ge5$. Whenever two
+copies have different names, test either copy by banning the other
+name.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Index choice & Rows and names & Basic column\\
+\midrule
+Small pair & $001$ twice, names $0,1$ & $Q_1$\\
+           & $110$ twice, names $0,1$ & $Q_0$\\
+Small $i$, large $j$ & $iij$ twice, names $i,j$ & $E_{ij}$\\
+Large $i<j$ & $iij$ named $i$, $jji$ named $j$ & $E_{ij}$\\
+Large $i$ & $iii$ named $\zeta$ & $U_i$, ban $i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the first two lines can put exactly one unit in a small
+class. Each ordinary pair in the middle lines occurs only on its
+own two rows. Every nonpure row heavy at a large class $i$ has name
+$i$. This proves privacy, including the last line. The total is
+$4+2(e-1)+(n-2)=2e+n$.
+
+\subsection{An upper bound without failures}
+
+Assign the strengthened private columns to the rows. Without failures
+each column is assigned at most once. Two identical count vectors
+cannot occur. If $D$ is assigned, every other row must be heavy at
+a small class. There are at most $2(n-1)$ such counts. If both $V$
+columns are assigned, every other row contains both small classes,
+leaving at most $n$ choices for the third unit. Both estimates give
+at most $e+2$ rows in total.
+
+Suppose only $V_i$ is assigned among the last two kinds of columns.
+Apart from its designated row, there are rows $iiy$ and rows $iyz$
+with $y,z$ outside $i$, allowing $y=z$. The latter have $e$ possible
+counts. If there are at least two rows of the first kind, none of
+them can be private for $U_i$. Each must use $E_{iy}$ or $Q_y$.
+Either choice excludes every $iyz$ with $z\ne y$ outside $i$.
+Cyclically order the $n-1$ outside classes. Charging each $iiy$
+to the excluded pair consisting of $y$ and its successor charges
+distinct missing counts. If there is at most one $iiy$, the bound
+already holds.
+
+Now only $E,U,Q$ occur. Make a graph on the classes with one edge
+for each unassigned $E_{ij}$. Let $P$ and $L$ be the indices with
+assigned $U$ and $Q$ columns, respectively. The vertices of $P$
+are connected to one another. Indeed, if $i,j\in P$ and $E_{ij}$
+is assigned, its row must be $ijh$ with a third class $h$, leaving
+$E_{ih},E_{jh}$ unassigned. The vertices of $L$ are also connected,
+since an assigned pair between them would need both ends heavy.
+Thus the number of edges is at least $|P|+|L|-2$ if the two sets are
+disjoint or share only one vertex. If they share two, no assigned
+pair can meet either shared vertex. This gives $2n-3$ missing pairs,
+again enough. Adding back $|P|+|L|$ to the number of assigned pairs
+proves $F_0\le e+2$.
+
+
+\subsection{Counting the missing pairs under one failure}
+
+We now prove the upper bound on $F_1$. The two rows per pair in
+the construction suggest starting with an allowance of $2e$. Each
+additional unary column uses some of the room that the pairs would
+otherwise enjoy. We measure the loss on the pairs explicitly.
+
+For this proof give every unnamed row and every empty ban its own
+fresh symbol. This changes no private test on the family. A row
+passing the count condition of another row's private test must carry
+the name banned by that test. This gives three restrictions.
+\begin{itemize}
+\item A basic column can be assigned at most twice. When assigned twice,
+its two rows have distinct names and ban one another. No other row
+can satisfy that count condition. Call such a column \emph{full}.
+\item For a column assigned once, all additional rows passing its
+count condition have the same name. In particular, two differently
+named rows cannot both pass the count condition of a column
+assigned to a third row.
+\item At most two identities can have any given count vector. Two
+such identities must have different names. Three would require each
+test to ban both other names.
+\end{itemize}
+
+\topic{First remove the double upper bound $D$}
+Suppose $D$ is assigned. Apart from one designated row, all rows
+passing $D$ have a common name. In this subfamily their basic
+columns are already private without bans, so there are at most
+$e+2$ of them. The rows failing $D$ have one of $2(n-1)$ counts
+$iiy$ with $i$ small. Let $4(n-1)-\delta$ be their number.
+If the total exceeded $n^2$, then
+\[
+       0\le\delta\le 4(n-1)+e+2-n^2.
+\]
+This is impossible for $n\ge7$. For $n=5,6$ it gives $\delta\le
+n-2$. At most $\delta$ of the counts $iiy$ lack a second copy.
+
+Any duplicated count blocks every column it passes from assignment
+to the common-name subfamily. Both $U_0,U_1$ are blocked, since
+for each heavy end at least one count is duplicated. Among columns
+entirely on large indices, there are $\binom{n-2}2+n-2$ choices of
+$E,U$. We bound the remaining $E,Q,V$ choices by $\delta+1$.
+Indeed, every available $E$ meeting a small index needs an undoubled
+count. If $001$ and $110$ are both undoubled, they account for just
+one such pair, leaving at most $\delta-1$ pairs and two $Q$ choices.
+Otherwise at most one $Q$ is available. A $V_i$ can be available
+only if all $n-2$ counts $jjy$ with $j$ the other small index and
+$y$ large are undoubled. This uses the whole allowance, leaving both
+$001$ and $110$ duplicated, so neither $Q$ nor the other $V$ is
+available. Including at most one further assignment to $D$, the
+family has size at most
+\[
+  1+4(n-1)-\delta+\binom{n-2}2+(n-2)+(\delta+1)+1
+        \ \le\ n^2 \qquad(n=5,6).
+\]
+
+\topic{The deficit graph}
+From now on $D$ is unassigned. Let $u_i,q_i,v_i$ count the
+assignments of $U_i,Q_i,V_i$ respectively, using zero for absent
+types. Put $t_i=u_i+q_i$. Make a multigraph $G$ by drawing
+$d_{ij}=2-\#\{\text{assignments to }E_{ij}\}$ edges between $i,j$.
+Write $d=\sum_{i<j}d_{ij}$. The excess of the family size over
+$2e$ is exactly
+\begin{equation}\label{cap:defect}
+              g=\sum_i(t_i+v_i)-d .
+\end{equation}
+We must show $g\le n$.
+
+An assigned $E_{ij}$ row of the form $ijh$ with distinct indices
+requires $d_{ih},d_{jh}\ge1$. If both rows of a full pair use this
+same third class, both deficits are two. Also, $t_i\ge3$ forces
+every incident deficit to be at least one. Otherwise the two rows
+of a full incident pair must avoid the full one of $U_i,Q_i$,
+so both pass the other assigned column, which is impossible.
+If $t_i=4$, all incident deficits are two. These observations
+will be used throughout the count.
+
+\begin{lemma}[A connected set of heavy classes]\label{cap:cycles}
+Let $P=\{i:u_i>0\}$ and $A=\{i:u_i=2\}$, of sizes $p_*,a$
+respectively. If $a>0$ the vertices in $P$ lie in a single
+component of $G$. Furthermore, edges with an endpoint in $A$
+contain at least $a-1$ independent cycles, counting a parallel
+pair as a cycle. In particular $d\ge p_*-1+a-1$.
+\end{lemma}
+\begin{proof}
+Fix $v\in A$. For $j\in P$ different from $v$, if $E_{vj}$ is full,
+neither row may be heavy at $v$ and at most one is heavy at $j$.
+A third class gives a two-edge path in $G$. This proves connectivity.
+
+Start with a star consisting of one edge from $v$ to each of its
+distinct neighbours in $G$. For every $i\in A$ adjacent to $v$,
+an extra edge closing a cycle is available. Use the parallel edge
+if present. Otherwise the one row assigned to $E_{vi}$ is $vih$
+for some third class $h$, since both ends have full $U$ columns.
+Now $h$ is a neighbour of $v$ and $ih$ closes the cycle. The same
+edge $ih$ might be requested also for $E_{vh}$. Then both designated
+rows have identical counts and distinct names, forcing $d_{ih}=2$.
+Thus there are enough copies.
+
+For each remaining $j\in A\setminus\{v\}$ outside this star,
+$E_{vj}$ is full. Its two rows give two edges from $j$ to the
+neighbours of $v$, with a parallel pair available if needed. The
+first attaches $j$ and the second closes a cycle. This counts one
+independent cycle for every member of $A$ except $v$. Connecting
+$p_*$ vertices uses at least $p_*-1$ forest edges in addition.
+\end{proof}
+
+\topic{No assigned $V$}
+Suppose first that $a>0$. By the lemma,
+$\sum u_i-d=p_*+a-d\le2$. Adding the two $q_i$ costs at most
+four, which suffices except when $n=5$ and $q_0=q_1=2$.
+In this case $d_{01}=2$. If neither small class is in $A$, the
+parallel pair adds an independent cycle to those in the lemma.
+If a small class is in $A$, it has $t_i=4$, giving $d\ge2(n-1)$.
+This gives $d\ge p_*+a-1$ unless $p_*=a=n$. Then both small classes
+have $t_i=4$ and $d\ge2(2n-3)$, more than enough.
+
+When $a=0$ every $u_i\le1$. A small index with $t_i=3$ already
+gives $d\ge n-1\ge4$, paying for all $Q$ columns. Otherwise the
+only positive excess above one per vertex is one at each small
+index with $t_i=2$. Each such index has an assigned $Q$ and must
+meet a deficit edge, since its designated row uses another class.
+If both indices had $t_i=2$ but $d=1$, the only deficit would be
+at $01$. All four unary rows there and the single row assigned
+to $E_{01}$ would have to use only these two classes. There are
+only two counts, each available at most twice. This contradiction
+finishes the case.
+
+
+\subsection{What it costs to certify complete avoidance}
+
+There are at most two indices with $v_i>0$. Let $R$ be their set,
+$Y$ its complement and $N=|Y|$. We only have to consider
+$|R|=1,2$. For $y\in Y$ put
+\[
+ w_y=t_y-\sum_{i\in R}d_{iy},\qquad
+ d_Y=\sum_{\{y,z\}\subseteq Y}d_{yz}.
+\]
+The contribution to \eqref{cap:defect} outside $R$ is
+$\sum_{y\in Y}w_y-d_Y$. Always $w_y\le2$, by the incident deficits
+when $t_y\ge3$. Call $y$ active here if it belongs to some full pair
+$E_{yz}$ inside $Y$. If $s$ vertices of $Y$ are inactive, then
+\begin{equation}\label{cap:inactive}
+       d_Y\ge \binom N2-\binom{N-s}2=s(2N-s-1)/2 .
+\end{equation}
+Every full pair must use each $i\in R$ on at least one of its two
+rows. Otherwise both rows pass $V_i$. If $v_i=2$, both must use $i$.
+
+\paragraph{One avoidance index.}
+Write $R=\{i\}$, so $N\ge4$. If no vertex is active, then
+$g\le6+2N-\binom N2\le n$ for $N\ge5$. For $N=4$, if $t_i\ge3$
+then each of the three large vertices contributes at most one to
+$\sum w_y$, the remaining vertex at most two. Thus $g\le6+5-6=5$.
+If $t_i\le2$ then $g\le4+8-6=6$. Equality would require $v_i=2$,
+all internal pairs assigned once, and $w_y=2$ everywhere. Each
+internal pair's row must then contain $i$, giving a deficit from
+each large vertex to $i$, a contradiction.
+
+Suppose there is an active vertex. Each full internal pair $yz$
+has a row $iyz$, so $q_i\le1$ and $d_{iy}\ge1$. If $v_i=2$, both
+rows are $iyz$, forcing $q_i=0$ and $d_{iy}=2$. In particular
+$t_i+v_i\le4$. At an active $y$, we have $q_y\le1$. If $q_y=1$
+the second row must be heavy at $y$, forcing $u_y\le1$. Therefore
+$t_y\le2$ and $w_y\le1$ at every active vertex.
+
+If any active $y$ has $w_y=1$, then $t_i+v_i\le3$. Indeed $d_{iy}=1$
+rules out $v_i=2$. If $u_i=2,q_i=1$, the row assigned to $E_{iy}$
+must be light at $i$, so it and $iyz$ both pass $Q_i$. They would
+have the same name, impossible since $iyz$ passes $E_{iy}$.
+With $1\le s\le N-2$, the inequality \eqref{cap:inactive} gives
+$d_Y\ge2s$ and $d_Y\ge N+s-2$. The first pays for inactive
+vertices if no active contribution is positive. Otherwise
+$g\le3+N+s-d_Y\le5$.
+
+Finally suppose all are active and some $w_y=1$. All vertices with
+$w_y=1$ and $u_y=2$ lie in a single component inside $Y$. In fact,
+a full pair between two of them has a row $iyz$. Its other row
+cannot also use $i$ because $d_{iy}=1$, nor can it be heavy at either
+end. Its third vertex gives a path inside $Y$. At most one further
+positive contribution can come from the other small class. Hence
+$\sum w_y-d_Y\le2$, and $g\le5$.
+
+\paragraph{Two avoidance indices.}
+Now $R=\{i,j\}=\{0,1\}$ and $N\ge3$. If a full internal pair
+$yz$ exists, its two rows must be $iyz,jyz$. Thus $v_i=v_j=1$,
+$q_i,q_j\le1$. Each active $y$ has $d_{iy},d_{jy}\ge1$,
+so $w_y\le0$. The inactive vertices are paid for by
+\eqref{cap:inactive}, since $s\le N-2$ gives $d_Y\ge2s$.
+
+For active $y$, any row assigned to $E_{iy}$ must use $j$.
+Otherwise it and $iyz$ both pass $V_j$ and must have the same
+name, which is impossible. So such a row must be $ijy$. If $q_i>0$,
+this too is impossible, since both $ijy$ and $iyz$ pass $Q_i$.
+Each positive $q_i$ or $q_j$ therefore forces an additional
+deficit at every active vertex, of which there are at least two.
+With $b=q_i+q_j\ge1$ we obtain $g\le6+b-2b\le5$.
+If $b=0$ then $g\le6-d_{ij}$. When $d_{ij}=0$, the row $ijy$
+is impossible because $E_{ij}$ is full, giving the needed saving.
+
+It remains to treat a $Y$ with no full internal pair.
+For every $y$ at least one of $iy,jy$ has a deficit. A full
+$iy$ would need a row containing $j$ and so would prevent $jy$
+from being full. Thus $w_y\le1$. If $t_i$ or $t_j$ equals four,
+say $t_i=4$, all $iy$ are unassigned, and $jy$ cannot be full
+since no such row can use $i$. Then $w_y\le-1$ and
+$g\le10-N-\binom N2\le4$.
+
+Assume both $t$ values are at most three. Then
+$t_i+t_j-d_{ij}\le5$. If $v_i=2$, a full $jy$ must have both
+rows using $i$, so $d_{iy}=2$. A full $iy$ in turn makes
+$jy$ unassigned, since a row assigned to $jy$ would have to
+contain $i$. Hence $w_y\le0$. If exactly one $V$ column is
+full, $g\le5+3-\binom N2\le5$. If both are full, internal
+pairs cannot be assigned at all, so $g\le5+4-2\binom N2\le3$.
+
+In the last case $v_i=v_j=1$. If $t_i=3$, then $w_y\le0$
+for all $y$. To see this, $iy$ is not full. A full $jy$ would
+use a row $ijy$. This forces $q_i\le1$, hence $u_i=2,q_i=1$.
+Any row assigned to $iy$ would be light at $i$, passing $Q_i$
+along with $ijy$, again contradicting the required difference of
+names. Thus $iy$ would be unassigned. The same reasoning applies
+with the indices interchanged. We obtain $g\le5+2-\binom N2\le4$.
+If both $t$ values are at most two and $d_{ij}\ge1$, then
+$g\le5+N-\binom N2\le5$. If $d_{ij}=0$, neither cross pair can
+be full, since the necessary row $ijy$ is forbidden. Now
+$g\le6-\binom N2\le3$. This completes the proof of
+Theorem~\ref{cap:freevalue}.
+
+\band{The calculation uses only the two small capacities and three
+units. No search over possible names or sizes of menus is required.
+In particular the five-class upper bound includes all the negative
+tests, even those that never occur in the extremal construction.}
+
+
+\clearpage
+\section{What changes when the rows are matchings?}\label{cap:jobs}
+
+In a free menu we could give two entries the same counts and different
+names without adding any further rows. On a job graph, adding one
+eligibility edge can produce many new schedules. Those extra schedules
+let several requests share a single answer.
+
+Take three workers $A,B,C$ and classes of slots. Each slot has a fixed
+class. A simple bipartite graph gives the eligibility edges from
+workers to slots. Every matching covering the workers is an original
+row $(a,b,c)$, giving their three distinct slot numbers in that order.
+A name, if present, belongs to an edge of worker $A$ alone.
+All matchings using that edge inherit the same name. Distinct edges
+may also share a name. Keep the pressure and failure tests of
+Section~\ref{cap:free}. We allow arbitrary class sizes $c_i\ge2$ in
+this section, still with $n\ge5$. Write $J_k$ for the maximum
+shortest table size over graphs and namings with those class sizes.
+
+\subsection{A table of twenty-two rows}
+
+In the five-class instance take the slot sets, in order,
+\[
+       \{0,1\},\quad\{2,3\},\quad\{4,5,6\},\quad
+       \{7,8,9\},\quad\{10,11,12\}.
+\]
+Give $A$ just the two edges to $0,1$, with names $f_0,f_1$.
+Both $B$ and $C$ can use every slot. There are $2\cdot12\cdot11=264$
+rows. Compare Section~1 with a second list. For each $a=0,1$ keep
+the following eleven choices of $(b,c)$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Purpose & Ordered slot pairs\\
+\midrule
+Two units in one outside class & $(2,3),(4,5),(7,8),(10,11)$\\
+Two distinct outside classes & $(2,4),(2,7),(2,10)$\\
+ & $(4,7),(4,10),(7,10)$\\
+Two units in class $0$ & $(1-a,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two lists agree on all counts and failure names after pairing
+corresponding rows. Yet here $C$ uses eight different slots, namely
+$2,3,4,5,7,8,10,11$, compared with four in Section~1.
+The distinction is invisible to unrestricted table length.
+
+A ban on $f_{1-a}$ forces the slot of $A$. For that slot, the ten
+unordered outside class pairs with repetition and the double demand
+for class $0$ distinguish eleven disjoint sets of answers. This is a
+lower bound within all 264 rows. To see that the displayed rows suffice,
+take the prescribed outside pair when the original answer uses just one
+slot in class $0$, keeping the class counts and the slot of $A$.
+When it uses two slots there, the third slot belongs to some outside
+class $j$. For a demand of two in class $0$, use the last line.
+Otherwise, one unit in class $0$, one in $j$ and one in any other
+outside class suffice, provided the extra class is not forced to
+zero. At most one class can be forced to zero by the pressure budget.
+
+\begin{theorem}[Three workers]\label{cap:jobsvalue}
+Consider any nonempty menu generated by such a graph. Count the
+distinct names on $A$ edges that actually occur in some matching,
+counting unnamed edges together as one extra name if present.
+Let this number be $\ell$ and put $q=\min(k+1,\ell)$.
+There is a representative table of at most $q(e+1)$ rows.
+If some class contains at least $k+1$ slots, then
+\[
+                      J_k=(k+1)(e+1).
+\]
+An empty menu requires zero rows.
+\end{theorem}
+
+For the capacities of Section~\ref{cap:free} this gives
+$J_0=e+1$, $J_1=n(n-1)+2$ and even $J_2=3(e+1)$.
+In particular
+\[
+                 F_1-J_1=n-2.
+\]
+These maxima are taken separately. The calculation makes no
+claim that on each fixed graph one failure at most doubles the
+size of the smallest table.
+
+\begin{proof}[Proof of the lower bound]
+Choose a class of size at least $k+1$ as class $0$, give $A$
+exactly $k+1$ distinct slots there with distinct names, and let
+$B,C$ use any slot. Proceed as in the five-class example.
+The $n-1$ outside classes give $\binom n2=e$ unordered pairs
+with repetition. Add the demand for two units of class $0$.
+For each demand leave just one of the $k+1$ names available by
+banning all others. Every such test succeeds, since even a
+repeated class has two slots. Each matching passes precisely
+one of these tests, as determined by its name and by whether
+$B,C$ are both outside class $0$. Hence at least $(k+1)(e+1)$
+rows must be kept.
+\end{proof}
+
+\subsection{Choosing rows by name}
+
+We prove the upper bound constructively. Treat all unnamed edges as
+carrying the same new name, which never appears in an original ban.
+A basic test means a condition on counts alone. Its available names
+are those of all matching rows satisfying it. Keep one such row per
+name up to $q$ distinct names. If there are fewer than $q$ names,
+keep them all in this sense. This suffices because either every
+available name has been represented, or more names have been kept
+than can be banned. Three ways of sharing rows will be useful.
+
+\begin{enumerate}
+\item For a chain of nested sets of passing rows, start with the
+smallest set and extend the collection of names as needed. The
+entire chain costs at most $q$ rows.
+\item Two tests can share a budget of $q$ if every available name
+of one is realized on some row passing both. Choose rows from that
+intersection first, then supplement for the other test. Inclusion
+of name sets alone would not justify this step.
+\item For several tests, prescribe some paid rows and some rows
+borrowed from paid lists of other tests. All prescribed rows for a
+given test must pass it with distinct names, at most $q$ in total.
+Complete each test up to its target number of names. For $m$ tests
+and $L$ borrowings the union then costs at most $qm-L$. Every paid
+row is retained, so the borrowings may be specified simultaneously.
+\end{enumerate}
+
+Use the columns $E_{ij},U_i,Q_i,V_i$ of Section~\ref{cap:free},
+now allowing $Q_i,V_i$ at every class. Also use
+$D_{ij}$, requiring $x_i,x_j\le1$ for any two distinct classes.
+Some of these are stronger than the original tests. It suffices to
+preserve them. To verify this, fix a passing row and retain the
+original ban.
+\begin{itemize}
+\item With no occupancy, extend the requirements to two units.
+\item If all pressure is on a single class $i$ with some occupancy,
+use $V_i$ or $Q_i$ when the count there is zero or one. At count two
+use $E_{ij}$ with the other class $j$, forcing the count at $i$ to
+be at most two. At count three the original upper bound permits
+three, so $U_i$ suffices.
+\item For one requirement at $j$ and one occupancy at $i\ne j$,
+take two units outside $i$ including $j$ if possible. Otherwise
+$x_i=2$ and $E_{ij}$ suffices.
+\item For occupancies at $i,j$ use $D_{ij}$ if possible. Otherwise
+say $x_i\ge2$. If $x_j=1$, use $Q_j$. If $x_j=0$ and $x_i=2$,
+require $i$ and the third unit's class. If $x_i=3$, use $V_j$.
+\end{itemize}
+Each substitute is true of the chosen row and implies the original
+count conditions using $\sum x_i=3$ and $c_i\ge2$.
+
+
+\subsection{Two exceptional shapes of the graph}
+
+Write $S_B,S_C$ for the sets of classes accessible to $B,C$,
+$S=S_B\cup S_C$, $Y$ for its complement, $d=|S|$, $z=|Y|$.
+The following cases avoid making unwarranted assumptions about
+how many distinct classes the last two workers can reach.
+
+\paragraph{A compulsory class.}
+If either worker has just one accessible class $t$, every row uses
+$t$. The following argument applies whenever $t$ is compulsory.
+Group rows using $t$ once by the unordered pair $ij$ of their
+other classes, allowing repetition. Write $R_{ij}$ for these
+$e$ groups, some possibly empty. One additional group consists
+of all rows using $t$ at least twice.
+
+Cyclically order the outside classes. For each edge from $i$ to its
+successor $j$, pay for the nested chain
+\[
+                  R_{ij}\ \subseteq\ Q_i\ \subseteq\ E_{ti},
+\]
+where tests are identified with their sets of passing rows.
+These use distinct unordered pairs. Use the repeated group $R_{jj}$
+to pay for $R_{jj}\subseteq V_i$. Pay separately for every remaining
+group, including $U_t$. The total is at most $q(e+1)$.
+
+Every group with one $t$ is represented with its counts intact.
+For rows with at least two units in $t$, the only other possible
+tests involve $Q_i,E_{ti},V_i$ already covered, or $D_{ij}$ outside
+$t$, which accepts the entire group. This proves sufficiency.
+
+\paragraph{Only two accessible classes.}
+Assume now $|S_B|,|S_C|\ge2$. When $d=2$ both sets equal
+$\{s,t\}$ and $z=n-2\ge3$. Pay for each of the four possible
+counts supported there. For each $y\in Y$ pay for the count
+$yst$. Pay once for the union of all $yss$ rows, and once more
+for all $ytt$ rows. This costs at most $q(z+6)\le q(e+1)$.
+Indeed, from any $yss$ row the same $A$ edge at $y$ extends to
+$yst$, since $B,C$ can take distinct classes. Only $U_s,V_t$
+can be lost in this change, and both are preserved by the paid union.
+The same argument works for $ytt$.
+
+\subsection{One edge of the first worker can do several jobs}
+
+Assume $|S_B|,|S_C|\ge2$ and $d\ge3$. On $S$ join $i$ to $j$
+when $B,C$ can take these two distinct classes in some order.
+For each edge of this auxiliary graph save one ordered choice
+of the two actual slots.
+
+\topic{After removing any class, no remaining vertex is isolated}
+Indeed, the remaining accessible sets are nonempty and have a union
+of size at least two. A class accessible to just one worker can be
+paired with any class accessible to the other. If both can use the
+first class, pick any other remaining class and give it to a worker
+who can use it.
+
+Choose $q$ edges of $A$ with distinct available names and call them
+anchors. Let $a$ of them go to $Y$. There are $e-\binom z2$
+mixed tests $E_{ij}$ with at least one end in $S$. Tests with both
+ends in $Y$ are impossible. Give each of the former tests an
+allowance of $q$ rows. For each anchor perform the following steps,
+writing $h$ for the class of its slot.
+\begin{enumerate}
+\item For every auxiliary edge $ij$ avoiding $h$, combine its saved
+slots with the anchor. The result is a real matching of type $hij$
+in three distinct classes. Charge it to $E_{ij}$.
+\item For each $j\in S\setminus\{h\}$ choose a neighbour $i$ of $j$
+after removing $h$. Borrow the already charged matching $hij$ for
+$E_{hj}$.
+\item After processing all anchors, complete the lists for the mixed
+tests by name. For any one test an anchor is used at most once, since
+a charged row uses a pair avoiding $h$ and a borrowing uses a pair
+containing $h$.
+\end{enumerate}
+Each anchor going to $S$ supplies $d-1$ borrowings and each going to
+$Y$ supplies $d$. Thus the mixed tests cost at most
+\begin{equation}\label{cap:mixed}
+                 q\left(e-\binom z2\right)-q(d-1)-a .
+\end{equation}
+Notice that $E_{hj}$ need not be an edge of the auxiliary graph.
+The anchor already fills its first endpoint.
+
+Every anchor supplies a row in three distinct classes, hence passes
+each $D_{ij}$. It also supplies such a row containing any specified
+$j\in S$, covering $Q_j$. A class $y\in Y$ can only be used by $A$,
+so $Q_y$ is the union of the tests $E_{yj}$ over $j\in S$, and
+$U_y$ is impossible. For $V_y$, every anchor outside $y$ already
+offers a matching avoiding $y$, since $B,C$ have no slots there.
+Completing these lists therefore adds at most $a$ rows in all.
+
+\subsection{Pairing a double demand with an avoidance test}
+
+We need only the tests $U_j,V_i$ for $i,j\in S$.
+A single row can sometimes do both jobs even if the original
+witnesses are different.
+
+\begin{lemma}\label{cap:pair}
+For distinct $i,j\in S$, assume
+\[
+ S_B\setminus\{i,j\}\ne\varnothing,\qquad
+ S_C\setminus\{i,j\}\ne\varnothing .
+\]
+Then $U_j,V_i$ together require at most $q$ rows.
+\end{lemma}
+\begin{proof}
+Keep the edge of $A$ fixed in every transformation. If $B,C$
+cannot take two distinct slots in $j$, any matching satisfying $U_j$
+has $A$ and one other worker in $j$. Move the remaining worker
+outside $\{i,j\}$. This produces a row in the intersection carrying
+the same name.
+
+If $B,C$ can take two distinct slots in $j$, fix such a pair.
+In any matching satisfying $V_i$, worker $A$ avoids $i$. If $A$
+also avoids $j$, use the fixed pair. Otherwise at least one slot of
+the pair avoids $A$'s slot. Keep its worker there and move the other
+outside $\{i,j\}$. This time every name available for $V_i$ occurs
+in the intersection. Both cases justify the second sharing rule.
+\end{proof}
+
+For $d\ge4$ order $S$ cyclically and pair each $V_i$ with $U_j$
+at its successor. The only neighbour pairs to avoid are $S_B$ or
+$S_C$ when these sets have exactly two elements. A single forbidden
+pair can be separated in a cycle of length at least four. If both
+sets have size two, $d=4$ and the pairs are disjoint, so alternate
+between them. For $d=3$, some pair satisfies the lemma since at
+most two of the three pairs are forbidden. Use both orientations
+of that pair, charging each separately, leaving just one $V$ test
+unpaired. In this case $z\ge2$.
+
+Thus the number $v$ of unpaired avoidance tests satisfies
+$v\le\binom z2$. The last step costs $q(d+v)$ rows at most.
+Together with \eqref{cap:mixed} and the $a$ supplementary rows,
+the bound is
+\[
+ q\left(e-\binom z2\right)-q(d-1)-a+a+q(d+v)
+     =q\left(e+1-\binom z2+v\right)\le q(e+1).
+\]
+This completes the proof of Theorem~\ref{cap:jobsvalue}.
+
+\topic{Where the free construction fails}
+The graph forces new rows every time a particular edge of $A$ can
+be extended in several ways. The proof used precisely this freedom
+to preserve one name while changing the other two slots. Removing
+selected matchings from the menu, attaching independent names to
+complete triples, or charging a separate cost for keeping particular
+slots can invalidate the argument. In particular, a bound on the
+number of complete matchings does not by itself control the number
+of distinct choices made by each worker.
