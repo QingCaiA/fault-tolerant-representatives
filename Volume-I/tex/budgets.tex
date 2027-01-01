@@ -1,0 +1,422 @@
+\section{Local budgets and the shortest common table}
+\label{sec:budgets}
+
+Six jobs occupy a three-by-two array. A separate job tests whether a
+particular component is available. A planner wants to store as few complete
+schedules as possible. The left office pays for every different local
+schedule it has to keep, even if several complete schedules use it.
+Giving this office one more slot can save three complete schedules.
+The numbers in the first two columns below will follow from an explicit
+matching instance.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Left slots & Minimum schedules & Sharing among six jobs\\
+\midrule
+3 & 7 & One class per column\\
+4 & 4 & One class per row\\
+\bottomrule
+\end{tabular}
+\end{center}
+The extra job always takes a separate slot. Why does the layout matter?
+Two jobs can agree on their left choices and still require different
+choices on the right. Conversely, a locally expensive arrangement can
+make those right choices identical within each class.
+
+We first characterize the tradeoff for one block with binary records.
+We then turn to simultaneous limits on a fixed tree. Both constructions
+develop the matching and scheduling examples in \cite[notes A8 and A12]{notes}.
+
+\subsection{Which decisions are charged?}
+
+Each of $n$ groups supplies exactly one of two distinct records, indexed by
+$0,1$. Thus a complete row $x$ is a binary word. All costs are zero here.
+Pairwise exclusions, for example two records competing for one slot,
+give a common formula $B$ in conjunctive normal form with at most two
+literals per clause. We may specify a demand $p$ by a set of labels.
+For each label, at least one of its providers must be selected.
+A failure set $F$ forbids every record bearing any failed name.
+A scenario $e=(p,F)$ consequently gives a formula $B_e$ formed by
+adding provider clauses and prohibitions to $B$. Provider clauses may be long.
+
+Let $R_e$ be the set of complete rows satisfying $B_e$. Retain just the
+successful scenarios $E=\{e:R_e\ne\varnothing\}$. If $E$ is empty, the
+empty table suffices. Assume henceforth that $E$ is nonempty. A table
+$T$ must meet each $R_e$. Its length is $|T|$ and the minimum length is
+$\tau$. We will charge two different kinds of local storage.
+\begin{itemize}
+\item A pool of records stores the alternatives allowed at each group,
+      with all compatible recombinations available.
+\item A dictionary on $L\subseteq\{1,\ldots,n\}$ stores entire words
+      $x|_L$. The charge for a table is $|\pi_L T|$, counting each
+      distinct restriction once. A new mixture of two words costs another
+      slot if it is used.
+\end{itemize}
+In both cases the full rows can be reselected before the table is fixed.
+Later changes to a prescribed table, with its right-hand choices locked
+in place, would impose further constraints.
+
+\subsection{Recognizing a common binary formula}
+
+A literal is a prescription $x_i=a$. Write $P_e$ for all literals true
+throughout $R_e$, including indirect consequences. Let $H$ forbid every
+pair of literals that never occur together in any one row of
+$\bigcup_{e\in E} R_e$. Pairing a literal with itself also tests whether
+it ever occurs. For a set of literals $P$, let $[H;P]$ be the models of
+$H$ extending $P$. The question is whether each scenario can be specified
+by a list of fixed choices against one common background.
+
+\begin{proposition}\label{prop:jnt-recognize}
+There is a common formula with clauses of width at most two whose models,
+after imposing suitable literals for each $e$, are exactly $R_e$ if and
+only if
+\[
+                         [H;P_e]\subseteq R_e\qquad(e\in E).
+\]
+In that case equality holds for each $e$.
+\end{proposition}
+\begin{proof}
+Every row in $R_e$ satisfies $H$ and $P_e$. Conversely, every clause
+of any such common formula holds on the union of the $R_e$. Its
+falsifying pair is forbidden by $H$. All its scenario-specific
+prescriptions belong to $P_e$. Hence $[H;P_e]$ can contain only rows
+allowed by that representation. For sufficiency use $H$ itself.
+\end{proof}
+
+Existence tests with one or two fixed choices determine $P_e$ and $H$.
+To check inclusion, try falsifying each clause of $B_e$ by fixing all
+its literals false in $[H;P_e]$. A successful trial exhibits an extra row.
+Although the final checks are binary satisfiability tests, computing the
+initial pairs can require solving the original wide-clause problem.
+The criterion imposes common structure across scenarios. Even the two
+binary clauses $x\lor y$ and $x\lor\neg y$, each as a separate scenario
+with $B$ empty, fail it. The record pool restricted to $x=0$ can meet
+each separately, but now needs two rows instead of the single row
+available with $x=1$.
+
+The following elementary intersection property explains the role of
+binary clauses. See \cite{chepoi} for background on Helly properties and
+satisfiability.
+
+\begin{lemma}\label{lem:jnt-pairs}
+In a satisfiable formula with clauses of width at most two, a finite
+list of literals extends to one solution whenever every sublist of at
+most two literals does.
+\end{lemma}
+\begin{proof}
+The coordinatewise majority of three solutions is a solution.
+If both literals of a clause were false in the majority, each would be
+false in at least two inputs. Some input would violate the whole clause.
+Unit clauses are immediate. For a list of length at least three, delete
+each of the first three literals in turn. Inductively extend each
+shorter list. The majority of the three extensions keeps every required
+literal.
+\end{proof}
+
+\subsection{Two levels of coloring}
+
+Assume the criterion of Proposition~\ref{prop:jnt-recognize}. Draw a graph
+$G$ on $E$ by joining scenarios that force opposite choices at some
+group. Draw $G_L$ on the same vertices using just the groups in $L$.
+In particular, $G_L$ is a subgraph of $G$.
+An edge of $G$ prevents sharing a full row. An edge of $G_L$ prevents
+even sharing a dictionary word.
+
+
+
+For unconstrained partial assignments the conflict-graph coloring
+description is standard in covering array construction \cite{sarkar}.
+Here the common background formula must first admit the required
+extensions. A second cost counts distinct left projections across all
+the completed rows.
+
+\begin{theorem}\label{thm:jnt-coloring}
+The shortest table has $\tau=\chi(G)$ rows. A dictionary preserving
+success for each scenario needs at least $\chi(G_L)$ words and this
+number suffices. With at most $s$ dictionary words, the minimum number
+of complete rows is
+\begin{equation}
+ K_L(s)=
+ \min_{\substack{E=A_1\dot\cup\cdots\dot\cup A_j,\ j\le s\\
+                  A_i\ \text{independent in }G_L}}
+                  \sum_{i=1}^{j}\chi(G[A_i]).
+ \label{eq:jnt-color}
+\end{equation}
+The parts are nonempty. A minimum over an empty family is $+\infty$.
+\end{theorem}
+\begin{proof}
+Consider first an independent set of $G$. Its combined prescriptions
+extend to a row. Indeed, if a literal from $P_e$ were incompatible under
+$H$ with a literal from $P_f$, then $e$ would force the opposite of the
+second literal. This would give the missing edge $ef$. Now apply
+Lemma~\ref{lem:jnt-pairs}. Assigning each scenario to a serving row gives
+a coloring in the other direction.
+
+For the lower bound in \eqref{eq:jnt-color}, assign each scenario to
+one serving row, then group the scenarios by that row's dictionary
+word. Each part is independent in $G_L$. Within a part, rows still have
+to color $G[A_i]$. Different parts use disjoint sets of rows.
+
+For the upper bound, take such a partition. In one part, combine all
+the forced literals on $L$. The same incompatibility argument, now
+using only literals on $L$, shows they extend to a solution of $H$.
+Call its restriction $y$. Color this part in $G$. In each color class
+the full prescriptions are jointly compatible. They are also compatible
+with each individual bit of $y$. Otherwise some scenario in the part
+would force the opposite bit on $L$, which was included when choosing
+$y$. The lemma joins the prescriptions to the entire word $y$.
+This gives one full row per color, with the same left word throughout
+the part. Repeating for all parts proves the upper bound, and applying
+this construction to a minimum coloring of $G_L$ proves the dictionary
+claim.
+\end{proof}
+
+The formula allows exponential search. Indeed, for any simple graph,
+use a group at each vertex. Choice $1$ occupies every incident edge as a
+unit-capacity resource. Choice $0$ bears the vertex's private failure
+name. Ask for the empty demand under no failure and every single failure.
+Failing a name forces its vertex to $1$ and its neighbors to $0$.
+Nonneighbors can be set to $1$ together. The conflict graph of these
+scenarios is the given graph with one additional isolated vertex.
+
+\begin{corollary}\label{cor:jnt-pool}
+Let $D$ consist of the groups forced both ways across successful
+scenarios. The minimum total size of a pool of individual records is
+$n+|D|$. Every pool retaining success for each scenario still admits a
+table of length $\tau$.
+\end{corollary}
+\begin{proof}
+Restricting a pool fixes some literals. If the pool retains each
+scenario, these fixed literals extend with $P_e$ separately for each
+$e$. They therefore extend with the union of the prescriptions of any
+independent set of $G$, by Lemma~\ref{lem:jnt-pairs}.
+
+Both records are necessary at each group of $D$. To achieve the lower
+bound, keep both there, and at every group forced just one way keep
+that value. These latter choices are pairwise compatible. Incompatibility
+would make one of their forcing scenarios force the opposite of the other
+choice and put its group in $D$. Extend them to a model of $H$, and use
+this model also to fix the groups never forced. Every fixed choice is
+compatible with every literal of each $P_e$, since otherwise its opposite
+would be forced. Apply the lemma once more to retain each scenario.
+\end{proof}
+
+\subsection{A rectangle realized by matchings and schedules}
+
+Take $k>\ell\ge2$. The main demands are cells $(i,j)$ with
+$0\le i<k$ and $0\le j<\ell$. Write $i_h,j_t$ for the bits in fixed-length
+binary encodings of lengths $u=\lceil\log_2 k\rceil$ and
+$v=\lceil\log_2\ell\rceil$. All bits in the following menu are initially
+independent.
+\begin{itemize}
+\item Demand $(i,j)$ fixes the $u$ right bits to the word for $i$.
+\item The left block has $2uv$ bits indexed by $(h,t,r)$ with
+      $r\in\{0,1\}$. Demand $(i,j)$ fixes this bit to $i_h$ precisely
+      when $r=i_h\oplus j_t$. Here $\oplus$ denotes addition modulo two.
+\item Add one bit on each side whose value $1$ bears the same name $z$.
+      Main demands leave both free. A separate demand $\star$ requires
+      both to be $1$. Each demand is tested both with and without failure
+      of $z$.
+\end{itemize}
+The failed version of $\star$ is impossible. Each failed main demand
+implies its unfailed version, so keep the former for the covering
+calculation. The unfailed $\star$ now conflicts with every main vertex
+on the left and needs a separate row.
+
+Two main cells conflict globally just when their row indices differ.
+They conflict on the left just when \emph{both} indices differ. Indeed,
+a change in $i_h$ alone switches the index $r$, whereas simultaneous
+changes in $i_h$ and $j_t$ leave $r$ fixed and prescribe opposite values
+there. Thus a set independent on the left lies in a single row or a
+single column. Within such an independent set, two cells in different
+rows force every member into their common column.
+
+\begin{proposition}\label{prop:jnt-rectangle}
+With $s$ left slots for main demands and one for $\star$, the optimum is
+\[
+ K_L(s+1)=1+
+ \begin{cases}
+ +\infty & s<\ell,\\
+ (s-\ell)+(k-s+\ell)\ell & \ell\le s<k,\\
+ k & s\ge k .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+A row class costs one complete row. A column class costs its cardinality
+because the cells have distinct row indices. If $s<k$ and $a$ parts are
+row classes, some row has none. Its $\ell$ cells need at least $\ell$
+column classes, whence $a\le s-\ell$. Assign singletons to either type
+consistently. The row classes cover at most $a\ell$ cells, so the cost
+is at least $a+(k-a)\ell$. Take $s-\ell$ whole rows and partition the
+remaining cells by columns for equality. When $s\ge k$, taking every
+row as a class attains the unrestricted optimum.
+\end{proof}
+
+For $k=3,\ell=2$ the main demands cost six full rows with two left
+slots and three with three slots. Adding $\star$ gives the opening
+example. For general $k,\ell$, the ratio $(k\ell+1)/(k+1)$ is unbounded
+when both parameters grow. Corollary~\ref{cor:jnt-pool} explains why
+charging individual records would miss this effect.
+
+To recover actual edges, replace every bit $a$ by a separate $K_{2,2}$
+with edges from $(a,b)$ to $(a,d)$, $b,d\in\{0,1\}$. Give the two
+edges out of each left vertex its own color. A rainbow perfect matching
+chooses a permutation in each component. Its bit is $b\oplus d$, the
+same for both chosen edges. Attach the label for each prescribed value
+to the corresponding edge with $b=0$, and attach any failure name there
+as well. A demand asks for all its prescription labels. Keep each
+component together when projecting. This correspondence is bijective
+both on rows and on the left words used in the charge. Equivalently
+one may schedule worker $(a,b)$ at time $(a,d)$ with provider
+$(a,1-d)$, using every worker, time and provider once. In this
+realization the provider constraint follows from the time constraint.
+
+\subsection{Simultaneous budgets on a matching tree}
+
+One block has so far been singled out for compression. To see what
+can go wrong with several blocks, consider four centers with tree
+$((A,C),(B,D))$. Each center selects one edge to a slot, and the four
+slots must be distinct. The charge at each proper node is the number
+of different tuples of its actual edges in $T$. For example, $AC$ is
+charged for pairs, even if each of $A$ and $C$ is also charged separately.
+
+Use a bipartite demand graph $(U,V;E_0)$ without isolated vertices and
+with $m=|E_0|>0$. Each group $e=u_ev_e$ has a bit $\sigma_e$.
+Center $A$ offers $(u,x)$ for $u\in U$ and $x\in\{0,1\}$. Center $B$
+offers $(v,y)$ similarly. Their edges go to distinct slots indexed by
+the respective vertex and bit. Each supplies its vertex label and bit
+label, both specific to that side. The other centers $C,D$ each offer
+an edge $(e,z,a)$ for each group, bit $z$ and mode
+$a\in\{0,\mathrm{red},\mathrm{blue}\}$. This edge supplies the side's
+group label and bit label $1-z$. Mode $0$ is unnamed. The other modes
+bear the indicated failure name and use distinct private slots.
+The unnamed slots are shared between $C$ and $D$ according to
+\[
+ C(e,z,0)\longrightarrow s_{e,z},\qquad
+ D(e,z,0)\longrightarrow s_{e,1\oplus z\oplus\sigma_e}.
+\]
+These slots are separate from all vertex slots. This version uses
+only the cross-side slot conflict needed for the example.
+
+Each group asks for its two group labels, its two endpoint labels and
+both bit labels on each side. Test no failure, failure of red, and
+failure of blue. Covering the bit labels forces the group bit to equal
+the vertex bit on each side. Thus a useful row has the unique description
+\[
+ (e,x,y,a,b),\qquad a=b=0\ \Longrightarrow\ x\oplus y=\sigma_e .
+\]
+The implication expresses exactly the slot conflict. No row serves two
+groups. An unnamed row exists for every group.
+
+Write $b_P$ for the budget at node $P$. Assume
+$b_A\ge |U|$, $b_B\ge |V|$ and
+$h_L=\min(b_C,b_{AC})\ge m$, $h_R=\min(b_D,b_{BD})\ge m$.
+If any condition fails, coverage is impossible. Select vertices
+$X\subseteq U\cup V$ with
+\[
+          |X\cap U|\le b_A-|U|,\qquad |X\cap V|\le b_B-|V|.
+\]
+These vertices may use both bits. Give every other vertex one bit $t_i$.
+Let $d$ be the minimum, over such $X$ and $t$, of the number of groups
+disjoint from $X$ with $t_{u_e}\oplus t_{v_e}\ne\sigma_e$.
+
+\begin{theorem}\label{thm:jnt-tree}
+The minimum length under all six budgets is $m+d$ if
+$d\le(h_L-m)+(h_R-m)$, and $+\infty$ otherwise.
+\end{theorem}
+\begin{proof}
+Discard rows serving no demand. On either side a group edge determines
+the corresponding vertex edge, so the group leaf and its parent have
+the same projection count. Let $X$ contain precisely the vertices using
+both bits. Every vertex is used and the stated bounds on $X$ follow.
+For each violated group outside $X$, take one serving row. It bears
+a name on at least one side. Fail that name. A second row for this
+group must then change the group edge on that side. Charge one extra
+projection to that side. Charges from different groups are distinct.
+Thus every table pays at least $m+d$ rows and the sides together
+must have at least $d$ spare slots.
+
+Conversely, minimize over $X,t$. Each group touching $X$ can choose
+its flexible bits independently so that the equation holds. Use one
+unnamed row for each satisfied group. Distribute the $d$ violated
+groups between the two sides within their spare capacities. Supply
+two rows for each such group, one red and one blue on its assigned
+side, keeping the other side unnamed and the vertex bits fixed.
+Every failure leaves a row. The group and parent counts attain the stated charges,
+and the vertex counts stay within budget.
+\end{proof}
+
+For a four-cycle take the groups in order
+$u_0v_0,u_1v_0,u_1v_1,u_0v_1$. Compare signs $0000$ and $1000$.
+With each vertex fixed to one bit, summing all four equations modulo
+two cancels every vertex. A single violated equation is necessary and
+sufficient in the second case. Allowing one flexible vertex breaks
+the cycle and removes that violation. This is the elementary balance
+test for signed graphs \cite{zaslavsky}.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$(b_A,b_B)$ & $(b_C,b_{AC})$ & $(b_D,b_{BD})$ & $0000$ & $1000$\\
+\midrule
+$(2,2)$ & $(4,4)$ & $(4,4)$ & $4$ & $+\infty$\\
+$(2,2)$ & $(5,4)$ & $(4,4)$ & $4$ & $+\infty$\\
+$(2,2)$ & $(5,5)$ & $(4,4)$ & $4$ & $5$\\
+$(3,2)$ & $(4,4)$ & $(4,4)$ & $4$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Even the full distribution of table sizes together with five projection
+counts can miss the difference. Omit $B$ and change the signs from
+$\sigma$ to $\sigma'$. In every matching, read the actual group $e$
+at $D$ and flip the bits at both $B$ and $D$ by
+$\sigma_e\oplus\sigma'_e$. This involutive correspondence preserves
+slot feasibility and every answer, including when the group labels
+disagree and the row is useless. The projections at $D$ and $BD$
+undergo fixed permutations, and $A,C,AC$ are untouched. Only $B$
+alone lacks the group index needed for that permutation. Applying the
+bijection row by row proves the assertion. Exchanging sides gives the
+same conclusion when $A$ is omitted. The budgets detect the need to
+reuse a vertex choice across groups, information that each of these
+two partial lists of counts loses.
+
+\newpage
+\subsection{A checkable obstruction and an unbounded gap}
+
+Call a cycle negative if the sum of its signs is odd. A certificate for
+the extra rows can now be read from the demand graph alone. Put
+$a=b_A-|U|$ and $b=b_B-|V|$.
+
+\begin{corollary}\label{cor:jnt-signed}
+The number $d$ in Theorem~\ref{thm:jnt-tree} is the minimum number of
+edges that must be deleted to meet every negative cycle remaining
+after deleting at most $a$ vertices of $U$ and $b$ vertices of $V$.
+Both choices of deletions are optimized together.
+\end{corollary}
+\begin{proof}
+Given $X,t$, remove $X$ and every violated edge. The surviving
+equations preclude a negative cycle by addition modulo two.
+Conversely, after the indicated deletions, choose a spanning tree in
+each surviving component, set a root bit to zero and propagate bits
+along its tree edges. Each remaining edge outside the tree completes
+a cycle whose signs sum to zero, so it too is satisfied. Violations
+are therefore confined to the deleted edges.
+\end{proof}
+
+In particular, $r$ vertex-disjoint negative cycles certify that at
+least $\max(0,r-a-b)$ extra rows are needed whenever a table exists.
+Each flexible vertex can remove at most one of these cycles. To see
+sharpness, take $r$ disjoint four-cycles, each with one edge of sign $1$
+and the other three of sign $0$,
+and keep the same four centers regardless of $r$. A flexible vertex
+on each of $\min(r,a+b)$ different cycles removes those obstructions.
+On each remaining cycle one edge deletion suffices. Consequently
+\[
+                   d=\max(0,r-a-b).
+\]
+With $a=b=0$ and enough spare group slots, the all-zero signs give
+$4r$ rows and the modified signs give $5r$. Reducing the combined
+spare slots below $r$ makes the latter problem infeasible.
+These deletions are a way to compute a lower bound and its matching
+construction. Every group in the physical instance still has to be
+served, including groups incident with a flexible vertex.

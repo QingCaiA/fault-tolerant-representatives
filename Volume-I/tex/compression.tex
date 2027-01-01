@@ -1,0 +1,780 @@
+\section{Exact bounds for finite menus}\label{sec:cmp-menu}
+
+A distributor has several plans for meeting a demand. Some plans serve
+more customers than others. Each relies on particular facilities, any
+of which might fail. Deleting a plan can lose the ability to supply
+a customer, or it can leave every customer covered and raise the price
+of serving one of them. How much storage can this distinction cost?
+
+\subsection{A demand order and a budget for failures}
+
+Let $P$ be a finite partially ordered set. Read $p\le q$ as saying
+that $q$ is at least as demanding as $p$. Each row $x$ of a finite menu
+$W$ has a distinct identity, a down-set $D(x)\subseteq P$ of demands it
+can meet, a support $A(x)$ of at most $b$ failure labels, and a fixed
+cost $c(x)\in\mathbb Z_{\ge 0}$. A column $(p,F)$ succeeds on $x$ when
+\[
+             p\in D(x),\qquad A(x)\cap F=\varnothing .
+\]
+Allow all failure sets of size at most $d(p)$, where $d$ is nonnegative,
+integer-valued, and order reversing in the weak sense
+\[
+               p\le q\quad\Longrightarrow\quad d(p)\ge d(q).
+\]
+For example, the demand itself might spend part of a common budget.
+If several services must be delivered together, the down-set records
+which combinations one row can actually deliver.
+
+Write $\tau_{\rm feas}(W)$ for the minimum size of a subset $T\subseteq W$
+retaining a witness for every successful column, and $\tau_{\rm opt}(W)$
+for the minimum retaining a minimum-cost witness for every such column.
+In the second case the minimum over $T$ equals the minimum over $W$ on
+every column, with $\min\varnothing=+\infty$. Equivalently, both menus
+give identical answers for every upper bound on cost. We charge one
+unit per distinct original row. A row can serve many columns.
+
+We use the one-sided form of the classical set-pairs bound
+\cite{bollobas,frankl}. A short proof fixes the direction of the
+asymmetric condition used below.
+
+\begin{lemma}\label{lem:cmp-skew}
+Let $(A_i,F_i)_{i=1}^m$ satisfy $|A_i|\le b$, $|F_i|\le d$ and
+$A_i\cap F_i=\varnothing$. Suppose that $A_j\cap F_i\ne\varnothing$
+whenever $i<j$. Then $m\le\binom{b+d}{b}$.
+\end{lemma}
+\begin{proof}
+If one bound is zero, at most one pair is possible. Otherwise enlarge
+each set to its bound with fresh labels, distinct across all padding
+positions. Assign to every label a different rational $t$ and the
+vector $(1,t,\ldots,t^{b+d-1})$ in dimension $b+d$. Any $b+d$ distinct
+labels give a basis by the Vandermonde determinant. Take the exterior
+product $a_j$ of the $b$ vectors of $A_j$, in any fixed order, and
+likewise $f_i$ for $F_i$. The coefficient of the volume form in
+$a_j\wedge f_i$ is zero for $i<j$ and nonzero for $i=j$. Thus the $a_j$
+are linearly independent in a space of dimension $\binom{b+d}{b}$.
+\end{proof}
+
+Let $\operatorname{wd}(S)$ denote the largest size of an antichain
+in the induced order on $S$, with $\operatorname{wd}(\varnothing)=0$.
+Put $B_j=\binom{b+j}{b}$ for $j\ge 0$, $B_{-1}=0$, and
+$P_i=\{p\in P:B_{d(p)}>i\}$ for $i\ge 0$.
+
+\begin{theorem}[Ordered demands]\label{thm:cmp-width}
+Fix $P,d,b$. Over all finite menus as above, allowing sufficiently
+many failure labels, the two worst-case minima are
+\begin{align}
+ \max_W \tau_{\rm feas}(W)
+   &=\sum_{i\ge 0}\operatorname{wd}(P_i)
+     =\sum_{j\ge0}(B_j-B_{j-1})
+            \operatorname{wd}\{p\in P:d(p)\ge j\},\label{eq:cmp-feas}\\
+ \max_W \tau_{\rm opt}(W)
+   &=\sum_{p\in P} B_{d(p)}.\label{eq:cmp-price}
+\end{align}
+All sums have finite support. Even an inclusion-minimal table
+preserving feasibility satisfies the first upper bound.
+Both maxima admit menus with $|A(x)|=b$ for every row.
+\end{theorem}
+\begin{proof}
+The idea is to bound the length of each chain of indispensable rows,
+then count how many rows can occur at a given height.
+
+Take an inclusion-minimal table preserving feasibility. Every row $x$
+has a private column $(p_x,F_x)$, answered by $x$ alone in this table.
+This familiar reduction gives an identity submatrix of the incidence
+matrix \cite{groenland}. Order the rows by their requests, breaking ties
+among equal requests with an arbitrary linear order and leaving
+incomparable requests incomparable.
+
+Consider any chain $x_1<\cdots<x_m$. For $i<j$, row $x_j$ meets $p_{x_i}$
+because it meets $p_{x_j}$. Hence it must encounter a label of $F_{x_i}$
+or else the private column would have a second answer. All the failure
+sets on the chain have size at most $d(p_{x_1})$.
+Lemma~\ref{lem:cmp-skew} gives $m\le B_{d(p_{x_1})}$. Give $x$ the
+integer $i(x)$ equal to the longest chain length starting at $x$, less
+one. This integer decreases strictly along the order and is less than
+$B_{d(p_x)}$. Rows with the same integer $i$ therefore have distinct,
+pairwise incomparable requests in $P_i$. Summing over $i$ proves the
+first upper bound. Grouping the integer levels in the intervals
+$B_{j-1}\le i<B_j$ proves the second expression in
+\eqref{eq:cmp-feas}.
+
+For sharpness order the $b$-subsets of the positive integers by
+increasing maximum, resolving ties consistently. Index them from zero
+as $A_0,A_1,\ldots$, so that the first $B_j$ sets comprise all
+$b$-subsets of $[b+j]=\{1,\ldots,b+j\}$. For $b=0$ use just the empty
+set. At each nonempty level $P_i$ choose a maximum antichain and give
+its members $p$ a row $(p,i)$ of support $A_i$ and down-set
+$\{r:r\le p\}$. Its private column is
+\[
+                (p,\ [b+d(p)]\setminus A_i).
+\]
+Indeed, any competing row $(q,k)$ meeting $p$ has $q\ge p$ and hence
+$A_k\subseteq [b+d(q)]\subseteq[b+d(p)]$. Unless it is the same row,
+the antichain condition gives $k\ne i$. A different $b$-set in that
+interval hits the displayed failure set. This proves sharpness.
+
+For the price bound, fix $p$ and order the eligible rows by increasing
+cost with a fixed tie order. For each $F$ with an answer, mark its first
+surviving row. Each distinct marked row $x$ has a witnessing set $F_x$
+that meets all earlier marked supports. Reversing the list gives
+Lemma~\ref{lem:cmp-skew}. Taking the union over $p$ proves
+\eqref{eq:cmp-price} from above. This is the uniform disjointness case
+of weighted representative families \cite{fomin}.
+
+For the reverse inequality, use every pair $(p,i)$ with $p\in P_i$ in
+the same construction, now with cost $|\{r:r\le p\}|$. In the column
+displayed above, the surviving competitors with $q>p$ cost strictly
+more, and those with $q=p$ and $k\ne i$ are excluded. Each row is thus
+a unique cheapest answer somewhere.
+\end{proof}
+
+\begin{example}[The cost of preserving prices]
+Take three service labels, all subsets as requests ordered by inclusion,
+$b=2$ and $d(p)=3-|p|$. The successive values $B_0,\ldots,B_3$ are
+$1,3,6,10$. For $j=0,1,2,3$ the widths in
+\eqref{eq:cmp-feas} are $3,3,3,1$, respectively. Indeed the Boolean
+lattice on three elements partitions into three chains and the first
+three truncations contain the singleton layer. Thus the worst
+feasibility length is $3+6+9+4=22$. Preserving minimum prices gives
+$10+3\cdot6+3\cdot3+1=38$. The two maxima need not use the same menu.
+\end{example}
+
+The chain argument uses one upper bound on the sizes of all failure
+sets along a chain. If the budget increases for a stronger request,
+that step needs a different justification. The fixed-price condition
+also matters. With arbitrary prices depending on the column, identical
+acceptance sets could still hide a different unique winner in every
+column.
+
+\subsection{What the number of eligible rows can tell us}
+
+We now keep the eligibility of each class fixed and vary the pattern
+of shared failures. Let $\mathcal A$ be a finite set of classes. For
+each basic request $p$ let $\varnothing\ne E_p\subseteq\mathcal A$ be
+the eligible classes, and let $0\le d_p<q$ be an additional failure
+budget. Every row has one class and a nonempty support in a common
+pool of failure labels. Each class contains at least $q$ rows with
+pairwise disjoint supports within that class. A request can use any
+row of an eligible class that avoids $F$, for every $|F|\le d_p$.
+Thus every column has an answer before compression.
+
+For price preservation the eligible classes can be the cheapest
+classes for the basic request if the same minimum remains attainable
+after every permitted failure. When the cheapest option can disappear
+entirely, higher price levels must be considered too. For instance,
+one cheap row and one expensive row with disjoint singleton supports
+are both needed under a single failure.
+
+Define two integers, with both minima over
+$n\in\mathbb Z_{\ge0}^{\mathcal A}$.
+\begin{align*}
+ M&=\min\Bigl\{\sum_a n_a:
+           \sum_{a\in E_p}n_a\ge d_p+1\ \text{for every }p\Bigr\},\\
+ H&=\min\Bigl\{\sum_a n_a:
+           \max_{a\in E_p} n_a\ge d_p+1\ \text{for every }p\Bigr\}.
+\end{align*}
+In either minimum one may truncate each entry to $q$. The first is an
+integer multicover. The second insists on enough rows from one eligible
+class for each request.
+
+\begin{theorem}[Two extremes of shared failure]\label{thm:cmp-multi}
+For each realization of the supports, the minimum representative table
+length $\tau$ satisfies
+\[
+             M\le \tau\le H\le \sum_{i=1}^M\min(i,q).
+\]
+For fixed eligibility sets, budgets and $q$, both $\tau=M$ and
+$\tau=H$ can occur, allowing unrestricted support size. For fixed
+$M,q$ the final bound on $\tau$ is attained as well.
+\end{theorem}
+\begin{proof}
+In a retained table, if the number of eligible rows is at most $d_p$,
+choose one label from each of their supports. The resulting failure
+set destroys all answers to $p$. This proves the lower bound. To
+obtain the upper bound choose $n_a$ internally disjoint rows in each
+class for an optimum of $H$. One eligible class alone survives all
+$d_p$ failures. If all supports are distinct private singletons,
+an optimum of $M$ works by the same counting argument across classes.
+
+For the other extreme, use all functions
+$f:\mathcal A\to[q]$ as the failure labels. Give class $a$ precisely
+$q$ rows, the $i$th supported on $\{f:f(a)=i\}$. The supports within
+a class are disjoint. If for some $p$ all eligible classes have
+at most $d_p$ retained rows each, list the retained indices separately
+in every such class. Choose a function $f_j$ whose value in each class
+is that list's $j$th entry whenever it exists, filling other values
+arbitrarily. The functions for $1\le j\le d_p$ destroy all retained
+eligible rows. This forces $H$, including the case $d_p=0$ where
+the obstructed table has no eligible row.
+
+Expand an optimum of $M$ into $M$ positions, one per copy of a class.
+Give position $i$ a multiplicity $\min(i,q)$, add multiplicities within
+classes, and truncate at $q$. A request with $r=d_p+1$ has an eligible
+position of index at least $r$. Its class alone receives at least
+$r$ copies. This proves the final bound. To force it, take $M$ classes
+with every nonempty subset $S$ as an eligibility set and required
+multiplicity $\min(q,|S|)$. Singleton requests force one copy of
+each class, which suffices for the multicover. Sorting any feasible
+vector for $H$ increasingly, its first $i$ classes force the $i$th
+entry to be at least $\min(i,q)$. The function construction now
+gives equality.
+\end{proof}
+
+This last example has a realization using both mutual exclusion and
+shared coverage. Number the classes $1,\ldots,M$, and make one
+unit-capacity port and one service label per class. A left choice
+$(a,i)$ uses port $a$ and the failure support of row $i$ of class $a$.
+A right choice $r$ uses every port except $r$. The choices fit together
+exactly when $a=r$. On the left supply all even labels except $a$ and
+on the right all odd labels except $r$. A request for all labels outside
+$S$ admits exactly the classes in $S$. Only the failure supports are
+subject to failure. For $M=4,q=3$ the two realizations have identical
+eligible classes but minimum lengths $4$ and $1+2+3+3=9$. The larger
+example uses $3^4$ possible failures, each row carrying $3^3$ of them.
+A bound on support size would be an additional restriction.
+
+\clearpage
+\section{Composition on a tree of menus}\label{sec:cmp-tree}
+
+The preceding bounds take the complete menu as input. Often we have
+only small menus, one per part of a system. The product can be
+enormous. To see what information has to cross a cut, first try
+replacing the two halves of a plan one at a time.
+
+Suppose a left choice using $u$ supplies $A,C$, and a right choice
+using $v$ supplies $B,C$. All three services are required. The left
+choice can switch to a cheaper option supplying only $A$ and using $w$.
+The right choice must now supply both $B$ and $C$, and must avoid $w$.
+A right option supplying only $B$ and using $w$ would have passed the
+test computed from the old left choice. It now fails twice. A usable
+local guarantee must apply to the exterior \emph{as it stands at the
+time of replacement}.
+
+\subsection{Encoding services by missed deliveries}
+
+Fix a rooted tree with $n\ge1$ leaves and two children at every internal
+node. Select one original
+item at each leaf. An optional leaf has an explicit idle item. An empty
+menu makes every root column infeasible, so assume nonempty menus.
+Each item $x$ has a nonnegative integer vector $u(x)$ indexed by a
+finite set $I$, cost $c(x)\in\mathbb Z_{\ge0}$ and failure support
+$A(x)$. For a tuple, use the sum of the vectors, the sum of the costs
+and the union of the supports, respectively. At the root allow a
+specified finite set $\mathcal K$ of capacity vectors. A column is
+$(k,F)$ with $k\in\mathcal K$ and $|F|\le d$. The test is
+\[
+            u_i(x)\le k_i\quad(i\in I),\qquad
+            A(x)\cap F=\varnothing .
+\]
+
+A scarce resource contributes its actual usage, with capacity one for
+exclusivity. For a service needed from at least $j$ leaves, assign one
+unit to each leaf \emph{missing} that service and use capacity $n-j$.
+For $j>n$ the request is impossible. Thus an item can supply several
+services simultaneously and several leaves can share the responsibility
+for one service. A choice among mutually exclusive ways to complete a
+partial item must be represented explicitly. Listing the union of the
+services of incompatible completions would change the feasible set.
+
+This additive formulation makes it possible to specify all local tests
+before choosing any particular exterior. We use the same principle as
+in composition of representative families for products and multisets
+\cite{product,gabizon}. Here we derive the local capacities and the
+number of rows needed for each from the original menus.
+
+\subsection{Rounding a residual capacity}
+
+Write $X_v$ for all tuples at the leaves below node $v$, before testing
+any capacities. For each coordinate $i$ let $S_{vi}$ be the set of
+possible sums inside $v$ and $O_{vi}$ the set outside. At leaves take
+the distinct values of that coordinate. For children $l,r$ of $v$ use
+\[
+ S_{vi}=S_{li}+S_{ri},\qquad
+ O_{li}=O_{vi}+S_{ri},\qquad O_{ri}=O_{vi}+S_{li},
+\]
+where $A+B=\{a+b:a\in A,b\in B\}$, and $O_{{\rm root},i}=\{0\}$.
+The two children can be chosen independently before testing, so each
+scalar set is exact. Values in different coordinates may come from
+different tuples.
+
+For a finite set $S$ put $[h]_S=\max\{a\in S:a\le h\}$ when defined,
+omitting undefined values from sets below. Form
+\begin{align*}
+ P_{vi}(k_i)&=\{[k_i-s]_{S_{vi}}:s\in O_{vi}\},\\
+ P_v&=\bigcup_{k\in\mathcal K}\prod_{i\in I} P_{vi}(k_i),
+ \qquad K_v=|P_v|.
+\end{align*}
+The entries of $P_v$ will be called local capacities. First fix a
+single root request, then allow all coordinatewise outside values.
+This preserves correlations among the requested capacities, even
+though it relaxes correlations in the exterior.
+
+For example, take inside values $\{0,2,7\}$, outside values
+$\{0,1,4,5\}$ and capacity $6$. The four residuals $6,5,2,1$ admit
+only two different sets of inside choices. Their rounded capacities
+are $2$ and $0$. Recording every integer between zero and six would
+obscure this saving.
+
+\begin{theorem}[Cost preservation at a cut]\label{thm:cmp-cut}
+Let $b_v$ bound $|A(x)|$ over $x\in X_v$. From the leaf menus one can
+construct tables $T_v\subseteq X_v$ with
+\begin{equation}\label{eq:cmp-cut}
+             |T_v|\le K_v\binom{b_v+d}{b_v}.
+\end{equation}
+For every $k\in\mathcal K$, every $s\in\prod_i O_{vi}$ and every
+$|F|\le d$, if $x\in X_v$ avoids $F$ and $u(x)+s\le k$, some $y\in T_v$
+passes these same tests with $c(y)\le c(x)$. At the root this preserves
+a minimum-cost original solution to every successful column.
+For a single cut, hold the nonempty scalar sets $S_{vi},O_{vi}$ and
+root requests fixed. The bound is sharp over instances allowing
+new menus, prices, labels and identities that realize the coordinate
+products independently. Replacement must keep the exterior fixed.
+\end{theorem}
+\begin{proof}
+For any feasible $x$, each inequality $u_i(x)\le k_i-s_i$ is equivalent
+to $u_i(x)\le [k_i-s_i]_{S_{vi}}$. If rounding is impossible in any
+coordinate, there is no such $x$. For each resulting vector $p\in P_v$
+take the rows satisfying $u(x)\le p$. The one-demand price bound
+in Theorem~\ref{thm:cmp-width} retains at most $\binom{b_v+d}{b_v}$
+winners for all failures. Their union works. The construction below
+will find them from child tables.
+
+To force equality, use one inside leaf with every pair $(u,E)$ where
+$u\in\prod_i S_{vi}$ and $E$ is a $b_v$-subset of $[b_v+d]$.
+Use support $E$ and price $\sum_i(\max S_{vi}-u_i)$. An outside leaf
+offers all vectors in $\prod_i O_{vi}$ at zero cost with empty support.
+For any $p\in P_v$, fix $k,s$ producing $p$ and fail $[b_v+d]\setminus E$.
+Every inside choice feasible for this exterior and avoiding the failure
+set has support $E$ and usage at most $p$.
+To cost no more than $(p,E)$ it must equal $p$ in every coordinate.
+This forces one row per pair $(p,E)$.
+\end{proof}
+
+For a concrete menu with correlations, some vectors in $P_v$ may
+never occur in a complete feasible plan. Also, a root table may choose
+a different exterior for every column. Neither circumstance is covered
+by the lower bound. The upper bound, in contrast, works after any
+sequence of replacements on disjoint subtrees. At each step recompute
+the exterior from the actual rows, which remain original choices.
+The full column still succeeds and its price never rises.
+
+\subsection{Finding the rows without listing the full product}
+
+For a fixed local capacity $p$ at a parent, one coordinate requires
+$a+b\le h$ with $a\in A=S_{li}$, $b\in B=S_{ri}$ and $h=p_i$.
+Use the set of maximal pairs
+\[
+ C(A,B,h)=\max_{\le_{\rm prod}}\{(a,b)\in A\times B:a+b\le h\}.
+\]
+In increasing order of $a$, the values of $b$ strictly decrease.
+Hence there are at most $\min(|A|,|B|)$ pairs. Every feasible pair
+is bounded by one of them. For example, with $A=\{0,2\}$, $B=\{0,1\}$
+and $h=2$, the maximal pairs are $(0,1)$ and $(2,0)$. Keeping just
+the largest coordinate on each side would admit $(2,1)$.
+
+Take the product of these lists over coordinates. Each element is a
+split $(p^l,p^r)$ into two child capacities. For a split, any two child
+rows satisfying the respective capacities fit together. Conversely,
+any feasible pair of child rows belongs to at least one split, by
+extending their usage pair to a maximal pair in each coordinate.
+
+We need to know that these are indeed among the child capacities
+prepared earlier. Suppose $h=[k_i-s]_{A+B}$ and
+$(a,b)\in C(A,B,h)$. Then
+\[
+              a=[k_i-s-b]_A,\qquad b=[k_i-s-a]_B.
+\]
+For if $a$ could increase under the first residual, the new sum would
+be in $A+B$ and at most $k_i-s$, hence at most $h$, contradicting
+maximality. The second equality follows by exchanging sides. Since
+$s+b\in O_{li}$ and $s+a\in O_{ri}$, the two vectors belong to
+$P_l,P_r$ for the same root request.
+
+\paragraph{One query.}
+Order tuples by total price and then lexicographically by original
+indices in left-to-right leaf order. At a leaf scan the menu. At an
+internal node, for each split ask both child tables for the first
+feasible row under the \emph{same} $F$. Discard the split if either
+answer is missing. Compare the resulting pairs in the parent order.
+Within a split the first rows minimize the sum and attain the first
+tuple among ties. Every feasible original pair occurs in some split,
+so induction proves that this procedure returns the first feasible
+original tuple whenever one exists. Pointers to the two winning child
+rows suffice for restoration.
+
+\paragraph{All failures.}
+For each capacity start with the empty failure set $G$. If the query
+returns $x$, store it and, while $|G|<d$, recurse separately on
+$G\cup\{a\}$ for each $a\in A(x)$. Stop a branch at a missing answer.
+To see why this works, fix a successful target $F$ and follow a path
+with $G\subseteq F$. While $A(x)\cap F\ne\varnothing$, choose a label in
+$A(x)\cap F$. It is new because $x$ avoids $G$. The path ends with
+an answer avoiding $F$, which is first for $F$ because it was first
+for the weaker test at $G$. Missing answers require no stored rows.
+The fixed ordering ensures that distinct winners obey the set-pairs
+bound in the price proof. This completes the bottom-up construction.
+
+\paragraph{Cost of construction.}
+A capacity needs at most $1+b_v+\cdots+b_v^d$ queries before merging
+duplicates. A direct internal query visits at most
+$\prod_i |C(S_{li},S_{ri},p_i)|$ splits, each requiring two lookups.
+A row at the root can be recovered by visiting $2n-1$ nodes. These
+counts exclude preparing and sorting scalar sets, storing indices,
+and performing arithmetic. Even one scalar set can contain exponentially
+many distinct subset sums when the inputs are in binary.
+
+\begin{example}[A long chain with few choices at each leaf]
+Let $n$ be a positive multiple of four, and $0\le d<n/2$. At position
+$i=0,\ldots,n-1$ choose a bit $\epsilon_i$ and $r_i\in\{0,\ldots,d\}$.
+For each adjacent pair and each bit, make a unit resource used by
+either endpoint choosing that bit. Hence the bits alternate.
+The only failure label at position $i$ is $(i,r_i)$, and the cost is
+$\epsilon_i(1+(i\bmod 4))+r_i$.
+
+There are two alternating phases. In each group of four positions
+the bit costs of $0101$ and $1010$ are $2+4=6$ and $1+3=4$, respectively. For either phase every position can
+choose its least surviving index, and the sum of these indices is at
+most $d$ because each skipped index costs one failure. Thus the cheaper
+phase always wins. Every nonnegative vector $(r_i)$ of sum at most $d$
+is uniquely forced by failing all indices below $r_i$ at position $i$.
+There are $\binom{n+d}{n}$ such vectors by adding one slack variable.
+This attains \eqref{eq:cmp-cut} at the root with $K_v=1$ and $b_v=n$.
+For $n=32,d=2$, the $6^{32}$ raw tuples yield exactly $561$
+indispensable winners.
+\end{example}
+
+\subsection{One covering problem in two applications}\label{subsec:cmp-app}
+
+For $1\le a\le v$ and $0\le d\le v-a$, let $R(v,a,d)$ be the minimum
+number of $a$-subsets of a $v$-set such that every failure set of at
+most $d$ points misses at least one chosen subset. Taking complements
+gives the classical covering number $C(v,v-a,d)$, with value one at
+$d=0$. We will use
+\begin{equation}\label{eq:cmp-packing}
+ R(v,a,d)\ge d+1,\qquad
+ R(v,a,d)=d+1\ \Longleftrightarrow\ v\ge a(d+1).
+\end{equation}
+One point per chosen set defeats any $d$ sets. Among $d+1$ sets, a
+point in two of them saves a failure, so equality requires pairwise
+disjointness. Conversely, disjoint sets suffice.
+
+In the next two applications we divide the optimal rows into classes.
+To force a lower bound, exhibit requests that compel a class and
+allow every small failure set in its pool. To attain the bound,
+restore a genuine answer from each subset of a minimum design.
+The important work is to identify the correct pool.
+
+\subsection{Rainbow matchings with two distinguished vertices}
+
+Fix a coloring of a complete graph. To encode a rainbow matching,
+choose one edge per leaf. Each edge uses one unit at both endpoints
+and one unit at its color, in separate types of resource. Capacity
+one enforces vertex disjointness and distinct colors. Supply a service
+label for the chosen color. Put all three resource names into the
+failure support of the edge. Reading the tuple gives the actual edges
+in the prescribed coloring. If a problem quantifies over all colorings
+with specified color counts, this construction is made separately
+inside each coloring.
+
+Here is a family where the exact length follows by inspecting the
+endpoints that every answer in a class must use. Label the vertices
+$0,\ldots,n-1$. Give edge $ij$ with $i<j$ color $\min(i,2)$. Colors
+$0,1,2$ have respective costs $1,2,4$. Require two rainbow edges,
+with either no additional demand or one specified color. In total
+at most $t$ vertices and colors may fail.
+
+\begin{proposition}\label{prop:cmp-stars}
+For $t\ge1$ and $n\ge t+4$, the minimum cost-preserving length is
+\[
+ \tau_{\rm opt}=R(n-2,2,t)+R(n-1,3,t)+R(n-2,3,t-1).
+\]
+It equals $3t+2$ exactly when $n\ge3t+4$.
+\end{proposition}
+\begin{proof}
+Write $01,02,12$ for the three color pairs in increasing order of
+price. Each has a fixed set of mandatory vertices. Once these are
+removed the remaining vertices can vary as follows.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Colors & Mandatory & Pool of remaining vertices & Subset size\\
+\midrule
+$01$ & $0,1$ & $\{2,\ldots,n-1\}$ & $2$\\
+$02$ & $0$ & $\{1,\ldots,n-1\}$ & $3$\\
+$12$ & $1$ & $\{2,\ldots,n-1\}$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every listed subset can be used. For $01$ match its two vertices
+to the two centers. For $02$ match vertex $0$ to $1$ if present,
+otherwise to any one chosen vertex, and pair the other two. For $12$
+match $1$ to any of the three and pair the other two.
+
+To force $01$ use empty demand, no color failures and any $t$ or
+fewer failures in its pool. To force $02$ require color $2$ and use
+the same rule in its own pool. To force $12$ fail color $0$, use empty
+demand and allow at most $t-1$ failures in its pool. In each case
+enough vertices remain and the indicated pair is uniquely cheapest
+among feasible color pairs. Projecting stored answers to these pools
+gives the three required designs.
+
+Conversely, for a successful column whose cheapest pair is $01$ or
+$02$, the mandatory vertices survive and its design supplies the rest.
+If $12$ is cheapest, either color $0$ or vertex $0$ must have failed.
+Otherwise both centers survive, all colors are available and at least
+four vertices remain. One could use $02$ if color $2$ is required
+and $01$ otherwise. Thus at most $t-1$ failures occur in the last
+pool, as needed. This proves the sum. The three equality conditions
+from \eqref{eq:cmp-packing} are $n-2\ge2(t+1)$, $n-1\ge3(t+1)$ and
+$n-2\ge3t$. Their conjunction gives the threshold.
+\end{proof}
+
+Vertex $1$ can be used by class $02$ but need not be used. Deleting
+both centers from every pool would lose this option and shift the
+threshold.
+
+\subsection{Several subtraction games using common moves}
+
+In a subtraction game a move takes a heap of size $u$ to $u-e$ for
+some permitted $1\le e\le u$. Its Sprague--Grundy value is the least
+nonnegative integer missing from the successor values. We seek a set
+of moves realizing a prescribed word $g$ from heap zero. For a word
+periodic from zero with period $L$, two tests suffice.
+
+\begin{enumerate}
+\item A usable step $e$ must satisfy $g(x+e)\ne g(x)$ for every
+$x=0,\ldots,L-1$, using periodicity.
+\item For every $0\le u<L$ and $0\le j<g(u)$, some chosen step
+$e\le u$ must give $g(u-e)=j$.
+\end{enumerate}
+The first excludes the target value from its own successors. The
+second supplies every smaller value, and a witness at $u$ also works
+at $u+kL$ for every $k\ge0$. Induction on heap size proves sufficiency.
+This is the hitting-set view of inverse subtraction games \cite{lomic}.
+Steps at least $L$ can be deleted because they never witness a demand
+in the first period. The inequality $e\le u$ prevents a spurious
+wraparound near heap zero.
+
+Fix $m\ge3$, let $M=4m$, $N=m-1$, and prescribe the infinite repetition
+of the following block of length $2M-1$.
+\[
+                 (0011)^m(2233)^{m-1}223 .
+\]
+Write $L_i=4i+2$, $H_i=M+1+4i$ for $0\le i\le N$ and
+$A=M-2=L_N$, $B=M-1$, $C=M$, $D=H_0$.
+
+\begin{lemma}\label{lem:cmp-moves}
+The inclusion-minimal move sets realizing this word are precisely
+\begin{align*}
+ S&=\{2,B,D\},\\
+ U_j&=\{2,A,C,H_j\} &&(0\le j\le N),\\
+ V_{i,j}&=\{2,L_i,B,C,H_j\} &&(1\le j\le i<N).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Only steps below $2M-1$ need be considered. For $e<M-1$ comparing
+$x=0,1$ with $x+e$ forces $e\equiv2\pmod4$. For $e>M$ apply this
+test to the reverse cyclic distance $2M-1-e$. This leaves precisely
+the $L_i,H_i,B,C$. They all pass the first test. The two parts of the
+word use disjoint values. Within either part a possible ordinary
+distance is $2$ modulo four or at least $M-1$, with the latter case
+possible only between the two ends of the first part, of values $0,1$.
+
+For the second test it suffices to hit the following sets. Each is
+the complete set of usable steps to value zero at the indicated heap.
+\[
+\begin{array}{c|l}
+ u& \text{available steps to zero}\\ \hline
+ 2&\{2\}\\
+ 2M-5&\{A,B\}\\
+ M&\{B,C\}\\
+ M+1&\{C,D\}\\
+ M+4i+2\ (0\le i\le N)&
+       \{L_k:i<k\le N\}\cup\{H_j:0\le j\le i\}
+\end{array}
+\]
+Indeed, a zero destination satisfies $0\le u-e<M$ and
+$(u-e)\bmod4\in\{0,1\}$. Substitution gives the table. In the second
+part of the word the other heaps of residues $0,1,3$ modulo four
+admit the displayed pairs $\{B,C\},\{C,D\},\{A,B\}$, respectively.
+Step $2$ takes every value $1$ to $0$, every $3$ to $2$, and the
+first two high heaps to $1$. For a later high heap $u$, a step taking
+$u-2$ to a zero also takes $u$ to a one, since shifting any such zero
+two positions to the right stays in the first part and gives a one.
+
+Let $k$ be the largest index of a chosen $L_k$, which exists since
+$2$ is forced. The last row at $i=k$ forces some $H_j$ with $j\le k$.
+If $B,D$ are present we have $S$. Otherwise $C$ is forced. If $A$ is
+present we have $U_j$. In the remaining case $B$ is present and $D$
+absent, so $1\le j\le k<N$ and we have $V_{k,j}$. Conversely $S$
+meets every last-row set with $D$. For $U_j$ and $V_{k,j}$ use $A$
+or $L_k$ before index $j$, and $H_j$ thereafter. All other rows
+are met and the listed move sets are mutually incomparable.
+\end{proof}
+
+Consider $s\ge1$ boards, each required to realize this same word.
+Each pair of a board and a step in $\{2,A,B,C,D\}$ has a private
+label. Each other step has its own label shared across boards, so that
+the same step can be used by at most one board. A failure set may disable up to $t$ actual labels, $0\le t\le N$.
+The cost is the sum of the move-set sizes across boards. This is a
+simultaneous realization problem. The value of a disjunctive sum of
+games plays no role.
+
+Each board gives a leaf menu by Lemma~\ref{lem:cmp-moves}. Deleting
+redundant moves can only improve cost and release resources. Thus a
+globally optimal answer is already minimal on each board. The shared
+moves have capacity one and the chosen steps form the failure support.
+This realizes the setting of Theorem~\ref{thm:cmp-cut}, including
+recovery of all moves from the stored rows.
+
+\begin{proposition}\label{prop:cmp-boards}
+The minimum length preserving the least total cost and a realizing
+tuple of move sets is
+\[
+ \tau_{\rm opt}
+ =1+\sum_{\substack{f,g\ge0,\ f+g\ge1\\ f+2g\le t,\ f+g\le s}}
+       \binom{s}{g}\binom{s-g}{f}
+       R\bigl(N-\mathbf 1_{\{f=0\}},f+g,t-f-2g\bigr).
+\]
+In particular, with one failure the minimum is $s+1$.
+\end{proposition}
+\begin{proof}
+The key point is that the cheapest locally available types can be
+realized simultaneously. On each board test the private requirements
+$\{2,B,D\}$, $\{2,A,C\}$ and $\{2,B,C\}$, in that order. Choose the
+first passing type $S,U,V$, respectively. For $U$ we will use positive
+indices, since the private test alone need not leave $H_0=D$ available. If no type passes, the column
+fails. A board assigned $U$ has lost at least one of $B,D$. A board
+assigned $V$ has lost both $D$ and $A$.
+
+Suppose $f$ boards receive type $U$ and $g$ receive type $V$. For
+$a=f+g>0$ at most $d'=t-f-2g$ failures are left for shared moves.
+Map a shared failure of $H_j$ or $L_j$ to its index $j$, ignoring
+irrelevant steps. Use the pool $1,\ldots,v$ with
+$v=N-\mathbf 1_{\{f=0\}}$. It has $v\ge a+d'$ because $N\ge t$ and
+$g\ge1$ when $f=0$. Choose a surviving $a$-subset from a design of
+size $R(v,a,d')$. Give its smallest $g$ indices to the $V$ boards as
+$V_{j,j}$, and the rest to the $U$ boards as $U_j$, using fixed board
+orders. Index $N$ can go only to a $U$ board. All shared steps are
+distinct and available. This achieves every board's private lower
+bound on cost. Since the three types have distinct costs, every
+optimal tuple uses this same pattern of types.
+
+Conversely, fix the pattern and disable $D$ on each $U$ board and
+$A,D$ on each $V$ board. Disable also any at most $d'$ high steps
+$H_j$ from the pool. The preceding construction works for every such
+column. Every optimal answer uses $a$ different positive high indices
+in the pool, since $U_0$ has been excluded and $V$ never uses $H_N$.
+Projecting the stored optimal answers onto these indices forces the
+full design requirement. Different patterns force disjoint sets of
+rows. Counting the patterns gives the sum, and the empty failure
+set forces the extra all-$S$ row.
+\end{proof}
+
+For four boards with $m=7,t=4$ the terms can be evaluated without a
+search. The following table groups the contributions by $(f,g)$.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$(f,g)$ & Patterns & $(v,a,d')$ & $R(v,a,d')$ & Rows\\
+\midrule
+$(1,0)$ & 4 & $(6,1,3)$ & 4 & 16\\
+$(2,0)$ & 6 & $(6,2,2)$ & 3 & 18\\
+$(3,0)$ & 4 & $(6,3,1)$ & 2 & 8\\
+$(4,0)$ & 1 & $(6,4,0)$ & 1 & 1\\
+$(0,1)$ & 4 & $(5,1,2)$ & 3 & 12\\
+$(1,1)$ & 12 & $(6,2,1)$ & 2 & 24\\
+$(2,1)$ & 12 & $(6,3,0)$ & 1 & 12\\
+$(0,2)$ & 6 & $(5,2,0)$ & 1 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+All designs here meet \eqref{eq:cmp-packing}. With the all-$S$ row,
+the total is $98$. Both applications reduce to the same covering
+number because a fixed pattern determines which failures remain to
+be handled, and any surviving subset can be lifted to one complete
+answer. The lift uses different mathematical facts in the two settings.
+For the graph it uses the two centers. For the games it uses the order
+of the high indices and the availability of the diagonal moves
+$V_{j,j}$.
+
+\subsection{What a fixed tie order costs}
+
+Suppose we require the first optimum under a fixed order of the boards
+and a fixed strict order of local choices on each board. We compare
+tuples lexicographically after minimizing total cost. Can a clever
+choice of the orders realize the shortest table?
+
+\begin{proposition}\label{prop:cmp-order}
+Minimize the number of distinct first optima over all board orders
+and all strict local orders chosen before failures are known. The
+minimum is the expression in Proposition~\ref{prop:cmp-boards} with
+each $R(v,a,d')$ replaced by $\binom{a+d'}a$.
+Thus every such rule needs at least $136$ rows in our four-board
+example, and suitable fixed orders attain $136$. In the displayed
+table the contributions for $(2,0),(3,0),(1,1)$ rise from $18,8,24$
+to $36,16,36$, respectively. The others stay unchanged.
+\end{proposition}
+\begin{proof}
+Fix a pattern with $a>0$ and use its forcing columns, where only common
+high steps may fail after the prescribed private failures. Read the
+$a$ chosen high indices in board order as a word of distinct letters.
+Increasing the set of failed high indices preserves every prefix that
+still avoids those failures.
+
+To verify this, keep the actual old choices in that prefix, including
+their low steps. Each subsequent $U$ board can use a positive high
+index because at most $a-1+d'$ are already used or disabled. At a
+subsequent $V$ board the first $N-1$ indices have at most $a-1$
+high steps already used, $g-1$ low steps already used and $d'$ high
+failures. At least one diagonal choice remains because
+$N\ge a+g+d'$. Hence the prefix extends to an optimum. An earlier
+prefix would have worked before, and a later one cannot be first.
+
+Any such prefix-preserving rule needs at least $\binom{a+d'}a$
+distinct words. For $a=0$ or $d'=0$ the bound is one. Otherwise,
+let $z$ begin the word at zero high failures. Failure sets avoiding
+$z$ preserve it as the first letter. Deleting that letter gives the
+same problem with parameters $(a-1,d')$ on the remaining alphabet.
+Failing $z$ in advance gives parameters $(a,d'-1)$ and words omitting
+$z$. The two families are disjoint. Induction and Pascal's identity
+prove the claim.
+
+For attainment order $U_N,\ldots,U_1$ ahead of $U_0$ and order the
+diagonal $V_{j,j}$ by increasing $j$ ahead of the other $V$ choices.
+Assign the $f$ largest available positive high indices to the $U$
+boards in board order, and the $g$ smallest available diagonal indices
+to the $V$ boards in board order. The two scans are disjoint. Indeed,
+below the smallest assigned $U$ index there are at least $N-f-d'\ge g$
+indices with both steps available, subtracting the combined budget
+for high and low failures only once. If $f=0$, use $N-1-d'\ge g$.
+Each board gets its first available choice after earlier boards of its
+type, so the tuple is first even when the types interleave.
+
+Record the number of indices skipped before each successive assignment
+in each scan. The $a$ counts determine the tuple and sum to at most
+$d'$, since every skipped index uses a distinct failure. There are
+at most $\binom{a+d'}a$ such vectors. The same local orders work for
+every pattern, proving equality.
+\end{proof}
+
+\begin{example}[Why optimize the order?]
+Take $m=3$, one board and at most two failures. If $U_0$ comes first
+among the $U$ choices, the following five situations force five
+different first answers.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Failure set & $\varnothing$ & $\{B\}$ & $\{D,H_2\}$ &
+$\{D,H_1\}$ & $\{A,D\}$\\
+First answer & $S$ & $U_0$ & $U_1$ & $U_2$ & $V_{1,1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $U_2,U_1,U_0$ in that order only four answers are needed. In fact
+whenever $S$ fails but a $U$ remains possible, at most one of $H_1,H_2$
+has failed. The lower bound in the proposition is a minimum over
+advance choices of order.
+\end{example}

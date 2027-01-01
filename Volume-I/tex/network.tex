@@ -1,0 +1,944 @@
+\section{Exact tables from circulation cuts}\label{sec:netcuts}
+
+Minimum collections of paths surviving one link failure have been
+studied in multilayer networks \cite{paths}. One physical fault there
+can remove several logical links. Our tractable leaf calculation needs
+a representation by one unit marking arc per relevant name, with a
+way to recover an actual solution.
+
+
+
+Suppose one provider can fail at a time. A single failure can invalidate many
+records, including records in different parts of the system. We must store
+complete solutions before we know either the demand or the failure. There are
+two distinct uses for a cut in this problem. A tight cut can certify that a
+particular demand becomes impossible after a failure. A cut with positive slack
+can certify that \emph{several} solutions must be stored, even when every
+failure leaves the demand feasible.
+
+As a first example, suppose three positions need different providers chosen
+from five. All assignments are legal. One schedule avoids only two providers,
+so at least three schedules are needed. The provider sets $012,034,123$
+work, where the digits name the providers and the order assigns them to
+positions. The ratio of five names to two spare providers will reappear as
+a ratio on a network cut.
+
+This section treats zero prices. The aim is the exact number of distinct
+solutions needed for feasibility. We first isolate the hypotheses that let
+us count solutions with a flow network. We then derive those hypotheses from
+two kinds of record menus. Section~\ref{sec:netcycle} addresses the extra
+coordination required when failures affect several networks at once.
+
+\subsection{Which demands can share a row?}\label{net:layers}
+
+Write $N$ for the set of failure names and $Z=N\cup\{\bot\}$. The failure set
+$F$ is empty for $z=\bot$ and equals $\{z\}$ otherwise. All columns
+$(p,z)\in P\times Z$ are tested, where $P$ is a nonempty finite partially ordered
+set of demands. If the input gives only a preorder, first identify
+mutually implying demands. Otherwise two equivalent maximal demands
+could be counted twice. Write $Q(x,p)$ for satisfaction of demand $p$ by a
+complete legal row $x$, and $M(x)\subseteq N$ for the names it uses.
+Then $x$ answers $(p,z)$ if
+\[
+                 Q(x,p)\quad\text{and}\quad z\notin M(x).
+\]
+A successful column is one with some answer. A table $T$ is a set of
+complete rows answering every successful column. Its minimum possible size
+is $\tau$, with $\tau=0$ when all columns fail.
+
+Assume $p\le q$ implies $Q(x,q)\Rightarrow Q(x,p)$. For the moment assume
+also that any two demands met by a row have an upper bound met by that row:
+\begin{equation}\label{net:closure}
+ Q(x,p)\land Q(x,q)\ \Longrightarrow\
+ \exists r\in P\ \bigl(p\le r,\ q\le r,\ Q(x,r)\bigr).
+\end{equation}
+Examples are a family of requested label sets closed under union, with
+ordinary set coverage, and a family of lower quota vectors closed under
+coordinatewise maximum. Only complete rows need satisfy
+\eqref{net:closure}.
+
+Set
+\[
+ P_z=\{p\in P:\exists x,\ Q(x,p)\land z\notin M(x)\},
+ \qquad D_p=\{z\in Z:p\in\max P_z\}.
+\]
+Here $\max P_z$ denotes the \emph{set} of maximal elements.
+The layer at $p$ consists of $(p,z)$ with $z\in D_p$. Let $\tau_p$ be the
+minimum number of complete rows needed for this layer alone, zero for
+an empty layer.
+
+\begin{proposition}[Separation by maximal demands]\label{net:separate}
+Under \eqref{net:closure}, $\tau=\sum_{p\in P}\tau_p$.
+\end{proposition}
+\begin{proof}
+At fixed $z$ any feasible demand lies below a maximal feasible one by
+finiteness. Covering all layers therefore suffices. If a row answers
+$(p,z)$ and $(q,w)$ in two layers, choose $r$ as in \eqref{net:closure}.
+The same row still avoids $z$ and $w$, so $r\in P_z\cap P_w$.
+Maximality forces $p=r=q$. In an arbitrary covering table we can discard
+rows answering no layer column and charge every other row to just one
+layer. This gives the lower bound. Taking the union of minimum layer
+tables gives the upper bound.
+\end{proof}
+
+We use a product of finitely many leaves $i$, each a whole resource
+system. There is at least one leaf. A root row is any tuple of legal leaf
+rows $x_i$. At the root, $Q(x,p)=\bigwedge_i Q_i(x_i,p)$ and
+$M(x)=\bigcup_i M_i(x_i)$. Resources in different leaves are disjoint.
+Thus a fixed column succeeds precisely when it succeeds at every leaf.
+Compute the maximal elements above \emph{after} intersecting the
+feasible demand sets. If either of two leaves can discharge a common
+obligation on its own, assigning it to one leaf in advance can change the
+problem. Such an obligation requires a separate reduction.
+
+\subsection{The representation required of a network}\label{net:interface}
+
+Fix a leaf and a demand $p$. A directed multigraph has integral lower
+and upper bounds $l_e\le u_e$ on each arc. A circulation conserves
+flow at every vertex. Each name occurring in the leaf has a distinct
+marked arc $g_z$ with bounds $[0,1]$. Several records may activate the
+same arc. A name absent from the leaf and the symbol $\bot$ need no arc.
+Two requirements apply to the entire set of marks at once.
+\begin{enumerate}
+\item From a row meeting $Q_i(\cdot,p)$ we can obtain an integral
+circulation $f$ such that $f(g_z)=0$ for every name that the row avoids.
+\item From any integral circulation $f$ in bounds we can obtain a single
+original row meeting $Q_i(\cdot,p)$ that avoids every name with $f(g_z)=0$.
+\end{enumerate}
+The recovered row must identify actual records. The maps can each
+discard further names. They need not be inverses. Requiring only a
+separate decoding for each zero mark would allow one flow to count as a
+single row when its decodings actually require several rows.
+
+For a vertex subset $S$ let $\delta^+(S)$ and $\delta^-(S)$ be the arcs
+leaving and entering $S$. Write $u(A)=\sum_{e\in A}u_e$ and similarly
+for $l$. The quantities used below are
+\begin{align}
+ s(S)&=u(\delta^+(S))-l(\delta^-(S)),\label{net:slack}\\
+ c_D(S)&=\bigl|\{z\in D:g_z\text{ exists and }g_z\in\delta^+(S)\}\bigr|.\nonumber
+\end{align}
+
+\begin{lemma}[Circulation and decomposition]\label{net:decompose}
+An integral circulation in $[l,u]$ exists if and only if $s(S)\ge0$
+for every $S$. For a positive integer $r$, any integral circulation $y$
+in $[rl,ru]$ is a sum of $r$ integral circulations in $[l,u]$.
+\end{lemma}
+\begin{proof}
+The first assertion is Hoffman's circulation criterion \cite{hoffman}.
+Here is a direct proof. Necessity follows by conservation. For
+sufficiency fix the value of one arc $e=(a,b)$ at a time. A loop may
+take any integral value in bounds. For $a\ne b$, the cuts with $e$
+leaving require the chosen value to be at least $u_e-s(S)$. Those
+with $e$ entering require at most $l_e+s(R)$. For every such pair
+$S,R$ we have
+\[
+ s(S)+s(R)-s(S\cup R)-s(S\cap R)
+ =\sum_{f\in A(S,R)}(u_f-l_f),
+\]
+where $A(S,R)$ comprises arcs between $S\setminus R$ and $R\setminus S$
+in both directions. Expand arc by arc to see this.
+The right side includes $u_e-l_e$, so $u_e-s(S)\le l_e+s(R)$.
+The original bounds are compatible with these inequalities since all
+slacks are nonnegative. Set both bounds of $e$ to the largest required
+lower bound, including $l_e$. All slacks remain nonnegative. After
+fixing all arcs, the cuts at each vertex and its complement force
+conservation.
+
+For the second assertion take $r>1$ and choose a first summand $f$ in
+the coordinatewise bounds
+\begin{equation}\label{net:first}
+ \max\{l,y-(r-1)u\}\ \le f\le\ \min\{u,y-(r-1)l\}.
+\end{equation}
+The real circulation $y/r$ satisfies these bounds, so all their cut
+slacks are nonnegative. By the first assertion there is an integral
+choice. Now $y-f$ satisfies the bounds for $r-1$ summands. The case
+$r=1$ needs no splitting.
+\end{proof}
+
+\paragraph{Computing the successful columns.}
+If the unrestricted network fails the circulation test, the leaf fails
+for every $z$ at $p$. Otherwise, forbidding $z$ amounts to setting the
+upper bound of $g_z$ to zero when that arc exists. This fails precisely
+when a zero-slack cut has $g_z$ leaving it.
+
+One unrestricted integral circulation suffices for all the tests. An
+unused mark is already avoided. For a marked arc $a\to b$ carrying one
+unit with $a\ne b$, look for a residual path from $a$ to $b$. Residual
+arcs go forward below the upper bound and backward above the lower
+bound. A simple such path, together with the reverse marked arc, allows
+one unit of adjustment, clearing the mark. Without a path, the set
+reachable from $a$ has all outgoing arcs at upper bounds and incoming
+arcs at lower bounds. It is the desired zero-slack cut. A marked loop
+can be cleared directly. For a used nonloop mark the reverse arc is
+present, so membership of both ends in one strongly connected component
+also implements the test.
+
+\subsection{The number of rows certified by a cut}
+
+Fix a nonempty set $D\subseteq Z$ of failure symbols at demand $p$, all
+individually feasible in this leaf. In particular we can take $D=D_p$
+for an active layer. Let $t_i(D)$ be the minimum number of distinct
+original leaf rows meeting $p$ that together answer these columns.
+Use $g(D)$ for the set of their existing marked arcs.
+
+\begin{theorem}[Leaf minimum]\label{net:minimum}
+For any positive integer $q$ the inequality $t_i(D)\le q$ is equivalent to the existence
+of an integral circulation $y$ satisfying
+\begin{equation}\label{net:aggregate}
+          ql_e\le y_e\le qu_e-\mathbf{1}_{\{e\in g(D)\}}
+          \qquad\text{for every arc }e.
+\end{equation}
+Consequently
+\begin{equation}\label{net:ratio}
+ t_i(D)=\max\left\{1,\ \max_{S:\,s(S)>0}
+                       \left\lceil\frac{c_D(S)}{s(S)}\right\rceil\right\},
+\end{equation}
+with inner maximum zero if there is no positive slack. For an empty
+layer we use $t_i(\varnothing)=0$ separately.
+\end{theorem}
+\begin{proof}
+Repeat rows of a covering family until there are $q$ positions. Encode
+each position once and add the flows. Each protected marked arc is
+unused at least once, which gives \eqref{net:aggregate}. Conversely,
+first ignore the subtraction in the upper bounds and apply
+Lemma~\ref{net:decompose} to $y$. Each protected marked arc has total
+at most $q-1$, so at least one summand vanishes on it. Decoding each
+summand once preserves all these zeros simultaneously. Removing duplicate
+rows leaves a covering table of at most $q$ original identities.
+
+The bounds in \eqref{net:aggregate} are consistent because the changed
+arcs have original bounds $[0,1]$. The cut slacks become
+$q s(S)-c_D(S)$. Individual feasibility excludes a protected outgoing
+arc on any zero-slack cut. On the remaining cuts the least admissible
+positive integer is given by \eqref{net:ratio}.
+\end{proof}
+
+The elementary operation here is closely related to minimizing the
+common intersection of several binary solutions in a unimodular system
+\cite{uos}. For a prescribed $q$, the common intersection on the
+protected coordinates must be empty. The circulation description makes
+the certificate explicit and lets the number of positions vary. The
+transition back to original identities uses both maps of
+Section~\ref{net:interface}. Coordinating a name shared by several
+leaves will require a further argument.
+
+\paragraph{Finding the optimum without enumerating cuts.}
+Let $d=|g(D)|$ and let $B_i$ bound the number of names in a single
+leaf row. Then
+\[
+ t_i(D)\le \min\{\max(1,d),1+B_i\}.
+\]
+Take one witness per local name, or one unrestricted row if $d=0$.
+Alternatively start with any unrestricted row meeting $p$ and add a
+witness only for the protected names it uses. Binary search in this
+range uses the monotone test \eqref{net:aggregate}. When $t_i(D)>1$,
+an aggregate circulation at the optimum and a violated cut at the
+preceding integer certify both bounds.
+
+For clarity, a circulation test with lower bounds can be performed by
+first placing the lower bounds and keeping residual capacities $u-l$.
+At vertex $v$ let $b(v)$ be lower-bound inflow minus lower-bound outflow.
+Add arcs from an auxiliary source to vertices with $b(v)>0$ of capacity
+$b(v)$, and arcs to an auxiliary sink from vertices with $b(v)<0$ of
+capacity $-b(v)$. A flow saturating all source arcs corrects the
+imbalances exactly. A cut of capacity below their sum has, on its
+source side among the original vertices, a set with negative slack.
+A standard polynomial integral maximum-flow algorithm thus suffices
+also for each step of \eqref{net:first}. The complexity assertion here
+assumes explicit demands, polynomial order comparisons, and polynomial
+network construction and decoding.
+
+\subsection{Constructing the network from records}\label{net:menus}
+
+We now give two classes where the maps in Section~\ref{net:interface}
+follow from local checks. All lists are explicit, and a record has a
+permanent identifier. Check that all its participants and resources
+belong to the specified system. Every record has zero price and at most
+one failure name. A record may supply several services simultaneously.
+Failure of a structural check below places the input outside the
+particular reduction. It does not certify infeasibility.
+
+\paragraph{A common allocation network.}
+Within one leaf, group $j$ must select $d_j$ distinct resources from a
+menu partitioned into classes, at most one per class. Classifications
+may depend on $j$. A resource has unit capacity over the whole leaf.
+Put flow $d_j$ from a source to group $j$, unit-capacity arcs from the
+group to its classes and from a class to its candidate resources, and a
+unit-capacity exit from each resource. Return $\sum_jd_j$ units from
+the sink to the source. Except for stipulated fixed flows or lower
+bounds, lower bounds are zero. Integral flow picks exactly the required
+resources. In the reverse direction each selection routes one unit
+along its class and resource.
+
+A resource $v$ may have a name $z_v$, with distinct names on distinct
+named resources of this leaf. A specified subset of groups activates
+$z_v$ when selecting $v$. Route their incidences with $v$ through one
+common marked arc of capacity one before entering $v$. Other incidences
+enter $v$ directly. The identity of the selecting group can still be
+read from the class arc. Check on every primary record that its name
+set equals the union of the names activated by its incidences. One
+name may occur on many records.
+
+For each shared service $\lambda$ specify a subset $H_\lambda$ of
+resources. Each primary record must provide exactly those shared
+services for which its selected resources meet $H_\lambda$. Require
+the sets to form a laminar family, so intersecting sets are nested.
+Merge equal sets and reject a demand requiring a known empty set.
+Route each resource exit to its smallest containing nonempty set, or
+directly to the sink if none exists. Each set $A$ has an arc to its
+smallest strict superset or to the sink, with upper bound $|A|$ and
+lower bound one if required, zero otherwise. By conservation the flow
+on this arc counts exactly the selected resources in $A$. This realizes
+the requirement to meet each requested set at least once. If a pair
+hits $A$ twice it still supplies the service. A requirement for two
+different providers would require further checks.
+
+Private services are restricted to primary records of their declared
+group and checked there. No undeclared source of a private service is
+allowed. The distinction between a primary record and a filler is
+specified below.
+
+\begin{lemma}[Restoring original records]\label{net:repair}
+Suppose provisional choices have disjoint resource sets and choice $j$
+uses at most $c_j$ resources. For every provisional choice $A$ of
+task $j$ that is not already genuine, suppose there is a set $Y_j(A)$
+of candidate resources such that
+\begin{equation}\label{net:spare}
+                    |Y_j(A)|>\sum_{r\ne j} c_r .
+\end{equation}
+For each $y\in Y_j(A)$ require a genuine record with resources contained
+in $A\cup\{y\}$, size at most $c_j$, all promised services preserved,
+and no newly activated name. Then the choices can be made genuine in
+any order while preserving disjointness, all promised services and all
+simultaneous avoidances.
+\end{lemma}
+\begin{proof}
+At the time task $j$ is processed, the other choices together occupy
+at most $\sum_{r\ne j}c_r$ resources. Some $y$ is available, and the
+resources of $A$ are still disjoint from the others. Use the stored
+record for that $y$. The capacity bound holds again, and the task never
+needs further modification.
+\end{proof}
+
+\paragraph{Scheduling.}
+There are $n$ persons, $n$ time slots and $n$ providers. Each is used
+exactly once. A record gives a person, a slot, a provider and its service
+and failure data. The person--slot graph splits into disjoint blocks of
+one or two persons with equally many slots. Check that no record crosses
+blocks. In each block designate one person or one slot. All positions
+incident to the designated vertex are primary, so a perfect matching
+in the block has exactly one primary position. Every other allowed
+position is a filler. For every filler position and every provider
+there must be a record. \emph{Every} filler record, including alternative
+identities at the same position, must have empty service and name sets.
+
+At a given demand enumerate the primary records in a block. Retain
+those supplying all required private services of that block whose
+person--slot position extends to a matching of the block. Save one such
+extension. The remaining positions are fillers. For each block and
+provider check consistency of the surviving records with the activation
+and shared-service rules. Store one qualifying identifier and extension
+per surviving provider. Use one group per block with $d_j=1$ and
+singleton provider classes.
+
+Any complete qualifying schedule gives this network a selection by
+reading its primary positions. Filler records contribute no service
+or name. Conversely, fix the selected primary identifiers and the
+saved person--slot matchings. There are now $n$ positions. Each vacant
+filler has all $n$ providers available in its menu, while the other
+positions occupy at most $n-1$. Lemma~\ref{net:repair} with unit
+capacities fills every vacancy without changing person--slot endpoints.
+The resulting schedule uses every provider and preserves all zero marks.
+
+\paragraph{Pairing with genuine edges.}
+There are $m$ groups and $n\ge2m$ resources. Each group must supply
+one allowed unordered pair, and all $2m$ endpoints must be distinct.
+Each allowed pair is a primary record, with an identifier that
+distinguishes the group as well. Require any private service of a group
+to occur on every allowed pair in that group. Check the shared services
+and activation rule on every pair. For each group take the complement of the allowed pairs
+among all unordered pairs of distinct resources in the full $n$-element
+set. A required private service absent from the group makes the demand
+infeasible. The forbidden graph must be a vertex-disjoint union of cliques and complete bipartite
+graphs, allowing isolated vertices. Verify the supplied decomposition
+on all pairs.
+
+Use $d_j=2$. Keep each forbidden clique as one class and split all
+vertices of the bipartite components into singleton classes. The resulting
+choices include every genuine pair. A provisional pair activates the
+union of the names triggered at its endpoints. It supplies shared
+services hit by these resources and the group's stipulated private
+services. For each provisional but forbidden
+pair $\{u,v\}$, scan all $y\notin\{u,v\}$. Count $y$ once if at least
+one of $\{u,y\}$ or $\{v,y\}$ is a genuine record preserving all the
+services of the provisional pair and using only names it activated.
+Save that identifier. Require more than $2m-2$ such resources. The
+network reads every genuine solution, and Lemma~\ref{net:repair}
+turns any integral selection back into a solution with all zero marks
+preserved. No test of extendibility to a complete solution is hidden in
+this check.
+
+With no names or service differences, every third vertex works for a
+defect across the sides of one forbidden complete bipartite component.
+It is either outside that component or on the same side as one endpoint.
+Thus $n>2m$ suffices in this case. At full occupancy a system with no
+provisional defects also passes.
+
+\begin{example}[Why the strict inequality matters]
+Take three groups on two triples of resources. For each group forbid
+the complete bipartite graph between the triples. Every provisional
+crossing pair has four replacement candidates, exactly $2m-2$.
+Three disjoint provisional pairs exist. Three disjoint genuine pairs
+would partition each odd triple into pairs, which is impossible.
+\end{example}
+
+\begin{example}[Correct answers separately, wrong table size]\label{net:false}
+Let $U=\{0,1\}$, $V=\{2,3\}$ and $W=\{4,5\}$. The first group forbids
+the pair $01$ and every edge between $V$ and $W$. Its use of $0$ or $1$
+activates $a$ or $b$, respectively. The second group requires one
+endpoint in $V$ and one outside $V$. The third requires one in $W$ and
+one outside $W$. Neither activates names. There are no service demands.
+
+If the first group avoids both names, it must use one point of $V$
+and one of $W$, since each of the other groups needs a point of its
+respective pair. That choice is forbidden. The two legal rows
+$(02,34,15)$ and $(12,34,05)$ answer all single failures and the
+unrestricted column. Thus the minimum is two. Relaxing the first
+group's bipartite prohibition admits $(24,03,15)$, which answers every
+column alone. The provisional pair $24$ has only $3,5$ as replacement
+candidates preserving both avoidances. The repair test detects the
+problem even though all individual feasibility answers agree.
+\end{example}
+
+\subsection{The same savings in two record systems}\label{net:family}
+
+Fix $1\le h<n\le2h$. In the scheduling system use $n-h$ two-person
+blocks and $2h-n$ singleton blocks, with fixed slots. Each of the $h$
+primary positions can use any provider and activates that provider's
+name. All fillers have the full unmarked, service-free menu. In the
+pair system use $h$ groups on two disjoint resource sets of sizes $n$
+and $h$. Every group allows every pair across the two sets and no other
+pair. Only the endpoint in the first set activates its name. For example,
+two shared labels can both be supplied by every primary choice in either
+model by taking their resource sets equal to the full named set.
+
+\begin{proposition}\label{net:save}
+Fix one demand met by every unrestricted row. Test the absence of failure
+and every single failure. The
+minimum in both systems is $\lceil n/(n-h)\rceil$. Solving each column
+with the lexicographically first feasible activated set and a fixed
+completion per set stores $h+1$ distinct rows after taking the union.
+\end{proposition}
+\begin{proof}
+Every $h$-subset of the names can be realized. Assign the selected
+resources in order to the primary positions or groups, then assign
+the unused providers to fillers or the second set to the groups.
+Each row avoids $n-h$ names, giving the lower bound. Partition all
+names into $\lceil n/(n-h)\rceil$ parts of size at most $n-h$, enlarge
+each part to size $n-h$ and realize its complement. For the stated
+ordering, the first $h$ names are selected unless one of them fails,
+in which case it is replaced by the next name. These are $h+1$
+different sets.
+\end{proof}
+
+The scheduling cut containing the source, groups, classes and tails
+of the $n$ marked arcs has exactly these arcs leaving and the return
+arc carrying $h$ units entering. Its ratio in \eqref{net:ratio} is
+$n/(n-h)$. For the pairing network keep only the named class of each
+group on the source side along with the groups, source and mark tails.
+The $h$ other class entrances also leave, while the return arc carries
+$2h$. The slack is again $n-h$. When $n=2h$, coordination saves $h-1$
+rows against the specified rule. A column solver allowed to coordinate
+ties in advance can itself reproduce an optimal table.
+
+\newpage
+\begin{example}[An overlap of two services]
+Take $h=3$, $n=5$ and names numbered from zero. Let $A$ require a hit
+on $\{0\}$ and $B$ a hit on $\{0,1,2,3\}$ by a primary choice. Include
+the demands $\varnothing,A,B,AB$. Failure of $0$ leaves maximal demand
+$B$. For every other failure, including $\bot$, the maximal demand
+is $AB$. Each $AB$ row uses $0$ and avoids only two of the other four
+names. Thus that layer needs two rows, realized by $012,034$. The $B$
+layer needs one more, realized by $123$. A single primary choice of
+resource $0$ can supply both services.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Activated set & Layer & Failures covered in this layer\\
+\midrule
+$012$ & $AB$ & $\bot,3,4$\\
+$034$ & $AB$ & $\bot,1,2$\\
+$123$ & $B$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two rows in the first layer together cover all its columns. Neither can certify the second layer since both use resource zero.
+\end{example}
+
+\clearpage
+\section{Shared failures across independent leaves}\label{sec:netcycle}
+
+One number from each leaf suffices in an important special case. Suppose
+we join the schedule $(h,n)=(2,4)$ of Section~\ref{net:family} to the
+pairing system $(3,5)$. They share failure name $0$ only. The two
+local minima are two and three. A joint minimum table is
+\[
+\begin{array}{c|cc}
+\text{position} & \text{schedule uses} & \text{pairing uses}\\ \hline
+1 &12&1'2'3'\\
+2 &03&03'4'\\
+3 &12&01'4'
+\end{array}
+\]
+Primes distinguish the private names of the second system. The first
+position avoids $0$ on both sides. Every other failure matters on
+only one side. Reuse the very same schedule records at positions one
+and three. The number of schedule identities is still two.
+
+\subsection{An exact formula on a tree}
+
+Use the product and network assumptions of Section~\ref{sec:netcuts}.
+Take a binary tree whose leaves are the systems. A projection $\pi_v$
+keeps the original records at leaves below $v$, with duplicates removed
+when applied to a set of rows. In layer $p$, call the names in
+$D_p\setminus\{\bot\}$ protected. For each node set
+\[
+ k_{v,p}=\max_{i\text{ below or equal to }v} t_i(D_p),
+\]
+where the maximum ranges over leaves. A split has the
+\emph{one-name property} if at most one protected name occurs in
+records on both sides of the split.
+
+\begin{theorem}[Simultaneous minima in one layer]\label{net:tree}
+Assume \eqref{net:closure} and the one-name property at every split
+in every layer. There exists a minimum table $T$ with
+\[
+ \tau=\sum_p k_{\mathrm{root},p},\qquad
+ \max_p k_{v,p}\le |\pi_v T|\le \sum_p k_{v,p}
+\]
+at every node. Its rows for layer $p$ have exactly $k_{v,p}$ distinct
+projections at $v$, simultaneously for all $v$. Every covering table
+satisfies the left inequality. For a single active layer, upper budgets
+$b_v$ on the projections are feasible exactly when $b_v\ge k_{v,p}$
+for every node, and then the minimum root size is unchanged.
+\end{theorem}
+\begin{proof}
+Within a layer, projection to leaf $i$ must answer all its columns.
+This proves the lower bound at each ancestor of $i$. Start at the
+leaves with the minimum tables of Theorem~\ref{net:minimum}. Suppose
+the two child tables have sizes $m,n$. If there is a shared protected
+name, move one row avoiding it to the first position on each side.
+Repeat rows in the shorter table to reach $\max(m,n)$ positions, using
+every original row at least once. Pair the two lists position by
+position. A shared name is avoided at the first position. A name
+appearing on only one side is avoided wherever its witness on that
+side occurs. The longer table distinguishes all the pairs, so exactly
+$\max(m,n)$ rows result.
+
+Each child projection recovers its entire table, preserving every
+descendant projection. This proves the simultaneous assertion by
+induction. Proposition~\ref{net:separate} allows the root sizes to be
+added. Projecting the union gives the upper bound. The one-layer
+budget statement now follows from the construction and the lower bound.
+\end{proof}
+
+For the construction, it suffices to check shared names actually used in
+the two child tables. Across layers, a node may reuse local identities.
+The upper bound is attained at $v$ if no row there can meet both local
+demands and avoid both corresponding failure symbols for any two
+columns in distinct layers. Indeed, each of its $k_{v,p}$ rows answers
+at least one layer column locally, since otherwise deleting it would
+contradict the lower bound. This explains why an equality at the root
+need not propagate to every projection.
+
+\paragraph{A test for fixed child tables.}
+Make a bipartite graph on the two tables. An edge is a pair of rows.
+To keep both projections exactly, the chosen edges must cover all
+vertices. For every shared protected name $z$ they must meet the
+rectangle formed by the rows avoiding $z$ on each side. These two
+conditions are necessary and sufficient, by reading each chosen edge
+as a row of the product. For $h\ge1$ shared names, alignment at the
+first name followed by at most one extra edge per remaining name gives
+an upper bound $\max(m,n)+h-1$. The test is conditional on the child
+tables. We next allow their identities to vary.
+
+\subsection{Which incidence patterns guarantee equality?}
+
+Fix an active layer. Form the bipartite graph of leaves and protected
+names, using occurrence in original records as incidence. Private names
+have degree one. A shared name is one of degree at least two.
+
+\begin{theorem}[Forest criterion]\label{net:forest}
+A forest admits a binary tree with the one-name property. More
+precisely, prescribe only the incidences of the shared names and allow
+arbitrary additional private names. Equality of the minimum root size
+with the largest leaf minimum is guaranteed for every such product
+in this layer if and only if the prescribed graph is a forest.
+\end{theorem}
+\begin{proof}
+Discard names currently incident to at most one leaf. If edges remain
+in a forest, a nontrivial component has a vertex of degree one on the
+leaf side, since all remaining name vertices have degree at least two.
+Set that leaf aside, construct a tree recursively for the rest, then
+attach the leaf at the last split. When there are no edges, any tree
+works. The alignment proof gives sufficiency.
+
+For necessity take a simple cycle with $r\ge2$ leaves. We give each
+cycle leaf two possible sets of activated names, ignoring additional
+incidences for the moment. At one distinguished leaf the choices are
+$\{a\}$ and $\{b\}$ for its two incident cycle names. At each other
+cycle leaf $j$ with neighboring names $u,v$, the choices are $\{u,v\}$
+and $\{c_j\}$ for a new private name $c_j$. All names are protected in
+one layer with no service requirements.
+
+Each cycle leaf needs both choices. In two positions each neighboring
+name has a unique position avoiding it at either end, so these positions
+must agree across the incidence. At each ordinary leaf the two neighboring
+names have equal avoidance positions. The distinguished leaf forces
+unequal ones, a contradiction around the cycle. Three positions suffice.
+Use the private choices at all ordinary leaves in the first two positions
+and the two different choices at the distinguished leaf. In the third
+position let every ordinary leaf activate its two cycle names, freeing
+all the private names.
+
+To realize the choices by schedules use one-person blocks with fixed
+time slots. At the distinguished leaf take two persons and two providers,
+both assignments allowed, with only the first person activating $a$ or
+$b$ according to the provider. At an ordinary leaf give three persons
+respective menus $\{0,2\},\{1,0\},\{2,1\}$. The only assignments are
+$(0,1,2)$ and $(2,0,1)$. In the first, persons one and two activate
+$u,v$ on providers $0,1$. In the second, person one activates $c_j$
+on provider $2$. All other incidences are unmarked.
+
+For every additional prescribed incidence append a disjoint two-person
+module at its leaf. Both persons can use either of two fresh providers.
+Only the first person taking the first provider activates the prescribed
+name. These modules can all avoid their names at once. Forgetting them
+leaves the original obstruction. Off-cycle leaves need only one row,
+using a fixed unmarked position if necessary. The construction respects
+the one-resource rule for each name at each leaf.
+\end{proof}
+
+\topic{The smallest obstruction, laid out as a table}
+With two leaves and two common names, let the first leaf activate
+either $a$ or $b$. Let the second activate either both or a private
+name $c$. These are the choices constructed above. Each leaf needs
+two rows. The following three complete rows suffice.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+First leaf uses & Second leaf uses & Combined row avoids\\
+\midrule
+$\{a\}$ & $\{c\}$ & $b$\\
+$\{b\}$ & $\{c\}$ & $a$\\
+$\{a\}$ & $\{a,b\}$ & $c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To avoid $c$ we must activate both common names on the second leaf.
+That row cannot help with either of them. Avoiding $a$ and avoiding
+$b$ must use different rows on the first leaf. This proves the lower
+bound of three without following a general cycle proof.
+
+A cycle need not raise the optimum in a particular instance. The
+quantifier over all realizations, including private names, is essential.
+For several layers a separate forest order per layer suffices to find
+the root minimum. Claims about projections on a specified tree require
+checking that tree itself.
+
+\paragraph{When requests lack closure.}
+If the only requests are $A$ and $B$, one unmarked row satisfying both
+can make their layer sum two while the minimum is one. There is an exact,
+possibly exponential alternative when the network and tree calculations
+work for all nonempty conjunctions of demands. Assign each maximal
+column $(p,z)$ to a set $J\subseteq P$ containing $p$ such that a row
+meeting every demand in $J$ and avoiding $z$ exists. For each distinct
+$J$ used, collect the assigned symbols and compute the minimum for this
+conjunction with precisely these symbols. Minimize the sum over assignments.
+
+Indeed, every assignment gives a covering table by union. Conversely
+choose an answer to each maximal column in an optimum table. Assign
+each column to the set of all demands answered by its designated row
+in this choice. The rows responsible for each set suffice for that
+conjunction, and a row is charged to just one set. This proves equality.
+
+\subsection{One cycle costs at most one more row}\label{net:onecycle}
+
+Continue with one nonempty layer. Suppose the incidence graph has
+exactly one simple cycle in total. It may have branches and separate
+tree components. Abbreviate $t_i=t_i(D_p)$ and $k=\max_i t_i$.
+Impose only leaf budgets $b_i\ge t_i$ on distinct identities.
+Unrestricted budgets are allowed.
+
+Consider a cycle leaf with adjacent cycle names $a,b$. In a list of
+$k$ positions covering the leaf's protected names within budget, let
+$E$ mean that one position can witness both avoidances. Let $X$ mean
+that two distinct positions can witness avoidance of $a$ and $b$,
+respectively. These questions may use different lists. Repeated
+identities are allowed and count only once against the budget.
+
+\begin{theorem}[One cycle]\label{net:cycle}
+The minimum root size is either $k$ or $k+1$. It is $k$ exactly when
+one can choose an attainable relation $E$ or $X$ at every cycle leaf
+so that the number $j$ of chosen $X$ relations satisfies
+\[
+\begin{array}{c|ccc}
+ & k=1 & k=2 & k\ge3\\ \hline
+\text{condition} & j=0 & j\text{ even} & j\ne1 .
+\end{array}
+\]
+This holds even for $b_i=t_i$ at every leaf.
+\end{theorem}
+\begin{proof}
+In a root table of $k$ rows choose a single witnessing position for
+each cycle name. Regard positions as colors of the cycle names. The
+leaf between two names realizes $E$ on equal colors or $X$ on distinct
+colors. Conversely, contract the equalities. With no inequalities a
+single color works. One inequality would produce a loop. Two give
+parallel edges, and three or more give an ordinary cycle. The displayed
+test is exactly the condition for a coloring with at most $k$ colors.
+
+Given such a coloring, permute a witnessing list at each cycle leaf to
+align its one or two designated positions with the chosen colors. For
+each name on a branch incident to an already placed leaf choose one
+position avoiding it. At a name with a prescribed position, align every
+new neighboring leaf by placing a row avoiding that name there, using
+its minimum table padded to length $k$. Branches meet the placed part
+in only one vertex, whether that vertex is a name or a leaf. This
+process gives a common position for each name. Tree components are
+handled by Theorem~\ref{net:tree} within the layer. Reading the lists
+by position yields a common table.
+
+If the test fails, $k\ge2$, since for $k=1$ every leaf avoids all
+protected names in one row. At length $k+1$ each leaf has room to
+repeat one row of a minimum table. Thus even if the two designated
+witnesses coincide, they can be placed at distinct positions. Choose
+$X$ everywhere. At least three colors are available, so the construction
+works without enlarging any leaf projection. The largest leaf gives
+the lower bound $k$, and failure of the test excludes $k$.
+\end{proof}
+
+\paragraph{Computing the two relations.}
+The distinction between positions and identities matters only if
+some identity can be repeated. At a cycle leaf let $D$ now consist
+of the protected names actually occurring there. Put $t=t_i$ and
+$r=\min(b_i,k)$. A feasible list with at most $r$ distinct identities
+can be compressed to $r$ positions by retaining one copy per identity
+and padding. A common witness for $E$ survives. For $X$, if $t<k$,
+the extra position suffices to duplicate a witness in a minimum table,
+so $X$ is automatic. Otherwise $t=k=r$ and no compression is needed.
+When $r=1$, $E$ holds and $X$ holds exactly for $k\ge2$.
+
+Write $C(q,S)$ for the integral test \eqref{net:aggregate} on the
+marked arcs of $S$, with $q\ge1$. Importantly $C(q,\varnothing)$
+still requires a feasible circulation. For $r\ge2$, the test for $E$,
+or for $X$ when $t=k$, is
+\begin{equation}\label{net:split}
+\begin{gathered}
+ \exists S\subseteq D,\quad a\in S,\qquad
+ b\in S\ \text{for }E,\quad b\notin S\ \text{for }X,\\
+ C(1,S)\quad\text{and}\quad C(r-1,D\setminus S).
+\end{gathered}
+\end{equation}
+To prove this, put an $a$ witness first and assign each name either
+to it or to the remaining positions. For $X$ assign $b$ to the other
+positions even if the first also avoids $b$. Conversely, decode both
+circulations, decomposing the second into $r-1$ summands. The designated
+positions witness the relation, and the $r$ positions use at most $r$
+identities. Pad to $k$ if needed. Thus at most $2^{|D|-2}$ divisions of
+responsibility suffice, avoiding an enumeration of partitions.
+
+\begin{proposition}[Marks incident with one vertex]\label{net:two}
+Fix a network vertex $v$. Suppose all but $h$ marks in
+$D\setminus\{a,b\}$ are incident with $v$. Each test
+\eqref{net:split} needs at most $2^h$ circulation tests in auxiliary
+networks of linear size, besides polynomial construction and recovery.
+\end{proposition}
+\begin{proof}
+Assign the $h$ exceptional names to the first or remaining positions.
+Make two copies of the network for a single flow $f$ and an aggregate
+flow $y$ in bounds $[l,u]$ and $[(r-1)l,(r-1)u]$. For assigned names,
+including $a,b$, reduce the appropriate copy's upper bound by one.
+Each unassigned marked arc $e$ needs just
+$f_e+y_e\le r-1$. Indeed, $f_e$ is zero or one, so either it vanishes
+or the remaining positions must have total at most $r-2$.
+
+Identify the two copies of $v$. For each such $e$ leaving $v$, insert
+a separate vertex $w_e$, put an arc from $v$ to $w_e$ with bounds
+$[0,r-1]$, and send the two original arcs from $w_e$ to their respective
+heads with their separate bounds. Reverse this construction for entering
+arcs. Treat a loop as leaving. Conservation at $w_e$ implements the
+sum constraint. Conversely, extract the two component flows from the
+separate arcs. Within each copy all vertices except possibly $v$ are
+balanced. The sum of all net outflows in that copy is zero, so $v$
+is balanced there too. This last argument uses the identification of
+only one vertex.
+\end{proof}
+
+\paragraph{What a fixed aggregate can certify.}
+Given a particular integral $y$ satisfying \eqref{net:aggregate} at
+$r\ge2$, try \eqref{net:first} with $f(g_a)=0$. For $E$ add
+$f(g_b)=0$. For $X$ require $f(g_b)\ge y(g_b)-(r-2)$. These are exactly
+the conditions on a first summand for a decomposition witnessing the
+specified zeros, since the remainder decomposes freely and all other
+protected marks already have total at most $r-1$. If $y$ is unique this
+decides \eqref{net:split}, since any witnessing list would encode to
+that same total. Uniqueness can be tested by trying to lower or raise
+each coordinate by at least one within the aggregate bounds. In general
+failure on one selected total leaves the other totals undecided.
+
+\subsection{The price of choosing the witnesses}\label{net:hard}
+
+Kaibel, Onn and Sarrabezolles \cite[Section 3]{uos} already show
+hardness of zero common intersection for two binary solutions with a
+common network matrix and separate right-hand sides. Within a leaf
+here every position uses the same menu, a shortest list may already
+be given, and we ask whether two specified names can be avoided at
+equal or at distinct positions on some shortest list. The reduction
+below keeps these restrictions even for explicit menus.
+
+
+
+The coloring part of Theorem~\ref{net:cycle} is inexpensive. The
+difficulty is deciding which colors can be realized \emph{inside} a
+leaf. A common avoidance in a single legal row may fail to extend to a
+minimum table. Even a supplied minimum table leaves the choice of a
+different optimum unresolved.
+
+\begin{theorem}[Two designated names]\label{net:hardness}
+Fix any integer $q\ge2$. Inputs are explicit scheduling or pairing menus
+satisfying the checks of Section~\ref{net:menus}, with the structural
+data supplied. In the product problem any supplied minimum tables are
+leaf tables. At a leaf with minimum $q$ and exactly $q$
+positions, each of the decisions $E$ and $X$ is NP-complete, even
+with a minimum table supplied. In a product of two leaves of minimum
+$q$ sharing exactly two names, deciding whether the root can use $q$
+rows is NP-complete. This holds with or without leaf budgets fixed
+at the minima. All instances can be schedules with singleton blocks,
+or all can be pair systems having just two forbidden cliques per group.
+There is only one demand and every single failure is feasible.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Arrange a known alternative routing.}
+Use the NP-complete directed two disjoint paths problem
+\cite{fhw}. For four distinct terminals, the required paths from $s_1$
+to $t_1$ and $s_2$ to $t_2$ must be vertex-disjoint, including endpoints.
+Delete loops, duplicate arcs, arcs entering either source and arcs
+leaving either sink. This preserves the answer for simple paths.
+Add $s_1\to t_2$ and $s_2\to t_1$ if absent. These crossed arcs guarantee
+a crossed routing and cannot be used in a prescribed straight routing,
+since the sinks have no exits. For $3\le j\le q$ add a fresh isolated
+pair of terminals with the sole arc $s_j\to t_j$. Call the result $H$.
+Any $q$ vertex-disjoint paths from sources to sinks use all terminals.
+Only the first two pairings can vary.
+
+\emph{Step 2. Encode one path in a permutation.}
+Keep $H$ and add a central vertex $o$ with arcs $o\to s_j$ and
+$t_j\to o$ for every $j$. At each original vertex $v\in V(H)$ attach
+$q-1$ private vertices $w_{v,j}$, each with precisely the incidences
+\[
+ v\to w_{v,j},\qquad w_{v,j}\to v,\qquad w_{v,j}\to w_{v,j}.
+\]
+Mark each private loop with its own name $c_{v,j}$. Mark all arcs
+$w_{s_1,j}\to s_1$ with $a$, and all arcs $w_{t_\ell,j}\to t_\ell$
+with $b$, choosing $\ell=1$ or $2$ below. All other arcs are unmarked.
+Each name belongs to a unique head vertex, and different names have
+different heads.
+
+A row is a permutation supported on the arcs, selecting one incoming
+and one outgoing arc at each vertex. A private vertex either takes
+its loop or forms a two-cycle with $v$. In the latter case say $v$
+uses spare $j$. Call $v$ active if it uses no spare. Removing $o$
+from its permutation cycle gives a simple source-to-sink path of active
+vertices. Additional active cycles are harmless. An active source
+must receive its incoming arc from $o$, and an active sink must send
+its outgoing arc to $o$. Consequently a row avoids $a$ exactly when
+the path starts at $s_1$, and avoids $b$ exactly when it ends at
+$t_\ell$.
+
+\emph{Step 3. Force disjointness across rows.}
+Avoiding $c_{v,j}$ requires using spare $j$ at $v$. For each $v$,
+covering its private names therefore requires $q-1$ distinct rows.
+Choose any row and a vertex on its path. At that vertex the chosen
+row is active, in addition to the $q-1$ spare rows. Thus at least
+$q$ rows are necessary. In exactly $q$ rows every vertex can be active
+at most once. The $q$ extracted paths are vertex-disjoint.
+
+Conversely, close each of $q$ disjoint paths through $o$ to make a
+row. At each $v$, assign its $q-1$ spares to distinct rows whose paths
+miss $v$. If a further row misses $v$, reuse any spare in that row.
+Give every unused private vertex its loop. This completes permutations
+covering every private name. All sources and sinks occur once, so
+$a,b$ each have a unique avoidance position. The crossed arcs and
+the isolated terminal pairs give a known such table whether or not
+the prescribed paths exist. Its size $q$ is minimum.
+
+\emph{Step 4. Choose the terminal for $b$.}
+With $\ell=1$, equality of the positions witnessing $a,b$ means the
+$s_1$ path ends at $t_1$. With $\ell=2$, inequality means the $s_1$
+path does not end at $t_2$, so ends at $t_1$. In either case the second
+path must then run from $s_2$ to $t_2$. This proves the two reductions.
+
+\emph{Step 5. Realize the permutations by actual records.}
+Let $m=1+q|V(H)|$ be the number of permutation vertices. Write
+$A_i$ for the allowed successors of $i$ and $\rho(i,v)$ for the
+possible name on arc $i\to v$. For schedules fix person $i$ to slot
+$i$ and list a record for each provider $v\in A_i$ with that name.
+Every complete schedule is a supported permutation. All blocks have
+size one, so there are no fillers.
+
+For pairs take the $m$ possible successors as a resource set $U$
+and a fresh set $W$ of $m$ resources. For group $i$ the forbidden
+cliques are $A_i$ and $(U\cup W)\setminus A_i$. List every pair
+between the two cliques. Only the endpoint $v\in A_i$ triggers
+$\rho(i,v)$. In particular, an endpoint in $U\setminus A_i$ does not
+activate its name at this group. Every complete solution selects $m$
+distinct first endpoints and so uses up $U$. The other endpoints
+must all belong to $W$. Reading the first endpoints recovers the
+permutation. Conversely match each chosen successor to its group's
+own element of $W$. This recovers original records with exactly the
+intended names. Different completions cannot evade the lower bound
+because each row still uses at most one spare at each $v$. Both menu
+constructions have polynomial size, at most $m^2$ schedule records
+or $m^3$ pair records.
+
+\emph{Step 6. Force the relation with a second leaf.}
+Use the $\ell=1$ construction on the left. On the right use the
+same construction on a graph with just $q$ disjoint straight terminal
+arcs, also with $\ell=1$. Share only $a,b$. In any table of size $q$,
+each of the two shared names has a unique witness on the right,
+and these two positions coincide.
+A root table of size $q$ therefore requires $E$ on the left. If $E$
+is attainable, align that position and complete the pairing arbitrarily.
+The two shared names and the two leaves form a single four-cycle, so
+Theorem~\ref{net:cycle} gives size $q+1$ in the negative case even with
+minimum leaf budgets.
+
+Finally, an affirmative certificate lists the $q$ original rows and
+the witnessing positions. They can be checked directly, and the input
+restrictions, including the leaf minima, can be verified in polynomial
+time by the menu checks and Theorem~\ref{net:minimum}. This gives
+membership in NP.
+\end{proof}
+
+\begin{example}[One row that cannot be extended]
+Take $q=2$ and let $H$ have sources $0,1$, sinks $2,3$, and one internal
+vertex $4$. Its arcs are
+\[
+ 0\to4,\quad1\to4,\quad4\to2,\quad4\to3,\quad0\to3,\quad1\to2.
+\]
+Mark the terminals $0,2$ as in the proof. The path $0\to4\to2$
+gives one row avoiding both $a$ and $b$. Completing a two-row table
+with this witness requires a path from $1$ to $3$ avoiding $4$, which
+does not exist. The crossed arcs still give a two-row table. Adding
+$0\to2$ permits a straight routing, so the product with the second
+leaf of Step~6 drops from three rows to two.
+\end{example}
+
+Thus the cut formula answers how many rows a leaf needs. Even with
+that number fixed at two, choosing which failures those rows must
+witness together can encode a directed routing problem. The scope of
+the polynomial forest calculation depends on the incidence structure
+as well as on the availability of a network inside each leaf.

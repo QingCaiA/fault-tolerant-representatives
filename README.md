@@ -1,3 +1,11 @@
+# Resource Allocation and Matching I
+
+[English manuscript](Volume-I/volume.pdf) · [中文全译本](Volume-I/volume-zh.pdf) · [五页导读](Volume-I/guide-zh.pdf) · [Sources and checks](Volume-I/README.md)
+
+Representative families, joint feasibility and optimal compression. A bilingual mathematical manuscript on finite resource allocation, with proofs and reproducible examples.
+
+---
+
 # [Matchings, choices and information constraints: 24 research notes](Representatives/README.md)
 
 匹配、选择与信息限制。24 篇中文短文，附中英导读、证明、复算程序和有限证据。

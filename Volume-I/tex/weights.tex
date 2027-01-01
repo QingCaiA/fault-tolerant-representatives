@@ -1,0 +1,346 @@
+\section{What changes when totals must be exact?}
+\label{sec:weights}
+
+A ladder with eleven columns has 144 perfect matchings. In a family of
+single failures described below, ten matchings suffice to answer every
+feasible request. Suppose instead that a query asks for the \emph{number}
+of matchings that would have answered it. Even with permission to attach
+an arbitrary positive weight to each retained matching, 143 are necessary.
+There is an additional surprise. The elementary rule of storing the
+lexicographically first answer to each request also uses 143 matchings,
+although that rule was asked only for feasibility. We will account for
+both appearances of 143.
+
+\subsection{Three objectives and one support}
+
+Let $W$ be a nonempty finite set of complete rows. Each $x\in W$ has
+a cost $c(x)$ and a positive mass $\mu(x)$. The successful rows for
+a scenario $e$ form a set $R_e\subseteq W$, possibly empty.
+A weighted table consists of a subset $T\subseteq W$ and numbers
+$w_x>0$ for $x\in T$. The numbers are chosen once. A query filters
+the table by $R_e$ and cannot change its weights. Distinguish three
+objectives.
+\begin{enumerate}
+\item Preserve whether $R_e$ is nonempty.
+\item Preserve the minimum of $c$ over $R_e$ and supply a row attaining
+      it whenever the set is nonempty.
+\item Preserve the total $Z_e=\sum_{x\in R_e}\mu(x)$, so that
+      $\sum_{x\in T\cap R_e} w_x=Z_e$.
+\end{enumerate}
+Write $\tau,\tau_E,\tau_Z$ for the minimum support sizes separately,
+and $\tau_J$ for the joint minimum. Only the third objective changes
+the accounting of mass. Original costs are always retained. The last
+two objectives each imply the first. We use
+\[
+                 \Delta=\tau_J-\max\{\tau_E,\tau_Z\}
+\]
+to measure the cost of meeting them with the same support.
+
+A useful baseline is the finite positive quadrature argument
+\cite{pts}. For each row $x$, write $a_x$ for its vector of zeros
+and ones indexed by the scenarios, with a one just when $x\in R_e$.
+Suppose there is a scenario accepting all rows. Write $r$ for the
+dimension of the span of the vectors $a_x$.
+
+\begin{proposition}\label{prop:jnt-rank}
+Under the all-accepting scenario assumption,
+\[
+                  \tau_Z\le r,\qquad
+                  \tau_J\le \tau_E+r-1.
+\]
+\end{proposition}
+\begin{proof}
+While the vectors with positive coefficients are dependent, take a
+nonzero dependence. It has both signs by the all-accepting coordinate.
+Subtract a multiple of the dependence from the coefficients, stopping
+as soon as one reaches zero. The answer vector is unchanged. Applied
+to the original masses, this proves the first bound.
+
+To protect a minimum table $S$ of optimizers, add a distinguished
+vector $v=\sum_{x\in S}a_x$. Give it mass $\epsilon>0$ and subtract
+$\epsilon$ from each original mass on $S$, keeping all masses positive.
+At every elimination step orient the dependence so the coefficient
+of $v$ stays fixed or increases. At most $r$ vectors remain, including
+$v$. Expand $v$ back into the original rows and merge duplicates.
+Each optimizer in $S$ now has positive mass, and at most $r-1$ other
+rows are needed.
+\end{proof}
+
+Even a rank bound can be very large. To learn when the objectives
+separate, it helps to identify exactly which rows a request can isolate.
+
+\subsection{A ladder whose services are read from adjacent bits}
+
+Take two rows of vertices and $n+1$ columns, $n\ge2$. Denote the
+upper and lower horizontal edges between columns $i,i+1$ by $U_i,D_i$,
+and the vertical edge at column $j$ by $V_j$. Each row of the table
+is an original perfect matching. Service $j$, for $1\le j<n$, is
+provided by either $U_j$ or $U_{j+1}$. A demand is any subset
+$p\subseteq\{1,\ldots,n-1\}$. An edge bears at most one failure name.
+We allow no failure or the deletion of every edge bearing a single
+specified name. The table must cover all feasible combinations of
+a demand and a failure.
+
+A perfect matching uses an even number of edges across every vertical
+cut, because each prefix contains an even number of vertices. Hence
+$U_i$ and $D_i$ occur together. Write $x_i=1$ for this event, and
+put $x_0=x_{n+1}=0$. The words $x_1\cdots x_n$ have no adjacent ones.
+Conversely, take the indicated horizontal pairs and insert precisely
+those $V_j$ for which $x_{j-1}=x_j=0$. This gives a bijection. The
+number of words is $N=F_{n+2}$, where $F_0=0,F_1=1$ and
+$F_{i+2}=F_{i+1}+F_i$. Indeed a word starts with $0$ or, when at
+least two positions remain, with $10$.
+
+Service $j$ is supplied exactly when $x_j\ne x_{j+1}$. Call an
+occurrence of $00$ a gap, indexed by its first position. The two
+alternating words $A_0,A_1$, indexed by their first bit, supply every
+service. In any other word, the exact set of services determines the
+entire matching. Start from any gap, which sets two neighboring bits
+to zero, and follow the equalities and inequalities in both directions.
+
+\subsection{Forced rows under one failure}
+
+We first solve the feasibility problem for arbitrary name placements.
+A deleted horizontal edge at $i$ fixes $x_i=0$. Removing $V_1$ or
+$V_{n+1}$ fixes $x_1=1$ or $x_n=1$, respectively. Removing an internal
+$V_{j+1}$ requires service $j$. For a failure $f$ let $B_f$ be this set
+of extra required services. Call a fixed bit a pin. Opposite pins at
+one position make the failure impossible. Collapse repeated equal pins.
+
+Take successive pins $(a,b_a)$ and $(c,b_c)$ in increasing position
+order. If alternation from one reaches the other, no gap is necessary.
+Otherwise call this interval mismatched and set
+\[
+ W_{ac}=\{j:a\le j<c,\ (j-a)\bmod 2=b_a\}\setminus B_f.
+\]
+For instance, removing $U_1,U_4$ on a four-bit ladder pins both
+ends to zero. The possible first gaps lie at $1$ or $3$.
+Each of services $1,3$ can still be supplied separately, by $0100$
+and $0010$ respectively. Together they are impossible.
+
+\begin{lemma}\label{lem:jnt-windows}
+In the absence of contradictory pins, a demand $p$ is feasible under
+$f$ exactly when every mismatched interval has
+$W_{ac}\setminus p\ne\varnothing$. One can then realize a matching with
+one arbitrarily chosen gap from each of these differences and no other
+gaps.
+\end{lemma}
+\begin{proof}
+In a mismatched interval the first gap follows an alternating prefix.
+It must start at a zero, giving exactly the stated parity. A gap cannot
+be in $B_f$ or $p$. For sufficiency alternate to the chosen gap, repeat
+the zero once, and resume alternating. The one repeat reverses the bit
+at the far end relative to pure alternation, so the second pin agrees.
+The intervals have disjoint sets of service indices and meet only at
+fixed bits. Alternate on all matched intervals and on the two outer
+tails. With no pins either alternating word suffices.
+\end{proof}
+
+For each failure with at least one pin and no contradiction, form $K_f$
+by taking one gap from each $W_{ac}$ and none elsewhere. An empty
+window gives no rows. With no mismatches the pins select one alternating
+row. Put $K_f=\varnothing$ for contradictory pins or no pins, and set
+\[
+             K=\bigcup_f K_f,\qquad
+             H_{\mathrm{alt}}=\{A_0,A_1\}.
+\]
+The union is by physical matching identity. A matching generated by
+several failures is charged only once.
+
+\begin{theorem}\label{thm:jnt-ladder}
+A table covers every feasible scenario if and only if
+\[
+               K\subseteq T,\qquad T\cap H_{\mathrm{alt}}\ne\varnothing .
+\]
+Consequently $\tau=|K|+\mathbf 1_{\{K\cap H_{\mathrm{alt}}=\varnothing\}}$.
+Every covering table contains a shortest covering table.
+\end{theorem}
+\begin{proof}
+For $x\in K_f$, request its entire service set under $f$. Any answering
+word has gaps only among those of $x$. Every mismatched interval
+still needs one, so all gaps coincide. At least one pin fixes the
+word even if there are no gaps. Hence this scenario forces exactly $x$.
+The full demand with no failure also forces some alternating word.
+
+Given any feasible demand with pins, Lemma~\ref{lem:jnt-windows}
+produces a member of $K_f$ answering it. Without pins any alternating
+word works. Retain $K$ and, only if necessary, one alternating word
+from the table. This proves the last assertion.
+\end{proof}
+
+The last sentence controls all local budgets at once. Deleting full rows
+cannot increase any projection count. Test $K$ alone if it already
+contains an alternating word. Otherwise test each of $K\cup\{A_0\}$
+and $K\cup\{A_1\}$ against \emph{all} budgets. The constrained optimum
+is either $\tau$ or infinite. In this model one never buys feasibility
+under a tight local budget by storing a longer table, as happened in
+Section~\ref{sec:budgets}.
+
+\subsection{Counting every answer}
+
+Let $L_i$ be the set of names on the physical edges of $A_i$. Return
+to arbitrary positive original masses and arbitrary fixed row costs.
+The all-subsets demand assumption is essential in the next calculation.
+
+\begin{theorem}\label{thm:jnt-ladder-mass}
+For this ladder,
+\[
+                 \tau_Z=\tau_J=N-\mathbf 1_{\{L_0=L_1\}} .
+\]
+\end{theorem}
+\begin{proof}
+Without failures, group the mass by the exact set $S$ of services
+supplied. Denote that mass by $m(S)$. The required answer at $p$ is
+$\sum_{S\supseteq p}m(S)$. Starting with the largest sets, subtract
+the already determined strict supersets from each answer. This
+recovers every $m(S)$. Every realized proper service set identifies
+a unique matching, which must therefore stay with its original mass.
+
+The remaining mass belongs to the two alternating words. If their
+name sets differ, a failure belonging to exactly one of them separates
+them on full demand. Their two individual positive masses are then
+determined. Otherwise every scenario accepts them together or rejects
+them together. Keep a cheaper one and give it their combined mass.
+The retained word also preserves the minimum original cost whenever
+that pair could supply an optimizer.
+\end{proof}
+
+\begin{example}\label{ex:jnt-ten}
+For each $1\le j<n$, place a different name $f_j$ on the two edges
+$D_j,U_{j+1}$. Leave other edges unnamed. Failure $f_j$ forces a
+gap at $j$, and the unique mandatory word for it has no other gap.
+Both alternating words use every failure name. The two theorems give
+\[
+                    \tau=n,\qquad \tau_Z=\tau_J=F_{n+2}-1.
+\]
+For $n=10$ this gives $10$ versus $143$. There are $2^9$ demands with
+no failure, and $2^8$ feasible demands under each of the nine failures,
+for $2816$ feasible scenarios out of $5120$.
+\end{example}
+
+Here is the second count of 143. For each feasible scenario separately
+store its lexicographically least word with $0$ first, then remove
+duplicates. Every legal word starting in zero is selected under no
+failure by demanding the service immediately before every one.
+At a prescribed one, a word agreeing on the prefix is forced to keep
+that one. At a zero there is no smaller bit. For a word starting in
+one with a first gap at $j$, fail $f_j$ and demand every service before
+$j$. The pinned zeros and alternating prefix now force all bits through
+$j+1$. Demand also the service before each later one to select the
+suffix by the same argument. The alternating word starting in one
+never wins, since it fails every named test and loses to the other
+phase without a failure. This accounts for exactly $F_{n+2}-1$
+different answers. A coordinated choice of ties can reduce that number
+to $n$ for feasibility. Exact totals still require the larger table.
+
+\subsection{When the joint objective costs extra}
+
+On the ladder a shortest table for totals could be chosen to preserve
+the optimum as well. Consider instead $n$ disjoint even cycles. Each has
+a cheap and an expensive alternating matching. A complete row is a set
+$S\subseteq[n]$ listing the expensive choices. If desired, connect the
+cycles by bridges whose contraction to the cycle nodes gives a tree.
+Every bridge cuts off an even number of vertices and is the only edge
+of its cut, so a perfect matching never uses one.
+
+Let the original cost strictly increase under proper inclusion.
+Normalize the total mass to one. Let $\mathcal F$ be a downward-closed
+family of tested sets containing all singletons, with $n\ge1$.
+For disjoint $A,B$ with $A\cup B\in\mathcal F$, the corresponding
+test is
+\[
+                       A\subseteq S,\qquad S\cap B=\varnothing.
+\]
+Deleting one edge of the cheap matching on each cycle in $A$ forces
+its expensive choice. Deleting an expensive edge on each cycle in $B$
+forces the opposite. Both prescriptions on one cycle give an impossible
+request and may be ignored. Assume every indicated prescription is
+available. The all-accepting test is included.
+
+\begin{lemma}\label{lem:jnt-moments}
+The optimizer table consists, at minimum, of the rows
+$A\in\mathcal F$. Exact totals are equivalent to the moment equations
+\[
+ \sum_{S\supseteq A} w_S=\sum_{S\supseteq A}\mu(S)
+                       \qquad(A\in\mathcal F),
+\]
+where missing rows have weight zero. Consequently
+$\tau_Z\le\tau_E=|\mathcal F|$ and $\Delta$ is the least number of
+extra positive rows outside $\mathcal F$ in a joint table.
+\end{lemma}
+\begin{proof}
+The unique optimizer for $(A,B)$ is $A$. Taking $B=\varnothing$
+forces every such optimizer and each moment equation. Conversely,
+inclusion-exclusion over $B$ recovers each tested total from moments
+on $A\cup B'$ with $B'\subseteq B$, all of which are available.
+Apply the elimination argument of Proposition~\ref{prop:jnt-rank}
+to the $|\mathcal F|$ moment coordinates, including the constant one.
+\end{proof}
+
+\begin{example}
+Allow at most one cycle to be tested. Take independent expensive
+choices, each with probability $\rho\in(0,1)$. The mandatory rows
+are the empty set and all singletons. If used alone they must have
+masses $1-n\rho$ and $\rho$ for each singleton. Thus $\Delta=0$
+when $n\rho<1$. At $n\rho\ge1$ these masses fail strict positivity,
+even at equality. One additional row $[n]$ suffices. Give each
+singleton a small mass $\eta>0$, give $[n]$ mass $\rho-\eta$ and
+give the empty set mass $1-\rho-(n-1)\eta$. With $\rho=1/5$ the
+first positive gap occurs at five cycles.
+\end{example}
+
+With larger tests, which pairs can be tested together matters. Form a graph
+$G_{\mathcal F}$ on the cycles with $ij$ an edge if $\{i,j\}\in\mathcal F$.
+Suppose the original expensive choices are independent with common
+probability $\rho\in(0,1)$. Thus the required moment at $A$ is
+$\rho^{|A|}$.
+
+\begin{theorem}\label{thm:jnt-moment-color}
+If $t=\max_{A\in\mathcal F}|A|$ and $k=\chi(G_{\mathcal F})$, then
+\[
+            k\le 2^\Delta+\frac{t}{\rho(1-\rho)},\qquad
+            \Delta\le 2^k .
+\]
+For a family with bounded test size and probabilities bounded away
+from zero and one, the extra support is bounded exactly when these
+chromatic numbers are bounded.
+\end{theorem}
+\begin{proof}
+Take a shortest joint table. Let $a_i$ be the mass of rows inside
+$\mathcal F$ containing $i$. Then $\sum_i a_i\le t$.
+Let $P_i$ be the set of extra rows containing $i$. If $ij$ is an
+edge and $P_i=P_j$, every extra row contributing to the marginal of
+$i$ contributes also to the pair. Hence
+$\rho-a_i\le\rho^2$. Give each vertex with $a_i\ge\rho(1-\rho)$
+a private color. Color the others by $P_i$. This proves the first
+inequality.
+
+For the reverse bound, a proper coloring $c$ assigns distinct colors
+within each tested set. Choosing colors independently with probability
+$\rho$ would give all the right moments on at most $2^k$ rows, but
+it could miss mandatory optimizer rows. We reserve a small amount
+of mass for exactly those rows.
+
+Choose $0<q<1/(|\mathcal F|+1)$. In decreasing order of cardinality
+define
+\[
+                 u_A=q^{|A|}-
+                    \sum_{\substack{B\in\mathcal F\\B\supsetneq A}}u_B.
+\]
+Induction gives $0<u_A\le q^{|A|}$, since strict supersets contribute
+at most $|\mathcal F|q^{|A|+1}$. These coefficients have moment
+$q^{|A|}$ at $A$. For a color subset $D\subseteq[k]$ put
+$\beta_a(D)=a^{|D|}(1-a)^{k-|D|}$. On the row $c^{-1}(D)$ place
+mass $\beta_\rho(D)-\epsilon\beta_q(D)$, choosing $\epsilon>0$ small
+enough that all these numbers are positive. Add $\epsilon u_A$ to
+each mandatory row $A$, combining duplicates. Since the colors of
+$A$ are distinct, its moment is
+$\rho^{|A|}-\epsilon q^{|A|}+\epsilon q^{|A|}$, as required.
+All mandatory rows have positive mass, with at most $2^k$ extra rows.
+\end{proof}
+
+The two coloring arguments in this volume count different objects.
+In Section~\ref{sec:budgets}, a color class of scenarios shares one
+answer. Here a color class of cycles can share a random choice because
+no allowed test reads two of them together. Removing that restriction
+would invalidate the moment calculation.

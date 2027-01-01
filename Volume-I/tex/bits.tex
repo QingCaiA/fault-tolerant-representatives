@@ -1,0 +1,80 @@
+\subsection{The same number of matchings, different storage costs}
+Consider a perfect binary tree with all leaves at depth $b\ge1$ and two
+children at every internal vertex. Direct edges
+towards the root $o$. Each nonroot vertex $v$ has an input bit $x_v$
+on the edge to its parent. Build a bipartite graph with a left and a
+right copy of every $(v,a)$ for $a\in\{0,1\}$ and one extra right
+vertex $\star$. Allow identity edges on all pairs. Also allow
+\[
+ (v,a)\ \longrightarrow\ (\operatorname{parent}(v),a\oplus x_v)
+ \quad(v\ne o),\qquad (o,a)\ \longrightarrow\ \star .
+\]
+Here $\oplus$ is addition modulo two. A query at leaf $w$ reserves
+right vertex $(w,0)$ for external use. A row must match every left
+vertex without using this reserved vertex.
+
+\begin{proposition}\label{prop:bits}
+Each of the $2^b$ queries has a unique matching and all these matchings
+are distinct. Given the public tree and rules, the minimum worst-case
+length of a self-contained fixed-length binary description recovering
+the full matching for every query is
+\[
+\begin{cases}
+ b & \text{if the input is constant on each level},\\
+ 2^{b+1}-2 & \text{if the edge bits vary independently}.
+\end{cases}
+\]
+The decoder has no further access to the input.
+\end{proposition}
+\begin{proof}
+The reservation forces left $(w,0)$ to advance to the parent.
+The left vertex whose identity edge has just been taken must also
+advance. This propagates up to $\star$. Use identity edges everywhere
+else. In any matching, every unreserved right vertex is used. Any
+other advancing left vertex must therefore have its matching right
+copy filled from below. Tracing backwards must end at the reservation.
+This proves uniqueness. The missing right vertex identifies the query.
+
+Along the resulting path the successive bits start at zero and their
+pairwise differences modulo two recover every traversed input bit.
+Every edge belongs to some leaf path. Thus all answers together recover
+the entire input. Counting possible inputs gives the lower bounds.
+Storing the free bits and following the forced path attains both.
+\end{proof}
+
+At height ten both tables need 1,024 matchings. One input format
+requires ten bits, the other 2,046. The number of recovered rows is
+a poor proxy for the cost of a decoder.
+
+\subsection{A schedule that cannot be chosen in time}
+Take two workers $a,b$ and two days. Each works at most once. Either
+can do the first job. On the second day the request specifies exactly
+one qualified worker. Each complete request sequence is feasible.
+Keeping both schedules is enough when the sequence is known. Yet a
+dispatcher who must assign the first job before seeing the second
+request cannot guarantee success. Whichever worker is chosen today
+can be the one required tomorrow.
+
+In symbols, a table addresses $\forall e\,\exists x$. An online guarantee
+requires a single strategy whose action is the same on identical
+observed prefixes. A necessary check on any attempt to compose local
+strategies is whether a resource used by one part today can block
+a choice of another part tomorrow. The static projections of Section~4
+do not record this information.
+
+\topic{A short list of open directions}
+\begin{enumerate}
+\item When can the cut bound of Section~3 be replaced by a
+sharp bound read directly from correlations among coordinates?
+Independent ranges can admit combinations that no real row uses.
+\item Which descriptions of a boundary suffice to attain minimum
+projections simultaneously when two subtrees compete for the same
+resources? The forest criterion of Section~6 assumes independence of
+the underlying choices across leaves.
+\item For a chosen family of tests, what controls the least size of
+a common support preserving both minimizers and positive totals?
+An answer would have to account for the forced rows in Section~7.
+\end{enumerate}
+These are directions for work within specific representations.
+No classification for all finite relations, or general conversion
+from static tables to online strategies, is claimed.

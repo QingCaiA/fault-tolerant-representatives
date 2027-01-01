@@ -1,0 +1,95 @@
+% !TEX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{bookmarksdepth=2}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{pine}{HTML}{00675E}
+\definecolor{rust}{HTML}{AC4930}
+\definecolor{mist}{HTML}{EBF4F2}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksnumbered=true,pdfauthor={QingCaiA},pdftitle={Resource Allocation and Matching I. Representative families, joint feasibility and optimal compression}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\band}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{pine}#1}}
+\newcommand{\chap}[2]{\clearpage\markboth{#1}{#1}\input{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\sffamily\color{pine}QingCaiA\quad/\quad I}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\bfseries\thepage}
+\fancyfoot[LO,RE]{\scriptsize\sffamily\color{pine}RESOURCE ALLOCATION AND MATCHING}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\begin{document}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{pine} VOLUME I\hfill FINITE SYSTEMS}\par
+\noindent{\color{pine}\rule{\linewidth}{1.1pt}}
+\vspace{12mm}
+\par\noindent{\sffamily\bfseries\color{ink}\fontsize{31}{35}\selectfont
+Resource Allocation\\[2pt]and Matching\par}
+\vspace{6mm}
+\noindent{\large\color{ink}Representative families, joint feasibility\\[2pt]and optimal compression\par}
+\vspace{13mm}
+\noindent{\sffamily\large QingCaiA\par}
+\vfill
+\noindent{\color{pine}\rule{15mm}{1.3pt}}\par
+\topic{Abstract}
+A schedule is chosen after a failure is announced, but the list of schedules
+must be stored in advance. How short can this list be? We study finite
+families of actual solutions under joint requests. We separate the cost of
+listing solutions from the number of local choices that occur in them.
+A construction on a tree preserves minimum cost and returns a witness.
+For a more restricted model with one shared failure, circulation cuts
+give exact local lengths. We describe when the local lists can be aligned,
+and why a single cycle can require one additional solution.
+Examples from matching, scheduling, games and weighted coverings show what
+changes when the answer must also respect tie breaking or conserve total mass.
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.5pt}}
+\noindent{\sffamily\small Research manuscript\hfill First edition\quad/\quad January 2027}\par
+\clearpage
+\markboth{Reading routes}{Reading routes}
+\tableofcontents
+\medskip
+\topic{Three ways to read this volume}
+For a first reading, start with the four suppliers in Section~1.
+Then try the example in Section~4 before reading its proof.
+For a construction that preserves cost, read Sections~2 and~3 together.
+For an exact formula, begin with the model in Section~5 and follow one
+demand through Section~6. Section~7 changes the required answer. Section~8
+explains what a static table leaves out.
+\topic{What is proved here}
+Numbered results use their local hypotheses. The notes on related work
+identify classical ingredients and earlier reports by the author.
+This is a synthesis with proofs, with no claim of global priority.
+AI systems assisted in research, writing, verification and review.
+The manuscript has not undergone human peer review.
+\clearpage
+\pagenumbering{arabic}
+\chap{What must a list remember?}{opening}
+\chap{Cost and composition}{compression}
+\chap{Local and global budgets}{budgets}
+\chap{One shared failure}{network}
+\chap{When every solution contributes}{weights}
+\chap{Limits of static answers}{horizons}
+\chap{Bibliography}{sources}
+\end{document}

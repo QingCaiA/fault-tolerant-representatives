@@ -1,0 +1,78 @@
+% !TEX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,left=22mm,right=22mm,top=24mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{fancyhdr,fontspec,xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=Microsoft YaHei Bold,ItalicFont=KaiTi]{SimSun}\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}\setCJKmonofont{FangSong}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142E43}\definecolor{pine}{HTML}{00675E}\definecolor{rust}{HTML}{AC4930}\definecolor{mist}{HTML}{EBF4F2}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksdepth=2,bookmarksnumbered=true,pdfauthor={QingCaiA},pdftitle={资源分配与匹配 第一卷 代表族、联合可行性与最优压缩}}
+\urlstyle{same}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\band}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{pine}#1}}
+\newcommand{\chap}[2]{\clearpage\markboth{#1}{#1}\input{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\sffamily\color{pine}QingCaiA\quad/\quad I}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\bfseries\thepage}
+\fancyfoot[LO,RE]{\scriptsize\sffamily\color{pine}资源分配与匹配\quad 第一卷}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\baselinestretch}{1.16}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\begin{document}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{pine} 第一卷\hfill 有限系统}\par
+\noindent{\color{pine}\rule{\linewidth}{1.1pt}}
+\vspace{13mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{31}{35}\selectfont 资源分配与匹配\par}
+\vspace{6mm}
+\noindent{\Large\color{ink}代表族、联合可行性与最优压缩\par}
+\vspace{4mm}
+\noindent{\color{pine}\sffamily Resource Allocation and Matching I\par}
+\vspace{10mm}
+\noindent{\sffamily\large QingCaiA\par}
+\vfill
+\noindent{\color{pine}\rule{15mm}{1.3pt}}\par
+\topic{摘要}
+故障公布以后，调度员才能决定采用哪份排班方案。可供挑选的方案却必须事先存好。这张表最短能有多短？本卷研究如何预存有限多个真实解，以应对需要同时满足多项条件的请求。我们分别计算整份方案的数量和其中不同局部选择的数量。树上的一种构造能保住最低费用，并还原一份达到最低费用的解。对于一次至多发生一个共同故障的特定模型，环流网络的割给出局部表长的精确值。我们证明了各张局部表何时可以对齐，并解释为什么仅有一个圈也可能迫使总表多存一行。匹配、排班、博弈和加权覆盖的例子展示了两种额外要求的代价，即事先规定同价时的选择顺序，以及保持所有可用方案的总质量。
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.5pt}}
+\noindent{\sffamily\small 数学研究手稿\quad 中文全译本\hfill 第一版\quad 2027 年 1 月}\par
+\clearpage
+\markboth{阅读路线}{阅读路线}
+\tableofcontents
+\medskip
+\topic{三条阅读路线}
+初读时，先看第 1 节四名供货商的故事，再试着自己解第 4 节开头的例子。想了解如何构造保留最低费用的代表表，可以连读第 2、3 节。若关心最短表长的精确公式，从第 5 节的模型入手，跟踪一项需求在第 6 节里怎样跨越不同部门。第 7 节改变了要保存的答案，第 8 节讨论静态表遗漏了哪些信息。
+\topic{证明范围}
+各项结论以所在段落的假设为准。文末列出所用的经典方法以及作者此前的专题报告。本卷对系列结果进行综合并给出证明，未认定全球优先权。人工智能系统参与了研究、写作、核验和审查。手稿未经人类同行评审。中英文版的节号、定理号和公式号相互对应，页码独立。
+\clearpage
+\pagenumbering{arabic}
+\chap{一张表要记住什么}{opening}
+\chap{费用与组合}{compression}
+\chap{局部预算与全局最短表}{budgets}
+\chap{一次共同故障}{network}
+\chap{每份方案都要计入总量时}{weights}
+\chap{静态答案的边界}{horizons}
+\chap{文献与出处}{sources}
+\end{document}
