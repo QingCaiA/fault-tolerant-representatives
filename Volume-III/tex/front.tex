@@ -1,0 +1,58 @@
+\pagenumbering{roman}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{pine} VOLUME III\hfill DYNAMICAL SYSTEMS}\par
+\noindent{\color{pine}\rule{\linewidth}{1.1pt}}
+\vspace{10mm}
+\par\noindent{\sffamily\bfseries\color{ink}\fontsize{31}{35}\selectfont
+Resource Allocation\\[2pt]and Matching\par}
+\vspace{5mm}
+\noindent{\large\color{ink}Statistical representatives, online strategies\\[2pt]and dynamical systems\par}
+\vspace{8mm}
+\noindent{\sffamily\large QingCaiA\par}
+\vfill
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\smallcap{One menu of 184 rows} & Two days & Three or more\\
+\midrule
+Exact total weights & 62 & 62\\
+Minimum costs and a winning strategy & 16 & 16\\
+Both on one table & \statcell{62} & \gamecell{142}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Abstract}
+Which choices will today's assignment rule out tomorrow? Before any requests arrive we store complete assignments and give them fixed weights. A table can return the exact surviving mass and minimum cost after every original history, yet fail on day three. We derive a two-day test, exhibit a gap that first appears on day three, and quantify trade-offs between storage, communication and memory. Even when every legal injection is admitted and counted once, a shortest statistical table can lose every safe opening.
+\vfill
+\noindent{\color{pine}\rule{\linewidth}{.5pt}}
+\noindent{\sffamily\small Working manuscript\quad 0.1\hfill January 2027}\par
+\clearpage\markboth{Reading routes}{Reading routes}
+\tableofcontents\clearpage
+\markboth{Reading routes}{Reading routes}
+\topic{Reading routes}
+Start with five names in Section 1. Use the test of Section 2 to solve the twelve-row example in Section 3. For the extra 80 rows on the cover, go to Sections 4 and 5. Section 6 separates reporting an outcome from executing an action. Sections 7 and 8 admit all legal injections. In Sections 9 and 10 two stations hold yesterday's records. What must they tell the controller?
+\input{route}
+\topic{Edition}
+We continue Volumes I and II \cite{one,two} and restate the definitions we need. Numbered results correspond across editions. AI systems assisted with research, writing, translation and internal checks. This working manuscript has not undergone human peer review. No priority claim is made.
+\clearpage
+\markboth{Notation and conventions}{Notation and conventions}
+\section*{Before reading a table}
+Volume I asked when one assignment could stand in for another under an external test. Volume II asked whether several storage budgets could be met by the same original assignments. Now take that roster one day further. A worker on duty today must rest tomorrow. Replacing a shift by one of the same cost can leave today's accounts untouched and change who can report for work tomorrow.
+\topic{Three lengths for one menu}
+\begin{center}\small
+\begin{tabular}{@{}l p{.74\linewidth}@{}}
+\toprule
+$M,\ S$ & Original menu and preselected subtable. Each row is a complete executable assignment.\\
+$R_i,\ c_i$ & Public names used by row $i$ and its original cost. A name identifies a resource subject to a ban.\\
+$w_i,\ x_i$ & Strictly positive original weight and reassigned weight. A zero $x_i$ deletes the row.\\
+$Z_d$ & Minimum size preserving total eligible weight in every original context.\\
+$O_d$ & Minimum size preserving minimum cost and one minimizer in each original context, as well as the ability to win online within budget.\\
+$J_d$ & Minimum size meeting both requirements on one table with fixed positive weights.\\
+\bottomrule
+\end{tabular}\end{center}
+\topic{A one-day cooldown}
+Unless specified otherwise, names used successfully yesterday are unavailable today and return tomorrow. A request bans at most one additional name. Write $[n]=\{1,\ldots,n\}$ and identify a singleton ban with its element. Group indices and local parameters are defined afresh in each section.
+\band{We optimize each length separately. An optimal table may omit rows of a shorter one. A difference of 80 in size need not mean that appending 80 rows to the shorter table will suffice.}
+\topic{Winning}
+Read the current request before choosing today's row. Every day must succeed. Indefinite play requires a single strategy that can continue forever subject to the stated daily costs. All examples of indefinite play here use finite menus.

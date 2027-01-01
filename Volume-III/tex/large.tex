@@ -1,0 +1,163 @@
+\section{Unit weights can erase every safe opening}\label{large:section}
+
+On three boards Section~\ref{three:small} recovered the aggregate weight of each occupancy from the statistics. On the particular fifteen boards of Section~\ref{unit:section} a different argument worked. Unit weights left positive mass on each critical rectangle, so at least one corner remained. We will still count every original injection once, but change the lists themselves. We seek an eligibility graph on which every minimum statistical table removes every safe opening.
+
+\subsection{Two finite examples and a growing family}
+
+Each day choose one name per board and admit all legal injections. Every name can be banned. All names used yesterday are unavailable today. Each day independently allows no ban or one ban. Every complete original injection has cost one and weight one. The budget is two. We audit all original histories. New positive weights on retained identifiers are allowed once, before play. Here and in the next two sections write $Z=Z_2$ and $J=J_2$.
+
+\begin{theorem}\label{large:gap}
+There are lists on 47 boards and 113 names for which the original menu admits a causal win for two days, every minimum statistical table lacks a safe opening, and
+\[
+                      \boxed{904\le J-Z\le1\,112}.
+\]
+Given any winning statistical table, one can keep a whole part of it intact and replace the rest to obtain a statistical table at least 904 rows shorter. On 52 boards and 123 names a second example likewise admits an original win, loses all safe openings in every minimum statistical table and satisfies $894\le J-Z\le1\,122$.
+\end{theorem}
+
+\begin{theorem}\label{large:family}
+For each integer $b\ge3$ put
+\[
+          r=3b-2,\qquad t=32+10\lceil\log_2 b\rceil .
+\]
+There are lists on $6b+7+2t$ boards and $n=20b+9+4t$ names for which the original menu wins, every minimum statistical table drops all safe openings, and
+\[
+  \boxed{\bigl|J-Z-48rb\bigr|\le n-r-2},\qquad
+  J-Z\sim144b^2\sim\tfrac9{25}n^2 .
+\]
+At the same time $J/Z\to1$.
+\end{theorem}
+
+\band{With only the day-two readings imposed, retaining winning openings costs exactly $48rb$ extra rows. In both finite examples this is $1\,008$. Restoring the opening readings requires separate additions to the two tables. Theorem~\ref{large:gap} bounds the resulting full gap.}
+
+\subsection{From identifiers to occupancies and back}
+
+An original identifier is an injection $f$ in board order, with image $X_f$ as its occupancy. The aggregate original weight $w_X$ of an occupancy $X$ counts the injections producing it. Write $\lambda_X\ge0$ for its aggregate weight in the new table, zero when omitted. The statistical equations are
+\[
+ \sum_{X\cap(Y\cup B)=\varnothing}\lambda_X
+    =\sum_{X\cap(Y\cup B)=\varnothing}w_X,\qquad
+ w_X=\#\{f:X_f=X\}.
+\]
+Take $Y=\varnothing$ at the opening. On day two let $Y$ run over every original occupancy. Independently let $B$ be empty or any singleton. Every original identifier can be played with no opening ban, so even a deleted row gives rise to tests as yesterday's choice.
+
+Aggregating by occupancy cannot increase the support. Conversely, give each positive aggregate weight to the lexicographically first actual injection in its class. The cost, reaction to bans and effect on tomorrow's cooldown agree within each class. If a strategy reads identifiers we can simulate its original choices internally. Thus the minimum number of identifiers equals the minimum positive support size. We may change the strategy without replaying each original identifier.
+
+At equal cost with positive original weights, exact statistics preserve an original minimizer in every originally nonempty context. Empty contexts remain infeasible with mass zero and minimum cost infinity. Call $X$ safe if every second ban allows a disjoint successor avoiding it in the original menu. Each retained row in a statistical table has its original safety status. The causal requirement is exactly
+\[
+ \begin{aligned}
+ &\forall B_1\ \exists X\quad \lambda_X>0,\quad X\cap B_1=\varnothing,\\
+ &\hspace{9mm}\forall B_2\ \exists X'\quad
+       \lambda_{X'}>0,\quad X'\cap(X\cup B_2)=\varnothing .
+ \end{aligned}
+\]
+The $X$ in the second line is the choice already made in the first. Thus the retained safe occupancies must form a nonempty family with empty intersection. This condition also suffices.
+
+\subsection{The lists board by board}
+
+The first three blocks share one name $q$. Put
+\[
+       (r_1,m_1)=(2,4),\qquad
+       (r_2,m_2)=(r_3,m_3)=(r,b).
+\]
+Block $i$ has $r_i$ pools $A_{ij}$ of three names each, a pool $C_i$ of $m_i$ names and a pool $E_i$ of three names. The final block has pools $H,F$ of sizes $2a+1,2s$, respectively. The pools are pairwise disjoint, with $q$ outside them all. Each of the first three blocks uses the first four lines of the table. The final block uses the last two.
+
+\begin{center}\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Block & Boards & List per board\\
+\midrule
+Block $i$ & $r_i$ & Board $j$ uses only $A_{ij}$\\
+ & 1 & $C_i\cup E_i$\\
+ & 1 & $(\bigcup_j A_{ij})\cup E_i$\\
+ & 1 & $E_i\cup\{q\}$\\
+\midrule
+Final & $a$ & $H$\\
+ & $s$ & $H\cup F$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are all the restrictions. The total numbers of boards and names are
+\[
+                 k=6b+7+a+s,\qquad n=20b+9+2(a+s).
+\]
+The two examples in Theorem~\ref{large:gap} use $(b,a,s)=(3,14,8)$ and $(3,17,10)$ respectively. The first three blocks have $5,10,10$ boards, with 22 and 27 in the respective final blocks. Theorem~\ref{large:family} takes $a=s=t$. Each smaller final block needs a separate check of the conditions for completion.
+
+\topic{How many injections give the same occupancy?}
+Consider one of the first three blocks and suppress its index. Every $A$ pool supplies at least one name. A \emph{single} choice takes one from each, and a \emph{double} choice in pool $j$ takes one extra name from that pool alone. Call a choice ordinary if it avoids $q$. The last column gives the original multiplicity of each fixed occupancy.
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Type & $A$ pools & From $C$ & From $E$ & Multiplicity\\
+\midrule
+$G$ & single & 1 & 2 & 2\\
+$D_j$ & double $j$ & 0 & 2 & 4\\
+$P_j$ & double $j$ & 1 & 1 & 2\\
+$I$ & single & 0 & 3 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Using $q$ instead removes one $E$ name in each type. Let $u,z,d$ indicate the use of $q$, the use of $C$ and a double choice, respectively. Each indicator is zero or one. The number of $E$ names and the multiplicity are
+\[
+                       e=3-u-z-d,\qquad 2^d e! .
+\]
+Only the penultimate board can take an extra name from an $A$ pool. With a double choice the two names can trade boards. A name from $C$ and the name $q$ each have a unique board if used. The selected $E$ names can be permuted freely in the remaining $e$ positions. At most one block can use $q$. Otherwise the blocks are independent.
+
+Layer $j$ of the final block takes $a+j$ names from $H$ and $s-j$ from $F$, where $0\le j\le\min(a+1,s)$. Given the occupancy, first assign $a$ of the $a+j$ names from $H$ in order to the restricted boards. The other $s$ names can be permuted freely. This gives multiplicity $(a+j)!s!/j!$. Multiplying the four block multiplicities gives $w_X$.
+
+\subsection{Which openings leave a response tomorrow?}
+
+\topic{The final block}
+Only layer zero is safe. It leaves $a+1$ names in $H$ and $s$ in $F$. After a further ban there are at least $a$ names in $H$ and at least $a+s$ available overall. Layer one leaves just $a$ names in $H$, so banning one defeats it. In layer $j\ge2$ even an empty ban leaves fewer than $a$ names in $H$. Layers zero and one are the two extendible layers.
+
+\topic{The first three blocks}
+Safety requires ordinary $G$ in all three blocks, written $GGG$. After a double choice, banning the remaining name in that pool strands the restricted board. An ordinary $I$ exhausts its $E$ pool, so a ban on $q$ defeats the last board of that block. If day one used $q$, each of the other two blocks must be ordinary $G$ to escape the previous two objections. Ban the sole remaining $E$ name in one such block. The name $q$ is still on cooldown.
+
+Conversely, after $GGG$ each $A$ pool has two names left, each $C$ at least two and each $E$ one. A single ban can affect at most one pool. Each block has at least two $A$ pools, so take two names in one pool, one in each other pool and one from $C$. Use the remaining $E$ name on the last board, switching to $q$ only if that name was banned. At most one block needs $q$. Paired with layer zero of the final block, these are exactly the safe openings.
+
+\topic{A strategy reading only through today}
+Number each pool from zero and prepare three openings indexed by $h=0,1,2$. Opening $h$ selects name $h$ from every $A$ pool and every $C$ pool, and omits name $h$ from each $E$ pool. In the final block take $a$ names from $H$ and $s$ from $F$. The first two openings take initial and terminal segments of the two pools respectively, so these final choices are disjoint. The third can repeat the first final choice.
+
+The three openings have empty common intersection. On day one use the first that avoids the ban. On day two fill the boards as above, breaking ties by a fixed order. Total cost is two. Notice that the openings omit three distinct $E_1$ names in the first block. Any winning table must do this, since any one of those three names can be banned on day one and each safe opening omits exactly one of them.
+
+\subsection{Bringing the exact day-two cost back to the opening}
+
+Call an occupancy with a disjoint original neighbor \emph{extendible} and any other occupancy \emph{isolated}. Isolated occupancies contribute zero to every day-two reading but still count at the opening. Split the extendible occupancies into two parts.
+\begin{itemize}
+\item In $\mathcal A$ the first three blocks are ordinary and free of $I$, each of type $G,D_j$ or $P_j$.
+\item $\mathcal R$ contains all remaining extendible occupancies.
+\end{itemize}
+Both parts use only the first two layers of the final block. In particular, an all-ordinary choice with exactly one $I$ still admits a disjoint successor there. In the block with $I$ use $q$ and no $E$. Take a double choice in one previously single $A$ pool, single choices in the rest, one unused $C$ name and $q$. The other blocks can use ordinary type $P$ disjoint from the previous choice.
+
+For the moment impose only the day-two statistics. Let $L$ be the minimum extendible support size under this relaxation. We use it to account for the two days separately. The proof relies on the following two results established in the next two sections.
+
+\topic{The exact increment on day two}
+Section~\ref{mass:section}, Theorem~\ref{mass:increment}, shows that for each fixed extendible final occupancy $v$, the day-two equations on $\mathcal A$ and $\mathcal R$ can be treated independently. Within $\mathcal A$ also fix the three $E$ indices, recording the omitted name in $G,D$ and the chosen name in $P$. Each such part has a unique minimum occupancy weight vector, dropping all $GGG$. Making a specified $GGG$ positive costs at least $16rb$ extra rows, and this is attainable. Three distinct omissions from $E_1$ force at least three parts to pay this cost. Our three openings use exactly three. The minimum extendible support retaining winning openings is therefore $L+48rb$.
+
+\topic{Completing the opening}
+Section~\ref{fill:section}, Proposition~\ref{fill:bounds}, shows that any extendible table with the correct day-two readings can be completed with at most $n-1$ actual isolated occupancies to restore every opening reading. No extendible weight changes. Conversely, every full statistical table needs at least $r+1$ isolated occupancies. Both directions allow arbitrary positive real weights on retained rows.
+
+\begin{proof}[Proof of Theorems~\ref{large:gap} and~\ref{large:family}]
+An isolated occupancy cannot be a safe opening. Add the lower and upper completion bounds to each day-two minimum to get
+\[
+ \begin{aligned}
+               L+r+1&\le Z\le L+n-1,\\
+       L+48rb+r+1&\le J\le L+48rb+n-1 .
+ \end{aligned}
+\]
+Subtract opposite bounds to obtain $48rb-(n-r-2)\le J-Z\le48rb+(n-r-2)$. In both finite examples $r=7$, $16rb=336$ and $48rb=1\,008$. On 47 boards $n-r-2=104$, yielding $904$ and $1\,112$. On 52 boards $n-r-2=114$, yielding $894$ and $1\,122$.
+
+We must also rule out a minimum statistical table that retains a safe opening yet fails some first bans. Such a table needs at least $L+16rb+r+1$ rows. In both finite examples $336>114$. For the general family, $\lceil\log_2 b\rceil\le b-1$ gives $n\le60b+97$, whence
+\[
+            16rb-(n-r-2)\ge48b^2-89b-97>0\qquad(b\ge3).
+\]
+Thus even one safe opening would exceed the upper bound for $Z$. On any minimum statistical table, every first move has a defeating second ban as described above.
+
+Given any joint table, first aggregate by occupancy, keep $\mathcal R$ intact and replace each part of $\mathcal A$ by its minimum solution, saving at least $48rb$ rows. Remove the original $r+1$ or more isolated occupancies, then add at most $n-1$ to complete the table. The net saving is at least $48rb+r+2-n$ rows with all statistics preserved. This replacement does not require computing $L$.
+
+For the joint upper bound take the same minimum solution on $\mathcal R$ for each $v$, scaled by its original multiplicity. In each of the three designated parts of $\mathcal A$ change one parameter value to retain the chosen opening. Use the minimum solution elsewhere, then complete with isolated occupancies. This gives at most $L+48rb+n-1$ rows. If we need only a winning table, the original aggregate weights on $\mathcal R$ also work. Use the three opening choices as before. On day two scan the same table for the first actual row avoiding yesterday's occupancy and today's ban. The statistics for every original history ensure that one exists.
+
+Finally, $48rb=144b^2-96b$ and $n=20b+O(\log b)$ give both asymptotics of Theorem~\ref{large:family}. The inversion in Section~\ref{mass:section} fixes the weights of all triples of type $P$ in $\mathcal A$. Even with the doubled pools, $C,E$ names and final occupancy fixed, every $A$ pool admits three indices for its single or double choice. Hence $Z\ge3^{2+2r}$. The additive gap grows at most quadratically. Dividing by $Z$ gives $J/Z\to1$.
+\end{proof}
+
+Each injection generated by the lists counts exactly once, with reweighting allowed after selecting the support. We have bounded the gap without evaluating the full minima $Z,J$ individually. In this family the number of boards grows with the pool size, and the quadratic leading term describes this family alone. We have yet to determine the minimum number of boards, whether the gap can grow without bound at fixed board count with unit weights, whether the ratio can be unbounded in general, or what happens under sustained play.

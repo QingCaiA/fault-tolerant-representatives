@@ -1,0 +1,125 @@
+\section{Why three lists leave no gap}\label{three:small}
+
+With fifteen boards we could remove a whole group of occupied sets from a statistical table. Reduce the number of boards to three, still allowing arbitrary overlap among the lists. Now a single opening move that can handle every request tomorrow lets the auditor recover the weight of each occupied set from the totals.
+
+Return to two days, with no ban or one ban independently each day. All names used yesterday are unavailable today. Choose one name from each list and admit every injection with three distinct names. Each costs one, the budget is two, and the original weights are arbitrary and strictly positive. Let $U$ be the union of the lists and $n=|U|$. Write $\mathcal T$ for the family of image sets of legal injections. Each $T\in\mathcal T$ is an unordered triple. Its aggregate weight is the sum of the weights of the injections with that image.
+
+\begin{theorem}\label{three:theorem}
+For any three lists, $J_2=Z_2$. If there is at least one safe opening move, the statistics over all original histories uniquely determine the aggregate weight of every occupied set. In this case
+\[
+                         J_2=Z_2=|\mathcal T| .
+\]
+\end{theorem}
+
+An opening move is safe if every second request admits a legal response after it. Winning for two days further requires a safe move avoiding each possible opening ban. If the original game cannot be won, there is no extra strategy requirement. At equal cost, preserving statistics already preserves cost, giving $J_2=Z_2$. We now prove uniqueness of the aggregate weights under the sole assumption of one safe opening.
+
+\subsection{Which names complete a pair?}
+
+Write $N(a)$ for the set of boards listing name $a$. Group together all names exclusive to the same board. Each name listed on two or three boards forms a class of its own. Call these the \emph{parallel classes} and call two names from different classes an independent pair. Three names form a legal triple precisely when they are pairwise independent and their neighborhoods together cover all three boards.
+
+Necessity follows from injectivity. Conversely, if a name can go to any board, assign the other two to distinct boards first. If a name is exclusive to one board, place it there. Each remaining name can use at least one remaining board and together they cover both, so they can be separated. In the remaining case every name can use two boards. Pick two names with different neighborhoods. Put the first on the board unavailable to the second. The second can use either remaining board, so let the third choose first.
+
+For an independent pair $a,b$, let its \emph{line} $L(a,b)$ consist of the pair and all names that fail to complete it to a legal triple. The criterion gives a direct description.
+\begin{itemize}
+\item If $N(a)\cup N(b)$ has size two, the line consists of all names whose neighborhoods lie within those two boards.
+\item If $N(a)\cup N(b)$ covers all three boards, the line is the union of the classes of $a,b$.
+\end{itemize}
+Thus each line is a union of whole classes, and every independent pair on a line determines that same line. The possible completions are exactly the names off the line.
+
+Fix a safe opening. It consumes three names and the remaining pool must withstand a single ban, so $n\ge7$. Every legal triple uses at least one name off any given line and at least two outside any given class. After the opening consumes its share, tomorrow we must still withstand the loss of one remaining name outside the line or class. Thus for every line $L$ and class $A$,
+\[
+                 n-|L|\ge3,\qquad n-|A|\ge5 .
+\]
+
+\subsection{From two days of readings to pairwise marginals}
+
+Take two aggregate weight vectors giving the same readings. Write $d_{abc}$ for their difference on the unordered triple $abc$, setting it to zero on illegal triples and repeated indices. Put
+\[
+                   D_{ab}=\sum_{c\in U} d_{abc}.
+\]
+This is the difference in total weight containing both $a$ and $b$. The opening with no ban gives zero total difference. The single bans then give zero difference for each name. Each triple containing $a$ is counted twice in the following sum, so
+\begin{equation}\label{three:sum}
+                       \sum_{b\in U}D_{ab}=0 .
+\end{equation}
+After a legal original triple $abc$, an empty ban today measures the total disjoint from it. In inclusion-exclusion the total and single-name differences vanish, giving
+\begin{equation}\label{three:triple}
+                  d_{abc}=D_{ab}+D_{ac}+D_{bc} .
+\end{equation}
+We use this formula only on legal triples.
+
+Take distinct completions $x,y$ such that $abx,aby$ are legal. After $aby$, subtract the reading with a ban on $x$ from the reading without a ban. This measures the weight containing $x$ and avoiding $a,b,y$. Again expand its zero difference by inclusion-exclusion,
+\[
+            0=-D_{xa}-D_{xb}-D_{xy}+d_{xab}+d_{xay}+d_{xby}.
+\]
+Substitute \eqref{three:triple} for $d_{xab}$ alone to obtain
+\begin{equation}\label{three:four}
+                 \boxed{D_{xy}=D_{ab}+d_{axy}+d_{bxy}} .
+\end{equation}
+The last two terms may be zeros from illegal triples. In particular, if $x,y$ are parallel, the left side and the last two terms vanish, forcing $D_{ab}=0$.
+
+Fix a line $L$ of size $l$. Write $r_a^L=\sum_{c\in L}D_{ac}$ for $a\in L$. For an independent pair $a,b$ on the line, sum \eqref{three:triple} over all $c\notin L$. The left side is $D_{ab}$. The right side is $(n-l)D_{ab}-r_a^L-r_b^L$ by \eqref{three:sum}. Thus
+\begin{equation}\label{three:line}
+                  (n-l-1)D_{ab}=r_a^L+r_b^L .
+\end{equation}
+The coefficient on the left is positive. Once all $D_{ab}$ vanish, equation~\eqref{three:triple} recovers every aggregate weight.
+
+\subsection{A class with at least two names}
+
+Fix such a class $A$. A line missing $A$ is disjoint from it. Any independent pair on that line has two distinct completions in $A$. Equation~\eqref{three:four} therefore makes its marginal zero. Parallel pairs already have zero marginal.
+
+For any $b\notin A$, exactly one line $L$ through $b$ contains $A$. Indeed, for any $a\in A$ that line must be $L(a,b)$. All nonzero marginals of $b$ must therefore lie on this line. Equation~\eqref{three:sum} gives $r_b^L=0$. Now take two names outside $A$. If their line contains $A$, both terms on the right of \eqref{three:line} vanish. Together with the case of a line missing $A$, this shows that all marginals between names outside $A$ vanish.
+
+Suppose $a\in A$ and $b\notin A$ have $D_{ab}\ne0$. Take $L=L(a,b)$. For every $b'\in L\setminus A$, equation~\eqref{three:line} gives the same nonzero value
+\[
+                   D_{ab'}=\frac{r_a^L}{n-l-1}.
+\]
+Sum over $b'$. The left side sums to $r_a^L$. Cancel the nonzero factor to get
+\[
+             l-|A|=n-l-1=\frac{n-|A|-1}{2}\ge2 .
+\]
+We can thus choose $b'\ne b$. For any $c\notin L$, both $acb$ and $acb'$ are legal. Equation~\eqref{three:four} gives
+\[
+                  0=D_{bb'}=D_{ac}+d_{abb'}+d_{cbb'}=D_{ac}.
+\]
+Indeed, $abb'$ lies on a line and is illegal. Even if $cbb'$ is legal, its three pairs lie outside $A$, giving zero by \eqref{three:triple}. All marginals from $a$ to names off the line now vanish. Equation~\eqref{three:sum} forces $r_a^L=0$, a contradiction.
+
+\subsection{All classes are singletons}
+
+Fix distinct names $a,b$ and their line $L$, dropping the superscript on $r_a^L$ and similar terms. Take a third name $c$ on the line and any $x$ off it. With $ax$ as the pair and $b,c$ as completions, equation~\eqref{three:four} gives
+\[
+ D_{bc}=D_{ax}+d_{abc}+d_{xbc}=D_{ax}+D_{xb}+D_{xc}+D_{bc}.
+\]
+Here $abc$ is collinear and $xbc$ is legal. Cancel $D_{bc}$ and sum over $x$ off the line to get $r_a+r_b+r_c=0$. Adding \eqref{three:line} for the three pairs gives $D_{ac}+D_{bc}=-D_{ab}$. Sum over the third name on the line and count the two endpoints separately to obtain
+\[
+ \begin{aligned}
+ (n-l-1)D_{ab}
+   &=r_a+r_b\\
+   &=2D_{ab}-(l-2)D_{ab}=(4-l)D_{ab}.
+ \end{aligned}
+\]
+For $l=2$ the sum over third names is empty and the formula still holds. Thus $(n-5)D_{ab}=0$. Since $n\ge7$, every pair has zero marginal.
+
+\topic{From aggregate weights to original identifiers}
+In both cases \eqref{three:triple} gives $d_{abc}=0$. Original aggregate weights are positive, so every statistical table needs an identifier for each occupied set. Conversely, keep one actual injection per set and assign it that set's full original weight. This preserves the readings and lets us follow the occupied sets chosen by an original winning strategy. If the strategy reads identifiers, simulate its original choice internally and submit the retained representative. The two injections have the same public names and cost, leaving tomorrow's eligibility unchanged. This proves Theorem~\ref{three:theorem}.
+
+\subsection{A direct check with eight names}
+
+The computational appendix uses \texttt{three8.py} to build the statistical matrix directly from the lists, independently of the marginal identities. A name has seven possible nonempty neighborhoods. Keeping only their multiplicities gives $\binom{14}{6}=3\,003$ weak compositions for eight names. Next take one representative per orbit under board permutations. The first two numeric columns below count classes up to name permutations and then up to both permutations. The last counts representatives from the second column with full column rank modulo $1009$ after merging columns by occupied set.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & Names & Both & Labeled lists & Full rank\\
+\midrule
+No injection & 138 & 27 & $19\,728$ & 27\\
+Injections, no win & $1\,209$ & 227 & $1\,222\,128$ & 147\\
+Win & $1\,656$ & 336 & $4\,522\,945$ & 336\\
+\midrule
+Total & $3\,003$ & 590 & $5\,764\,801$ & 510\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With no injections the matrix has zero columns and full column rank by convention. Among the 336 winning representatives, 322 have nonuniform multiplicities. Together they have $30\,087$ injections and $15\,171$ occupied sets. The modular ranks also sum to $15\,171$. Full column rank modulo a prime gives a nonzero integer minor and hence full column rank over the reals.
+
+Restoring all labels should give $7^8$ list systems and $8\cdot7\cdot6\cdot4^3\cdot7^5$ injections in total. For the latter count, first choose three distinct images. Each image has four neighborhoods containing its designated board, and each of the other five names has seven options. The finite check verifies both totals for eight names. The proof above covers arbitrary pool sizes.

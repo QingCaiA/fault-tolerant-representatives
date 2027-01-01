@@ -1,0 +1,339 @@
+\section{When every legal injection is available}\label{list:main}
+
+Specifying a menu one complete row at a time gives the designer control over which names occur together. Let us give up that freedom. Each board comes with a list. Pick one name from each list, and accept every assignment in which the names are distinct. Could the extra combinations supply exactly the first moves that a strategy needs?
+
+Return to two days. Each day the adversary may ban one name or none. Every name used yesterday is unavailable today. Each complete assignment costs one. Even with access to every matching of a single eligibility graph that covers the boards, a shortest statistical table can lose every winning reply to the same opening ban.
+
+\begin{theorem}\label{list:price}
+For each integer $m\ge3$ there are lists on fifteen boards with $3m+29$ names and strictly positive rational original weights. With every legal injection available, the original menu admits a causal win within budget two, and
+\[
+                      J_2-Z_2=m^3-1 .
+\]
+The same opening ban defeats every shortest statistical table.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & Names & Occupancies & $Z_2$ & $J_2$\\
+\midrule
+3 & 38 & $62\,893\,017$ & $59\,648\,275$ & $59\,648\,301$\\
+4 & 41 & $128\,452\,716$ & $122\,082\,754$ & $122\,082\,817$\\
+5 & 44 & $228\,588\,885$ & $217\,532\,185$ & $217\,532\,309$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first line shows a difference of just 26. To see where it comes from, look for a group of 27 occupancies. The statistics allow us to drop a whole group. Winning requires us to restore one such group, and restoring it saves at most one row elsewhere. We can prove the difference without first computing a rank in the tens of millions. Section~\ref{list:inverse} gives the full rank calculation.
+
+\subsection{One name links three blocks}
+
+Each of three four-board blocks has four disjoint pools $A_i,B_i,C_i,\{e_i\}$ of sizes $3,3,m,1$. Pools in different blocks are disjoint. One additional name $q$ is shared. The final three boards use fresh pools $E,F$ of sizes $3,4$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Block & Board & List\\
+\midrule
+$i=1,2,3$ & 1, 2 & $A_i$, $B_i$ respectively\\
+ & 3 & $C_i\cup\{e_i\}$\\
+ & 4 & $A_i\cup B_i\cup\{e_i,q\}$\\
+\midrule
+Final & 1 & $E$\\
+ & 2, 3 & $E\cup F$ for both\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An original identifier is the tuple of fifteen names in board order. Place the boards on the left of a bipartite graph and the names on the right, with edges given by the lists. An identifier specifies a matching covering the left side. Charging $1/15$ per edge gives the prescribed cost. The weight is assigned to the whole matching.
+
+Suppress the block index. Write $ABCe$ for one name from each pool together with $e$, and $A^2B$ for two distinct names from $A$ and one from $B$. The fourth board's choice determines the possible forms of the occupancy, the image set of an injection.
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Type & Occupancy & Count & Multiplicity\\
+\midrule
+$G$ & $ABCe$ & $9m$ & 1\\
+$D$ & $A^2Be,\ AB^2e$ & 18 & 2\\
+$P$ & $A^2BC,\ AB^2C$ & $18m$ & 2\\
+$T$ & $qABC,\ qABe$ & $9(m+1)$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Choosing $e$ or $q$ on board four gives $G$ or $T$ respectively. Choosing from $A$ or $B$ leaves board three to decide between $D$ and $P$. The two names from a doubled pool can trade boards. Call the first three types ordinary. At most one block can use $q$. The final block has $18$ occupancies of type $EF^2$, $12$ of type $E^2F$ and one of type $E^3$. With $j$ names from $E$, there are $j$ choices for the first board and two orders for the remaining boards, giving multiplicity $2j$.
+
+Multiply local multiplicities to get the number $a(X)$ of injections with occupancy $X$. Put
+\[
+ v=27m+18,\qquad p=9(5m+4),\qquad t=9(m+1).
+\]
+An ordinary block has $v$ occupancies and $p$ identifiers. Both counts are $t$ for a block using $q$. Thus the number $N_*$ of distinct occupancies and the size of the original menu are
+\[
+ N_*=31(v^3+3tv^2),\qquad |M|=90(p^3+3tp^2).
+\]
+For $m=3$ there are $734\,241\,510$ original identifiers. Unit weight per injection would give aggregate weight $a(X)$ to occupancy $X$. Theorem~\ref{list:price} will specify a different weighting.
+
+\subsection{Who can win when the shared name is banned?}
+
+Call a first occupancy safe if every second ban admits an original occupancy avoiding both that ban and the first occupancy. Types $D,P$ use two names from a pool of three. Banning the last name the next day disables board one or two. Types $G,T$ leave two names each in $A,B$ and at least two in $C$. After one further ban we can still take two names from one of $A,B$, one from the other and one from $C$. All three blocks can do so without $q$. In the final block only $EF^2$ is safe. It leaves two names each in $E,F$. After a single ban at least three remain, including one from $E$. The other types leave at most one name in $E$, so the adversary can disable the first board.
+
+Consequently the safe replies to an opening ban on $q$ are precisely
+\[
+               \mathcal G=G_1\times G_2\times G_3\times\{EF^2\},
+\]
+where the last factor stands for all eighteen choices. For a ban in a four-board block, choose a legal $qABC$ there and use $G$ in the other two. For no ban or a ban in the final block, use $qABC$ in the first block. A legal $EF^2$ is always available. This proves that the original menu wins.
+
+In $\mathcal G$, fix the six names from $A_i,B_i$ and the three final names. Vary only the choices from the three $C_i$. The resulting group $\Gamma$ has $L=m^3$ occupancies. There are $g=9^3\cdot18=13\,122$ such groups. Write $\mathcal B$ for the complement of $\mathcal G$. It too contains safe occupancies, all using $q$.
+
+\topic{Following an original identifier through two days}
+Take $m=3$. Number the names within each four-board block from $0$ through $9$ in the order $A,B,C,e$. Write $10$ for $q$. Number the final block from $0$ through $6$ in the order $E,F$. Apart from $10$, equal numbers in different blocks denote different names. Ban $q$ first and name $1$ of the first block second. Two original assignments follow.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Day & Block 1 & Block 2 & Block 3 & Final block\\
+\midrule
+1 & $0,3,6,9$ & $0,3,6,9$ & $0,3,6,9$ & $0,3,4$\\
+2 & $2,4,7,5$ & $1,4,7,2$ & $1,4,7,2$ & $1,2,5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On day two the first block gives two names from $B$ to boards two and four, leaving the sole available name $2$ from $A$ for board one. The joint table below can keep the displayed first row. On day two it may return any eligible stored identifier, possibly different from the one shown.
+
+\subsection{A group disappears or returns in full}
+
+Index the columns of $\mathsf A$ by distinct occupancies and the rows by yesterday's occupancy $Y$ and today's ban $b$. Allow $Y=\varnothing$ at the opening and let $b$ be empty or a singleton. Put
+\[
+ \mathsf A_{(Y,b),X}=\mathbf1\{X\cap(Y\cup b)=\varnothing\}.
+\]
+Every original occupancy can occur on day one with no opening ban, so all these equations survive deletion. Let $w_X$ denote the original aggregate weight and $x_X$ the new one. The statistical test is $x\ge0$ and $\mathsf A x=\mathsf A w$. Strict positivity of the original weights and equal costs imply that these equations preserve feasibility and minimum original cost in every context. In particular, every retained safe opening still admits a reply to each second ban. One original identifier per positive occupancy suffices. It can carry the entire weight of its class, since bans, cost and cooldown depend only on the occupancy.
+
+Write $D_0=\operatorname{span}_{\mathbb R}\{\mathsf A_X:X\in\mathcal B\}$ and $r_0=\dim D_0$. Two properties of the observations determine the table lengths.
+
+\begin{lemma}\label{list:visible}
+\leavevmode
+\begin{enumerate}
+\item For a real vector $z$, we have $\mathsf A z\in D_0$ if and only if $z$ is constant within each group $\Gamma$. The constants may differ across groups.
+\item For no opening ban and for each singleton ban other than $\{q\}$, there are four safe occupancies using $q$ and avoiding the ban such that $z_1-z_2-z_3+z_4$ on their coordinates can be recovered linearly from $\mathsf A z$.
+\end{enumerate}
+\end{lemma}
+
+First we prove the direction that lets a whole group disappear. The remaining claims require separating the coordinates visible to different histories. We return to them in Section~\ref{list:inverse}. For $a\in A,b'\in B$, put
+\[
+ h_{ab'}(X)=
+ \begin{cases}
+  1 & X\in G,\ a,b'\in X,\\
+  -(m-1) & X\in D,\ a,b'\in X,\\
+  0 & \text{otherwise}.
+ \end{cases}
+\]
+Suppose yesterday's occupancy was ordinary. If it used $e$ or met $\{a,b'\}$, it blocks every nonzero entry. Otherwise it had type $P$. It used one name from $C$, leaving $m-1$ compatible positive entries. It also left exactly three names in $A,B$ together, allowing exactly one negative entry. Thus the sum with no ban today is always zero.
+
+Fix a final occupancy $u=\{\alpha,\beta,\gamma\}$ with $\alpha\in E$ and $\beta,\gamma\in F$. Call the other two names of $E$ by $\delta,\epsilon$, ordering both pairs by a fixed rule. With $\mathbf e_s$ the unit vector at occupancy $s$, put
+\[
+ p_u=\mathbf e_u-\mathbf e_{\{\alpha,\delta,\beta\}}
+               -\mathbf e_{\{\alpha,\epsilon,\gamma\}}+\mathbf e_E .
+\]
+Its total is zero, as is the sum over entries containing any given name. Hence it is invisible at the opening with no ban or one ban. For the group specified by $(a_i,b_i)$ and $u$, put
+\[
+ d_\Gamma=h_{a_1b_1}\otimes h_{a_2b_2}\otimes h_{a_3b_3}\otimes p_u ,
+\]
+extending by zero on today's occupancies using $q$. The tensor product here just multiplies four local coefficients. At the opening, $p_u$ gives zero. In a second-day test at most one block used $q$ yesterday and today's ban can touch at most one further block. At least one zero factor remains. Thus $\mathsf A d_\Gamma=0$. On $\mathcal G$ this vector is exactly the indicator of $\Gamma$. Subtracting suitable multiples of these vectors from any $z$ constant within each group leaves only $\mathcal B$ coordinates, so $\mathsf A z\in D_0$.
+
+\clearpage
+\subsection{Preventing savings elsewhere from absorbing the cost}
+
+Restoring a group takes $L$ rows. What stops the dispatcher from saving $L$ rows elsewhere? We choose the original weights so that the columns used by any statistical table must span all of $D_0$.
+
+Number the names from zero in block order, using $A_i,B_i,C_i,e_i$ within each block, followed by $q,E,F$. Fix any order within each pool. Write $i(X)$ for the sum of $2^j$ over the indices of names in $X$. Put
+\[
+ B_*=2^{N_*^2+2},\qquad
+ y_X=\mathbf1_{\{X\in\mathcal B\}}B_*^{i(X)},\qquad
+ w=y+\sum_\Gamma d_\Gamma .
+\]
+Every occupancy in $\mathcal G$ has weight one. The correction elsewhere has absolute value at most $g(m-1)^3\le N_*$, leaving the weight positive. Give each original injection $f$ weight $w_{X_f}/a(X_f)$, where $X_f$ is its image. The first occupancy in the example has two identifiers of weight $1/2$ each. Table length counts stored identifiers. It does not charge for the bits of these large weights.
+
+\begin{lemma}\label{list:powers}
+If $\mathsf A y$ lies in the real span of a subset of columns, that span contains $D_0$.
+\end{lemma}
+\begin{proof}
+Take a basis of $d$ columns from the subset. If a column from $\mathcal B$ lies outside its span, adjoin it and choose $d+1$ rows giving a nonzero determinant. Keep the same rows and replace the last column by $\mathsf A y$. The determinant must vanish. By linearity in the last column,
+\[
+                \sum_{X\in\mathcal B} c_X B_*^{i(X)}=0 .
+\]
+The $c_X$ are integer minors of a zero-one matrix, at least one nonzero, with $|c_X|\le(d+1)!\le N_*!<B_*-1$. All exponents are distinct. The largest nonzero term in absolute value exceeds the sum of the absolute values of all lower terms, a contradiction.
+\end{proof}
+
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{list:price} assuming Lemma~\ref{list:visible}]
+Since $\mathsf A w=\mathsf A y$, Lemma~\ref{list:powers} gives $Z_2\ge r_0$. Start from $y$. Whenever the columns on the positive support are dependent, move along a nonzero relation until the first coefficient vanishes. The opening row with no ban consists of ones, so the relation has both signs. Repeat after deleting zeros. At most $r_0$ columns remain, proving $Z_2=r_0$.
+
+Let $\mathcal S$ be the positive occupancies in a joint table. A ban on $q$ forces it to meet a group $\Gamma$. Lemma~\ref{list:visible} forces all $L$ occupancies of the group to carry equal positive weight. Moreover, every vector of $D_0$ has a representation using $\mathcal S$, and every such representation has constant coefficients on $\Gamma$. Temporarily replace its $L$ columns by their sum. The remaining generators still span at least $D_0$, so $|\mathcal S|-L+1\ge r_0$.
+
+Conversely fix one group $\Gamma$ and take $y+d_\Gamma$. This is positive throughout $\mathcal B$ and keeps precisely that group in $\mathcal G$, with weight one per entry. Treat the whole group temporarily as a single column. Its column sum lies in $D_0$. In each elimination choose the sign of the relation so that the temporary coefficient cannot decrease. Every generator has strictly positive opening total, so some individual coefficient can be reduced to zero. Once at most $r_0$ generators remain, expand the temporary column into $L$ real occupancies with the same positive coefficient. This uses at most $r_0+L-1$ rows.
+
+For an opening ban on $q$, choose any member of the expanded group. For every other opening request, use the four-term difference of Lemma~\ref{list:visible}. All four occupancies use $q$, so no $d_\Gamma$ changes their original weights. A signed sum of four distinct powers is nonzero. The table must therefore retain at least one of these safe occupancies. Fix one such row for each request and on day two scan the same table using the actual first occupancy and the current ban. Each day costs one. Since $L>1$, a shortest statistical table cannot retain even one group.
+\end{proof}
+
+Keeping two groups would give the lower bound $r_0+2(L-1)$ by the same argument. Thus every shortest joint table keeps exactly one group. The freedom to choose a new strategy still leaves open which individual moves of an original strategy can be copied.
+
+\clearpage\markboth{Recovering occupancies}{Recovering occupancies}
+\section{What can original histories distinguish?}\label{list:inverse}
+
+Imagine two tables reporting identical totals. Subtract one from the other. Every test now reads zero. We need to show that among safe replies to a ban on $q$, the difference between any two entries of the same group is also zero. One request can name only one forbidden resource, so we cannot single out a name in all three blocks at once. Yesterday's use of the shared name gives a second way to distinguish entries.
+
+\subsection{Nine degrees of freedom in four boards}
+
+All vector spaces are real. Write $V$ for the coordinate space of ordinary occupancies and use $T$ also for the coordinate space of occupancies using $q$. Their dimensions are $v,t$. With yesterday indexing the rows and today the columns, the local disjointness matrix with no ban is
+\[
+             \begin{pmatrix}N&U\\ U^\top&0\end{pmatrix}.
+\]
+The bottom right block vanishes because $q$ cannot be used on consecutive days. Put $K_s=\mathbf1\mathbf1^\top-I_s$. It acts by $s-1$ on constants and by $-1$ on the zero-sum subspace. Let
+\[
+                R=I_3\otimes K_3,\qquad Q=K_3\otimes I_3 .
+\]
+These operators sum over the other two values of the $B$ and $A$ coordinates respectively. They commute and are invertible.
+
+Split $D,P$ by the doubled pool, indicated by a subscript $A$ or $B$. For a single choice record the name taken. For a double choice record the name \emph{omitted}. Each type now has two indices with three possible values each. Write $d_A,d_B,p_A(z),p_B(z),g(z)$ for the five nine-dimensional components of a vector, with $z\in C$. A bar denotes summation over $z$.
+
+\begin{lemma}\label{list:kernel}
+The space $H=\ker N$ consists exactly of the vectors given by arbitrary $h\in\mathbb R^9$ as follows.
+\[
+ \begin{aligned}
+ p_A=p_B&=0,\qquad g(z)=h,\\
+ d_A&=-(m-1)Qh,\qquad d_B=-(m-1)Rh .
+ \end{aligned}
+\]
+Thus $W=\operatorname{im}N=H^\perp$ has dimension $w_0=v-9$.
+\end{lemma}
+\begin{proof}
+If yesterday's occupancy had type $D_A$, it used $e$ and two names of $A$. It admits only $P_B$ with the same indices. For $P_A(z)$ followed by $G$, the $A$ indices must agree while the $B$ and $C$ indices must differ. Checking all pairs gives the following table.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Yesterday & Output of $N$\\
+\midrule
+$D_A,D_B$ & $\bar p_B,\ \bar p_A$\\
+$G(z)$ & $R(\bar p_A-p_A(z))+Q(\bar p_B-p_B(z))$\\
+$P_A(z)$ & $d_B+R(\bar g-g(z))+\bar p_B-p_B(z)$\\
+$P_B(z)$ & $d_A+Q(\bar g-g(z))+\bar p_A-p_A(z)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set all outputs to zero. First $\bar p_A=\bar p_B=0$. Write $\Delta$ for the difference between two $C$ indices. The last three lines yield
+\[
+ R\Delta p_A+Q\Delta p_B=0,\quad
+ \Delta p_B=-R\Delta g,\quad \Delta p_A=-Q\Delta g .
+\]
+Hence $2RQ\Delta g=0$. Invertibility of $RQ$ makes $g$ constant. The two $p$ components are constant with zero sum. Substitution gives the stated formula and verifies the converse. Symmetry of $N$ identifies its image with $H^\perp$.
+\end{proof}
+
+How can we detect these nine degrees of freedom? One way is to select a history in which yesterday's assignment used $q$. Another is to subtract the reading for one ban today from the reading for no ban, obtaining the total weight of occupancies containing a specified name. Stack all such inclusion tests with ordinary occupancies on both days into an operator $\Lambda$.
+
+\begin{lemma}\label{list:completion}
+The restrictions of $U^\top$ and $\Lambda$ to $H$ are injective, and $U$ is injective. Consequently
+\[
+ W+\operatorname{im}U=W+\operatorname{row}\Lambda=V,\qquad
+ \dim(W\cap\operatorname{im}U)=t-9 .
+\]
+\end{lemma}
+\begin{proof}
+Taking $qABz$ yesterday and evaluating on the vector of Lemma~\ref{list:kernel} gives
+\[
+       (m-1)RQh+Rd_A+Qd_B=-(m-1)RQh .
+\]
+Taking $P_A(z)$ yesterday and testing inclusion of $z_0\in C$ with $z_0\ne z$ gives $Rh$. These prove the first two claims. Now suppose $Uy=0$. After $G$ yesterday, the only compatible type in $T$ is $qABC$, with invertible matrix $RQ\otimes K_m$. For the remaining $qABe$ entries, histories of type $P_A$ give the invertible matrix $R$. Thus $y=0$. Take orthogonal complements and apply the dimension formula.
+\end{proof}
+
+\subsection{Isolating the final three boards}
+
+The final occupancy $E^3$ meets every legal occupancy. Call the other thirty extendible. Encode $EF^2$ by the chosen name from $E$ and a pair from $F$, and $E^2F$ by the omitted name from $E$ and one name from $F$. Let $P_0$ replace an $F$ pair by its complement, and put $B_{D,j}=\mathbf1_{\{j\notin D\}}$ for an $F$ pair $D$. On the extendible part the disjointness matrix is
+\[
+ R_0=
+ \begin{pmatrix}
+ K_3\otimes P_0&I_3\otimes B\\
+ I_3\otimes B^\top&0
+ \end{pmatrix}.
+\]
+Eliminate the invertible top left block. The bottom right block becomes $-K_3^{-1}\otimes B^\top P_0 B$. The inner matrix has zero diagonal. For distinct $i,j$ its entry counts pairs containing $j$ and omitting $i$, giving two. Thus $B^\top P_0 B=2K_4$ is invertible. Whenever today's ban is outside the final block or empty, we can take linear combinations over yesterday's final block to read each extendible final occupancy separately today. A ban in the final block only removes some of these already separated coordinates.
+
+\subsection{Combining the two ways to distinguish entries}
+
+Fix an extendible final occupancy today. Suppose a difference vector vanishes on all second-day tests. Split it into $x_0\in V^{\otimes3}$ for ordinary occupancies throughout today and $x_i$ for occupancies using $q$ in block $i$ today, $1\le i\le3$. First isolate tests of $x_0$.
+
+\begin{enumerate}
+\item Take three ordinary blocks yesterday and ban $q$ today. This gives all tests in $W^{\otimes3}$.
+\item Use $q$ in block $i$ yesterday, with the others ordinary, and impose no ban today. Cooldown still excludes all but $x_0$. We obtain $\operatorname{im}U$ at $i$ and $W$ elsewhere. With the previous step this gives all of $V$ at $i$.
+\item Again use $q$ in block $i$ yesterday and test inclusion of a name in block $j\ne i$ today. The factors at $i,j$ and the remaining position are $\operatorname{im}U$, $\operatorname{row}\Lambda$ and $W$. Adding $W$ to each of the first two spaces gives $V$ in each position. On expanding the product, all terms with fewer than two factors outside $W$ are already available. Thus any two positions may use $V$.
+\end{enumerate}
+
+Yesterday's local choices can be made independently in each step because every displayed combination is a legal original injection. Since $V=W\oplus H$, these tests span $(H^{\otimes3})^\perp$. Thus $x_0\in H^{\otimes3}$. Conversely this entire space gives zero in every second-day test. At least one block always had an ordinary occupancy yesterday and has no local ban today.
+
+On $G$, a vector in $H$ is independent of the $C$ coordinate. Hence $\mathsf A z=0$ forces $z$ to be constant on each $\Gamma$. If we know only that $\mathsf A z\in D_0$, subtract a representation supported on $\mathcal B$. This proves necessity in the first part of Lemma~\ref{list:visible}.
+
+\topic{Four coordinates protect the other opening replies}
+We may now drop $x_0$ from every second-day zero equation. Fix a first day with three ordinary blocks. Write $s$ for the remaining reading with no ban and $s_i$ for the contribution using $q$ in block $i$. Sum the inclusion readings over all local names other than $q$ in block $i$. This gives $4s-s_i$, since a block using $q$ takes only three local names. The total and all inclusion readings vanish, so $s_i=0$. Varying the first day gives
+\[
+    (U_i\otimes N_j\otimes N_k)x_i=0,\qquad
+                      \{i,j,k\}=\{1,2,3\},
+\]
+where subscripts indicate positions. Thus for each fixed $T_i$ occupancy, the differences of all $W_j\otimes W_k$ readings in the other two blocks vanish.
+
+If the opening ban falls in a four-board block, call it block $i$. For no ban or a ban in the final block, take $i=1$. Fix a legal $qABC$ there and a legal $EF^2$ in the final block. In each remaining block fix $A,B$ names and subtract the two $G$ coordinates for two distinct choices from $C$. Each difference is orthogonal to $H$ and hence belongs to $W$. Their tensor product gives coefficients $+1,-1,-1,+1$ on four safe occupancies. This functional vanishes on $\ker\mathsf A$ and therefore lies in the row space of $\mathsf A$. This proves the second part of Lemma~\ref{list:visible} and completes the proof of the gap.
+
+\subsection{Full rank and absolute table lengths}
+
+\begin{proposition}\label{list:rank}
+Write $r=\operatorname{rank}\mathsf A$. Then
+\[
+ \begin{aligned}
+ r_q&=3tw_0^2+27\bigl(2tw_0-(t-9)^2\bigr),\\
+ r&=30\bigl(v^3-9^3+r_q\bigr)+3m+28,\\
+ Z_2&=r_0=r-13\,122(m^3-1).
+ \end{aligned}
+\]
+The last line uses the weights of Section~\ref{list:main}.
+\end{proposition}
+\begin{proof}
+For each extendible final occupancy, second-day tests isolate $v^3-9^3$ dimensions on the ordinary part. Consider the rank $r_q$ on the part using $q$ today. The three separated readings $s_i$ contribute $3tw_0^2$ dimensions since $U$ is injective and $N$ is invertible on $W$. In each remaining component of $x_i$ at least one of the other two factors lies in $H$. With two such factors a single ban always misses one, making the component invisible.
+
+With exactly one $H$ factor, only an inclusion test there contributes. Call this position $j$. Either of the other two positions can use $q$, so the output space is
+\[
+ \Lambda(H)\otimes
+ \bigl((\operatorname{im}U)\otimes W+W\otimes(\operatorname{im}U)\bigr).
+\]
+The two summands in parentheses intersect in $(\operatorname{im}U\cap W)^{\otimes2}$. Extend a basis of the intersection of the factor spaces to bases of each space and compare the resulting basis tensors. Since $\dim\Lambda(H)=9$, each $j$ adds $9(2tw_0-(t-9)^2)$ dimensions. The three choices of $j$ use distinct inclusion tests, so the contributions add. Banning $q$ gives zero on columns using $q$, and a final-block ban adds no directions. Multiply the total for one extendible final occupancy by thirty to get the second-day rank.
+
+The opening supplies only the total and the individual inclusion weights. Each occupancy has fifteen names, so the total is the sum of the inclusion weights divided by fifteen. It remains to count new inclusion directions on the second-day kernel.
+
+Fix the final occupancy at $E^3$. These columns vanish on day two. The first three blocks use a universe of $n_0=3(m+7)+1$ names, and their occupancy indicators span $\mathbb R^{n_0}$. Indeed, take a linear functional vanishing on all these indicators. Fix two blocks and vary names in one pool within $G$ in the third. The coefficients are constant within pools. Comparing $G$ to both types of $P$ identifies the $A,B$ coefficients with that of $e$. Comparing with $D$ gives the same for $C$. Switching to $qABC$ equates $e$ and $q$. The three blocks share $q$, and each assignment uses twelve names, so all coefficients vanish. With the final occupancy fixed, these twelve names determine the total. The contribution is exactly $n_0$.
+
+The seven final inclusion weights have known sum, leaving at most six further dimensions. Fix a pair $a_i,b_i$ in each four-board block. Pair the tensor product of the three $h_{a_i b_i}$ with $u$ and with $E^3$ in turn, and subtract. Both terms lie in the second-day kernel. The first three blocks' marginals cancel, leaving
+\[
+                 (4-3m)^3(\mathbf1_u-\mathbf1_E)
+\]
+in the final block, since each $h_{a_i b_i}$ sums to $m-4(m-1)$. Varying $u$ over $E^2F$ gives any name of $F$ minus any name of $E$. These differences span the six-dimensional zero-sum space. The opening adds exactly $n_0+6=3m+28$ dimensions.
+
+Finally quotient the column space by $D_0$. Lemma~\ref{list:visible} gives precisely one constant relation in each group of $L$ columns and no additional relations between groups. Hence $r-r_0=g(L-1)$.
+\end{proof}
+
+The leading term of $Z_2$ is $1\,167\,858m^3$, giving
+\[
+            \lim_{m\to\infty}\frac{J_2}{Z_2}=1+\frac1{1\,167\,858}.
+\]
+With fifteen boards fixed, the additive gap grows cubically in the number of names while the limiting ratio is close to one.
+
+\subsection{The same lists with different original weights}
+
+\begin{corollary}\label{list:generic}
+An open dense set of strictly positive original weights on these lists satisfies $J_2=Z_2=r$.
+\end{corollary}
+\begin{proof}
+Require the statistical target to avoid all subspaces of dimension less than $r$ spanned by subsets of columns. This excludes the preimages of only finitely many proper subspaces. Aggregating injection weights by occupancy and applying $\mathsf A$ defines a linear map onto the column space. The remaining set is therefore open and dense in the positive orthant. For an explicit example give each occupancy $B_*^{i(X)}$ and divide equally by multiplicity. The proof of Lemma~\ref{list:powers} applies to all columns.
+
+Every statistical table now spans the full column space. Elimination gives $Z_2=r$. Columns from $\mathcal B$ alone cannot attain full rank, so there is a safe reply to a ban on $q$. For any other opening request, if all four occupancies in the signed difference were missing, the same nonzero functional on the column space would annihilate every stored column. This contradicts full span. Thus every statistical table wins.
+\end{proof}
+
+There is also a sufficient condition independent of the weights. For each opening request suppose that the observation row space contains a nonzero, entrywise nonnegative vector supported only on safe replies to that request. Its reading is positive under any positive original weights, forcing every statistical table to meet its support. For instance, if the lists are pairwise disjoint with at least three names per board, every legal opening is safe. The corresponding opening observation itself works.
+
+\band{The lists determine which differences can be detected. The original weights determine where the statistical target lies. The fifteen-board gap uses specially chosen injection weights. Assigning equal weight to all original injections changes the target and calls for a separate argument.}

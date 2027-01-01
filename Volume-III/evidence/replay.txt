@@ -1,0 +1,21 @@
+Roster: 1024 subsets, three days. Foresight 5, online 10, day-two audit forces all 10.
+Budget: opening scores [5, 6, 6, 11] minimum 6.
+Cube: w000 1 contexts 195 rank 11, Z/O/J 8 8 8
+Cube: w000 2 contexts 195 rank 11, Z/O/J 8 8 9
+Day three: r 2 original 32 tests 1815 L/R 22 22 L loses day 3. R and the 16-row witness win indefinitely.
+Day three: r 3 original 44 tests 2655 L/R 27 30 L loses day 3. R and the 16-row witness win indefinitely.
+Day three: r 5 original 74 tests 5025 L/R 37 52 L loses day 3. R and the 16-row witness win indefinitely.
+Day three: r 10 original 184 tests 16095 L/R 62 142 L loses day 3. R and the 16-row witness win indefinitely.
+Action: groups 3 joint/replacement/replay 30 32 33 states deployed/original 31 32
+Action: groups 4 joint/replacement/replay 40 42 44 states deployed/original 41 42
+Matchings: 6720 assignments, 91 footprints, 75 stored, 736 merged tests.
+Obstruction: number of minimum six-word sets [166375, 205379, 300763, 658503]
+Fifteen positions: (m,Z,J) [(3, 59648275, 59648301), (4, 122082754, 122082817), (5, 217532185, 217532309), (8, 772041670, 772042181)]
+Grouped cross-check: {'paths': 1521, 'contrast_certificates': 38}
+PASS physical instances: 5 original columns: 160742
+PASS leaf codes 283332 matching 13824 bits 7072
+Three lists: {'labeled': 5764801, 'orbits': 590, 'name_orbits': 3003, 'labeled_injections': 361417728} winning representatives 336, each full column rank.
+52 positions: 256 types, 15376 paths. Extra support before opening: 1008 full gap interval: [894, 1122]
+Direct tables: 47 positions, 12996 request pairs. Minima gap bounded by [904, 1112]
+Direct tables: 52 positions, 15376 request pairs. Minima gap bounded by [894, 1122]
+All finite checks passed.

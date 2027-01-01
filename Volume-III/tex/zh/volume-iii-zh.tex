@@ -1,0 +1,70 @@
+% !TEX program = xelatex
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=174mm,paperheight=246mm,left=22mm,right=22mm,top=24mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage{fancyhdr,fontspec,xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=Microsoft YaHei Bold,ItalicFont=KaiTi]{SimSun}\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}\setCJKmonofont{FangSong}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172C42}\definecolor{pine}{HTML}{165B71}\definecolor{rust}{HTML}{A74623}\definecolor{mist}{HTML}{EAF4F5}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksdepth=2,bookmarksnumbered=true,pdfauthor={QingCaiA},pdftitle={资源分配与匹配 第三卷 统计代表、在线策略与动态系统}}
+\urlstyle{same}
+\renewcommand{\proofname}{证明}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\band}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt\relax}{\small #1}}\endgroup\par\medskip}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{pine}#1}}
+\newcommand{\chap}[2]{\clearpage\markboth{#1}{#1}\input{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\sffamily\color{pine}QingCaiA\quad/\quad III}
+\fancyhead[LO,RE]{\footnotesize\sffamily\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\small\sffamily\bfseries\thepage}
+\fancyfoot[LO,RE]{\scriptsize\sffamily\color{pine}资源分配与匹配\quad 第三卷}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\baselinestretch}{1.16}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{1}
+\newcommand{\vblock}[1]{\par\smallskip\noindent{\color{rust}\sffamily\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\volpart}[2]{\clearpage\markboth{#1}{#1}\noindent{\color{pine}\bfseries\sffamily\large #2}\par\vspace{3mm}}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+
+
+\newcommand{\card}[2]{\begingroup\setlength{\fboxsep}{5pt}\colorbox{#1}{\makebox[13mm]{\color{white}\bfseries\sffamily #2}}\endgroup}
+\newcommand{\statcell}[1]{\textcolor{pine}{\bfseries #1}}
+\newcommand{\gamecell}[1]{\textcolor{rust}{\bfseries #1}}
+\NewDocumentCommand{\cubes}{mm}{%
+\begin{center}
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}c@{\hspace{7mm}}c@{}}
+\smallcap{#1}\quad $a=0$ &\smallcap{#2}\quad $a=1$\\[2pt]
+\begin{tabular}{c@{\ }c@{\ }c}
+$b\backslash c$ &0&1\\
+0&\card{pine}{000}&\card{rust}{001}\\
+1&\card{rust}{010}&\card{pine}{011}
+\end{tabular}
+&
+\begin{tabular}{c@{\ }c@{\ }c}
+$b\backslash c$ &0&1\\
+0&\card{rust}{100}&\card{pine}{101}\\
+1&\card{pine}{110}&\card{rust}{111}
+\end{tabular}
+\end{tabular}}
+\end{center}}
+\begin{document}
+\input{front}
+\input{body}
+\end{document}
+

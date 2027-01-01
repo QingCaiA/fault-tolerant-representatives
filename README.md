@@ -1,3 +1,13 @@
+# [Resource Allocation and Matching III](Volume-III/README.md)
+
+**统计代表、在线策略与动态系统 · 工作稿 v0.1**
+
+[中文全稿](Volume-III/volume-iii-zh.pdf) · [English manuscript](Volume-III/volume-iii.pdf) · [互动导读与离线包](Volume-III/Resource-Allocation-and-Matching-III-v0.1.zip?raw=true) · [Sources and checks](Volume-III/README.md)
+
+Statistical representatives, online strategies and dynamical systems. A table can report the exact total weight and minimum cost after every original history, yet fail on day three. This volume studies the extra assignments, messages and memory needed to keep a winning strategy.
+
+---
+
 # [Resource Allocation and Matching II](Volume-II/README.md)
 
 **联合可行性、容量结构与最优组合 · 工作稿 v0.1**

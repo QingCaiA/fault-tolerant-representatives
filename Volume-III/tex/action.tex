@@ -1,0 +1,288 @@
+\section{Replacing actions and replaying identifiers}\label{act:chapter}
+
+Our table already wins two days. Someone hands us a legal first-day
+order and asks for a retained order at the same cost, leaving exactly
+the same original options tomorrow. The order we are handed might shut
+off every way forward. Would we ever choose it ourselves? No. Must we
+find a substitute that also leaves no way forward? Yes, if we promised
+to replace every legal action.
+
+We will price three promises on a single menu of 33 rows. Correct
+statistics and a winning policy together take 30 rows. Replacing every
+action takes the count to 32. Replaying the identifiers themselves needs
+all 33. The question is who needs the two extra rows.
+
+\subsection{A replacement must also fit the past}
+
+Keep one-day cooldown. Each day allows no ban or any single ban,
+including a repeated one. Today's complete identifier may change, but
+the original cost and the outcome must be preserved. Changing identifiers
+does not change the subsequent requests allowed. Write
+\[
+ P_0(q)=\{e\in M:R_e\cap q=\varnothing\},\qquad
+ N(e)=\{g\in M:R_g\cap R_e=\varnothing\}.
+\]
+The first set gives the eligible rows at the start under \(q\).
+The second gives all \emph{original rows} available tomorrow after
+filing \(e\), before any new ban. Two rows have the same future when
+these second sets agree. Even on the last day of the task, action
+replacement must preserve the effect of the write itself.
+
+\begin{proposition}[Action replacement test]\label{act:test}
+Starting from an empty history, every successful action can be replaced
+under the current request at the same cost and with the same future,
+step by step along any successful history, if and only if
+\begin{equation}\label{act:replace}
+ \begin{aligned}
+ &\text{for every }q\text{ and every }e\in P_0(q)
+   \text{ there is } f\in S\cap P_0(q)\\[-2pt]
+ &\hspace{28mm}\text{with}\qquad c_f=c_e,\qquad N(f)=N(e).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+We may file \(e\) directly at the start, proving necessity.
+Conversely, fix a witness \(f\) in advance for each \((q,e)\).
+If yesterday's row was \(h\), symmetry of intersection gives
+\[
+ e\in N(h)\ \Longleftrightarrow\ h\in N(e)
+ \ \Longleftrightarrow\ h\in N(f)
+ \ \Longleftrightarrow\ f\in N(h).
+\]
+Even if we replaced \(h\) yesterday, its substitute leaves the same
+successor set. Thus \(f\) is still legal today and leaves \(N(e)\)
+in turn. Induction finishes the proof.
+\end{proof}
+
+This test lets us run an original policy. The program keeps the history
+that the original policy would have seen. On each new request it first
+computes the original action, then applies \eqref{act:replace}. It must
+be able to reconstruct the original feedback. If the actual identifier
+is an indispensable part of that feedback, we must take \(f=e\).
+For directed conflicts one would also have to check incoming eligibility.
+
+The witness \(f\) may depend on today's \(q\). Two actions leaving
+exactly the same tomorrow can avoid different bans today. We now build
+a whole class of such actions.
+
+\subsection{Three keys and three colors}
+
+Let \(m\ge3\). Each group \(i\in[m]\) has a dedicated tag \(a_i\) and
+three keys \(X_i=\{x_{i1},x_{i2},x_{i3}\}\). There are three colors
+\(Y=\{y_1,y_2,y_3\}\). All names are distinct. Here a double subscript
+on \(x_{it}\) denotes a key. Identify an order with its occupancy set.
+Only the following \(11m\) complete identifiers are available.
+\begin{equation}\label{act:rows}
+ \begin{aligned}
+ A_i(F)&=\{a_i\}\cup\bigcup_{j\ne i} X_j\cup\{x_{it}:t\in F\},
+    && F\subseteq[3],\\
+ B_{it}&=\{x_{it}\}\cup(Y\setminus\{y_t\}),
+    && t\in[3].
+ \end{aligned}
+\end{equation}
+A service order \(A_i(F)\) takes every other group's keys and the keys
+specified by \(F\) in its own group. An inspection order \(B_{it}\)
+takes just one key and two colors. Every order has original cost 1.
+Service orders taking exactly one key of their own group have original
+weight 2. Every other row has weight 1.
+
+Two service orders always share the keys of some other group. Two
+inspections share at least one color. A service and an inspection from
+different groups clash on a key. Consequently
+\begin{equation}\label{act:next}
+ \begin{aligned}
+ N(A_i(F))&=\{B_{it}:t\notin F,\ t\in[3]\},\\
+ N(B_{it})&=\{A_i(F):t\notin F,\ F\subseteq[3]\}.
+ \end{aligned}
+\end{equation}
+For instance, \(A_1(\{2\})\) leaves only \(B_{11},B_{13}\). Banning
+\(y_2\) tomorrow blocks both. Take one fewer key today by filing
+\(A_1(\varnothing)\) and tomorrow we can use \(B_{12}\) as well.
+This change helps us win but violates the requirement of the same future.
+
+\subsection{Weight equations on original histories}
+
+With three groups there are 15 names. Including the empty start gives
+\(34\cdot16=544\) contexts to check. Yesterday's
+\(A_i([3]\setminus\{t\})\) followed by no ban leaves only \(B_{it}\).
+Each inspection must therefore keep weight 1. Turn to the eight service
+orders in each group.
+
+\begin{lemma}[One parameter per group]\label{act:parity}
+All statistical solutions are obtained independently in each group by
+setting
+\begin{equation}\label{act:weight}
+ x_{A_i(F)}=w_{A_i(F)}+(-1)^{|F|}\theta_i,
+ \qquad -1\le\theta_i\le1 ,
+\end{equation}
+with inspections at their original weights. A zero weight deletes the
+row. Every solution also preserves the minimum cost and a minimizer
+in each feasible original context.
+\end{lemma}
+\begin{proof}
+Fix \(i\), write \(\Delta(F)\) for the change in weight, and put
+\(\theta_i=\Delta(\varnothing)\). At the start, subtracting the mass
+under a ban on \(a_i\) from the mass under no ban gives the total
+service mass of this group. After \(B_{it}\), no ban or a ban on
+\(x_{iu}\) fixes the mass avoiding one or two specified positions.
+Avoiding two leaves the empty set and one singleton, so each singleton
+has deviation \(-\theta_i\). Avoiding one leaves the empty set, two
+singletons and a pair, giving deviation \(\theta_i\) for the pair.
+The group total is unchanged, giving \(-\theta_i\) for the full set.
+
+Conversely, an initial single ban reads at most one bit in the group.
+A previous inspection and a new ban read at most two. Pairing service
+orders along any unread bit cancels the deviations. A group excluded
+entirely contributes nothing. After a service order only inspections
+with unchanged weights remain to check. Nonnegativity gives the parameter
+interval. A feasible original context has positive surviving mass, so
+some retained row attains cost 1. An empty context stays empty.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\smallcap{Keys from own group} & 0 & 1 & 2 & 3 & Rows incl.\ inspections\\
+\midrule
+Service orders of this kind & 1 & 3 & 3 & 1 & \\
+Original weight per order & 1 & 2 & 1 & 1 & 11\\
+Weight at \(\theta_i=-1\) & 0 & 3 & 0 & 2 & 7\\
+Weight at \(\theta_i=1\) & 2 & 1 & 2 & 0 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+An interior parameter retains all 11 rows. Both endpoints give service
+mass 11. The three singleton orders start at weight 2, so they all
+survive at the positive endpoint. These three orders account for the
+difference in length.
+
+\subsection{One menu and five promises}
+
+\begin{theorem}[From winning to replay]\label{act:five}
+For menu \eqref{act:rows} take a two-day budget of 2. The separate
+minima are as follows.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Promise & Three groups & \(m\ge3\) groups\\
+\midrule
+Win two days & 12 & \(4m\)\\
+Mass and minimum cost in every context & 21 & \(7m\)\\
+Mass, minimum cost and a win & 30 & \(10m\)\\
+Mass and action replacement by \eqref{act:replace} & 32 & \(10m+2\)\\
+Replay every legal identifier & 33 & \(11m\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+First ask only for a win. After an opening inspection the adversary
+can ban \(a_i\). After \(A_i(F)\) with \(t\in F\) the adversary can
+ban \(y_t\). Thus we must open with \(A_i(\varnothing)\) and retain
+all three inspections of that group. If an inspection were missing,
+banning its color would block all remaining inspections.
+An opening ban on \(x_{it}\) forces group \(i\), so we need four rows
+per group. Conversely, on a key ban choose its group, on a tag ban
+choose a different group, and otherwise choose any group. One of its
+three inspections will avoid tomorrow's ban. Four rows suffice.
+
+The first line asks only for a policy. To check the price requirement
+separately, observe that \(A_i(\varnothing)\subseteq A_i(F)\).
+Whenever a service order is legal, its group's empty-set order is legal.
+All inspections remain. Thus this particular short table also preserves
+the minimum cost in every original context.
+
+For statistics alone the unique shortest table takes every negative
+endpoint, giving \(7m\). To win as well we need each empty-set order.
+The shortest choice then takes all positive endpoints, giving \(10m\).
+Every winning two-day policy uses only an empty-set order followed by
+an inspection on its actual branches. This joint table can even replay
+all those branches by identifier.
+
+Now require a substitute for every legal action. By \eqref{act:next}
+the seven service orders short of the full set in each group leave the
+seven nonempty subsets of its inspections. Each has a unique successor
+set. The three inspections leave three different sets of four service
+orders, again unique. Nonempty successor sets in different groups are
+disjoint. Hence every one of the \(10m\) rows is indispensable.
+
+The remaining \(m\) full-set orders all have no successors. If we keep
+only the one in group \(i\), a ban on \(a_i\) leaves the other groups'
+full-set orders legal but without a substitute. Any two groups suffice.
+A key ban rules out every original full-set order, a tag ban rules out
+at most one, and colors have no effect. Take \(\theta_i=0\) in those
+two groups and \(+1\) elsewhere. This meets both \eqref{act:weight}
+and \eqref{act:replace} with \(10m+2\) rows.
+
+Finally every original identifier is legal at the start under no ban.
+Exact replay needs all \(11m\) rows.
+\end{proof}
+
+\begin{example}[A deleted identifier]\label{act:example}
+In the three-group table of 32 rows retain the full-set orders of
+groups one and two. Under a ban on \(a_1\), replace the deleted
+\(A_3([3])\) by \(A_2([3])\). Change the ban to \(a_2\) and the
+same deleted order is replaced by \(A_1([3])\). Both replacements
+preserve the fact that tomorrow is infeasible. With just the 30-row
+joint table we could still identify the original orders with no
+successors, but could file none of them.
+\end{example}
+
+\subsection{What the environment records}
+
+Change the rule so that a name conflicts only at distance \(L\ge1\)
+days. We count states in an environment that reports the surviving
+mass each day and accepts actual writes. Tests may deliberately file
+a failing order to produce an empty write, for example by banning
+\(x_{11}\) and attempting \(B_{11}\). Winning play still requires daily
+success. Each table below preserves the mass on all original histories
+under this rule, since at most one earlier row affects today.
+
+\begin{proposition}[States after deployment]\label{act:states}
+If the inputs are retained actions and empty writes, the minimum number
+of environment states is \(b^L\), with the following values.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Deployed table & Service effects \(a\) & \(b=a+3m+1\)\\
+\midrule
+Shortest for statistics & \(3m+1\) & \(6m+2\)\\
+Shortest joint table & \(7m\) & \(10m+1\)\\
+Shortest for replacement or full & \(7m+1\) & \(10m+2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+If all original actions are accepted as inputs, each table requires
+\((10m+2)^L\) states.
+\end{proposition}
+\begin{proof}
+A service order's effect is its successor set in \eqref{act:next}.
+The negative endpoint gives three nonempty effects per group and the
+positive endpoint gives seven. If full-set orders are present, add one
+common empty set. The inspections have distinct effects. Add one empty
+write for no previous constraint to obtain \(b\). An empty write allows
+all original rows, the opposite of a full-set order's empty successor set.
+
+A queue of \(L\) effects in order of activation suffices. Remove the
+first item and append the new effect at each step. During the first
+\(L\) days there are no old bans, so every sequence can be written
+independently. Given different sequences, use empty writes until the
+first difference takes effect. On that day, the mass under no ban minus
+the mass under a single ban is positive exactly when some survivor
+uses that name. Doing this for every name recovers the union of the
+surviving occupancies. An original row is eligible exactly when its
+occupancy lies in the union, since every name there avoids the old ban.
+Different effects are therefore distinguished by some mass query.
+An environment accepting all original writes must count the effects
+of the full menu.
+\end{proof}
+
+With three groups and one-day cooldown the deployed 30-row table needs
+31 states. Accepting even deleted rows as yesterday's input takes 32.
+The extra state records that every original row is blocked. For winning
+two days alone, a controller unable to reread old records can simply
+remember the group. All three states are necessary. Ban the first key
+of each group in turn as the opening request, then use the same empty
+second ban. The three sets of legal inspections are disjoint.
+Section~\ref{trade:environment} asks how much compression survives when
+one controller must perform both tasks.
